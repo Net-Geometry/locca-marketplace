@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:get/get.dart';
-
 class StoreModel {
   int? totalSize;
   String? limit;
@@ -183,7 +181,7 @@ class Store {
         items!.add(Items.fromJson(v));
       });
     }
-    extraPackagingStatus = json['extra_packaging_status'];
+    extraPackagingStatus = json['extra_packaging_status'] ?? false;
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble() ?? 0;
   }
 

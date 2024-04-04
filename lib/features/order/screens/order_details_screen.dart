@@ -111,6 +111,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
           double dmTips = 0;
           double additionalCharge = 0;
           double extraPackagingCharge = 0;
+          double referrerBonusAmount = 0;
           OrderModel? order = orderController.trackModel;
           bool parcel = false;
           bool prescriptionOrder = false;
@@ -127,6 +128,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
             taxIncluded = order.taxStatus!;
             additionalCharge = order.additionalCharge!;
             extraPackagingCharge = order.extraPackagingAmount!;
+            referrerBonusAmount = order.referrerBonusAmount!;
             if(prescriptionOrder) {
               double orderAmount = order.orderAmount ?? 0;
               itemsPrice = (orderAmount + discount) - ((taxIncluded ? 0 : tax) + deliveryCharge) - dmTips - additionalCharge;
@@ -158,7 +160,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 && order.orderStatus != 'refund_request_canceled' );
           }
           double subTotal = itemsPrice + addOns;
-          double total = itemsPrice + addOns - discount + (taxIncluded ? 0 : tax) + deliveryCharge - couponDiscount + dmTips + additionalCharge + extraPackagingCharge;
+          double total = itemsPrice + addOns - discount + (taxIncluded ? 0 : tax) + deliveryCharge - couponDiscount + dmTips + additionalCharge + extraPackagingCharge - referrerBonusAmount;
 
           return orderController.orderDetails != null && order != null && orderController.trackModel != null ? Column(children: [
             ResponsiveHelper.isDesktop(context) ? Container(
@@ -193,6 +195,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         discount: discount, couponDiscount: couponDiscount, tax: tax, addOns: addOns, dmTips: dmTips,
                         taxIncluded: taxIncluded, subTotal: subTotal, total: total,
                         bottomView: _bottomView(orderController, order, parcel, total), extraPackagingAmount: extraPackagingCharge,
+                        referrerBonusAmount: referrerBonusAmount,
                       ),
                     ),
                   ]) : const SizedBox(),
@@ -207,7 +210,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       orderController: orderController, order: order, ongoing: ongoing, parcel: parcel,
                       prescriptionOrder: prescriptionOrder, deliveryCharge: deliveryCharge, itemsPrice: itemsPrice,
                       discount: discount, couponDiscount: couponDiscount, tax: tax, addOns: addOns, dmTips: dmTips, taxIncluded: taxIncluded, subTotal: subTotal, total: total,
-                      bottomView: _bottomView(orderController, order, parcel, total), extraPackagingAmount: extraPackagingCharge,
+                      bottomView: _bottomView(orderController, order, parcel, total), extraPackagingAmount: extraPackagingCharge, referrerBonusAmount: referrerBonusAmount,
                   ),
 
                 ],

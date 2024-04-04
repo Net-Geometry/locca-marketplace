@@ -37,12 +37,13 @@ class BottomSection extends StatelessWidget {
   final double addOns;
   final Widget? checkoutButton;
   final bool isPrescriptionRequired;
+  final double referralDiscount;
 
   const BottomSection({super.key, required this.checkoutController, required this.total, required this.module, required this.subTotal,
     required this.discount, required this.couponController, required this.taxIncluded, required this.tax,
     required this.deliveryCharge, required this.todayClosed, required this.tomorrowClosed,
     required this.orderAmount, this.maxCodOrderAmount, this.storeId, this.taxPercent, required this.price,
-    required this.addOns, this.checkoutButton, required this.isPrescriptionRequired});
+    required this.addOns, this.checkoutButton, required this.isPrescriptionRequired, required this.referralDiscount});
 
   @override
   Widget build(BuildContext context) {
@@ -166,6 +167,18 @@ class BottomSection extends StatelessWidget {
                   'free_delivery'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor),
                 ) : Text(
                   '(-) ${PriceConverter.convertPrice(couponController.discount)}',
+                  style: robotoRegular, textDirection: TextDirection.ltr,
+                ),
+              ]),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+            ]) : const SizedBox(),
+
+            referralDiscount > 0 ? Column(children: [
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text('referral_discount'.tr, style: robotoRegular),
+
+                Text(
+                  '(-) ${PriceConverter.convertPrice(referralDiscount)}',
                   style: robotoRegular, textDirection: TextDirection.ltr,
                 ),
               ]),

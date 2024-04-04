@@ -16,6 +16,10 @@ class UserInfoModel {
   String? refCode;
   String? socialId;
   User? userInfo;
+  bool? isValidForDiscount;
+  double? discountAmount;
+  String? discountAmountType;
+  String? validity;
 
   UserInfoModel({
     this.id,
@@ -33,6 +37,10 @@ class UserInfoModel {
     this.refCode,
     this.socialId,
     this.userInfo,
+    this.isValidForDiscount,
+    this.discountAmount,
+    this.discountAmountType,
+    this.validity,
   });
 
   UserInfoModel.fromJson(Map<String, dynamic> json) {
@@ -51,6 +59,10 @@ class UserInfoModel {
     refCode = json['ref_code'];
     socialId = json['social_id'];
     userInfo = json['userinfo'] != null ? User.fromJson(json['userinfo']) : null;
+    isValidForDiscount = json['is_valid_for_discount'] ?? false;
+    discountAmount = json['discount_amount']?.toDouble();
+    discountAmountType = json['discount_amount_type'];
+    validity = json['validity'];
   }
 
   Map<String, dynamic> toJson() {
@@ -71,6 +83,10 @@ class UserInfoModel {
     if (userInfo != null) {
       data['user`info'] = userInfo!.toJson();
     }
+    data['is_valid_for_discount'] = isValidForDiscount;
+    data['discount_amount'] = discountAmount;
+    data['discount_amount_type'] = discountAmountType;
+    data['validity'] = validity;
     return data;
   }
 }

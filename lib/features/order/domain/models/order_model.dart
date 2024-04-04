@@ -97,6 +97,7 @@ class OrderModel {
   double? flashAdminDiscountAmount;
   double? flashStoreDiscountAmount;
   double? extraPackagingAmount;
+  double? referrerBonusAmount;
 
   OrderModel(
       {this.id,
@@ -158,6 +159,7 @@ class OrderModel {
         this.flashAdminDiscountAmount,
         this.flashStoreDiscountAmount,
         this.extraPackagingAmount,
+        this.referrerBonusAmount,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -261,6 +263,7 @@ class OrderModel {
     flashAdminDiscountAmount = json['flash_admin_discount_amount']?.toDouble();
     flashStoreDiscountAmount = json['flash_store_discount_amount']?.toDouble();
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble();
+    referrerBonusAmount = json['ref_bonus_amount']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -334,6 +337,11 @@ class OrderModel {
     if (offlinePayment != null) {
       data['offline_payment'] = offlinePayment!.toJson();
     }
+    data['offline_payment'] = offlinePayment;
+    data['flash_admin_discount_amount'] = flashAdminDiscountAmount;
+    data['flash_store_discount_amount'] = flashStoreDiscountAmount;
+    data['extra_packaging_amount'] = extraPackagingAmount;
+    data['ref_bonus_amount'] = referrerBonusAmount;
     return data;
   }
 }

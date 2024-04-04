@@ -29,12 +29,13 @@ class OrderCalculationWidget extends StatelessWidget {
   final double total;
   final Widget bottomView;
   final double extraPackagingAmount;
+  final double referrerBonusAmount;
   const OrderCalculationWidget({
     super.key, required this.orderController, required this.order, required this.ongoing,
     required this.parcel, required this.prescriptionOrder, required this.deliveryCharge,
     required this.itemsPrice, required this.discount, required this.couponDiscount, required this.tax,
     required this.addOns, required this.dmTips, required this.taxIncluded, required this.subTotal,
-    required this.total, required this.bottomView, required this.extraPackagingAmount,
+    required this.total, required this.bottomView, required this.extraPackagingAmount, required this.referrerBonusAmount,
   });
 
   @override
@@ -182,6 +183,15 @@ class OrderCalculationWidget extends StatelessWidget {
                       ],
                     ) : const SizedBox(),
                     SizedBox(height: extraPackagingAmount > 0 ? 10 : 0),
+
+                    (referrerBonusAmount > 0) ? Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('referral_discount'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                        Text('(+) ${PriceConverter.convertPrice(referrerBonusAmount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                      ],
+                    ) : const SizedBox(),
+                    SizedBox(height: referrerBonusAmount > 0 ? 10 : 0),
 
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('delivery_fee'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),

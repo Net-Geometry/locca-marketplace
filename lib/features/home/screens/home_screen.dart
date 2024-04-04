@@ -72,7 +72,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<StoreController>().getRecommendedStoreList();
     }
     if(AuthHelper.isLoggedIn()) {
-      Get.find<ProfileController>().getUserInfo();
+      await Get.find<ProfileController>().getUserInfo();
       Get.find<NotificationController>().getNotificationList(reload);
       Get.find<StoreController>().getVisitAgainStoreList(fromModule: fromModule);
       Get.find<CouponController>().getCouponList();
@@ -108,17 +108,18 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    HomeScreen.loadData(false);
+    HomeScreen.loadData(false).then((value) {
+      if(Get.find<ProfileController>().userInfoModel?.isValidForDiscount ?? false) {
+        _showReferBottomSheet();
+      }
+    });
+
     if(!ResponsiveHelper.isWeb()) {
       Get.find<LocationController>().getZone(
           AddressHelper.getUserAddressFromSharedPref()!.latitude,
           AddressHelper.getUserAddressFromSharedPref()!.longitude, false, updateInAddress: true
       );
     }
-
-    Future.delayed(const Duration(microseconds: 500), () {
-      _showReferBottomSheet();
-    });
   }
 
   @override

@@ -210,6 +210,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           );
 
           bool isPrescriptionRequired = _checkPrescriptionRequired();
+          double referralDiscount = _calculateReferralDiscount(total, checkoutController.tips, additionalCharge, extraPackagingCharge);
+
+          print('=====referralDiscount===?> $referralDiscount');
+
+          total = total - referralDiscount;
 
           if(widget.storeId != null){
             checkoutController.setPaymentMethod(0, isUpdate: false);
@@ -220,6 +225,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             _payableAmount = checkoutController.viewTotalPrice;
             showCashBackSnackBar();
           }
+
 
           return (checkoutController.distance != null && checkoutController.store != null) ? Column(
             children: [
@@ -260,7 +266,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         isPrescriptionRequired: isPrescriptionRequired, checkoutButton: _orderPlaceButton(
                           checkoutController, todayClosed, tomorrowClosed, orderAmount,
                           deliveryCharge, tax, discount, total, maxCodOrderAmount, isPrescriptionRequired,
-                        ),
+                        ), referralDiscount: referralDiscount,
                       )),
                     ]),
                   ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -286,7 +292,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       isPrescriptionRequired: isPrescriptionRequired, checkoutButton: _orderPlaceButton(
                         checkoutController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge,
                         tax, discount, total, maxCodOrderAmount, isPrescriptionRequired,
-                      ),
+                      ), referralDiscount: referralDiscount,
                     )
                   ]),
                 )),
@@ -892,6 +898,18 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       return checkoutController.store?.extraPackagingAmount ?? 0;
     }
     return 0;
+  }
+
+  double _calculateReferralDiscount(double total, double tips, double additionalCharge, double extraPackagingCharge) {
+    double referralDiscount = 0;
+    if(Get.find<ProfileController>().userInfoModel != null &&  Get.find<ProfileController>().userInfoModel!.isValidForDiscount!) {
+      if (Get.find<ProfileController>().userInfoModel!.discountAmountType! == "percentage") {
+        referralDiscount = (Get.find<ProfileController>().userInfoModel!.discountAmount! / 100) * (total - (tips + additionalCharge + extraPackagingCharge));
+      } else {
+        referralDiscount = Get.find<ProfileController>().userInfoModel!.discountAmount!;
+      }
+    }
+    return PriceConverter.toFixed(referralDiscount);
   }
 
   Future<void> showCashBackSnackBar() async {
