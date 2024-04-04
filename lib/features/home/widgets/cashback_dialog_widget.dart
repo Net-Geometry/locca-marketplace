@@ -28,42 +28,45 @@ class CashBackDialogWidget extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    ListView.builder(
-                      itemCount: homeController.cashBackOfferList!.length > 4 ? 4 : homeController.cashBackOfferList!.length,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return Container(
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          ),
-                          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                          margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Container(
-                              width: double.infinity,
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).disabledColor.withOpacity(0.2),
-                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              ),
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                              child: Text(homeController.cashBackOfferList![index].title??'', style: robotoBold,),
+                    Container(
+                      constraints: BoxConstraints(maxHeight: context.height*0.5, minHeight: 30),
+                      padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                      child: ListView.builder(
+                        itemCount: homeController.cashBackOfferList!.length,
+                        shrinkWrap: true,
+                        itemBuilder: (context, index) {
+                          return Container(
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).cardColor,
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             ),
-
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
-                              child: Text(
-                                '${'min_spent'.tr} ${PriceConverter.convertPrice(homeController.cashBackOfferList![index].minPurchase!)} '
-                                    '| ${'valid_till'.tr} ${DateConverter.stringToReadableString(homeController.cashBackOfferList![index].endDate!)}',
-                                style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                            margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Container(
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                ),
+                                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                child: Text(homeController.cashBackOfferList![index].title??'', style: robotoBold,),
                               ),
-                            ),
-                            // Text('Min Spent \$500 |Valid till 22 Sept, 2023', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
 
-                          ],),
-                        );
-                      }),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+                                child: Text(
+                                  '${'min_spent'.tr} ${PriceConverter.convertPrice(homeController.cashBackOfferList![index].minPurchase!)} '
+                                      '| ${'valid_till'.tr} ${DateConverter.stringToReadableString(homeController.cashBackOfferList![index].endDate!)}',
+                                  style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
+                                ),
+                              ),
+                              // Text('Min Spent \$500 |Valid till 22 Sept, 2023', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+
+                            ],),
+                          );
+                        }),
+                    ),
                   ],
                 ),
               ) : Container(
