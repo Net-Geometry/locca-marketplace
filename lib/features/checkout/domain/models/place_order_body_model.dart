@@ -184,7 +184,7 @@ class PlaceOrderBodyModel {
     _guestId = json['guest_id'] != null ? int.parse(json['guest_id'].toString()) : null;
     _isBuyNow = int.parse(json['is_buy_now'].toString());
     _guestEmail = json['contact_person_email'];
-    _extraPackagingAmount = json['extra_packaging_amount'];
+    _extraPackagingAmount = json['extra_packaging_amount'] != null ? double.parse(json['extra_packaging_amount'].toString()) : null;
   }
 
   Map<String, String> toJson() {
