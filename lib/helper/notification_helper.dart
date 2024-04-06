@@ -214,7 +214,7 @@ class NotificationHelper {
   }
 
   static NotificationBodyModel convertNotification(Map<String, dynamic> data){
-    if(data['type'] == 'general') {
+    if(data['type'] == 'general' || data['type'] == 'referral_code') {
       return NotificationBodyModel(notificationType: NotificationType.general);
     }else if(data['type'] == 'order_status') {
       return NotificationBodyModel(notificationType: NotificationType.order, orderId: int.parse(data['order_id']));

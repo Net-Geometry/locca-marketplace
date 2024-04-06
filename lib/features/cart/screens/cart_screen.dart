@@ -5,6 +5,7 @@ import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/cart/widgets/extra_packaging_widget.dart';
 import 'package:sixam_mart/features/cart/widgets/not_available_bottom_sheet_widget.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
@@ -69,6 +70,7 @@ class _CartScreenState extends State<CartScreen> {
       Get.find<StoreController>().getCartStoreSuggestedItemList(Get.find<CartController>().cartList[0].item!.storeId);
       Get.find<StoreController>().getStoreDetails(Store(id: Get.find<CartController>().cartList[0].item!.storeId, name: null), false, fromCart: true);
       Get.find<CartController>().calculationCart();
+      showReferAndEarnSnackBar();
     }
   }
 
@@ -441,6 +443,13 @@ class _CartScreenState extends State<CartScreen> {
         }),
       ]),
     );
+  }
+
+  Future<void> showReferAndEarnSnackBar() async {
+    String text = 'your_referral_discount_added_on_your_first_order'.tr;
+    if(Get.find<ProfileController>().userInfoModel != null &&  Get.find<ProfileController>().userInfoModel!.isValidForDiscount!) {
+      showCustomSnackBar(text, isError: false);
+    }
   }
 
 }

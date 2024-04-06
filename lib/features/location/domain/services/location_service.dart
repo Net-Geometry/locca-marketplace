@@ -93,14 +93,10 @@ class LocationService implements LocationServiceInterface{
 
   @override
   void handleRoute(bool fromSignUp, String? route, bool canRoute) {
-    if(fromSignUp) {
-      Get.offAllNamed(RouteHelper.getInterestRoute());
+    if(route != null && canRoute) {
+      Get.offAllNamed(route);
     }else {
-      if(route != null && canRoute) {
-        Get.offAllNamed(route);
-      }else {
-        Get.offAllNamed(RouteHelper.getInitialRoute());
-      }
+      Get.offAllNamed(RouteHelper.getInitialRoute());
     }
   }
 

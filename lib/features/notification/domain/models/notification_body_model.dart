@@ -2,6 +2,7 @@ enum NotificationType{
   message,
   order,
   general,
+  referral_code,
 }
 
 class NotificationBodyModel {
@@ -68,6 +69,8 @@ class NotificationBodyModel {
       return NotificationType.order;
     }else if(enumString == NotificationType.message.toString()) {
       return NotificationType.message;
+    } else if(enumString == NotificationType.referral_code.toString()) {
+      return NotificationType.referral_code;
     }
     return NotificationType.general;
   }
