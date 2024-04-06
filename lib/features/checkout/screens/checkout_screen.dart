@@ -148,6 +148,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
     Module? module = Get.find<SplashController>().configModel!.moduleConfig!.module;
     bool guestCheckoutPermission = AuthHelper.isGuestLoggedIn() && Get.find<SplashController>().configModel!.guestCheckoutStatus!;
+    bool isLoggedIn = AuthHelper.isLoggedIn();
 
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout'.tr),
@@ -221,7 +222,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           }
           checkoutController.setTotalAmount(total - (checkoutController.isPartialPay ? Get.find<ProfileController>().userInfoModel!.walletBalance! : 0));
 
-          if(_payableAmount != checkoutController.viewTotalPrice && checkoutController.distance != null) {
+          if(_payableAmount != checkoutController.viewTotalPrice && checkoutController.distance != null && isLoggedIn) {
             _payableAmount = checkoutController.viewTotalPrice;
             showCashBackSnackBar();
           }
