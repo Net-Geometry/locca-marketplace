@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
@@ -36,11 +37,7 @@ class ExtraPackagingWidget extends StatelessWidget {
             Text('need_extra_packaging'.tr, style: robotoMedium),
             const Spacer(),
 
-            CustomToolTip(
-              message: 'need_extra_packaging'.tr,
-              iconColor: Colors.black,
-              preferredDirection: AxisDirection.up,
-            ),
+            Text(PriceConverter.convertPrice(storeController.store?.extraPackagingAmount), style: robotoMedium),
 
           ]),
         ) : const SizedBox();

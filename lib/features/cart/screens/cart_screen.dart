@@ -256,6 +256,8 @@ class _CartScreenState extends State<CartScreen> {
         builder: (storeController) {
           return Column(children: [
 
+            ResponsiveHelper.isDesktop(context) ? ExtraPackagingWidget(cartController: cartController) : const SizedBox(),
+
             ResponsiveHelper.isDesktop(context) ? Align(
               alignment: Alignment.topLeft,
               child: Padding(

@@ -122,9 +122,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }
       if(widget.storeId != null){
         Get.find<CheckoutController>().initCheckoutData(widget.storeId);
-        Get.find<CheckoutController>().pickPrescriptionImage(isRemove: true, isCamera: false);
         Get.find<CouponController>().removeCouponData(false);
       }
+      Get.find<CheckoutController>().pickPrescriptionImage(isRemove: true, isCamera: false);
       _isWalletActive = Get.find<SplashController>().configModel!.customerWalletStatus == 1;
       Get.find<CheckoutController>().updateTips(
         Get.find<CheckoutController>().getSharedPrefDmTipIndex().isNotEmpty ? int.parse(Get.find<CheckoutController>().getSharedPrefDmTipIndex()) : 0,
