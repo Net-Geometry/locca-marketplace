@@ -63,7 +63,7 @@ class NotificationDialogWidget extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
                 child: Text(
                   notificationModel.data!.description!,
-                  textAlign: TextAlign.start,
+                  textAlign: TextAlign.center,
                   style: robotoRegular.copyWith(
                     color: Theme.of(context).textTheme.bodyLarge!.color,
                   ),

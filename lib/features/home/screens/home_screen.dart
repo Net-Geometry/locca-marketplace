@@ -434,7 +434,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          floatingActionButton: homeController.cashBackOfferList != null ? Padding(
+          floatingActionButton: homeController.cashBackOfferList != null && homeController.cashBackOfferList!.isNotEmpty ? Padding(
             padding: const EdgeInsets.only(bottom: 50.0),
             child: InkWell(
               onTap: () => Get.dialog(const CashBackDialogWidget()),

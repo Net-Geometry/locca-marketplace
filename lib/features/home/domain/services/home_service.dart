@@ -12,8 +12,8 @@ class HomeService implements HomeServiceInterface{
   }
 
   @override
-  Future<double> getCashBackAmount(double amount) async {
-    return await homeRepositoryInterface.getCashBackAmount(amount);
+  Future<CashBackModel?> getCashBackData(double amount) async {
+    return await homeRepositoryInterface.getCashBackData(amount);
   }
 
 }

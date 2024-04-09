@@ -895,7 +895,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   double _calculateExtraPackagingCharge(CheckoutController checkoutController) {
-    if(checkoutController.store?.extraPackagingStatus ?? true && Get.find<CartController>().needExtraPackage) {
+    if((checkoutController.store?.extraPackagingStatus ?? true) && (Get.find<CartController>().needExtraPackage)) {
       return checkoutController.store?.extraPackagingAmount ?? 0;
     }
     return 0;
@@ -914,9 +914,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Future<void> showCashBackSnackBar() async {
-    double? cashbackAmount = await Get.find<HomeController>().getCashBackAmount(_payableAmount!);
-    String text = '${'you_will_get'.tr} ${PriceConverter.convertPrice(cashbackAmount)} ${'cash_back_after_completing_order'.tr}';
-    if(cashbackAmount > 0) {
+    await Get.find<HomeController>().getCashBackData(_payableAmount!);
+    double? cashBackAmount = Get.find<HomeController>().cashBackData?.cashbackAmount ?? 0;
+    String? cashBackType = Get.find<HomeController>().cashBackData?.cashbackType ?? '';
+    String text = '${'you_will_get'.tr} ${cashBackType != 'amount' ? PriceConverter.convertPrice(cashBackAmount) : '${cashBackAmount.toStringAsFixed(0)}%'} ${'cash_back_after_completing_order'.tr}';
+    if(cashBackAmount > 0) {
       showCustomSnackBar(text, isError: false);
     }
   }
