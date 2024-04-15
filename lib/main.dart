@@ -1,7 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:firebase_crashlytics/firebase_crashlytics.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
@@ -40,16 +38,16 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Pass all uncaught "fatal" errors from the framework to Crashlytics
-  FlutterError.onError = (errorDetails) {
-    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
-  };
+  // FlutterError.onError = (errorDetails) {
+  //   FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
+  // };
 
 
   // Pass all uncaught asynchronous errors that aren't handled by the Flutter framework to Crashlytics
-  PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-    return true;
-  };
+  // PlatformDispatcher.instance.onError = (error, stack) {
+  //   FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+  //   return true;
+  // };
 
   if(GetPlatform.isWeb){
     await Firebase.initializeApp(options: const FirebaseOptions(
@@ -62,10 +60,20 @@ Future<void> main() async {
         appId: "1:1000163153346:web:4f702a4b5adbd5c906b25b",
         measurementId: "G-L1GNL2YV61"
     ));
-
     MetaSEO().config();
+  }else if(GetPlatform.isAndroid) {
+    await Firebase.initializeApp(
+      options: const FirebaseOptions(
+        apiKey: "AIzaSyDFN-73p8zKVZbA0i5DtO215XzAb-xuGSE",
+        appId: "1:1000163153346:web:4f702a4b5adbd5c906b25b",
+        messagingSenderId: "1000163153346",
+        projectId: "ammart-8885e",
+      ),
+    );
+  }else {
+    await Firebase.initializeApp();
   }
-  await Firebase.initializeApp();
+
   Map<String, Map<String, String>> languages = await di.init();
 
   NotificationBodyModel? body;
