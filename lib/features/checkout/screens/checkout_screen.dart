@@ -719,7 +719,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
           discount = discount + d;
           if(disType == 'percent' && discount != 0) {
-            discount = discount + _calculateVariationPrice(store: store, cartList: cartList, calculateDiscount: true);
+            discount = discount + _calculateFoodVariationDiscount(cartModel: cartModel);
           }
         } else {
           String variationType = '';
@@ -756,6 +756,27 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }
     }
     return PriceConverter.toFixed(discount);
+  }
+
+  double _calculateFoodVariationDiscount({required CartModel? cartModel}) {
+    double variationPrice = 0;
+    double variationDiscount = 0;
+    if(cartModel != null) {
+      double? discount = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discount : cartModel.item!.storeDiscount;
+      String? discountType = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discountType : 'percent';
+      for (int index = 0; index < cartModel.item!.foodVariations!.length; index++) {
+        for (int i = 0; i < cartModel.item!.foodVariations![index].variationValues!.length; i++) {
+          if (cartModel.foodVariations![index][i]!) {
+            variationPrice += (PriceConverter.convertWithDiscount(
+                cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType,
+                isFoodVariation: true)! * cartModel.quantity!);
+            variationDiscount +=
+            (cartModel.item!.foodVariations![index].variationValues![i].optionPrice! * cartModel.quantity!);
+          }
+        }
+      }
+    }
+    return (variationDiscount - variationPrice);
   }
 
   double _calculateOrderAmount({required double price, required double variations, required double discount, required double addOns, required double couponDiscount, required List<CartModel?>? cartList}) {
