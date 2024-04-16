@@ -32,7 +32,7 @@ class SocialLoginWidget extends StatelessWidget {
             GoogleSignInAccount googleAccount = (await googleSignIn.signIn())!;
             GoogleSignInAuthentication auth = await googleAccount.authentication;
            Get.find<AuthController>().loginWithSocialMedia(SocialLogInBody(
-              email: googleAccount.email, token: auth.idToken, uniqueId: googleAccount.id, medium: 'google',
+              email: googleAccount.email, token: auth.accessToken, uniqueId: googleAccount.id, medium: 'google',
             ));
           },
           child: Container(
