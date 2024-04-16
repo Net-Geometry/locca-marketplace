@@ -246,13 +246,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                 Text(
                                   AddressHelper.getUserAddressFromSharedPref()!.addressType!.tr,
-                                  style: robotoMedium.copyWith(
-                                    color: Theme
-                                        .of(context)
-                                        .textTheme
-                                        .bodyLarge!
-                                        .color, fontSize: Dimensions.fontSizeDefault,
-                                  ),
+                                  style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeDefault),
                                   maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
 
@@ -260,18 +254,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                   Flexible(
                                     child: Text(
                                       AddressHelper.getUserAddressFromSharedPref()!.address!,
-                                      style: robotoRegular.copyWith(
-                                        color: Theme
-                                            .of(context)
-                                            .disabledColor, fontSize: Dimensions.fontSizeSmall,
-                                      ),
+                                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                                       maxLines: 1, overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
 
-                                  Icon(Icons.expand_more, color: Theme
-                                      .of(context)
-                                      .disabledColor, size: 18,),
+                                  Icon(Icons.expand_more, color: Theme.of(context).disabledColor, size: 18),
 
                                 ]),
 
@@ -282,19 +270,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         InkWell(
                           child: GetBuilder<NotificationController>(builder: (notificationController) {
                             return Stack(children: [
-                              Icon(CupertinoIcons.bell, size: 25, color: Theme
-                                  .of(context)
-                                  .textTheme
-                                  .bodyLarge!
-                                  .color),
+                              Icon(CupertinoIcons.bell, size: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
                               notificationController.hasNotification ? Positioned(top: 0, right: 0, child: Container(
                                 height: 10, width: 10, decoration: BoxDecoration(
-                                color: Theme
-                                    .of(context)
-                                    .primaryColor, shape: BoxShape.circle,
-                                border: Border.all(width: 1, color: Theme
-                                    .of(context)
-                                    .cardColor),
+                                color: Theme.of(context).primaryColor, shape: BoxShape.circle,
+                                border: Border.all(width: 1, color: Theme.of(context).cardColor),
                               ),
                               )) : const SizedBox(),
                             ]);
@@ -319,41 +299,21 @@ class _HomeScreenState extends State<HomeScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                           margin: const EdgeInsets.symmetric(vertical: 3),
                           decoration: BoxDecoration(
-                            color: Theme
-                                .of(context)
-                                .cardColor,
-                            border: Border.all(color: Theme
-                                .of(context)
-                                .primaryColor
-                                .withOpacity(0.2), width: 1),
+                            color: Theme.of(context).cardColor,
+                            border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 1),
                             borderRadius: BorderRadius.circular(25),
-                            boxShadow: [
-                              BoxShadow(color: Colors.black.withOpacity(0.1),
-                                  spreadRadius: 1,
-                                  blurRadius: 5,
-                                  offset: const Offset(2, 3))
-                            ],
+                            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(2, 3))],
                           ),
                           child: Row(children: [
                             Icon(
                               CupertinoIcons.search, size: 25,
-                              color: Theme
-                                  .of(context)
-                                  .primaryColor,
+                              color: Theme.of(context).primaryColor,
                             ),
                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                             Expanded(child: Text(
-                              Get
-                                  .find<SplashController>()
-                                  .configModel!
-                                  .moduleConfig!
-                                  .module!
-                                  .showRestaurantText!
-                                  ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr,
+                              Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr,
                               style: robotoRegular.copyWith(
-                                fontSize: Dimensions.fontSizeSmall, color: Theme
-                                  .of(context)
-                                  .hintColor,
+                                fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor,
                               ),
                             )),
                           ]),
@@ -381,16 +341,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               builder: (storeController) {
                                 return Row(children: [
                                   Expanded(child: Padding(
-                                    padding: EdgeInsets.only(right: Get
-                                        .find<LocalizationController>()
-                                        .isLtr ? 0 : 10),
+                                    padding: EdgeInsets.only(right: Get.find<LocalizationController>().isLtr ? 0 : 10),
                                     child: Text(
-                                      '${storeController.storeModel?.totalSize ?? 0} ${Get
-                                          .find<SplashController>()
-                                          .configModel!
-                                          .moduleConfig!
-                                          .module!
-                                          .showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
+                                      '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
                                       style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                                     ),
                                   )),
@@ -413,12 +366,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               isFoodOrGrocery: (isFood || isGrocery),
                               stores: storeController.storeModel?.stores,
                               padding: EdgeInsets.symmetric(
-                                horizontal: ResponsiveHelper.isDesktop(context)
-                                    ? Dimensions.paddingSizeExtraSmall
-                                    : Dimensions.paddingSizeSmall,
-                                vertical: ResponsiveHelper.isDesktop(context)
-                                    ? Dimensions.paddingSizeExtraSmall
-                                    : Dimensions.paddingSizeDefault,
+                                horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
+                                vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeDefault,
                               ),
                             ),
                           );
@@ -435,7 +384,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
 
           floatingActionButton: homeController.cashBackOfferList != null && homeController.cashBackOfferList!.isNotEmpty ? Padding(
-            padding: const EdgeInsets.only(bottom: 50.0),
+            padding: EdgeInsets.only(bottom: 50.0, right: ResponsiveHelper.isDesktop(context) ? 50 : 0),
             child: InkWell(
               onTap: () => Get.dialog(const CashBackDialogWidget()),
               child: const CashBackLogoWidget(),

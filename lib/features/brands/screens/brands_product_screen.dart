@@ -7,7 +7,6 @@ import 'package:sixam_mart/common/widgets/item_view.dart';
 import 'package:sixam_mart/common/widgets/menu_drawer.dart';
 import 'package:sixam_mart/common/widgets/web_page_title_widget.dart';
 import 'package:sixam_mart/features/brands/controllers/brands_controller.dart';
-import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
@@ -45,17 +44,7 @@ class _BrandsItemScreenState extends State<BrandsItemScreen> {
 
               SizedBox(
                 width: Dimensions.webMaxWidth,
-                child: brandsController.brandItemModel != null ? brandsController.brandItemModel!.items!.isNotEmpty ? !isDesktop ? ListView.builder(
-                  itemCount: brandsController.brandItemModel!.items!.length,
-                  shrinkWrap: true,
-                  physics: const BouncingScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    List<Item>? brandItem = brandsController.brandItemModel!.items;
-                    return ItemsView(
-                      isStore: false, items: brandItem, stores: null, noDataText: 'no_brand_item_found'.tr,
-                    );
-                  },
-                ) : ItemsView(
+                child: brandsController.brandItemModel != null ? brandsController.brandItemModel!.items!.isNotEmpty ? ItemsView(
                   isStore: false, items: brandsController.brandItemModel!.items, stores: null, noDataText: 'no_brand_item_found'.tr,
                 ) : Center(child: Padding(padding: EdgeInsets.only(top: isDesktop ? context.height * 0.3 : context.height * 0.4), child: Text('no_brand_item_found'.tr))) : const BrandItemScreenShimmer(),
 
