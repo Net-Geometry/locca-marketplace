@@ -931,7 +931,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   double _calculateReferralDiscount(double subTotal, double discount, double couponDiscount) {
-    print('=====>>>ss>>>> $subTotal, $discount, $couponDiscount');
+    if (kDebugMode) {
+      print('=====>>>ss>>>> $subTotal, $discount, $couponDiscount');
+    }
     double referralDiscount = 0;
     if(Get.find<ProfileController>().userInfoModel != null &&  Get.find<ProfileController>().userInfoModel!.isValidForDiscount!) {
       if (Get.find<ProfileController>().userInfoModel!.discountAmountType! == "percentage") {
@@ -947,7 +949,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     await Get.find<HomeController>().getCashBackData(_payableAmount!);
     double? cashBackAmount = Get.find<HomeController>().cashBackData?.cashbackAmount ?? 0;
     String? cashBackType = Get.find<HomeController>().cashBackData?.cashbackType ?? '';
-    String text = '${'you_will_get'.tr} ${cashBackType != 'amount' ? PriceConverter.convertPrice(cashBackAmount) : '${cashBackAmount.toStringAsFixed(0)}%'} ${'cash_back_after_completing_order'.tr}';
+    String text = '${'you_will_get'.tr} ${cashBackType == 'amount' ? PriceConverter.convertPrice(cashBackAmount) : '${cashBackAmount.toStringAsFixed(0)}%'} ${'cash_back_after_completing_order'.tr}';
     if(cashBackAmount > 0) {
       showCustomSnackBar(text, isError: false);
     }
