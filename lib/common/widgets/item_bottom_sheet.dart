@@ -223,7 +223,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     discountType: discountType)}' : ''}',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge), textDirection: TextDirection.ltr,
                               ),
-                              price > priceWithDiscountAndAddons ? Text(
+                              price > priceWithDiscount ? Text(
                                 '${PriceConverter.convertPrice(startingPrice)}'
                                     '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice)}' : ''}', textDirection: TextDirection.ltr,
                                 style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
