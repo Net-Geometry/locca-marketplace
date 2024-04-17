@@ -95,7 +95,11 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
         if(Get.find<StoreRegistrationController>().storeStatus != 0.4 && !didPop){
           Get.find<StoreRegistrationController>().storeStatusChange(0.4);
         }else{
-          Future.delayed(const Duration(milliseconds: 0), ()=> Get.back());
+          if(ResponsiveHelper.isDesktop(context)) {
+            return;
+          } else {
+            Future.delayed(const Duration(milliseconds: 100), () => Get.back());
+          }
         }
       },
       child: Scaffold(
