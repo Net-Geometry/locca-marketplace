@@ -219,7 +219,7 @@ class SplashRepository implements SplashRepositoryInterface {
 
   @override
   bool getReferBottomSheetStatus() {
-    return sharedPreferences.getBool(AppConstants.referBottomSheet)!;
+    return sharedPreferences.getBool(AppConstants.referBottomSheet) ?? true;
   }
 
   @override

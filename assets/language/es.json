@@ -1167,5 +1167,6 @@
   "no_brands_found" : "No se encontraron marcas",
   "no_brand_item_found" : "No se encontró ningún artículo de marca",
   "upload_jpg_png_jpeg_maximum_2_MB" : "Subir JPG, PNG, JPEG (máximo 2 MB)",
-  "your_referral_discount_added_on_your_first_order" : "Tu descuento de referencia se agregó en tu primer pedido"
+  "your_referral_discount_added_on_your_first_order" : "Tu descuento de referencia se agregó en tu primer pedido",
+  "cash_back_transactions" : "Transacciones de devolución de efectivo"
 }

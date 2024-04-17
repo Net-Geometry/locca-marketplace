@@ -1170,5 +1170,6 @@
   "no_brand_item_found" : "No Brand Item Found",
   "referral_discount" : "Referral Discount",
   "upload_jpg_png_jpeg_maximum_2_MB" : "Upload jpg, png, jpeg (Maximum 2 MB)",
-  "your_referral_discount_added_on_your_first_order" : "Your referral discount added on your first order"
+  "your_referral_discount_added_on_your_first_order" : "Your referral discount added on your first order",
+  "cash_back_transactions" : "Cash Back Transactions"
 }
