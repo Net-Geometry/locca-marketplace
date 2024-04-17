@@ -187,7 +187,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
           double subTotal = _calculateSubTotal(price: price, addOns: addOns, variations: variations, cartList: _cartList);
 
-          double referralDiscount = _calculateReferralDiscount(subTotal, discount);
+          double referralDiscount = _calculateReferralDiscount(subTotal, discount, couponDiscount);
 
           double orderAmount = _calculateOrderAmount(
             price: price, variations: variations, discount: discount, addOns: addOns,
@@ -930,12 +930,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     return 0;
   }
 
-  double _calculateReferralDiscount(double subTotal, double discount) {
-    print('=====>>>ss>>>> $subTotal, $discount');
+  double _calculateReferralDiscount(double subTotal, double discount, double couponDiscount) {
+    print('=====>>>ss>>>> $subTotal, $discount, $couponDiscount');
     double referralDiscount = 0;
     if(Get.find<ProfileController>().userInfoModel != null &&  Get.find<ProfileController>().userInfoModel!.isValidForDiscount!) {
       if (Get.find<ProfileController>().userInfoModel!.discountAmountType! == "percentage") {
-        referralDiscount = (Get.find<ProfileController>().userInfoModel!.discountAmount! / 100) * (subTotal - discount);
+        referralDiscount = (Get.find<ProfileController>().userInfoModel!.discountAmount! / 100) * (subTotal - discount - couponDiscount);
       } else {
         referralDiscount = Get.find<ProfileController>().userInfoModel!.discountAmount!;
       }
