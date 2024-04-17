@@ -184,14 +184,19 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           );
           double couponDiscount = PriceConverter.toFixed(couponController.discount!);
           bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
+
+          double subTotal = _calculateSubTotal(price: price, addOns: addOns, variations: variations, cartList: _cartList);
+
+          double referralDiscount = _calculateReferralDiscount(subTotal, discount);
+
           double orderAmount = _calculateOrderAmount(
             price: price, variations: variations, discount: discount, addOns: addOns,
-            couponDiscount: couponDiscount, cartList: _cartList,
+            couponDiscount: couponDiscount, cartList: _cartList, referralDiscount: referralDiscount,
           );
+
           double tax = _calculateTax(
             taxIncluded: taxIncluded, orderAmount: orderAmount, taxPercent: _taxPercent,
           );
-          double subTotal = _calculateSubTotal(price: price, addOns: addOns, variations: variations, cartList: _cartList);
           double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus!
               ? Get.find<SplashController>().configModel!.additionCharge! : 0;
           double originalCharge = _calculateOriginalDeliveryCharge(
@@ -212,7 +217,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           );
 
           bool isPrescriptionRequired = _checkPrescriptionRequired();
-          double referralDiscount = _calculateReferralDiscount(total, checkoutController.tips, additionalCharge, extraPackagingCharge);
+
 
           if (kDebugMode) {
             print('=====referralDiscount===?> $referralDiscount');
@@ -779,13 +784,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     return (variationDiscount - variationPrice);
   }
 
-  double _calculateOrderAmount({required double price, required double variations, required double discount, required double addOns, required double couponDiscount, required List<CartModel?>? cartList}) {
+  double _calculateOrderAmount({required double price, required double variations, required double discount, required double addOns, required double couponDiscount, required List<CartModel?>? cartList, required double referralDiscount}) {
     double orderAmount = 0;
     double variationPrice = 0;
     if(cartList != null && cartList.isNotEmpty && Get.find<SplashController>().getModuleConfig(cartList[0]?.item?.moduleType).newVariation!){
       variationPrice = variations;
     }
-    orderAmount = (price + variationPrice - discount) + addOns - couponDiscount;
+    orderAmount = (price + variationPrice - discount) + addOns - couponDiscount - referralDiscount;
     return PriceConverter.toFixed(orderAmount);
   }
 
@@ -925,11 +930,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     return 0;
   }
 
-  double _calculateReferralDiscount(double total, double tips, double additionalCharge, double extraPackagingCharge) {
+  double _calculateReferralDiscount(double subTotal, double discount) {
+    print('=====>>>ss>>>> $subTotal, $discount');
     double referralDiscount = 0;
     if(Get.find<ProfileController>().userInfoModel != null &&  Get.find<ProfileController>().userInfoModel!.isValidForDiscount!) {
       if (Get.find<ProfileController>().userInfoModel!.discountAmountType! == "percentage") {
-        referralDiscount = (Get.find<ProfileController>().userInfoModel!.discountAmount! / 100) * (total - (tips + additionalCharge + extraPackagingCharge));
+        referralDiscount = (Get.find<ProfileController>().userInfoModel!.discountAmount! / 100) * (subTotal - discount);
       } else {
         referralDiscount = Get.find<ProfileController>().userInfoModel!.discountAmount!;
       }
