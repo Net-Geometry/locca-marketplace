@@ -94,7 +94,7 @@ class CashBackDialogWidget extends StatelessWidget {
 
               Container(
                 height: 80, width: 65,
-                margin: const EdgeInsets.only(bottom: 20),
+                margin: EdgeInsets.only(bottom: 20, right: ResponsiveHelper.isDesktop(context) ? 50 : 0),
                 child: InkWell(onTap: () => Get.back(), child: const CashBackLogoWidget()),
               ),
             ],
