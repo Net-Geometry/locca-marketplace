@@ -172,6 +172,7 @@ class AppConstants {
   static const String walletAccessToken = '6ammart_wallet_access_token';
   static const String guestId = '6ammart_guest_id';
   static const String guestNumber = '6ammart_guest_number';
+  static const String referBottomSheet = '6ammart_reffer_bottomsheet_show';
 
   static const String topic = 'all_zone_customer';
   static const String zoneId = 'zoneId';

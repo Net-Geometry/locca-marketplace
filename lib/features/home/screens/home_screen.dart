@@ -109,7 +109,9 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     HomeScreen.loadData(false).then((value) {
-      if(Get.find<ProfileController>().userInfoModel?.isValidForDiscount ?? false) {
+      Get.find<SplashController>().getReferBottomSheetStatus();
+
+      if((Get.find<ProfileController>().userInfoModel?.isValidForDiscount??false) && Get.find<SplashController>().showReferBottomSheet) {
         _showReferBottomSheet();
       }
     });
@@ -137,7 +139,8 @@ class _HomeScreenState extends State<HomeScreen> {
         child: const ReferBottomSheetWidget(),
       ),
       useSafeArea: false,
-    ) : showModalBottomSheet(
+    ).then((value) => Get.find<SplashController>().saveReferBottomSheetStatus(false))
+        : showModalBottomSheet(
       isScrollControlled: true, useRootNavigator: true, context: Get.context!,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
@@ -149,7 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: const ReferBottomSheetWidget(),
         );
       },
-    );
+    ).then((value) => Get.find<SplashController>().saveReferBottomSheetStatus(false));
   }
 
   @override

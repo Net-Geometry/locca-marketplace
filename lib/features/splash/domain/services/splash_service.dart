@@ -99,4 +99,14 @@ class SplashService implements SplashServiceInterface {
     return await splashRepositoryInterface.saveSuggestedLocationStatus(data);
   }
 
+  @override
+  bool getReferBottomSheetStatus() {
+    return splashRepositoryInterface.getReferBottomSheetStatus();
+  }
+
+  @override
+  Future<void> saveReferBottomSheetStatus(bool data) async {
+    return await splashRepositoryInterface.saveReferBottomSheetStatus(data);
+  }
+
 }

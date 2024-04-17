@@ -59,6 +59,9 @@ class SplashRepository implements SplashRepositoryInterface {
     if(!sharedPreferences.containsKey(AppConstants.suggestedLocation)) {
       sharedPreferences.setBool(AppConstants.suggestedLocation, false);
     }
+    if(sharedPreferences.containsKey(AppConstants.referBottomSheet)) {
+      sharedPreferences.setBool(AppConstants.referBottomSheet, true);
+    }
 
     ModuleModel? module;
     if(sharedPreferences.containsKey(AppConstants.moduleId)) {
@@ -209,6 +212,20 @@ class SplashRepository implements SplashRepositoryInterface {
   Future<void> saveSuggestedLocationStatus(bool data) async {
     try {
       await sharedPreferences.setBool(AppConstants.suggestedLocation, data);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  bool getReferBottomSheetStatus() {
+    return sharedPreferences.getBool(AppConstants.referBottomSheet)!;
+  }
+
+  @override
+  Future<void> saveReferBottomSheetStatus(bool data) async {
+    try {
+      await sharedPreferences.setBool(AppConstants.referBottomSheet, data);
     } catch (e) {
       rethrow;
     }

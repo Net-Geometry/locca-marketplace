@@ -63,6 +63,9 @@ class SplashController extends GetxController implements GetxService {
   bool _isRefreshing = false;
   bool get isRefreshing => _isRefreshing;
 
+  bool _showReferBottomSheet = false;
+  bool get showReferBottomSheet => _showReferBottomSheet;
+
   DateTime get currentTime => DateTime.now();
 
   void selectModuleIndex(int index) {
@@ -257,6 +260,16 @@ class SplashController extends GetxController implements GetxService {
   void setRefreshing(bool status) {
     _isRefreshing = status;
     update();
+  }
+
+  void saveReferBottomSheetStatus(bool data) {
+    splashServiceInterface.saveReferBottomSheetStatus(data);
+    _showReferBottomSheet = data;
+    update();
+  }
+
+  void getReferBottomSheetStatus(){
+    _showReferBottomSheet = splashServiceInterface.getReferBottomSheetStatus();
   }
 
 }

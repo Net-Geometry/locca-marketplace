@@ -20,4 +20,6 @@ abstract class SplashRepositoryInterface extends RepositoryInterface {
   bool getAcceptCookiesStatus(String data);
   bool getSuggestedLocationStatus();
   Future<void> saveSuggestedLocationStatus(bool data);
+  bool getReferBottomSheetStatus();
+  Future<void> saveReferBottomSheetStatus(bool data);
 }
