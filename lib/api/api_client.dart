@@ -48,6 +48,7 @@ class ApiClient extends GetxService {
     // if(moduleID != null) {
     //   header.addAll({AppConstants.moduleId: moduleID.toString()});
     // }
+    print('=======>> api : ${sharedPreferences.getString(AppConstants.cacheModuleId)}');
     header.addAll({
       'Content-Type': 'application/json; charset=UTF-8',
       AppConstants.zoneId: zoneIDs != null ? jsonEncode(zoneIDs) : '',
@@ -56,7 +57,7 @@ class ApiClient extends GetxService {
       AppConstants.localizationKey: languageCode ?? AppConstants.languages[0].languageCode!,
       AppConstants.latitude: latitude != null ? jsonEncode(latitude) : '',
       AppConstants.longitude: longitude != null ? jsonEncode(longitude) : '',
-      AppConstants.moduleId: '${moduleID ?? ModuleModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.cacheModuleId)!)).id}',
+      AppConstants.moduleId: '${moduleID ?? (sharedPreferences.getString(AppConstants.cacheModuleId) != null ? ModuleModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.cacheModuleId)!)).id : 0)}',
       'Authorization': 'Bearer $token'
     });
     if(setHeader) {
