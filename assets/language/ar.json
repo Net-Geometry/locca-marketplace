@@ -1168,5 +1168,6 @@
   "no_brands_found" : "لم يتم العثور على علامات تجارية",
   "no_brand_item_found" : "لم يتم العثور على عنصر العلامة التجارية",
   "upload_jpg_png_jpeg_maximum_2_MB" : "تحميل JPG أو PNG أو JPEG (الحد الأقصى 2 ميجابايت)",
-  "your_referral_discount_added_on_your_first_order" : "تمت إضافة خصم الإحالة الخاص بك على أول طلب لك"
+  "your_referral_discount_added_on_your_first_order" : "تمت إضافة خصم الإحالة الخاص بك على أول طلب لك",
+  "cash_back_transactions" : "معاملات النقد الخلفي"
 }

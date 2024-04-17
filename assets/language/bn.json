@@ -1168,5 +1168,6 @@
   "no_brands_found" : "কোন ব্র্যান্ড পাওয়া যায়নি",
   "no_brand_item_found" : "কোন ব্র্যান্ড আইটেম পাওয়া যায়নি",
   "upload_jpg_png_jpeg_maximum_2_MB" : "আপলোড করুন (JPG, PNG, JPEG) সর্বোচ্চ 2 এমবি",
-  "your_referral_discount_added_on_your_first_order" : "আপনার রেফারেল ডিসকাউন্ট আপনার প্রথম অর্ডারে যোগ করা হয়েছে"
+  "your_referral_discount_added_on_your_first_order" : "আপনার রেফারেল ডিসকাউন্ট আপনার প্রথম অর্ডারে যোগ করা হয়েছে",
+  "cash_back_transactions" : "নগদ ফেরত লেনদেন"
 }
