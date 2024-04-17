@@ -48,7 +48,6 @@ class ApiClient extends GetxService {
     // if(moduleID != null) {
     //   header.addAll({AppConstants.moduleId: moduleID.toString()});
     // }
-    print('=======>> api : ${sharedPreferences.getString(AppConstants.cacheModuleId)}');
     header.addAll({
       'Content-Type': 'application/json; charset=UTF-8',
       AppConstants.zoneId: zoneIDs != null ? jsonEncode(zoneIDs) : '',
