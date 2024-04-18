@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
@@ -249,6 +250,7 @@ class _MenuScreenState extends State<MenuScreen> {
                         Get.find<AuthController>().clearSharedData();
                         Get.find<AuthController>().socialLogout();
                         Get.find<FavouriteController>().removeFavourite();
+                        Get.find<HomeController>().forcefullyNullCashBackOffers();
                         if(ResponsiveHelper.isDesktop(context)){
                           Get.offAllNamed(RouteHelper.getInitialRoute());
                         }else{
