@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:sixam_mart/common/widgets/demo_reset_dialog_widget.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/notification/controllers/notification_controller.dart';
@@ -49,8 +50,11 @@ class NotificationHelper {
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       if (kDebugMode) {
-        print("onMessage: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");
+        print("onMessage: ${message.notification?.title}/${message.notification?.body}/${message.notification?.titleLocKey}");
         print("onMessage type: ${message.data['type']}/${message.data}");
+      }
+      if(message.data['type'] == 'demo_reset') {
+        Get.dialog(const DemoResetDialogWidget(), barrierDismissible: false);
       }
       if(message.data['type'] == 'message' && Get.currentRoute.startsWith(RouteHelper.messages)) {
         if(AuthHelper.isLoggedIn()) {
@@ -231,6 +235,7 @@ class NotificationHelper {
 
 }
 
+@pragma('vm:entry-point')
 Future<dynamic> myBackgroundMessageHandler(RemoteMessage message) async {
   if (kDebugMode) {
     print("onBackground: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");

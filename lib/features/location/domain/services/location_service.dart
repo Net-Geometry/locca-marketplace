@@ -70,6 +70,7 @@ class LocationService implements LocationServiceInterface{
   @override
   void configureFirebaseMessaging(AddressModel address) {
     if(!GetPlatform.isWeb) {
+      FirebaseMessaging.instance.subscribeToTopic('demo_reset');
       if (AddressHelper.getUserAddressFromSharedPref() != null) {
         if(AddressHelper.getUserAddressFromSharedPref()!.zoneIds != null) {
           for(int zoneID in AddressHelper.getUserAddressFromSharedPref()!.zoneIds!) {
@@ -85,7 +86,7 @@ class LocationService implements LocationServiceInterface{
         for(int zoneID in address.zoneIds!) {
           FirebaseMessaging.instance.subscribeToTopic('zone_${zoneID}_customer');
         }
-      }else {
+      } else {
         FirebaseMessaging.instance.subscribeToTopic('zone_${address.zoneId}_customer');
       }
     }

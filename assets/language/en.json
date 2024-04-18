@@ -1171,5 +1171,8 @@
   "referral_discount" : "Referral Discount",
   "upload_jpg_png_jpeg_maximum_2_MB" : "Upload jpg, png, jpeg (Maximum 2 MB)",
   "your_referral_discount_added_on_your_first_order" : "Your referral discount added on your first order",
-  "cash_back_transactions" : "Cash Back Transactions"
+  "cash_back_transactions" : "Cash Back Transactions",
+  "session_time_out" : "Session Time Out",
+  "though_it_is_demo_text" : "Though it is a demo app, our system automatically reset after one hour and that's why you logged out.",
+  "okay" : "Okay"
 }
