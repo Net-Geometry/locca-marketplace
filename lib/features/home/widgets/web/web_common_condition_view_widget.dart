@@ -25,7 +25,7 @@ class _WebCommonConditionViewWidgetState extends State<WebCommonConditionViewWid
   void initState() {
 
     if(Get.find<ItemController>().commonConditions!.isNotEmpty) {
-      Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, true);
+      Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, false);
     }
 
     scrollController.addListener(_checkScrollPosition);

@@ -174,17 +174,21 @@ class SplashController extends GetxController implements GetxService {
     update();
   }
 
+  Future<void> _showInterestPage() async {
+    if(!Get.find<ProfileController>().userInfoModel!.selectedModuleForInterest!.contains(Get.find<SplashController>().module!.id)
+        && (Get.find<SplashController>().module!.moduleType == 'food' || Get.find<SplashController>().module!.moduleType == 'grocery' || Get.find<SplashController>().module!.moduleType == 'ecommerce')
+    ) {
+      await Get.toNamed(RouteHelper.getInterestRoute());
+    }
+  }
+
   void switchModule(int index, bool fromPhone) async {
     if(_module == null || _module!.id != _moduleList![index].id) {
       await Get.find<SplashController>().setModule(_moduleList![index]);
       Get.find<CartController>().getCartDataOnline();
       if(AuthHelper.isLoggedIn()) {
         Get.find<HomeController>().getCashBackOfferList();
-        if(!Get.find<ProfileController>().userInfoModel!.selectedModuleForInterest!.contains(_moduleList![index].id)
-            && (_module!.moduleType == 'food' || _module!.moduleType == 'grocery' || _module!.moduleType == 'ecommerce')
-        ) {
-          await Get.toNamed(RouteHelper.getInterestRoute());
-        }
+        await _showInterestPage();
       }
       HomeScreen.loadData(true, fromModule: true);
     }

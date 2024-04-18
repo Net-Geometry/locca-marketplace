@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
@@ -287,6 +288,8 @@ class LocationController extends GetxController implements GetxService {
     if(AuthHelper.isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {
         await Get.find<FavouriteController>().getFavouriteList();
+
+
       } else {
         Get.find<SplashController>().getConfigData();
       }
@@ -294,7 +297,16 @@ class LocationController extends GetxController implements GetxService {
     }
     HomeScreen.loadData(true);
     Get.find<CheckoutController>().clearPrevData();
-    locationServiceInterface.handleRoute(fromSignUp, route, canRoute);
+
+    if(ResponsiveHelper.isDesktop(Get.context) && AuthHelper.isLoggedIn() && Get.find<SplashController>().module != null) {
+      if(!Get.find<ProfileController>().userInfoModel!.selectedModuleForInterest!.contains(Get.find<SplashController>().module!.id)
+          && (Get.find<SplashController>().module!.moduleType == 'food' || Get.find<SplashController>().module!.moduleType == 'grocery' || Get.find<SplashController>().module!.moduleType == 'ecommerce')
+      ) {
+        await Get.toNamed(RouteHelper.getInterestRoute());
+      }
+    } else {
+      locationServiceInterface.handleRoute(fromSignUp, route, canRoute);
+    }
   }
 
   Future<AddressModel> setLocation(String? placeID, String? address, GoogleMapController? mapController) async {
