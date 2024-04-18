@@ -73,7 +73,11 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
         if(Get.find<DeliverymanRegistrationController>().dmStatus != 0.4 && !didPop){
           Get.find<DeliverymanRegistrationController>().dmStatusChange(0.4);
         }else{
-          Future.delayed(const Duration(milliseconds: 0), () => Get.back());
+          if(ResponsiveHelper.isDesktop(context)) {
+            return;
+          } else {
+            Future.delayed(const Duration(milliseconds: 0), () => Get.back());
+          }
         }
       },
       child: Scaffold(
