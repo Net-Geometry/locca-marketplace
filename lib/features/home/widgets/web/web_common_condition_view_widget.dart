@@ -24,7 +24,7 @@ class _WebCommonConditionViewWidgetState extends State<WebCommonConditionViewWid
   @override
   void initState() {
 
-    if(Get.find<ItemController>().commonConditions!.isNotEmpty) {
+    if(Get.find<ItemController>().commonConditions != null && Get.find<ItemController>().commonConditions!.isNotEmpty) {
       Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, false);
     }
 
