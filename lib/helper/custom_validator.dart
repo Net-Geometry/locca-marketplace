@@ -4,11 +4,15 @@ import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 class CustomValidator {
 
   static Future<PhoneValid> isPhoneValid(String number) async {
-    String phone = number;
+    String phone = '';
     bool isValid = false;
       try {
         PhoneNumber phoneNumber = PhoneNumber.parse(number);
         isValid = phoneNumber.isValid(type: PhoneNumberType.mobile);
+        if(isValid){
+          phone = '+${phoneNumber.countryCode}${phoneNumber.nsn}';
+          debugPrint("Phone Number : $phone");
+        }
       } catch (e) {
         debugPrint('Phone Number is not parsing: $e');
       }
