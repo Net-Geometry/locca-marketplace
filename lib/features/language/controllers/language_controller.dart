@@ -37,6 +37,11 @@ class LocalizationController extends GetxController implements GetxService {
     } else {
       Get.find<SplashController>().getLandingPageData();
     }
+
+    if(Get.find<SplashController>().moduleList == null) {
+      Get.find<SplashController>().getModules(headers: {'Content-Type': 'application/json; charset=UTF-8', AppConstants.localizationKey: Get.find<LocalizationController>().locale.languageCode});
+    }
+
     update();
   }
 
