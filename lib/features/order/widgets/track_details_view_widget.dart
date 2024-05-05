@@ -50,7 +50,7 @@ class TrackDetailsViewWidget extends StatelessWidget {
         Row(children: [
 
           Expanded(flex: 3, child: Text(
-            takeAway ? track.deliveryAddress!.address! : track.deliveryMan!.location!,
+            takeAway ? track.deliveryAddress?.address ?? '' : track.deliveryMan?.location ?? '',
             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
             maxLines: 5, overflow: TextOverflow.ellipsis,
           )),
