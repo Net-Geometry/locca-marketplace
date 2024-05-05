@@ -413,7 +413,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                             ),
                             items: vehicleList,
-                            child: Text('${deliverymanRegistrationController.vehicles![0].type}'),
+                            child: Text('${deliverymanRegistrationController.vehicles != null ? deliverymanRegistrationController.vehicles![0].type : ''}'),
                           ),
                         ) : const CircularProgressIndicator(),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
