@@ -220,7 +220,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     color: Theme.of(context).cardColor,
-                    boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2)],
+                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                   ),
                   padding: const EdgeInsets.only(left: 10),
                   alignment: Alignment.centerLeft,

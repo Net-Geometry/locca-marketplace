@@ -40,7 +40,7 @@ class StoreCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          boxShadow: ResponsiveHelper.isMobile(context) ? [BoxShadow(color: Colors.black.withOpacity(0.05), spreadRadius: 0, blurRadius: 10, offset: const Offset(0, 1))] : null,
+          boxShadow: ResponsiveHelper.isMobile(context) ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : null,
         ),
         child: CustomInkWell(
           onTap: () {

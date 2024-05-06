@@ -246,7 +246,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
       decoration: BoxDecoration(
         color: selected ? Theme.of(context).cardColor : Theme.of(context).primaryColor.withOpacity(0.1),
         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-        boxShadow: selected ? const [BoxShadow(color: Colors.black12, blurRadius: 10)] : [],
+        boxShadow: selected ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : [],
       ),
       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),

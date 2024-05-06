@@ -37,7 +37,7 @@ class BasicCampaignView extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       color: Theme.of(context).cardColor,
-                      boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -77,7 +77,7 @@ class CampaignShimmer extends StatelessWidget {
             width: 200, height: 80,
             margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
             decoration: BoxDecoration(
-              boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
               color: Colors.grey[300],
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             ),

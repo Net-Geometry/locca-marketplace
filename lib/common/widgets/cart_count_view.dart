@@ -78,7 +78,7 @@ class CartCountView extends StatelessWidget {
           height: 25, width: 25,
           decoration: BoxDecoration(
             shape: BoxShape.circle, color: Theme.of(context).cardColor,
-            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10)]
+            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
           ),
           child: Icon(Icons.add, size: 20, color: Theme.of(context).primaryColor),
         ),

@@ -70,7 +70,7 @@ class _ReceiverDetailsBottomSheetWidgetState extends State<ReceiverDetailsBottom
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5)],
+              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
             ),
             child: MyTextField(
               hintText: 'receiver_name'.tr,
