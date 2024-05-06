@@ -24,231 +24,236 @@ class CheckoutScreenShimmerView extends StatelessWidget {
 
             Expanded(
               flex: 4,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
+              child: Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: Theme.of(context).shadowColor),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                  Shimmer(
-                    duration: const Duration(seconds: 2),
-                    enabled: true,
-                    child: Container(
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[300],
-                      ),
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Container(
-                          height: 15, width: 150,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          ),
+                    Shimmer(
+                      duration: const Duration(seconds: 2),
+                      enabled: true,
+                      child: Container(
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
                         ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Container(
                             height: 15, width: 150,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
+                              color: Theme.of(context).disabledColor.withOpacity(0.2),
                               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             ),
                           ),
+                          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                          Container(
-                            height: 15, width: 150,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Container(
+                              height: 15, width: 150,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
                             ),
-                          ),
-                        ]),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
-
-
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Container(
-                            height: 15, width: 150,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                          ),
-
-                          Container(
-                            height: 15, width: 150,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                          ),
-                        ]),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Container(
-                            height: 15, width: 150,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                          ),
-
-                          Container(
-                            height: 15, width: 150,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                          ),
-                        ]),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Container(
-                            height: 15, width: 150,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                          ),
-
-                          Container(
-                            height: 15, width: 150,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                          ),
-                        ]),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Container(
-                            height: 15, width: 150,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                          ),
-
-                          Container(
-                            height: 15, width: 150,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                          ),
-                        ]),
-
-                      ]),
-                    ),
-                  ),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                  Shimmer(
-                    duration: const Duration(seconds: 2),
-                    enabled: true,
-                    child: Container(
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[300],
-                      ),
-                      child: Column(children: [
-                        Row(children: [
-
-                          Container(
-                            height: 15, width: 80,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                          ),
-                          const Spacer(),
-
-                          Container(
-                            height: 15, width: 80,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                          ),
-                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                          Icon(Icons.add, color: Theme.of(context).cardColor),
-                        ]),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                        Container(
-                          height: 60,
-                          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                          ),
-                          child: Row(children: [
-
-                            Icon(Icons.countertops, color: Theme.of(context).cardColor),
-                            const SizedBox(width: Dimensions.paddingSizeSmall),
 
                             Container(
-                              height: 10, width: 120,
+                              height: 15, width: 150,
                               decoration: BoxDecoration(
-                                color: Colors.grey[300],
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                            ),
+                          ]),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Container(
+                              height: 15, width: 150,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                            ),
+
+                            Container(
+                              height: 15, width: 150,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                            ),
+                          ]),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Container(
+                              height: 15, width: 150,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                            ),
+
+                            Container(
+                              height: 15, width: 150,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                            ),
+                          ]),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Container(
+                              height: 15, width: 150,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                            ),
+
+                            Container(
+                              height: 15, width: 150,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                            ),
+                          ]),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Container(
+                              height: 15, width: 150,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                            ),
+
+                            Container(
+                              height: 15, width: 150,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                            ),
+                          ]),
+
+                        ]),
+                      ),
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    Shimmer(
+                      duration: const Duration(seconds: 2),
+                      enabled: true,
+                      child: Container(
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                        ),
+                        child: Column(children: [
+                          Row(children: [
+
+                            Container(
+                              height: 15, width: 80,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               ),
                             ),
                             const Spacer(),
 
                             Container(
-                              height: 40, width: 80,
+                              height: 15, width: 80,
                               decoration: BoxDecoration(
-                                color: Colors.grey[300],
-                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               ),
                             ),
+                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                            Icon(Icons.add, color: Theme.of(context).cardColor),
                           ]),
-                        ),
-                      ]),
-                    ),
-                  ),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                  Shimmer(
-                    duration: const Duration(seconds: 2),
-                    enabled: true,
-                    child: Container(
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                      decoration: BoxDecoration(
-                        color: Colors.grey[300],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            height: 15, width: 120,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                          ),
                           const SizedBox(height: Dimensions.paddingSizeSmall),
 
                           Container(
-                            height: 120, width: context.width,
+                            height: 60,
                             padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                            alignment: Alignment.centerLeft,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              color: Theme.of(context).disabledColor.withOpacity(0.2),
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                             ),
+                            child: Row(children: [
+
+                              Icon(Icons.countertops, color: Theme.of(context).cardColor),
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                              Container(
+                                height: 10, width: 120,
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).cardColor,
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                ),
+                              ),
+                              const Spacer(),
+
+                              Container(
+                                height: 40, width: 80,
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).cardColor,
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                ),
+                              ),
+                            ]),
                           ),
-                        ],
+                        ]),
                       ),
                     ),
-                  ),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                ],
+                    Shimmer(
+                      duration: const Duration(seconds: 2),
+                      enabled: true,
+                      child: Container(
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              height: 15, width: 120,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                            ),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                            Container(
+                              height: 120, width: context.width,
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                              alignment: Alignment.centerLeft,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                  ],
+                ),
               ),
             ),
 
@@ -264,125 +269,154 @@ class CheckoutShimmerView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const SizedBox(height: Dimensions.paddingSizeSmall),
-        Shimmer(
-          duration: const Duration(seconds: 2),
-          enabled: true,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-            color: Colors.grey[300],
-            width: context.width,
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Container(
+    return Column(children: [
+      const SizedBox(height: Dimensions.paddingSizeSmall),
+
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+        width: context.width,
+        decoration: BoxDecoration(
+          border: Border.all(color: Theme.of(context).shadowColor),
+        ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+          ClipRRect(
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            child: Shimmer(
+              child: Container(
                 height: 20, width: 100,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
+                  color: Theme.of(context).shadowColor,
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 ),
               ),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    ),
-
-                    child: Row(children: [
-                      Radio(activeColor: Colors.grey[300], value: 0, groupValue: 0, onChanged: (value) {}),
-
-                      Container(
-                        height: 20, width: 100,
-                        decoration: BoxDecoration(
-                          color: Colors.grey[300],
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        ),
-                      ),
-                      const SizedBox(width: Dimensions.paddingSizeDefault),
-                    ]),
-                  ),
-
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    ),
-
-                    child: Row(children: [
-                      Radio(activeColor: Colors.grey[300], value: 0, groupValue: 0, onChanged: (value) {}),
-
-                      Container(
-                        height: 20, width: 100,
-                        decoration: BoxDecoration(
-                          color: Colors.grey[300],
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        ),
-                      ),
-                      const SizedBox(width: Dimensions.paddingSizeDefault),
-                    ]),
-                  ),
-                ],
-              ),
-            ]),
+            ),
           ),
-        ),
 
-        Container(
-          padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+
+              ClipRRect(
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                child: Shimmer(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).shadowColor,
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    ),
+
+                    child: Row(children: [
+                      Radio(activeColor: Theme.of(context).cardColor, value: 0, groupValue: 0, onChanged: (value) {}),
+
+                      Container(
+                        height: 20, width: 100,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        ),
+                      ),
+                      const SizedBox(width: Dimensions.paddingSizeDefault),
+                    ]),
+                  ),
+                ),
+              ),
+              const SizedBox(width: Dimensions.paddingSizeDefault),
+
+              ClipRRect(
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                child: Shimmer(
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).shadowColor,
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    ),
+
+                    child: Row(children: [
+                      Radio(activeColor: Theme.of(context).cardColor, value: 0, groupValue: 0, onChanged: (value) {}),
+
+                      Container(
+                        height: 20, width: 100,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        ),
+                      ),
+                      const SizedBox(width: Dimensions.paddingSizeDefault),
+                    ]),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ]),
+      ),
+
+      Padding(
+        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           child: Shimmer(
-            duration: const Duration(seconds: 2),
-            enabled: true,
             child: Container(
               height: 20, width: 200,
               decoration: BoxDecoration(
-                color: Colors.grey[300],
+                color: Theme.of(context).shadowColor,
                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               ),
             ),
           ),
         ),
+      ),
 
-        Shimmer(
-          duration: const Duration(seconds: 2),
-          enabled: true,
-          child: Container(
-            padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-            decoration: BoxDecoration(
-              color: Colors.grey[300],
+      Container(
+        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+        decoration: BoxDecoration(
+          border: Border.all(color: Theme.of(context).shadowColor),
+        ),
+        child: Column(children: [
+          Row(children: [
+
+            ClipRRect(
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              child: Shimmer(
+                child: Container(
+                  height: 15, width: 80,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).shadowColor,
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  ),
+                ),
+              ),
             ),
-            child: Column(children: [
-              Row(children: [
+            const Spacer(),
 
-                Container(
+            Icon(Icons.add, color: Theme.of(context).shadowColor),
+            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+            ClipRRect(
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              child: Shimmer(
+                child: Container(
                   height: 15, width: 80,
                   decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
+                    color: Theme.of(context).shadowColor,
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   ),
                 ),
-                const Spacer(),
+              ),
+            ),
+          ]),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                Icon(Icons.add, color: Theme.of(context).cardColor),
-                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                Container(
-                  height: 15, width: 80,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  ),
-                ),
-              ]),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-
-              Container(
+          ClipRRect(
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            child: Shimmer(
+              child: Container(
                 height: 60,
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
+                  color: Theme.of(context).shadowColor,
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 ),
                 child: Row(children: [
@@ -396,7 +430,7 @@ class CheckoutShimmerView extends StatelessWidget {
                       Container(
                         height: 10, width: 80,
                         decoration: BoxDecoration(
-                          color: Colors.grey[300],
+                          color: Theme.of(context).cardColor,
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         ),
                       ),
@@ -405,7 +439,7 @@ class CheckoutShimmerView extends StatelessWidget {
                     Container(
                       height: 10, width: 200,
                       decoration: BoxDecoration(
-                        color: Colors.grey[300],
+                        color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       ),
                     ),
@@ -413,121 +447,149 @@ class CheckoutShimmerView extends StatelessWidget {
                   ]),
                   const Spacer(),
 
-                  const Icon(Icons.keyboard_arrow_down),
+                  Icon(Icons.keyboard_arrow_down, color: Theme.of(context).cardColor),
 
                 ]),
               ),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
+            ),
+          ),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Container(
+          ClipRRect(
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            child: Shimmer(
+              child: Container(
                 height: 50,
                 width: context.width,
                 alignment: Alignment.centerLeft,
                 padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
+                  color: Theme.of(context).shadowColor,
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 ),
               ),
+            ),
+          ),
 
-              const SizedBox(height: Dimensions.paddingSizeSmall),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Row(
-                children: [
-                  Expanded(
+          Row(
+            children: [
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  child: Shimmer(
                     child: Container(
                       height: 50,
+                      width: context.width,
                       alignment: Alignment.centerLeft,
                       padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
+                        color: Theme.of(context).shadowColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       ),
                     ),
                   ),
-                  const SizedBox(width: Dimensions.paddingSizeSmall),
+                ),
+              ),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                  Expanded(
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  child: Shimmer(
                     child: Container(
                       height: 50,
+                      width: context.width,
                       alignment: Alignment.centerLeft,
                       padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
+                        color: Theme.of(context).shadowColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       ),
                     ),
                   ),
-                ],
-              ),
-
-            ]),
-          ),
-        ),
-        const SizedBox(height: Dimensions.paddingSizeSmall),
-
-        Shimmer(
-          duration: const Duration(seconds: 2),
-          enabled: true,
-          child: Container(
-            height: 50,
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-            decoration: BoxDecoration(
-              color: Colors.grey[300],
-            ),
-            child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Container(
-                height: 15, width: 80,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 ),
               ),
-
-              Icon(Icons.add, color: Theme.of(context).cardColor),
-
-            ]),
+            ],
           ),
-        ),
-        const SizedBox(height: Dimensions.paddingSizeSmall),
 
-        Shimmer(
-          duration: const Duration(seconds: 2),
-          enabled: true,
-          child: Container(
-            padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-            decoration: BoxDecoration(
-              color: Colors.grey[300],
+        ]),
+      ),
+      const SizedBox(height: Dimensions.paddingSizeSmall),
+
+      Shimmer(
+        duration: const Duration(seconds: 2),
+        enabled: true,
+        child: Container(
+          height: 50,
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+          decoration: BoxDecoration(
+            color: Theme.of(context).shadowColor,
+          ),
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Container(
+              height: 15, width: 80,
+              decoration: BoxDecoration(
+                color: Theme.of(context).cardColor,
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              ),
             ),
-            child: Column(children: [
-              Row(children: [
 
-                Container(
+            Icon(Icons.add, color: Theme.of(context).cardColor),
+
+          ]),
+        ),
+      ),
+      const SizedBox(height: Dimensions.paddingSizeSmall),
+
+      Container(
+        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+        decoration: BoxDecoration(
+          border: Border.all(color: Theme.of(context).shadowColor),
+        ),
+        child: Column(children: [
+          Row(children: [
+
+            ClipRRect(
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              child: Shimmer(
+                child: Container(
                   height: 15, width: 80,
                   decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
+                    color: Theme.of(context).shadowColor,
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   ),
                 ),
-                const Spacer(),
+              ),
+            ),
+            const Spacer(),
 
-                Container(
+            ClipRRect(
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              child: Shimmer(
+                child: Container(
                   height: 15, width: 80,
                   decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
+                    color: Theme.of(context).shadowColor,
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   ),
                 ),
-                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                Icon(Icons.add, color: Theme.of(context).cardColor),
-              ]),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
+              ),
+            ),
+            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+            Icon(Icons.add, color: Theme.of(context).shadowColor),
+          ]),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Container(
+          ClipRRect(
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            child: Shimmer(
+              child: Container(
                 height: 60,
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
+                  color: Theme.of(context).shadowColor,
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 ),
                 child: Row(children: [
@@ -538,7 +600,7 @@ class CheckoutShimmerView extends StatelessWidget {
                   Container(
                     height: 10, width: 120,
                     decoration: BoxDecoration(
-                      color: Colors.grey[300],
+                      color: Theme.of(context).cardColor,
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     ),
                   ),
@@ -547,131 +609,149 @@ class CheckoutShimmerView extends StatelessWidget {
                   Container(
                     height: 40, width: 80,
                     decoration: BoxDecoration(
-                      color: Colors.grey[300],
+                      color: Theme.of(context).cardColor,
                       borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                     ),
                   ),
                 ]),
               ),
-            ]),
-          ),
-        ),
-        const SizedBox(height: Dimensions.paddingSizeSmall),
-
-        Shimmer(
-          duration: const Duration(seconds: 2),
-          enabled: true,
-          child: Container(
-            width: context.width,
-            padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-            decoration: BoxDecoration(
-              color: Colors.grey[300],
             ),
-            child: Column(
+          ),
+        ]),
+      ),
+      const SizedBox(height: Dimensions.paddingSizeSmall),
+
+      Container(
+        width: context.width,
+        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+        decoration: BoxDecoration(
+          border: Border.all(color: Theme.of(context).shadowColor),
+        ),
+        child: Column(
+          children: [
+            Row(
               children: [
-                Row(
-                  children: [
-                    Container(
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  child: Shimmer(
+                    child: Container(
                       height: 20, width: 100,
                       decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
+                        color: Theme.of(context).shadowColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       ),
                     ),
-                    const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                    Icon(Icons.info_outline, color: Theme.of(context).cardColor),
-                  ],
+                  ),
                 ),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                Row(
-                  children: [
-                    Expanded(
+                Icon(Icons.info_outline, color: Theme.of(context).shadowColor),
+              ],
+            ),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+            Row(
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    child: Shimmer(
                       child: Container(
                         height: 50,
                         alignment: Alignment.center,
                         padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                         decoration: BoxDecoration(
-                          color: Colors.grey[300],
+                          color: Theme.of(context).shadowColor,
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
                       ),
                     ),
-                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                  ),
+                ),
+                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                    Expanded(
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    child: Shimmer(
                       child: Container(
                         height: 50,
                         alignment: Alignment.center,
                         padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
+                          color: Theme.of(context).shadowColor,
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
                       ),
                     ),
-                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                  ),
+                ),
+                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                    Expanded(
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    child: Shimmer(
                       child: Container(
                         height: 50,
                         alignment: Alignment.center,
                         padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
+                          color: Theme.of(context).shadowColor,
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
                       ),
                     ),
-                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                  ),
+                ),
+                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                    Expanded(
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    child: Shimmer(
                       child: Container(
                         height: 50,
                         alignment: Alignment.center,
                         padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
+                          color: Theme.of(context).shadowColor,
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ],
             ),
-
-          ),
+          ],
         ),
-        const SizedBox(height: Dimensions.paddingSizeSmall),
 
+      ),
+      const SizedBox(height: Dimensions.paddingSizeSmall),
 
-        Shimmer(
-          duration: const Duration(seconds: 2),
-          enabled: true,
-          child: Container(
-            height: 50,
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-            decoration: BoxDecoration(
-              color: Colors.grey[300],
-            ),
-            child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Container(
-                height: 15, width: 80,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                ),
+      Shimmer(
+        child: Container(
+          height: 55,
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+          decoration: BoxDecoration(
+            color: Theme.of(context).shadowColor,
+          ),
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Container(
+              height: 15, width: 80,
+              decoration: BoxDecoration(
+                color: Theme.of(context).cardColor,
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               ),
+            ),
 
-              Icon(Icons.add, color: Theme.of(context).cardColor),
+            Icon(Icons.add, color: Theme.of(context).cardColor),
 
-            ]),
-          ),
+          ]),
         ),
+      ),
 
-      ],
-    );
+    ]);
   }
 }
