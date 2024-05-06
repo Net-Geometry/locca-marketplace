@@ -1174,5 +1174,8 @@
   "cash_back_transactions" : "Cash Back Transactions",
   "session_time_out" : "Session Time Out",
   "though_it_is_demo_text" : "Though it is a demo app, our system automatically reset after one hour and that's why you logged out.",
-  "okay" : "Okay"
+  "okay" : "Okay",
+  "show_more" : "Show More",
+  "show_less" : "Show Less",
+  "reviews" : "Reviews"
 }

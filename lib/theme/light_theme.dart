@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 ThemeData light({Color color = const Color(0xFF039D55)}) => ThemeData(
@@ -10,6 +9,7 @@ ThemeData light({Color color = const Color(0xFF039D55)}) => ThemeData(
   brightness: Brightness.light,
   hintColor: const Color(0xFF9F9F9F),
   cardColor: Colors.white,
+  shadowColor: Colors.black.withOpacity(0.03),
   textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: color)),
   colorScheme: ColorScheme.light(primary: color, secondary: color).copyWith(
       background: const Color(0xFFFCFCFC)).copyWith(error: const Color(0xFFE84D4F)),
@@ -21,8 +21,4 @@ ThemeData light({Color color = const Color(0xFF039D55)}) => ThemeData(
     padding: EdgeInsets.symmetric(vertical: 5),
   ),
   dividerTheme: const DividerThemeData(thickness: 0.2, color: Color(0xFFA0A4A8)),
-  // appBarTheme: const AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle(
-  //   statusBarIconBrightness: Brightness.dark, statusBarBrightness: Brightness.dark,
-  // )),
-  appBarTheme: const AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle.dark),
 );

@@ -248,7 +248,10 @@ class RouteHelper {
     }
     return '$editAddress?data=$data&from-guest=$fromGuest';
   }
-  static String getStoreReviewRoute(int? storeID) => '$storeReview?id=$storeID';
+  static String getStoreReviewRoute(int? storeID, String? storeName, Store store) {
+    String data = base64Url.encode(utf8.encode(jsonEncode(store.toJson())));
+    return '$storeReview?storeID=$storeID&storeName=$storeName&store=$data';
+  }
   static String getAllStoreRoute(String page, {bool isNearbyStore = false}) => '$allStores?page=$page${isNearbyStore ? '&nearby=${isNearbyStore.toString()}' : ''}';
   static String getItemImagesRoute(Item item) {
     String data = base64Url.encode(utf8.encode(jsonEncode(item.toJson())));
@@ -483,7 +486,7 @@ class RouteHelper {
       ));
     }),
     GetPage(name: rateReview, page: () => getRoute(Get.arguments ?? const NotFound())),
-    GetPage(name: storeReview, page: () => getRoute(ReviewScreen(storeID: Get.parameters['id']))),
+    GetPage(name: storeReview, page: () => getRoute(ReviewScreen(storeID: Get.parameters['storeID'], storeName: Get.parameters['storeName'], store: Store.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['store']!.replaceAll(' ', '+')))))))),
     GetPage(name: allStores, page: () => getRoute(AllStoreScreen(
       isPopular: Get.parameters['page'] == 'popular', isFeatured: Get.parameters['page'] == 'featured', isNearbyStore: Get.parameters['nearby'] == 'true',
     ))),
