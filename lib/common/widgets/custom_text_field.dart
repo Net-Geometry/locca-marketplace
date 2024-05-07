@@ -1,4 +1,5 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -33,6 +34,12 @@ class CustomTextField extends StatefulWidget {
   final bool isPhone;
   final String? countryDialCode;
   final Function(CountryCode countryCode)? onCountryChanged;
+  final bool showLabelText;
+  final bool required;
+  final String? labelText;
+  final String? Function(String?)? validator;
+  final double? labelTextSize;
+  final Widget? suffixChild;
 
   const CustomTextField({
     super.key,
@@ -62,6 +69,12 @@ class CustomTextField extends StatefulWidget {
     this.isPhone = false,
     this.countryDialCode,
     this.onCountryChanged,
+    this.showLabelText = true,
+    this.required = false,
+    this.labelText,
+    this.validator,
+    this.labelTextSize,
+    this.suffixChild,
   });
 
   @override
@@ -80,11 +93,12 @@ class CustomTextFieldState extends State<CustomTextField> {
         widget.showTitle ? Text(widget.titleText, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)) : const SizedBox(),
         SizedBox(height: widget.showTitle ? ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeDefault : Dimensions.paddingSizeExtraSmall : 0),
 
-        TextField(
+        TextFormField(
           maxLines: widget.maxLines,
           controller: widget.controller,
           focusNode: widget.focusNode,
           textAlign: widget.textAlign,
+          validator: widget.validator,
           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge),
           textInputAction: widget.inputAction,
           keyboardType: widget.isAmount ? TextInputType.number : widget.inputType,
@@ -98,7 +112,7 @@ class CustomTextFieldState extends State<CustomTextField> {
           decoration: InputDecoration(
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              borderSide: BorderSide(style: widget.showBorder ? BorderStyle.solid : BorderStyle.none, width: 0.3, color: Theme.of(context).primaryColor),
+              borderSide: BorderSide(style: widget.showBorder ? BorderStyle.solid : BorderStyle.none, width: 0.3, color: Theme.of(context).disabledColor),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -108,11 +122,35 @@ class CustomTextFieldState extends State<CustomTextField> {
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               borderSide: BorderSide(style: widget.showBorder ? BorderStyle.solid : BorderStyle.none, width: 0.3, color: Theme.of(context).primaryColor),
             ),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              borderSide: BorderSide(style: widget.showBorder ? BorderStyle.solid : BorderStyle.none, color: Theme.of(context).colorScheme.error),
+            ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              borderSide: BorderSide(style: widget.showBorder ? BorderStyle.solid : BorderStyle.none, color: Theme.of(context).colorScheme.error),
+            ),
             isDense: true,
             hintText: widget.hintText.isEmpty || !ResponsiveHelper.isDesktop(context) ? widget.titleText : widget.hintText,
             fillColor: Theme.of(context).cardColor,
             hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor),
             filled: true,
+
+            labelStyle : widget.showLabelText ? robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).hintColor) : null,
+            errorStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+
+            label: widget.showLabelText ? Text.rich(TextSpan(children: [
+
+              TextSpan(text: widget.labelText ?? '', style: robotoRegular.copyWith(fontSize: widget.labelTextSize ?? Dimensions.fontSizeLarge, color: Theme.of(context).hintColor.withOpacity(.75))),
+
+              if(widget.required && widget.labelText != null)
+                TextSpan(text : ' *', style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error, fontSize: Dimensions.fontSizeLarge)),
+
+              // if(widget.isEnabled == false)
+              //   TextSpan(text: widget.fromUpdateProfile ? ' (${'phone_number_can_not_be_edited'.tr})' : ' (${'non_changeable'.tr})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).colorScheme.error)),
+
+            ])) : null,
+
             prefixIcon: widget.isPhone ? SizedBox(width: 95, child: Row(children: [
               Container(
                 width: 85,height: 50,
@@ -145,14 +183,14 @@ class CustomTextFieldState extends State<CustomTextField> {
             ]),
             ) : widget.prefixImage != null && widget.prefixIcon == null ? Padding(
               padding: EdgeInsets.symmetric(horizontal: widget.prefixSize),
-              child: Image.asset(widget.prefixImage!, height: 20, width: 20),
-            ) : widget.prefixImage == null && widget.prefixIcon != null ? Icon(widget.prefixIcon, size: widget.iconSize) : null,
+              child: CustomAssetImageWidget(widget.prefixImage!, height: 25, width: 25, fit: BoxFit.scaleDown),
+            ) : widget.prefixImage == null && widget.prefixIcon != null ? Icon(widget.prefixIcon, size: widget.iconSize, color: Theme.of(context).disabledColor) : null,
             suffixIcon: widget.isPassword ? IconButton(
               icon: Icon(_obscureText ? Icons.visibility_off : Icons.visibility, color: Theme.of(context).hintColor.withOpacity(0.3)),
               onPressed: _toggle,
-            ) : (widget.suffixIcon != null) ? Icon(widget.suffixIcon, color: Theme.of(context).primaryColor) : null,
+            ) : /*(widget.suffixIcon != null) ? Icon(widget.suffixIcon, color: Theme.of(context).primaryColor) : null,*/ widget.suffixChild,
           ),
-          onSubmitted: (text) => widget.nextFocus != null ? FocusScope.of(context).requestFocus(widget.nextFocus)
+          onFieldSubmitted: (text) => widget.nextFocus != null ? FocusScope.of(context).requestFocus(widget.nextFocus)
               : widget.onSubmit != null ? widget.onSubmit!(text) : null,
           onChanged: widget.onChanged as void Function(String)?,
         ),

@@ -12,6 +12,7 @@ class ZoneDataModel {
   String? deliverymanWiseTopic;
   double? minimumShippingCharge;
   double? perKmShippingCharge;
+  List<FormatedCoordinates>? formatedCoordinates;
 
   ZoneDataModel({
     this.id,
@@ -25,6 +26,7 @@ class ZoneDataModel {
     this.deliverymanWiseTopic,
     this.minimumShippingCharge,
     this.perKmShippingCharge,
+    this.formatedCoordinates,
   });
 
   ZoneDataModel.fromJson(Map<String, dynamic> json) {
@@ -39,6 +41,10 @@ class ZoneDataModel {
     deliverymanWiseTopic = json['deliveryman_wise_topic'];
     minimumShippingCharge = json['minimum_shipping_charge'] != null ? json['minimum_shipping_charge'].toDouble() : 0;
     perKmShippingCharge = json['per_km_shipping_charge'] != null ? json['per_km_shipping_charge'].toDouble() : 0;
+    if (json['formated_coordinates'] != null) {
+      formatedCoordinates = <FormatedCoordinates>[];
+      json['formated_coordinates'].forEach((v) { formatedCoordinates!.add(FormatedCoordinates.fromJson(v)); });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -56,6 +62,9 @@ class ZoneDataModel {
     data['deliveryman_wise_topic'] = deliverymanWiseTopic;
     data['minimum_shipping_charge'] = minimumShippingCharge;
     data['per_km_shipping_charge'] = perKmShippingCharge;
+    if (formatedCoordinates != null) {
+      data['formated_coordinates'] = formatedCoordinates!.map((v) => v.toJson()).toList();
+    }
     return data;
   }
 }
@@ -82,6 +91,25 @@ class Coordinates {
     if (coordinates != null) {
       data['coordinates'] = coordinates!.map((v) => v.toJson()).toList();
     }
+    return data;
+  }
+}
+
+class FormatedCoordinates {
+  double? lat;
+  double? lng;
+
+  FormatedCoordinates({this.lat, this.lng});
+
+  FormatedCoordinates.fromJson(Map<String, dynamic> json) {
+    lat = json['lat'];
+    lng = json['lng'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['lat'] = lat;
+    data['lng'] = lng;
     return data;
   }
 }

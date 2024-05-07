@@ -38,6 +38,7 @@ class AppConstants {
   static const String placePrescriptionOrderUri = '/api/v1/customer/order/prescription/place';
   static const String addressListUri = '/api/v1/customer/address/list';
   static const String zoneUri = '/api/v1/config/get-zone-id';
+  static const String checkZoneUri = '/api/v1/zone/check';
   static const String removeAddressUri = '/api/v1/customer/address/delete?address_id=';
   static const String addAddressUri = '/api/v1/customer/address/add';
   static const String updateAddressUri = '/api/v1/customer/address/update/';
@@ -137,6 +138,11 @@ class AppConstants {
   static const String getCashBackAmountUri = '/api/v1/cashback/getCashback';
   static const String brandListUri = '/api/v1/brand';
   static const String brandItemUri = '/api/v1/brand/items';
+
+  //TODO: Subscription
+  static const String businessPlanUri = '/api/v1/auth/vendor/business_plan';
+  static const String businessPlanPaymentUri = '/api/v1/auth/vendor/subscription/payment/api';
+  static const String restaurantPackagesUri = '/api/v1/auth/vendor/package-view';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';

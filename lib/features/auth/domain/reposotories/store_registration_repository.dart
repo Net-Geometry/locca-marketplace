@@ -18,6 +18,17 @@ class StoreRegistrationRepository implements StoreRegistrationRepositoryInterfac
   }
 
   @override
+  Future<bool> checkInZone(String? lat, String? lng, int zoneId) async {
+    Response response = await apiClient.getData('${AppConstants.checkZoneUri}?lat=$lat&lng=$lng&zone_id=$zoneId');
+    if(response.statusCode == 200) {
+      return response.body;
+    } else {
+      return response.body;
+    }
+  }
+
+
+  @override
   Future add(value) {
     throw UnimplementedError();
   }

@@ -4,4 +4,5 @@ import 'package:sixam_mart/interfaces/repository_interface.dart';
 
 abstract class StoreRegistrationRepositoryInterface extends RepositoryInterface{
   Future<bool> registerStore(StoreBodyModel store, XFile? logo, XFile? cover);
+  Future<bool> checkInZone(String? lat, String? lng, int zoneId);
 }

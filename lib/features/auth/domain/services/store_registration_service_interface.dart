@@ -8,4 +8,5 @@ abstract class StoreRegistrationServiceInterface{
   int? prepareSelectedZoneIndex(List<int>? zoneIds, List<ZoneDataModel>? zoneList);
   Future<List<ModuleModel>?> getModules(int? zoneId);
   Future<void> registerStore(StoreBodyModel store, XFile? logo, XFile? cover);
+  Future<bool> checkInZone(String? lat, String? lng, int zoneId);
 }

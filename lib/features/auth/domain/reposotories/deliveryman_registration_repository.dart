@@ -13,24 +13,9 @@ class DeliverymanRegistrationRepository implements DeliverymanRegistrationReposi
   DeliverymanRegistrationRepository({required this.apiClient});
 
   @override
-  Future add(value) {
-    throw UnimplementedError();
-  }
-
-  @override
   Future<bool> registerDeliveryMan(DeliveryManBody deliveryManBody, List<MultipartBody> multiParts) async {
     Response response = await apiClient.postMultipartData(AppConstants.dmRegisterUri, deliveryManBody.toJson(), multiParts);
     return (response.statusCode == 200);
-  }
-
-  @override
-  Future delete(int? id) {
-    throw UnimplementedError();
-  }
-
-  @override
-  Future get(String? id) {
-    throw UnimplementedError();
   }
 
   @override
@@ -81,5 +66,19 @@ class DeliverymanRegistrationRepository implements DeliverymanRegistrationReposi
     throw UnimplementedError();
   }
 
+  @override
+  Future add(value) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future delete(int? id) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future get(String? id) {
+    throw UnimplementedError();
+  }
 
 }
