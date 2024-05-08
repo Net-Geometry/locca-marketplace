@@ -1,4 +1,5 @@
 import 'dart:collection';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -172,10 +173,29 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
       (widget.fromView && widget.mapView) ?  Expanded(child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+
+          Row(children: [
+
+            Expanded(
+              child: ZoneSelectionWidget(storeRegController: storeRegController, zoneList: zoneList, callBack: (){
+                //_setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
+              }),
+            ),
+            const SizedBox(width: Dimensions.paddingSizeLarge),
+
+            const Expanded(
+              child: ModuleViewWidget(),
+            ),
+
+          ]),
+
           const SizedBox(height: Dimensions.paddingSizeLarge),
           mapView(storeRegController),
+
         ],
+
       )) : const SizedBox(),
+
     ]);
   }
 
