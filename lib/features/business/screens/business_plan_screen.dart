@@ -103,16 +103,16 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
                                 Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                                   child: Row(children: [
-                                    Get.find<SplashController>().configModel!.businessPlan!.commission != 0 ? Expanded(
+                                    /*Get.find<SplashController>().configModel!.businessPlan!.commission != 0 ?*/ Expanded(
                                       child: BaseCardWidget(businessController: businessController, title: 'commission_base'.tr,
                                           index: 0, onTap: ()=> businessController.setBusiness(0)),
-                                    ) : const SizedBox(),
+                                    ) /*: const SizedBox()*/,
                                     const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                                    Get.find<SplashController>().configModel!.businessPlan!.subscription != 0 ? Expanded(
+                                    /*Get.find<SplashController>().configModel!.businessPlan!.subscription != 0 ?*/ Expanded(
                                       child: BaseCardWidget(businessController: businessController, title: 'subscription_base'.tr,
                                           index: 1, onTap: ()=> businessController.setBusiness(1)),
-                                    ) : const SizedBox(),
+                                    ) /*: const SizedBox()*/,
                                   ]),
                                 ),
                                 const SizedBox(height: Dimensions.paddingSizeExtraLarge),
@@ -120,7 +120,7 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
                                 businessController.businessIndex == 0 ? Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                                   child: Text(
-                                    "${'store_will_pay'.tr} ${Get.find<SplashController>().configModel!.adminCommission}% ${'commission_to'.tr} ${Get.find<SplashController>().configModel!.businessName} ${'from_each_order_You_will_get_access_of_all'.tr}",
+                                    "${'store_will_pay'.tr} ${/*Get.find<SplashController>().configModel!.adminCommission*/20}% ${'commission_to'.tr} ${Get.find<SplashController>().configModel!.businessName} ${'from_each_order_You_will_get_access_of_all'.tr}",
                                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey), textAlign: TextAlign.justify, textScaler: const TextScaler.linear(1.1),
                                   ),
                                 ) : Column(children: [
@@ -196,13 +196,13 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
                                 padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                                 child: Column(children: [
 
-                                  Get.find<SplashController>().configModel!.freeTrialPeriodStatus == 1 ? PaymentCartWidget(
-                                    title: '${'continue_with'.tr} ${Get.find<SplashController>().configModel!.freeTrialPeriodDay} ${'days_free_trial'.tr}',
+                                  /*Get.find<SplashController>().configModel!.freeTrialPeriodStatus == 1 ?*/ PaymentCartWidget(
+                                    title: '${'continue_with'.tr} ${/*Get.find<SplashController>().configModel!.freeTrialPeriodDay*/7} ${'days_free_trial'.tr}',
                                     index: 0,
                                     onTap: () {
                                       businessController.setPaymentIndex(0);
                                     },
-                                  ) : const SizedBox(),
+                                  )/* : const SizedBox()*/,
 
                                   const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 

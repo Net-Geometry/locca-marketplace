@@ -74,10 +74,10 @@ class ConfigModel {
   bool? guestCheckoutStatus;
 
 
-  BusinessPlan? businessPlan;
-  double? adminCommission;
-  int? freeTrialPeriodDay;
-  int? freeTrialPeriodStatus;
+  // BusinessPlan? businessPlan;
+  // double? adminCommission;
+  // int? freeTrialPeriodDay;
+  // int? freeTrialPeriodStatus;
 
   ConfigModel({
     this.businessName,
@@ -151,10 +151,10 @@ class ConfigModel {
     this.addFundStatus,
     this.offlinePaymentStatus,
     this.guestCheckoutStatus,
-    this.businessPlan,
-    this.adminCommission,
-    this.freeTrialPeriodDay,
-    this.freeTrialPeriodStatus,
+    // this.businessPlan,
+    // this.adminCommission,
+    // this.freeTrialPeriodDay,
+    // this.freeTrialPeriodStatus,
   });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -254,10 +254,10 @@ class ConfigModel {
     addFundStatus = json['add_fund_status'] == 1;
     offlinePaymentStatus = json['offline_payment_status'] == 1;
     guestCheckoutStatus = json['guest_checkout_status'] == 1;
-    businessPlan = json['business_plan'] != null ? BusinessPlan.fromJson(json['business_plan']) : null;
-    adminCommission = json['admin_commission'].toDouble();
-    freeTrialPeriodDay = json['free_trial_period_data'];
-    freeTrialPeriodStatus = json['free_trial_period_status'];
+    // businessPlan = json['business_plan'] != null ? BusinessPlan.fromJson(json['business_plan']) : null;
+    // adminCommission = json['admin_commission'].toDouble();
+    // freeTrialPeriodDay = json['free_trial_period_data'];
+    // freeTrialPeriodStatus = json['free_trial_period_status'];
   }
 
   Map<String, dynamic> toJson() {

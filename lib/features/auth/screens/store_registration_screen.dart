@@ -1389,7 +1389,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
               }else if(storeRegController.restaurantLocation == null) {
                 showCustomSnackBar('set_store_location'.tr);
               }else{
-                storeRegController.storeStatusChange(0.8);
+                storeRegController.storeStatusChange(0.6);
                 firstTime = true;
               }
             }else{
