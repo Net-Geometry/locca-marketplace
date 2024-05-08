@@ -46,6 +46,8 @@ class PaymentScreenState extends State<PaymentScreen> {
       selectedUrl = widget.addFundUrl!;
     }
 
+    print('==========url=======> $selectedUrl');
+
     _initData();
   }
 
@@ -161,6 +163,22 @@ class MyInAppBrowser extends InAppBrowser {
       print("\n\nStopped: $url\n\n");
     }
     Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: () => close(), addFundUrl: addFundUrl, orderID: orderID, contactNumber: contactNumber);
+  }
+
+  @override
+  Future<ServerTrustAuthResponse?>? onReceivedServerTrustAuthRequest(URLAuthenticationChallenge challenge) async {
+    if (kDebugMode) {
+      print("\n\n onReceivedServerTrustAuthRequest: ${challenge.toString()}\n\n");
+    }
+    return ServerTrustAuthResponse(action: ServerTrustAuthResponseAction.PROCEED);
+  }
+
+  @override
+  Future<ShouldAllowDeprecatedTLSAction?>? shouldAllowDeprecatedTLS(URLAuthenticationChallenge challenge) async {
+    if (kDebugMode) {
+      print("\n\n shouldAllowDeprecatedTLS: ${challenge.protectionSpace.host}\n\n");
+    }
+    return ShouldAllowDeprecatedTLSAction.ALLOW;
   }
 
   @override
