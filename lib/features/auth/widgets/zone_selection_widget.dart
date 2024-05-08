@@ -40,7 +40,7 @@ class ZoneSelectionWidget extends StatelessWidget {
           items: zoneList,
           child: Padding(
             padding: const EdgeInsets.only(left: 8),
-            child: Text(storeRegController.zoneList![storeRegController.selectedZoneIndex!].name!.tr),
+            child: Text(storeRegController.selectedZoneIndex == -1 ? 'select_zone'.tr : storeRegController.zoneList![storeRegController.selectedZoneIndex!].name.toString()),
           ),
         ),
       ),

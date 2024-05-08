@@ -85,15 +85,15 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               widget.fromView ? ZoneSelectionWidget(storeRegController: storeRegController, zoneList: zoneList, callBack: (){
-                _setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
+                //_setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
               }) : const SizedBox(),
               widget.fromView ? const SizedBox(height: Dimensions.paddingSizeExtraOverLarge) : const SizedBox(),
 
               widget.fromView ? const ModuleViewWidget() : const SizedBox(),
               widget.fromView ? const SizedBox(height: Dimensions.paddingSizeExtremeLarge) : const SizedBox(),
 
-              //mapView(storeRegController),
-              /*SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0),
+              mapView(storeRegController),
+              SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0),
 
               !widget.fromView ? CustomButton(
                 buttonText: 'set_location'.tr,
@@ -105,15 +105,15 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
                     Get.back();
                   }
                 },
-              ) : const SizedBox()*/
+              ) : const SizedBox(),
 
-              !storeRegController.inZone ? Padding(
+              /*!storeRegController.inZone ? Padding(
                 padding: const EdgeInsets.only(top: 5.0),
                 child: Row(children: [
                   Text('* ', style: robotoBold.copyWith(color: Colors.red)),
                   Text('please_place_the_marker_inside_the_zone'.tr, style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error)),
                 ]),
-              ) : const SizedBox(),
+              ) : const SizedBox(),*/
 
               !isDesktop ? SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0) : const SizedBox(),
 
@@ -212,7 +212,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
     ) : Center(child: Text('service_not_available_in_this_area'.tr));
   }*/
 
-/*  Widget mapView(StoreRegistrationController storeRegController) {
+  Widget mapView(StoreRegistrationController storeRegController) {
     return storeRegController.zoneList!.isNotEmpty ? Center(
       child: Container(
         height: ResponsiveHelper.isDesktop(context) ? widget.fromView ? 180 : 300 : widget.fromView ? 125 : (context.height * 0.55),
@@ -304,10 +304,10 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
         ),
       ),
     ) : const SizedBox();
-  }*/
+  }
 
 
-  Widget mapView(StoreRegistrationController storeRegController) {
+  /*Widget mapView(StoreRegistrationController storeRegController) {
     return storeRegController.zoneList!.isNotEmpty ? Container(
       height: ResponsiveHelper.isDesktop(context) ? widget.fromView ? 180 : MediaQuery.of(context).size.height * 0.8
           : widget.fromView ? 150 : (context.height * 0.87),
@@ -359,7 +359,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
           ),
           const Center(child: CustomAssetImageWidget(Images.pickStoreMarker, height: 50, width: 50)),
 
-          /*Positioned(
+          *//*Positioned(
             top: widget.fromView ? 10 : 20, left: widget.fromView ? 10 : 20, right: widget.fromView ? null : 20,
             child: LocationSearchDialog(
               mapController: _mapController,
@@ -388,7 +388,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
                 child: Text('search'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
               ),
             ),
-          ),*/
+          ),*//*
 
           Positioned(top: 10, left: 10,
             child: InkWell(
@@ -525,7 +525,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
         ]),
       ),
     ) : const SizedBox();
-  }
+  }*/
 
   _setPolygon(ZoneDataModel zoneModel) {
     List<Polygon> polygonList = [];

@@ -1232,5 +1232,6 @@
   "days_free_trial" : "days free trial",
   "pay_online" : "Pay Online",
   "are_you_sure_to_go_back" : "Are you sure to go back?",
-  "your_registration_has_been_completed_successfully" : "Your registration has been completed successfully"
+  "your_registration_has_been_completed_successfully" : "Your registration has been completed successfully",
+  "location_info" : "Location Info"
 }

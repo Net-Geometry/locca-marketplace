@@ -84,15 +84,15 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
     Get.find<StoreRegistrationController>().storeStatusChange(0.1, isUpdate: false);
     Get.find<StoreRegistrationController>().getZoneList();
     Get.find<StoreRegistrationController>().selectModuleIndex(-1, canUpdate: false);
-
-    for (var language in _languageList) {
-      _tabs.add(Tab(text: language.value));
-    }
-
     if(Get.find<StoreRegistrationController>().showPassView){
       Get.find<StoreRegistrationController>().showHidePass(isUpdate: false);
     }
 
+    for (var language in _languageList) {
+      _tabs.add(Tab(text: language.value));
+    }
+    _formKeyLogin = GlobalKey<FormState>();
+    _formKeySecond = GlobalKey<FormState>();
   }
 
   @override
@@ -360,14 +360,14 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                           ),
                           const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                          /*Text('location_info'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                          Text('location_info'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                           const SizedBox(height: Dimensions.paddingSizeDefault),
 
                           storeRegController.zoneList != null ? SelectLocationViewWidget(
                             fromView: true, addressController: _addressController[0], addressFocus: _addressFocus[0],
                           ) : const Center(child: CircularProgressIndicator()),
 
-                          const SizedBox(height: Dimensions.paddingSizeLarge),*/
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
 
 
                           Text('store_preference'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
@@ -419,7 +419,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                                       child: Row(children: [
                                         Expanded(child: Text(
                                           '${storeRegController.storeMinTime} : ${storeRegController.storeMaxTime} ${storeRegController.storeTimeUnit}',
-                                          style: robotoMedium.copyWith(color: Theme.of(context).disabledColor),
+                                          style: robotoMedium,
                                         )),
                                         Icon(Icons.access_time_filled, color: Theme.of(context).primaryColor,)
                                       ]),
@@ -1364,41 +1364,41 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             }
 
             if(storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context)){
-              if(storeRegController.pickedLogo == null) {
-                showCustomSnackBar('select_store_logo'.tr);
-              }else if(storeRegController.pickedCover == null) {
-                showCustomSnackBar('select_store_cover_photo'.tr);
-              }else if(defaultDataNull) {
-                showCustomSnackBar('enter_store_name'.tr);
-              }else if(storeRegController.selectedModuleIndex == -1) {
-                showCustomSnackBar('please_select_module_first'.tr);
-              }else if(storeRegController.selectedZoneIndex == -1) {
-                showCustomSnackBar('please_select_zone'.tr);
-              }/*else if(address.isEmpty) {
-                showCustomSnackBar('enter_store_address'.tr);
-              }*/else if(vat.isEmpty) {
-                showCustomSnackBar('enter_vat_amount'.tr);
-              }else if(minTime.isEmpty) {
-                showCustomSnackBar('enter_minimum_delivery_time'.tr);
-              }else if(maxTime.isEmpty) {
-                showCustomSnackBar('enter_maximum_delivery_time'.tr);
-              }else if(!valid) {
-                showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
-              }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
-                showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
-              }else if(storeRegController.restaurantLocation == null) {
-                showCustomSnackBar('set_store_location'.tr);
-              }else{
-                storeRegController.storeStatusChange(0.6);
-                firstTime = true;
+              if(_formKeyLogin!.currentState!.validate()){
+                if(defaultDataNull) {
+                  showCustomSnackBar('enter_store_name'.tr);
+                }else if(storeRegController.pickedLogo == null) {
+                  showCustomSnackBar('select_store_logo'.tr);
+                }else if(storeRegController.pickedCover == null) {
+                  showCustomSnackBar('select_store_cover_photo'.tr);
+                }else if(storeRegController.selectedZoneIndex == -1) {
+                  showCustomSnackBar('please_select_zone'.tr);
+                }else if(storeRegController.selectedModuleIndex == -1) {
+                  showCustomSnackBar('please_select_module_first'.tr);
+                }else if(storeRegController.restaurantLocation == null) {
+                  showCustomSnackBar('set_store_location'.tr);
+                }else if(vat.isEmpty) {
+                  showCustomSnackBar('enter_vat_amount'.tr);
+                }else if(minTime.isEmpty) {
+                  showCustomSnackBar('enter_minimum_delivery_time'.tr);
+                }else if(maxTime.isEmpty) {
+                  showCustomSnackBar('enter_maximum_delivery_time'.tr);
+                }else if(!valid) {
+                  showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
+                }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
+                  showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
+                }else{
+                  storeRegController.storeStatusChange(0.6);
+                  firstTime = true;
+                }
               }
             }else{
               if(ResponsiveHelper.isDesktop(context)){
                 if(defaultDataNull) {
                   showCustomSnackBar('enter_store_name'.tr);
-                }/*else if(address.isEmpty) {
-                  showCustomSnackBar('enter_store_address'.tr);
-                }*/else if(vat.isEmpty) {
+                }else if(storeRegController.restaurantLocation == null) {
+                  showCustomSnackBar('set_store_location'.tr);
+                }else if(vat.isEmpty) {
                   showCustomSnackBar('enter_vat_amount'.tr);
                 }else if(minTime.isEmpty) {
                   showCustomSnackBar('enter_minimum_delivery_time'.tr);
@@ -1412,51 +1412,51 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   showCustomSnackBar('select_store_logo'.tr);
                 }else if(storeRegController.pickedCover == null) {
                   showCustomSnackBar('select_store_cover_photo'.tr);
-                }else if(storeRegController.restaurantLocation == null) {
-                  showCustomSnackBar('set_store_location'.tr);
                 }
               }
-              if(fName.isEmpty) {
-                showCustomSnackBar('enter_your_first_name'.tr);
-              }else if(lName.isEmpty) {
-                showCustomSnackBar('enter_your_last_name'.tr);
-              }else if(phone.isEmpty) {
-                showCustomSnackBar('enter_phone_number'.tr);
-              }else if(email.isEmpty) {
-                showCustomSnackBar('enter_email_address'.tr);
-              }else if(!GetUtils.isEmail(email)) {
-                showCustomSnackBar('enter_a_valid_email_address'.tr);
-              }else if(password.isEmpty) {
-                showCustomSnackBar('enter_password'.tr);
-              }else if(password.length < 8) {
-                showCustomSnackBar('password_should_be'.tr);
-              }else if(password != confirmPassword) {
-                showCustomSnackBar('confirm_password_does_not_matched'.tr);
-              }else if(!storeRegController.spatialCheck || !storeRegController.lowercaseCheck || !storeRegController.uppercaseCheck || !storeRegController.numberCheck || !storeRegController.lengthCheck) {
-                showCustomSnackBar('provide_valid_password'.tr);
-              }else {
-                List<Translation> translation = [];
-                for(int index=0; index<_languageList.length; index++) {
-                  translation.add(Translation(
-                    locale: _languageList[index].key, key: 'name',
-                    value: _nameController[index].text.trim().isNotEmpty ? _nameController[index].text.trim()
-                        : _nameController[0].text.trim(),
-                  ));
-                  translation.add(Translation(
-                    locale: _languageList[index].key, key: 'address',
-                    value: _addressController[index].text.trim().isNotEmpty ? _addressController[index].text.trim()
-                        : _addressController[0].text.trim(),
+              if(_formKeySecond!.currentState!.validate()){
+                if(fName.isEmpty) {
+                  showCustomSnackBar('enter_your_first_name'.tr);
+                }else if(lName.isEmpty) {
+                  showCustomSnackBar('enter_your_last_name'.tr);
+                }else if(phone.isEmpty) {
+                  showCustomSnackBar('enter_phone_number'.tr);
+                }else if(email.isEmpty) {
+                  showCustomSnackBar('enter_email_address'.tr);
+                }else if(!GetUtils.isEmail(email)) {
+                  showCustomSnackBar('enter_a_valid_email_address'.tr);
+                }else if(password.isEmpty) {
+                  showCustomSnackBar('enter_password'.tr);
+                }else if(password.length < 8) {
+                  showCustomSnackBar('password_should_be'.tr);
+                }else if(password != confirmPassword) {
+                  showCustomSnackBar('confirm_password_does_not_matched'.tr);
+                }else if(!storeRegController.spatialCheck || !storeRegController.lowercaseCheck || !storeRegController.uppercaseCheck || !storeRegController.numberCheck || !storeRegController.lengthCheck) {
+                  showCustomSnackBar('provide_valid_password'.tr);
+                }else {
+                  List<Translation> translation = [];
+                  for(int index=0; index<_languageList.length; index++) {
+                    translation.add(Translation(
+                      locale: _languageList[index].key, key: 'name',
+                      value: _nameController[index].text.trim().isNotEmpty ? _nameController[index].text.trim()
+                          : _nameController[0].text.trim(),
+                    ));
+                    translation.add(Translation(
+                      locale: _languageList[index].key, key: 'address',
+                      value: _addressController[index].text.trim().isNotEmpty ? _addressController[index].text.trim()
+                          : _addressController[0].text.trim(),
+                    ));
+                  }
+
+                  storeRegController.registerStore(StoreBodyModel(
+                    translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
+                    maxDeliveryTime: maxTime, lat: storeRegController.restaurantLocation!.latitude.toString(), email: email,
+                    lng: storeRegController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
+                    password: password, zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id.toString(),
+                    moduleId: storeRegController.moduleList![storeRegController.selectedModuleIndex!].id.toString(),
+                    deliveryTimeType: storeRegController.storeTimeUnit,
                   ));
                 }
-
-                storeRegController.registerStore(StoreBodyModel(
-                  translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
-                  maxDeliveryTime: maxTime, lat: storeRegController.restaurantLocation!.latitude.toString(), email: email,
-                  lng: storeRegController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
-                  password: password, zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id.toString(),
-                  moduleId: storeRegController.moduleList![storeRegController.selectedModuleIndex!].id.toString(),
-                  deliveryTimeType: storeRegController.storeTimeUnit,
-                ));
               }
             }
           },
