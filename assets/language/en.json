@@ -1234,5 +1234,7 @@
   "are_you_sure_to_go_back" : "Are you sure to go back?",
   "your_registration_has_been_completed_successfully" : "Your registration has been completed successfully",
   "location_info" : "Location Info",
-  "store_information" : "Store Information"
+  "store_information" : "Store Information",
+  "back" : "Back",
+  "choose_subscription_package" : "Choose Subscription Package"
 }

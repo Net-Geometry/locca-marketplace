@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/auth/controllers/store_registration_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_dropdown.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -10,6 +11,9 @@ class ModuleViewWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    bool isDesktop = ResponsiveHelper.isDesktop(context);
+
     return GetBuilder<StoreRegistrationController>(builder: (storeRegController) {
 
       List<int> moduleIndexList = [];
@@ -66,7 +70,7 @@ class ModuleViewWidget extends StatelessWidget {
               color: Theme.of(context).cardColor,
             ),
             padding: const EdgeInsets.all(5),
-            child: Text('select_module'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+            child: Text('select_module'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: isDesktop ? Dimensions.fontSizeExtraSmall : Dimensions.fontSizeDefault)),
           ),
         ),
 

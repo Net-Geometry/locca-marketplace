@@ -6,18 +6,24 @@ import 'package:sixam_mart/util/styles.dart';
 
 class PackageWidget extends StatelessWidget {
   final String title;
-  const PackageWidget({super.key, required this.title});
+  final bool isSelect;
+  const PackageWidget({super.key, required this.title, this.isSelect = false});
 
   @override
   Widget build(BuildContext context) {
+
+    bool isDesktop = ResponsiveHelper.isDesktop(context);
+
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
-        padding: EdgeInsets.only(left: ResponsiveHelper.isDesktop(Get.context) ? MediaQuery.of(Get.context!).size.width * 0.05 : 30),
+        padding: const EdgeInsets.only(left: 30),
         child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
-          const Icon(Icons.check_circle, size: 18, color: Colors.white),
+          Icon(Icons.check_circle, size: 18, color: isSelect ? Theme.of(context).cardColor : Colors.green),
           const SizedBox(width: Dimensions.paddingSizeSmall),
 
-          Text(title.tr, style: robotoMedium),
+          Text(title.tr, style: robotoRegular.copyWith(fontSize: isDesktop ? Dimensions.fontSizeExtraSmall : Dimensions.fontSizeSmall, color: isSelect ? Theme.of(context).cardColor
+          : Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7))),
+
         ]),
       ),
 

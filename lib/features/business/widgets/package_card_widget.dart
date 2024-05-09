@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/features/business/widgets/curve_clipper_widget.dart';
 import 'package:sixam_mart/features/business/widgets/package_widget.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
@@ -12,6 +13,9 @@ class PackageCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    bool isDesktop = ResponsiveHelper.isDesktop(context);
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       child: Stack(children: [
@@ -19,7 +23,7 @@ class PackageCardWidget extends StatelessWidget {
         Container(
           height: 350,
           decoration: BoxDecoration(
-            color: currentIndex != null ? Colors.cyan.shade700 : Colors.white,
+            color: currentIndex != null ? Colors.cyan.shade700 : Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             boxShadow:  const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
           ),
@@ -42,17 +46,17 @@ class PackageCardWidget extends StatelessWidget {
           top: 30, left: 0, right: 0,
           child: Column(children: [
 
-            Text('STANDARED', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).cardColor)),
+            Text('STANDARED', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: currentIndex != null ? Theme.of(context).cardColor : Colors.cyan.shade700)),
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Text(
               PriceConverter.convertPrice(30),
-              style: robotoBold.copyWith(fontSize: 35, color: Theme.of(context).cardColor),
+              style: robotoBold.copyWith(fontSize: 35, color: currentIndex != null ? Theme.of(context).cardColor : Colors.cyan.shade700),
             ),
 
-            Text('60' 'days'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
+            Text('60 ' 'days'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
 
-            Divider(color: Theme.of(context).disabledColor.withOpacity(0.5), indent: 70, endIndent: 70, thickness: 2),
+            Divider(color: Theme.of(context).disabledColor.withOpacity(0.5), indent: 70, endIndent: 70, thickness: 1),
             const SizedBox(height: Dimensions.paddingSizeDefault),
 
 
@@ -63,13 +67,13 @@ class PackageCardWidget extends StatelessWidget {
 
                 //PackageWidget(title: '${'max_product'.tr} (${package.maxProduct})'),
 
-                PackageWidget(title: 'pos'.tr),
+                PackageWidget(title: 'pos'.tr, isSelect: currentIndex != null ? true : false),
 
-                PackageWidget(title: 'mobile_app'.tr),
+                PackageWidget(title: 'mobile_app'.tr, isSelect: currentIndex != null ? true : false),
 
-                PackageWidget(title: 'chat'.tr),
+                PackageWidget(title: 'chat'.tr, isSelect: currentIndex != null ? true : false),
 
-                PackageWidget(title: 'review'.tr),
+                PackageWidget(title: 'review'.tr, isSelect: currentIndex != null ? true : false),
 
                 //PackageWidget(title: 'self_delivery'.tr),
               ],
