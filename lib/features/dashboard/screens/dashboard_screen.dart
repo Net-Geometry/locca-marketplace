@@ -108,7 +108,7 @@ class DashboardScreenState extends State<DashboardScreen> {
     return GetBuilder<SplashController>(
       builder: (splashController) {
         return PopScope(
-          canPop: Navigator.canPop(context),
+          canPop: false,
           onPopInvoked: (value) async {
             if (_pageIndex != 0) {
               _setPage(0);
