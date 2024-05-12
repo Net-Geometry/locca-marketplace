@@ -12,6 +12,7 @@ import 'package:sixam_mart/features/location/domain/services/location_service_in
 import 'package:sixam_mart/features/location/screens/pick_map_screen.dart';
 import 'package:sixam_mart/features/location/widgets/permission_dialog_widget.dart';
 import 'package:sixam_mart/features/parcel/domain/models/place_details_model.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -70,7 +71,11 @@ class LocationService implements LocationServiceInterface{
   @override
   void configureFirebaseMessaging(AddressModel address) {
     if(!GetPlatform.isWeb) {
-      FirebaseMessaging.instance.subscribeToTopic('demo_reset');
+      if(Get.find<SplashController>().configModel!.demo!) {
+        FirebaseMessaging.instance.subscribeToTopic('demo_reset');
+      } else {
+        FirebaseMessaging.instance.unsubscribeFromTopic('demo_reset');
+      }
       if (AddressHelper.getUserAddressFromSharedPref() != null) {
         if(AddressHelper.getUserAddressFromSharedPref()!.zoneIds != null) {
           for(int zoneID in AddressHelper.getUserAddressFromSharedPref()!.zoneIds!) {

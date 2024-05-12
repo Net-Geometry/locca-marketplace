@@ -10,6 +10,7 @@ import 'package:sixam_mart/features/auth/widgets/condition_check_box_widget.dart
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/helper/validate_check.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -44,11 +45,13 @@ class SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController _confirmPasswordController = TextEditingController();
   final TextEditingController _referCodeController = TextEditingController();
   String? _countryDialCode;
+  GlobalKey<FormState>? _formKeySignUp;
 
   @override
   void initState() {
     super.initState();
 
+    _formKeySignUp = GlobalKey<FormState>();
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
   }
 
@@ -84,119 +87,153 @@ class SignUpScreenState extends State<SignUpScreen> {
                   ) : const SizedBox(),
 
 
-                  Padding(
-                    padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(40) : EdgeInsets.zero,
-                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Form(
+                    key: _formKeySignUp,
+                    child: Padding(
+                      padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(40) : EdgeInsets.zero,
+                      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                      Image.asset(Images.logo, width: 125),
-                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+                        Image.asset(Images.logo, width: 125),
+                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                      Align(
-                        alignment: Alignment.topLeft,
-                        child: Text('sign_up'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
-                      ),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                      Row(children: [
-                        Expanded(
-                          child: CustomTextField(
-                            titleText: 'first_name'.tr,
-                            hintText: 'ex_jhon'.tr,
-                            controller: _firstNameController,
-                            focusNode: _firstNameFocus,
-                            nextFocus: _lastNameFocus,
-                            inputType: TextInputType.name,
-                            capitalization: TextCapitalization.words,
-                            prefixIcon: Icons.person,
-                            showTitle: ResponsiveHelper.isDesktop(context),
-                          ),
+                        Align(
+                          alignment: Alignment.topLeft,
+                          child: Text('sign_up'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
                         ),
-                        const SizedBox(width: Dimensions.paddingSizeSmall),
+                        const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                        Expanded(
-                          child: CustomTextField(
-                            titleText: 'last_name'.tr,
-                            hintText: 'ex_doe'.tr,
-                            controller: _lastNameController,
-                            focusNode: _lastNameFocus,
-                            nextFocus: ResponsiveHelper.isDesktop(context) ? _emailFocus : _phoneFocus,
-                            inputType: TextInputType.name,
-                            capitalization: TextCapitalization.words,
-                            prefixIcon: Icons.person,
-                            showTitle: ResponsiveHelper.isDesktop(context),
-                          ),
-                        )
-                      ]),
-                      const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                      Row(children: [
-                        ResponsiveHelper.isDesktop(context) ? Expanded(
-                          child: CustomTextField(
-                            titleText: 'email'.tr,
-                            hintText: 'enter_email'.tr,
-                            controller: _emailController,
-                            focusNode: _emailFocus,
-                            nextFocus: ResponsiveHelper.isDesktop(context) ? _phoneFocus : _passwordFocus,
-                            inputType: TextInputType.emailAddress,
-                            prefixImage: Images.mail,
-                            showTitle: ResponsiveHelper.isDesktop(context),
-                          ),
-                        ) : const SizedBox(),
-                        SizedBox(width: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
-
-                        Expanded(
-                          child: CustomTextField(
-                            titleText: ResponsiveHelper.isDesktop(context) ? 'phone'.tr : 'enter_phone_number'.tr,
-                            controller: _phoneController,
-                            focusNode: _phoneFocus,
-                            nextFocus: ResponsiveHelper.isDesktop(context) ? _passwordFocus : _emailFocus,
-                            inputType: TextInputType.phone,
-                            isPhone: true,
-                            showTitle: ResponsiveHelper.isDesktop(context),
-                            onCountryChanged: (CountryCode countryCode) {
-                              _countryDialCode = countryCode.dialCode;
-                            },
-                            countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
-                                : Get.find<LocalizationController>().locale.countryCode,
-                          ),
-                        ),
-
-                      ]),
-                      const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                      !ResponsiveHelper.isDesktop(context) ? CustomTextField(
-                        titleText: 'email'.tr,
-                        hintText: 'enter_email'.tr,
-                        controller: _emailController,
-                        focusNode: _emailFocus,
-                        nextFocus: _passwordFocus,
-                        inputType: TextInputType.emailAddress,
-                        prefixIcon: Icons.mail,
-                      ) : const SizedBox(),
-                      SizedBox(height: !ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
-
-                      Row(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Expanded(
-                          child: Column(children: [
-                            CustomTextField(
-                              titleText: 'password'.tr,
-                              hintText: '8_character'.tr,
-                              controller: _passwordController,
-                              focusNode: _passwordFocus,
-                              nextFocus: _confirmPasswordFocus,
-                              inputType: TextInputType.visiblePassword,
-                              prefixIcon: Icons.lock,
-                              isPassword: true,
+                        Row(children: [
+                          Expanded(
+                            child: CustomTextField(
+                              labelText: 'first_name'.tr,
+                              titleText: 'ex_jhon'.tr,
+                              controller: _firstNameController,
+                              focusNode: _firstNameFocus,
+                              nextFocus: _lastNameFocus,
+                              inputType: TextInputType.name,
+                              capitalization: TextCapitalization.words,
+                              prefixIcon: Icons.person,
                               showTitle: ResponsiveHelper.isDesktop(context),
+                              required: true,
+                              validator: (value) => ValidateCheck.validateEmptyText(value, null),
                             ),
+                          ),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                          ]),
-                        ),
-                        SizedBox(width: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
+                          Expanded(
+                            child: CustomTextField(
+                              labelText: 'last_name'.tr,
+                              titleText: 'ex_doe'.tr,
+                              controller: _lastNameController,
+                              focusNode: _lastNameFocus,
+                              nextFocus: ResponsiveHelper.isDesktop(context) ? _emailFocus : _phoneFocus,
+                              inputType: TextInputType.name,
+                              capitalization: TextCapitalization.words,
+                              prefixIcon: Icons.person,
+                              showTitle: ResponsiveHelper.isDesktop(context),
+                              required: true,
+                              validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                            ),
+                          )
+                        ]),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                        ResponsiveHelper.isDesktop(context) ? Expanded(child: CustomTextField(
-                          titleText: 'confirm_password'.tr,
-                          hintText: '8_character'.tr,
+                        Row(children: [
+                          ResponsiveHelper.isDesktop(context) ? Expanded(
+                            child: CustomTextField(
+                              labelText: 'email'.tr,
+                              titleText: 'enter_email'.tr,
+                              controller: _emailController,
+                              focusNode: _emailFocus,
+                              nextFocus: ResponsiveHelper.isDesktop(context) ? _phoneFocus : _passwordFocus,
+                              inputType: TextInputType.emailAddress,
+                              prefixImage: Images.mail,
+                              showTitle: ResponsiveHelper.isDesktop(context),
+                              required: true,
+                              validator: (value) => ValidateCheck.validateEmail(value),
+                            ),
+                          ) : const SizedBox(),
+                          SizedBox(width: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
+
+                          Expanded(
+                            child: CustomTextField(
+                              labelText: 'phone'.tr,
+                              titleText: 'enter_phone_number'.tr,
+                              controller: _phoneController,
+                              focusNode: _phoneFocus,
+                              nextFocus: ResponsiveHelper.isDesktop(context) ? _passwordFocus : _emailFocus,
+                              inputType: TextInputType.phone,
+                              isPhone: true,
+                              showTitle: ResponsiveHelper.isDesktop(context),
+                              onCountryChanged: (CountryCode countryCode) {
+                                _countryDialCode = countryCode.dialCode;
+                              },
+                              countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                                  : Get.find<LocalizationController>().locale.countryCode,
+                              required: true,
+                              validator: (value) => ValidateCheck.validatePhone(value, null),
+                            ),
+                          ),
+
+                        ]),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                        !ResponsiveHelper.isDesktop(context) ? CustomTextField(
+                          labelText: 'email'.tr,
+                          titleText: 'enter_email'.tr,
+                          controller: _emailController,
+                          focusNode: _emailFocus,
+                          nextFocus: _passwordFocus,
+                          inputType: TextInputType.emailAddress,
+                          prefixIcon: Icons.mail,
+                          required: true,
+                          validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                        ) : const SizedBox(),
+                        SizedBox(height: !ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
+
+                        Row(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Expanded(
+                            child: Column(children: [
+                              CustomTextField(
+                                labelText: 'password'.tr,
+                                titleText: '8_character'.tr,
+                                controller: _passwordController,
+                                focusNode: _passwordFocus,
+                                nextFocus: _confirmPasswordFocus,
+                                inputType: TextInputType.visiblePassword,
+                                prefixIcon: Icons.lock,
+                                isPassword: true,
+                                showTitle: ResponsiveHelper.isDesktop(context),
+                                required: true,
+                                validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                              ),
+
+                            ]),
+                          ),
+                          SizedBox(width: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
+
+                          ResponsiveHelper.isDesktop(context) ? Expanded(child: CustomTextField(
+                            labelText: 'confirm_password'.tr,
+                            titleText: '8_character'.tr,
+                            controller: _confirmPasswordController,
+                            focusNode: _confirmPasswordFocus,
+                            nextFocus: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? _referCodeFocus : null,
+                            inputAction: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? TextInputAction.next : TextInputAction.done,
+                            inputType: TextInputType.visiblePassword,
+                            prefixIcon: Icons.lock,
+                            isPassword: true,
+                            showTitle: ResponsiveHelper.isDesktop(context),
+                            onSubmit: (text) => (GetPlatform.isWeb) ? _register(authController, _countryDialCode!) : null,
+                            required: true,
+                            validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                          )) : const SizedBox()
+
+                        ]),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                        !ResponsiveHelper.isDesktop(context) ? CustomTextField(
+                          labelText: 'confirm_password'.tr,
+                          titleText: '8_character'.tr,
                           controller: _confirmPasswordController,
                           focusNode: _confirmPasswordFocus,
                           nextFocus: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? _referCodeFocus : null,
@@ -204,81 +241,68 @@ class SignUpScreenState extends State<SignUpScreen> {
                           inputType: TextInputType.visiblePassword,
                           prefixIcon: Icons.lock,
                           isPassword: true,
-                          showTitle: ResponsiveHelper.isDesktop(context),
                           onSubmit: (text) => (GetPlatform.isWeb) ? _register(authController, _countryDialCode!) : null,
-                        )) : const SizedBox()
+                          required: true,
+                          validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                        ) : const SizedBox(),
+                        SizedBox(height: !ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
 
-                      ]),
-                      const SizedBox(height: Dimensions.paddingSizeLarge),
+                        (Get.find<SplashController>().configModel!.refEarningStatus == 1 ) ? CustomTextField(
+                          labelText: 'refer_code'.tr,
+                          titleText: 'enter_refer_code'.tr,
+                          controller: _referCodeController,
+                          focusNode: _referCodeFocus,
+                          inputAction: TextInputAction.done,
+                          inputType: TextInputType.text,
+                          capitalization: TextCapitalization.words,
+                          prefixImage: Images.referCode,
+                          prefixSize: 14,
+                          showTitle: ResponsiveHelper.isDesktop(context),
+                          validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                        ) : const SizedBox(),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                      !ResponsiveHelper.isDesktop(context) ? CustomTextField(
-                        titleText: 'confirm_password'.tr,
-                        hintText: '8_character'.tr,
-                        controller: _confirmPasswordController,
-                        focusNode: _confirmPasswordFocus,
-                        nextFocus: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? _referCodeFocus : null,
-                        inputAction: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? TextInputAction.next : TextInputAction.done,
-                        inputType: TextInputType.visiblePassword,
-                        prefixIcon: Icons.lock,
-                        isPassword: true,
-                        onSubmit: (text) => (GetPlatform.isWeb) ? _register(authController, _countryDialCode!) : null,
-                      ) : const SizedBox(),
-                      SizedBox(height: !ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
+                        const ConditionCheckBoxWidget(forDeliveryMan: true),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                      (Get.find<SplashController>().configModel!.refEarningStatus == 1 ) ? CustomTextField(
-                        titleText: 'refer_code'.tr,
-                        hintText: 'enter_refer_code'.tr,
-                        controller: _referCodeController,
-                        focusNode: _referCodeFocus,
-                        inputAction: TextInputAction.done,
-                        inputType: TextInputType.text,
-                        capitalization: TextCapitalization.words,
-                        prefixImage: Images.referCode,
-                        prefixSize: 14,
-                        showTitle: ResponsiveHelper.isDesktop(context),
-                      ) : const SizedBox(),
-                      const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                      const ConditionCheckBoxWidget(forDeliveryMan: true),
-                      const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                      CustomButton(
-                        height: ResponsiveHelper.isDesktop(context) ? 45 : null,
-                        width:  ResponsiveHelper.isDesktop(context) ? 180 : null,
-                        radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
-                        isBold: !ResponsiveHelper.isDesktop(context),
-                        fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeExtraSmall : null,
-                        buttonText: 'sign_up'.tr,
-                        isLoading: authController.isLoading,
-                        onPressed: authController.acceptTerms ? () => _register(authController, _countryDialCode!) : null,
-                      ),
-
-                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Text('already_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-
-                        InkWell(
-                          onTap: () {
-                            if(ResponsiveHelper.isDesktop(context)){
-                              Get.back();
-                              Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: false));
-                            }else{
-                              if(Get.currentRoute == RouteHelper.signUp) {
-                                Get.back();
-                              } else {
-                                Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.signUp));
-                              }
-                            }
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                            child: Text('sign_in'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-                          ),
+                        CustomButton(
+                          height: ResponsiveHelper.isDesktop(context) ? 45 : null,
+                          width:  ResponsiveHelper.isDesktop(context) ? 180 : null,
+                          radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
+                          isBold: !ResponsiveHelper.isDesktop(context),
+                          fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeExtraSmall : null,
+                          buttonText: 'sign_up'.tr,
+                          isLoading: authController.isLoading,
+                          onPressed: authController.acceptTerms ? () => _register(authController, _countryDialCode!) : null,
                         ),
-                      ]),
 
-                    ]),
+                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                          Text('already_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+
+                          InkWell(
+                            onTap: () {
+                              if(ResponsiveHelper.isDesktop(context)){
+                                Get.back();
+                                Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: false));
+                              }else{
+                                if(Get.currentRoute == RouteHelper.signUp) {
+                                  Get.back();
+                                } else {
+                                  Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.signUp));
+                                }
+                              }
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                              child: Text('sign_in'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                            ),
+                          ),
+                        ]),
+
+                      ]),
+                    ),
                   ),
 
                 ],
@@ -304,45 +328,48 @@ class SignUpScreenState extends State<SignUpScreen> {
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 
-    if (firstName.isEmpty) {
-      showCustomSnackBar('enter_your_first_name'.tr);
-    }else if (lastName.isEmpty) {
-      showCustomSnackBar('enter_your_last_name'.tr);
-    }else if (email.isEmpty) {
-      showCustomSnackBar('enter_email_address'.tr);
-    }else if (!GetUtils.isEmail(email)) {
-      showCustomSnackBar('enter_a_valid_email_address'.tr);
-    }else if (number.isEmpty) {
-      showCustomSnackBar('enter_phone_number'.tr);
-    }else if (!phoneValid.isValid) {
-      showCustomSnackBar('invalid_phone_number'.tr);
-    }else if (password.isEmpty) {
-      showCustomSnackBar('enter_password'.tr);
-    }else if (password.length < 6) {
-      showCustomSnackBar('password_should_be'.tr);
-    }else if (password != confirmPassword) {
-      showCustomSnackBar('confirm_password_does_not_matched'.tr);
-    }else {
-      SignUpBodyModel signUpBody = SignUpBodyModel(
-        fName: firstName, lName: lastName, email: email, phone: numberWithCountryCode,
-        password: password, refCode: referCode,
-      );
-      authController.registration(signUpBody).then((status) async {
-        if (status.isSuccess) {
-          if(Get.find<SplashController>().configModel!.customerVerification!) {
-            List<int> encoded = utf8.encode(password);
-            String data = base64Encode(encoded);
-            Get.toNamed(RouteHelper.getVerificationRoute(numberWithCountryCode, status.message, RouteHelper.signUp, data));
-          }else {
-            Get.find<LocationController>().navigateToLocationScreen(RouteHelper.signUp);
-            if(ResponsiveHelper.isDesktop(context)){
-              Get.back();
+    if(_formKeySignUp!.currentState!.validate()) {
+      if (firstName.isEmpty) {
+        showCustomSnackBar('enter_your_first_name'.tr);
+      }else if (lastName.isEmpty) {
+        showCustomSnackBar('enter_your_last_name'.tr);
+      }else if (email.isEmpty) {
+        showCustomSnackBar('enter_email_address'.tr);
+      }else if (!GetUtils.isEmail(email)) {
+        showCustomSnackBar('enter_a_valid_email_address'.tr);
+      }else if (number.isEmpty) {
+        showCustomSnackBar('enter_phone_number'.tr);
+      }else if (!phoneValid.isValid) {
+        showCustomSnackBar('invalid_phone_number'.tr);
+      }else if (password.isEmpty) {
+        showCustomSnackBar('enter_password'.tr);
+      }else if (password.length < 6) {
+        showCustomSnackBar('password_should_be'.tr);
+      }else if (password != confirmPassword) {
+        showCustomSnackBar('confirm_password_does_not_matched'.tr);
+      }else {
+        SignUpBodyModel signUpBody = SignUpBodyModel(
+          fName: firstName, lName: lastName, email: email, phone: numberWithCountryCode,
+          password: password, refCode: referCode,
+        );
+        authController.registration(signUpBody).then((status) async {
+          if (status.isSuccess) {
+            if(Get.find<SplashController>().configModel!.customerVerification!) {
+              List<int> encoded = utf8.encode(password);
+              String data = base64Encode(encoded);
+              Get.toNamed(RouteHelper.getVerificationRoute(numberWithCountryCode, status.message, RouteHelper.signUp, data));
+            }else {
+              Get.find<LocationController>().navigateToLocationScreen(RouteHelper.signUp);
+              if(ResponsiveHelper.isDesktop(context)){
+                Get.back();
+              }
             }
+          }else {
+            showCustomSnackBar(status.message);
           }
-        }else {
-          showCustomSnackBar(status.message);
-        }
-      });
+        });
+      }
     }
+
   }
 }

@@ -11,7 +11,6 @@ class CustomValidator {
         isValid = phoneNumber.isValid(type: PhoneNumberType.mobile);
         if(isValid){
           phone = '+${phoneNumber.countryCode}${phoneNumber.nsn}';
-          debugPrint("Phone Number : $phone");
         }
       } catch (e) {
         debugPrint('Phone Number is not parsing: $e');

@@ -23,6 +23,7 @@ class CustomDropdown<T> extends StatefulWidget {
   /// if true the dropdown icon will as a leading icon, default to false
   final bool leadingIcon;
   final bool canAddValue;
+  final bool indexZeroNotSelected;
   const CustomDropdown({
     super.key,
     this.hideIcon = false,
@@ -34,6 +35,7 @@ class CustomDropdown<T> extends StatefulWidget {
     this.leadingIcon = false,
     this.onChange,
     this.canAddValue = true,
+    this.indexZeroNotSelected = false,
     this.iconColor = Colors.black,
   });
 
@@ -153,11 +155,19 @@ class CustomDropdownState<T> extends State<CustomDropdown<T?>>
                           children: widget.items.asMap().entries.map((item) {
                             return InkWell(
                               onTap: () {
-                                if(widget.canAddValue) {
+                                if(widget.indexZeroNotSelected) {
+                                  if(item.key != 0) {
                                   setState(() => _currentIndex = item.key);
+                                  widget.onChange!(item.value.value, item.key);
+                                  _toggleDropdown();
+                                  }
+                                } else {
+                                  if(widget.canAddValue) {
+                                    setState(() => _currentIndex = item.key);
+                                  }
+                                  widget.onChange!(item.value.value, item.key);
+                                  _toggleDropdown();
                                 }
-                                widget.onChange!(item.value.value, item.key);
-                                _toggleDropdown();
                               },
                               child: item.value,
                             );

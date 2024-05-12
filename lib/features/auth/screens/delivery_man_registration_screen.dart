@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -13,6 +14,7 @@ import 'package:sixam_mart/features/auth/widgets/condition_check_box_widget.dart
 import 'package:sixam_mart/features/auth/widgets/pass_view_widget.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/validate_check.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
@@ -47,11 +49,15 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
   final FocusNode _confirmPasswordNode = FocusNode();
   final FocusNode _identityNumberNode = FocusNode();
   String? _countryDialCode;
+  GlobalKey<FormState>? _formKeyStep1;
+  GlobalKey<FormState>? _formKeyStep2;
 
   @override
   void initState() {
     super.initState();
 
+    _formKeyStep1 = GlobalKey<FormState>();
+    _formKeyStep2 = GlobalKey<FormState>();
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
     if(Get.find<DeliverymanRegistrationController>().showPassView){
       Get.find<DeliverymanRegistrationController>().showHidePass();
@@ -166,161 +172,181 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   Column(children: [
                     Visibility(
                       visible: deliverymanRegistrationController.dmStatus == 0.4,
-                      child: Column(children: [
+                      child: Form(
+                        key: _formKeyStep1,
+                        child: Column(children: [
 
-                        Align(alignment: Alignment.center, child: Stack(clipBehavior: Clip.none, children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                            child: deliverymanRegistrationController.pickedImage != null ? GetPlatform.isWeb ? Image.network(
-                              deliverymanRegistrationController.pickedImage!.path, width: 150, height: 120, fit: BoxFit.cover,
-                            ) : Image.file(
-                              File(deliverymanRegistrationController.pickedImage!.path), width: 150, height: 120, fit: BoxFit.cover,
-                            ) : SizedBox(
-                              width: 150, height: 120,
-                              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                          Align(alignment: Alignment.center, child: Stack(clipBehavior: Clip.none, children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              child: deliverymanRegistrationController.pickedImage != null ? GetPlatform.isWeb ? Image.network(
+                                deliverymanRegistrationController.pickedImage!.path, width: 150, height: 120, fit: BoxFit.cover,
+                              ) : Image.file(
+                                File(deliverymanRegistrationController.pickedImage!.path), width: 150, height: 120, fit: BoxFit.cover,
+                              ) : SizedBox(
+                                width: 150, height: 120,
+                                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                                Icon(Icons.photo_camera, size: 38, color: Theme.of(context).disabledColor),
-                                const SizedBox(height: Dimensions.paddingSizeSmall),
+                                  Icon(Icons.photo_camera, size: 38, color: Theme.of(context).disabledColor),
+                                  const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                Text(
-                                  'upload_profile_picture'.tr,
-                                  style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center,
-                                ),
-                              ]),
+                                  Text(
+                                    'upload_profile_picture'.tr,
+                                    style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center,
+                                  ),
+                                ]),
+                              ),
                             ),
-                          ),
 
-                          Positioned(
-                            bottom: 0, right: 0, top: 0, left: 0,
-                            child: InkWell(
-                              onTap: () => deliverymanRegistrationController.pickDmImage(true, false),
-                              child: DottedBorder(
-                                color: Theme.of(context).primaryColor,
-                                strokeWidth: 1,
-                                strokeCap: StrokeCap.butt,
-                                dashPattern: const [5, 5],
-                                padding: const EdgeInsets.all(0),
-                                borderType: BorderType.RRect,
-                                radius: const Radius.circular(Dimensions.radiusDefault),
-                                child: Visibility(
-                                  visible: deliverymanRegistrationController.pickedImage != null,
-                                  child: Center(
-                                    child: Container(
-                                      margin: const EdgeInsets.all(25),
-                                      decoration: BoxDecoration(border: Border.all(width: 2, color: Colors.white), shape: BoxShape.circle,),
-                                      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                                      child: const Icon(Icons.camera_alt, color: Colors.white),
+                            Positioned(
+                              bottom: 0, right: 0, top: 0, left: 0,
+                              child: InkWell(
+                                onTap: () => deliverymanRegistrationController.pickDmImage(true, false),
+                                child: DottedBorder(
+                                  color: Theme.of(context).primaryColor,
+                                  strokeWidth: 1,
+                                  strokeCap: StrokeCap.butt,
+                                  dashPattern: const [5, 5],
+                                  padding: const EdgeInsets.all(0),
+                                  borderType: BorderType.RRect,
+                                  radius: const Radius.circular(Dimensions.radiusDefault),
+                                  child: Visibility(
+                                    visible: deliverymanRegistrationController.pickedImage != null,
+                                    child: Center(
+                                      child: Container(
+                                        margin: const EdgeInsets.all(25),
+                                        decoration: BoxDecoration(border: Border.all(width: 2, color: Colors.white), shape: BoxShape.circle,),
+                                        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                                        child: const Icon(Icons.camera_alt, color: Colors.white),
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
                             ),
+
+                            deliverymanRegistrationController.pickedImage != null ? Positioned(
+                              bottom: -10, right: -10,
+                              child: InkWell(
+                                onTap: () => deliverymanRegistrationController.removeDmImage(),
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: Theme.of(context).cardColor, width: 2),
+                                    shape: BoxShape.circle, color: Theme.of(context).colorScheme.error,
+                                  ),
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                  child:  Icon(Icons.remove, size: 18, color: Theme.of(context).cardColor,),
+                                ),
+                              ),
+
+                            ) : const SizedBox(),
+                          ])),
+                          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                          Row(children: [
+                            Expanded(child: CustomTextField(
+                              labelText: 'first_name'.tr,
+                              titleText: 'ex_jhon'.tr,
+                              controller: _fNameController,
+                              capitalization: TextCapitalization.words,
+                              inputType: TextInputType.name,
+                              focusNode: _fNameNode,
+                              nextFocus: _lNameNode,
+                              prefixIcon: Icons.person,
+                              required: true,
+                              validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                            )),
+                            const SizedBox(width: Dimensions.paddingSizeLarge),
+
+                            Expanded(child: CustomTextField(
+                              labelText: 'last_name'.tr,
+                              titleText: 'ex_doe'.tr,
+                              controller: _lNameController,
+                              capitalization: TextCapitalization.words,
+                              inputType: TextInputType.name,
+                              focusNode: _lNameNode,
+                              nextFocus: _phoneNode,
+                              prefixIcon: Icons.person,
+                              required: true,
+                              validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                            )),
+                          ]),
+                          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                          CustomTextField(
+                            titleText: 'enter_phone_number'.tr,
+                            labelText: 'phone'.tr,
+                            controller: _phoneController,
+                            focusNode: _phoneNode,
+                            nextFocus: _emailNode,
+                            inputType: TextInputType.phone,
+                            isPhone: true,
+                            onCountryChanged: (CountryCode countryCode) {
+                              _countryDialCode = countryCode.dialCode;
+                            },
+                            countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                                : Get.find<LocalizationController>().locale.countryCode,
+                            required: true,
+                            validator: (value) => ValidateCheck.validatePhone(value, null),
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                          CustomTextField(
+                            labelText: 'email'.tr,
+                            titleText: 'enter_email'.tr,
+                            controller: _emailController,
+                            focusNode: _emailNode,
+                            nextFocus: _passwordNode,
+                            inputType: TextInputType.emailAddress,
+                            prefixIcon: Icons.email,
+                            required: true,
+                            validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                          CustomTextField(
+                            labelText: 'password'.tr,
+                            titleText: '8_character'.tr,
+                            controller: _passwordController,
+                            focusNode: _passwordNode,
+                            nextFocus: _identityNumberNode,
+                            inputAction: TextInputAction.done,
+                            inputType: TextInputType.visiblePassword,
+                            isPassword: true,
+                            prefixIcon: Icons.lock,
+                            onChanged: (value){
+                              if(value != null && value.isNotEmpty){
+                                if(!deliverymanRegistrationController.showPassView){
+                                  deliverymanRegistrationController.showHidePass();
+                                }
+                                deliverymanRegistrationController.validPassCheck(value);
+                              }else{
+                                if(deliverymanRegistrationController.showPassView){
+                                  deliverymanRegistrationController.showHidePass();
+                                }
+                              }
+                            },
+                            required: true,
+                            validator: (value) => ValidateCheck.validateEmptyText(value, null),
                           ),
 
-                          deliverymanRegistrationController.pickedImage != null ? Positioned(
-                            bottom: -10, right: -10,
-                            child: InkWell(
-                              onTap: () => deliverymanRegistrationController.removeDmImage(),
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: Theme.of(context).cardColor, width: 2),
-                                  shape: BoxShape.circle, color: Theme.of(context).colorScheme.error,
-                                ),
-                                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                child:  Icon(Icons.remove, size: 18, color: Theme.of(context).cardColor,),
-                              ),
-                            ),
+                          deliverymanRegistrationController.showPassView ? const PassViewWidget(forStoreRegistration: false) : const SizedBox(),
+                          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                          ) : const SizedBox(),
-                        ])),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        Row(children: [
-                          Expanded(child: CustomTextField(
-                            titleText: 'first_name'.tr,
-                            controller: _fNameController,
-                            capitalization: TextCapitalization.words,
-                            inputType: TextInputType.name,
-                            focusNode: _fNameNode,
-                            nextFocus: _lNameNode,
-                            prefixIcon: Icons.person,
-                          )),
-                          const SizedBox(width: Dimensions.paddingSizeLarge),
-
-                          Expanded(child: CustomTextField(
-                            titleText: 'last_name'.tr,
-                            controller: _lNameController,
-                            capitalization: TextCapitalization.words,
-                            inputType: TextInputType.name,
-                            focusNode: _lNameNode,
-                            nextFocus: _phoneNode,
-                            prefixIcon: Icons.person,
-                          )),
+                          CustomTextField(
+                            labelText: 'confirm_password'.tr,
+                            titleText: '8_character'.tr,
+                            controller: _confirmPasswordController,
+                            focusNode: _confirmPasswordNode,
+                            inputAction: TextInputAction.done,
+                            inputType: TextInputType.visiblePassword,
+                            prefixIcon: Icons.lock,
+                            isPassword: true,
+                            required: true,
+                            validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                          )
                         ]),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        CustomTextField(
-                          titleText: ResponsiveHelper.isDesktop(context) ? 'phone'.tr : 'enter_phone_number'.tr,
-                          controller: _phoneController,
-                          focusNode: _phoneNode,
-                          nextFocus: _emailNode,
-                          inputType: TextInputType.phone,
-                          isPhone: true,
-                          onCountryChanged: (CountryCode countryCode) {
-                            _countryDialCode = countryCode.dialCode;
-                          },
-                          countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
-                              : Get.find<LocalizationController>().locale.countryCode,
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        CustomTextField(
-                          titleText: 'email'.tr,
-                          controller: _emailController,
-                          focusNode: _emailNode,
-                          nextFocus: _passwordNode,
-                          inputType: TextInputType.emailAddress,
-                          prefixIcon: Icons.email,
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        CustomTextField(
-                          titleText: 'password'.tr,
-                          controller: _passwordController,
-                          focusNode: _passwordNode,
-                          nextFocus: _identityNumberNode,
-                          inputAction: TextInputAction.done,
-                          inputType: TextInputType.visiblePassword,
-                          isPassword: true,
-                          prefixIcon: Icons.lock,
-                          onChanged: (value){
-                            if(value != null && value.isNotEmpty){
-                              if(!deliverymanRegistrationController.showPassView){
-                                deliverymanRegistrationController.showHidePass();
-                              }
-                              deliverymanRegistrationController.validPassCheck(value);
-                            }else{
-                              if(deliverymanRegistrationController.showPassView){
-                                deliverymanRegistrationController.showHidePass();
-                              }
-                            }
-                          },
-                        ),
-
-                        deliverymanRegistrationController.showPassView ? const PassViewWidget(forStoreRegistration: false) : const SizedBox(),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        CustomTextField(
-                          titleText: 'confirm_password'.tr,
-                          hintText: '',
-                          controller: _confirmPasswordController,
-                          focusNode: _confirmPasswordNode,
-                          inputAction: TextInputAction.done,
-                          inputType: TextInputType.visiblePassword,
-                          prefixIcon: Icons.lock,
-                          isPassword: true,
-                        )
-                      ]),
+                      ),
                     ),
 
                     Visibility(
@@ -338,6 +364,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                               onChange: (int? value, int index) {
                                 deliverymanRegistrationController.setDMTypeIndex(index, true);
                               },
+                              indexZeroNotSelected: true,
                               dropdownButtonStyle: DropdownButtonStyle(
                                 height: 45,
                                 padding: const EdgeInsets.symmetric(
@@ -447,12 +474,18 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         ),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                        CustomTextField(
-                          titleText: deliverymanRegistrationController.identityTypeIndex == 0 ? 'Ex: XXXXX-XXXXXXX-X'
-                              : deliverymanRegistrationController.identityTypeIndex == 1 ? 'L-XXX-XXX-XXX-XXX.' : 'XXX-XXXXX',
-                          controller: _identityNumberController,
-                          focusNode: _identityNumberNode,
-                          inputAction: TextInputAction.done,
+                        Form(
+                          key: _formKeyStep2,
+                          child: CustomTextField(
+                            labelText: 'identity_number'.tr,
+                            titleText: deliverymanRegistrationController.identityTypeIndex == 0 ? 'Ex: XXXXX-XXXXXXX-X'
+                                : deliverymanRegistrationController.identityTypeIndex == 1 ? 'L-XXX-XXX-XXX-XXX.' : 'XXX-XXXXX',
+                            controller: _identityNumberController,
+                            focusNode: _identityNumberNode,
+                            inputAction: TextInputAction.done,
+                            required: true,
+                            validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                          ),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -1045,28 +1078,30 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
               String numberWithCountryCode = _countryDialCode!+phone;
               PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
 
-              if(fName.isEmpty) {
-                showCustomSnackBar('enter_delivery_man_first_name'.tr);
-              }else if(lName.isEmpty) {
-                showCustomSnackBar('enter_delivery_man_last_name'.tr);
-              }else if(deliverymanRegistrationController.pickedImage == null) {
-                showCustomSnackBar('pick_delivery_man_profile_image'.tr);
-              }else if(email.isEmpty) {
-                showCustomSnackBar('enter_delivery_man_email_address'.tr);
-              }else if(!GetUtils.isEmail(email)) {
-                showCustomSnackBar('enter_a_valid_email_address'.tr);
-              }else if(phone.isEmpty) {
-                showCustomSnackBar('enter_delivery_man_phone_number'.tr);
-              }else if(!phoneValid.isValid) {
-                showCustomSnackBar('enter_a_valid_phone_number'.tr);
-              }else if(password.isEmpty) {
-                showCustomSnackBar('enter_password_for_delivery_man'.tr);
-              }else if(password != confirmPassword) {
-                showCustomSnackBar('confirm_password_does_not_matched'.tr);
-              }else if(!deliverymanRegistrationController.spatialCheck || !deliverymanRegistrationController.lowercaseCheck || !deliverymanRegistrationController.uppercaseCheck || !deliverymanRegistrationController.numberCheck || !deliverymanRegistrationController.lengthCheck) {
-                showCustomSnackBar('provide_valid_password'.tr);
-              }else {
-                deliverymanRegistrationController.dmStatusChange(0.8);
+              if(_formKeyStep1!.currentState!.validate()) {
+                if(fName.isEmpty) {
+                  showCustomSnackBar('enter_delivery_man_first_name'.tr);
+                }else if(lName.isEmpty) {
+                  showCustomSnackBar('enter_delivery_man_last_name'.tr);
+                }else if(deliverymanRegistrationController.pickedImage == null) {
+                  showCustomSnackBar('pick_delivery_man_profile_image'.tr);
+                }else if(email.isEmpty) {
+                  showCustomSnackBar('enter_delivery_man_email_address'.tr);
+                }else if(!GetUtils.isEmail(email)) {
+                  showCustomSnackBar('enter_a_valid_email_address'.tr);
+                }else if(phone.isEmpty) {
+                  showCustomSnackBar('enter_delivery_man_phone_number'.tr);
+                }else if(!phoneValid.isValid) {
+                  showCustomSnackBar('enter_a_valid_phone_number'.tr);
+                }else if(password.isEmpty) {
+                  showCustomSnackBar('enter_password_for_delivery_man'.tr);
+                }else if(password != confirmPassword) {
+                  showCustomSnackBar('confirm_password_does_not_matched'.tr);
+                }else if(!deliverymanRegistrationController.spatialCheck || !deliverymanRegistrationController.lowercaseCheck || !deliverymanRegistrationController.uppercaseCheck || !deliverymanRegistrationController.numberCheck || !deliverymanRegistrationController.lengthCheck) {
+                  showCustomSnackBar('provide_valid_password'.tr);
+                } else {
+                  deliverymanRegistrationController.dmStatusChange(0.8);
+                }
               }
             }else{
               _addDeliveryMan(deliverymanRegistrationController);
@@ -1119,24 +1154,27 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
       }
     }
 
-    if(identityNumber.isEmpty) {
-      showCustomSnackBar('enter_delivery_man_identity_number'.tr);
-    }else if(deliverymanRegiController.pickedImage == null) {
-      showCustomSnackBar('upload_delivery_man_image'.tr);
-    }else if(deliverymanRegiController.vehicleIndex! == -1) {
-      showCustomSnackBar('please_select_vehicle_for_the_deliveryman'.tr);
-    }else if(deliverymanRegiController.pickedIdentities.isEmpty) {
-      showCustomSnackBar('please_upload_identity_image'.tr);
-    }else if(deliverymanRegiController.dmTypeIndex == 0) {
-      showCustomSnackBar('please_select_deliveryman_type'.tr);
-    }else {
-      deliverymanRegiController.registerDeliveryMan(DeliveryManBody(
-        fName: fName, lName: lName, password: password, phone: numberWithCountryCode, email: email,
-        identityNumber: identityNumber, identityType: deliverymanRegiController.identityTypeList[deliverymanRegiController.identityTypeIndex],
-        earning: deliverymanRegiController.dmTypeIndex == 1 ? '1' : '0', zoneId: deliverymanRegiController.zoneList![deliverymanRegiController.selectedZoneIndex!].id.toString(),
-        vehicleId: deliverymanRegiController.vehicles![deliverymanRegiController.vehicleIndex!].id.toString(),
-      ));
+    if(_formKeyStep2!.currentState!.validate()) {
+      if(identityNumber.isEmpty) {
+        showCustomSnackBar('enter_delivery_man_identity_number'.tr);
+      }else if(deliverymanRegiController.pickedImage == null) {
+        showCustomSnackBar('upload_delivery_man_image'.tr);
+      }else if(deliverymanRegiController.vehicleIndex! == -1) {
+        showCustomSnackBar('please_select_vehicle_for_the_deliveryman'.tr);
+      }else if(deliverymanRegiController.pickedIdentities.isEmpty) {
+        showCustomSnackBar('please_upload_identity_image'.tr);
+      }else if(deliverymanRegiController.dmTypeIndex == 0) {
+        showCustomSnackBar('please_select_deliveryman_type'.tr);
+      }else {
+        deliverymanRegiController.registerDeliveryMan(DeliveryManBody(
+          fName: fName, lName: lName, password: password, phone: numberWithCountryCode, email: email,
+          identityNumber: identityNumber, identityType: deliverymanRegiController.identityTypeList[deliverymanRegiController.identityTypeIndex],
+          earning: deliverymanRegiController.dmTypeIndex == 1 ? '1' : '0', zoneId: deliverymanRegiController.zoneList![deliverymanRegiController.selectedZoneIndex!].id.toString(),
+          vehicleId: deliverymanRegiController.vehicles![deliverymanRegiController.vehicleIndex!].id.toString(),
+        ));
+      }
     }
+
   }
 }
 
