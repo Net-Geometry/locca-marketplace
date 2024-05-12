@@ -1171,5 +1171,7 @@
   "cash_back_transactions" : "Transacciones de devolución de efectivo",
   "session_time_out" : "Tiempo de sesión agotado",
   "though_it_is_demo_text" : "Aunque es un texto de demostración, nuestro sistema se reinicia automáticamente después de una hora y es por eso que cerraste sesión.",
-  "okay" : "Bueno"
+  "okay" : "Bueno",
+  "show_more" : "Mostrar más",
+  "show_less" : "Mostrar menos"
 }

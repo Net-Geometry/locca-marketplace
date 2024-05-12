@@ -24,7 +24,7 @@ class RunningOrderViewWidget extends StatelessWidget {
             topLeft: Radius.circular(Dimensions.paddingSizeExtraLarge),
             topRight : Radius.circular(Dimensions.paddingSizeExtraLarge),
           ),
-          boxShadow: [BoxShadow(color: Colors.grey[200]!, offset: const Offset(0, -5), blurRadius: 10)],
+          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
         ),
         child: Column(children: [
 

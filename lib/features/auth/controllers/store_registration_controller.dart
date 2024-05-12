@@ -19,7 +19,7 @@ class StoreRegistrationController extends GetxController implements GetxService 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
-  double _storeStatus = 0.4;
+  double _storeStatus = 0.1;
   double get storeStatus => _storeStatus;
 
   XFile? _pickedLogo;
@@ -75,6 +75,9 @@ class StoreRegistrationController extends GetxController implements GetxService 
 
   bool _spatialCheck = false;
   bool get spatialCheck => _spatialCheck;
+
+  bool _inZone = false;
+  bool get inZone => _inZone;
 
   void showHidePass({bool isUpdate = true}){
     _showPassView = ! _showPassView;
@@ -183,11 +186,14 @@ class StoreRegistrationController extends GetxController implements GetxService 
     update();
   }
 
-  void setLocation(LatLng location) async {
+  void setLocation(LatLng location, {bool forStoreRegistration = false, int? zoneId}) async {
     // ZoneResponseModel response = await Get.find<LocationController>().getZone(
     //   location.latitude.toString(), location.longitude.toString(), false, handleError: true,
     // );
     ZoneResponseModel response = await locationServiceInterface.getZone(location.latitude.toString(), location.longitude.toString(), handleError: true);
+
+    //_inZone = await storeRegistrationServiceInterface.checkInZone(location.latitude.toString(), location.longitude.toString(), zoneId!);
+
     _storeAddress = await Get.find<LocationController>().getAddressFromGeocode(LatLng(location.latitude, location.longitude));
     if(response.isSuccess && response.zoneIds.isNotEmpty) {
       _restaurantLocation = location;

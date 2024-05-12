@@ -18,6 +18,7 @@ class CustomDropdown<T> extends StatefulWidget {
   /// dropdown button icon defaults to caret
   final Icon? icon;
   final bool hideIcon;
+  final Color? iconColor;
 
   /// if true the dropdown icon will as a leading icon, default to false
   final bool leadingIcon;
@@ -33,6 +34,7 @@ class CustomDropdown<T> extends StatefulWidget {
     this.leadingIcon = false,
     this.onChange,
     this.canAddValue = true,
+    this.iconColor = Colors.black,
   });
 
   @override
@@ -92,7 +94,7 @@ class CustomDropdownState<T> extends State<CustomDropdown<T?>>
                 if (!widget.hideIcon)
                   RotationTransition(
                     turns: _rotateAnimation,
-                    child: widget.icon ?? const Icon(Icons.expand_more),
+                    child: widget.icon ?? Icon(Icons.expand_more, color: widget.iconColor),
                   ),
               ],
             ),

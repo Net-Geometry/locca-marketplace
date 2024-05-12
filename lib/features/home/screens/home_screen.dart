@@ -305,7 +305,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             color: Theme.of(context).cardColor,
                             border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 1),
                             borderRadius: BorderRadius.circular(25),
-                            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(2, 3))],
+                            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                           ),
                           child: Row(children: [
                             Icon(

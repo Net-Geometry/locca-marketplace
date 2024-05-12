@@ -7,16 +7,19 @@ class ReviewModel {
   String? customerName;
   String? createdAt;
   String? updatedAt;
+  String? reply;
 
-  ReviewModel(
-      {this.id,
-        this.comment,
-        this.rating,
-        this.itemName,
-        this.itemImage,
-        this.customerName,
-        this.createdAt,
-        this.updatedAt});
+  ReviewModel({
+    this.id,
+    this.comment,
+    this.rating,
+    this.itemName,
+    this.itemImage,
+    this.customerName,
+    this.createdAt,
+    this.updatedAt,
+    this.reply,
+  });
 
   ReviewModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -27,6 +30,7 @@ class ReviewModel {
     customerName = json['customer_name'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    reply = json['reply'];
   }
 
   Map<String, dynamic> toJson() {
@@ -39,6 +43,7 @@ class ReviewModel {
     data['customer_name'] = customerName;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    data['reply'] = reply;
     return data;
   }
 }

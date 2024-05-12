@@ -108,7 +108,7 @@ class DashboardScreenState extends State<DashboardScreen> {
     return GetBuilder<SplashController>(
       builder: (splashController) {
         return PopScope(
-          canPop: Navigator.canPop(context),
+          canPop: false,
           onPopInvoked: (value) async {
             if (_pageIndex != 0) {
               _setPage(0);
@@ -178,7 +178,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                               decoration: BoxDecoration(
                                 color: Theme.of(context).cardColor,
                                 borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
-                                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 5)],
+                                  boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                               ),
                               child: Stack(children: [
 
@@ -190,7 +190,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                                       decoration: BoxDecoration(
                                         border: Border.all(color: Theme.of(context).cardColor, width: 5),
                                         borderRadius: BorderRadius.circular(30),
-                                        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 2, offset: const Offset(0, -2), spreadRadius: 0)]
+                                        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                                       ),
                                       child: FloatingActionButton(
                                         backgroundColor: Theme.of(context).primaryColor,

@@ -4,6 +4,10 @@ import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/brands/screens/brands_product_screen.dart';
 import 'package:sixam_mart/features/brands/screens/brands_screen.dart';
+import 'package:sixam_mart/features/business/screens/business_plan.dart';
+import 'package:sixam_mart/features/business/screens/business_plan_screen.dart';
+import 'package:sixam_mart/features/business/screens/subscription_payment_screen.dart';
+import 'package:sixam_mart/features/business/screens/subscription_success_or_failed_screen.dart';
 import 'package:sixam_mart/features/loyalty/screens/loyalty_screen.dart';
 import 'package:sixam_mart/features/refer_and_earn/screens/refer_and_earn_screen.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -162,6 +166,11 @@ class RouteHelper {
   static const String brands = '/brands';
   static const String brandsItemScreen = '/brands-item-screen';
 
+  //ToDo: Subscription
+  static const String subscriptionSuccess = '/subscription-success';
+  static const String businessPlan = '/business-plan';
+  static const String subscriptionPayment = '/subscription-payment';
+
 
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
   static String getSplashRoute(NotificationBodyModel? body) {
@@ -248,7 +257,10 @@ class RouteHelper {
     }
     return '$editAddress?data=$data&from-guest=$fromGuest';
   }
-  static String getStoreReviewRoute(int? storeID) => '$storeReview?id=$storeID';
+  static String getStoreReviewRoute(int? storeID, String? storeName, Store store) {
+    String data = base64Url.encode(utf8.encode(jsonEncode(store.toJson())));
+    return '$storeReview?storeID=$storeID&storeName=$storeName&store=$data';
+  }
   static String getAllStoreRoute(String page, {bool isNearbyStore = false}) => '$allStores?page=$page${isNearbyStore ? '&nearby=${isNearbyStore.toString()}' : ''}';
   static String getItemImagesRoute(Item item) {
     String data = base64Url.encode(utf8.encode(jsonEncode(item.toJson())));
@@ -332,6 +344,10 @@ class RouteHelper {
   static String getBrandsScreen() => brands;
   static String getBrandsItemScreen(int brandId, String brandName) => '$brandsItemScreen?brandId=$brandId&brandName=$brandName';
 
+  static String getSubscriptionSuccessRoute({String? status, required bool fromSubscription, int? storeId}) => '$subscriptionSuccess?flag=$status&from_subscription=$fromSubscription&store_id=$storeId';
+  //static String getBusinessPlanRoute(int? storeId) => '$businessPlan?id=$storeId';
+  static String getBusinessPlanRoute() => businessPlan;
+  static String getSubscriptionPaymentRoute() => subscriptionPayment;
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
@@ -483,7 +499,7 @@ class RouteHelper {
       ));
     }),
     GetPage(name: rateReview, page: () => getRoute(Get.arguments ?? const NotFound())),
-    GetPage(name: storeReview, page: () => getRoute(ReviewScreen(storeID: Get.parameters['id']))),
+    GetPage(name: storeReview, page: () => getRoute(ReviewScreen(storeID: Get.parameters['storeID'], storeName: Get.parameters['storeName'], store: Store.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['store']!.replaceAll(' ', '+')))))))),
     GetPage(name: allStores, page: () => getRoute(AllStoreScreen(
       isPopular: Get.parameters['page'] == 'popular', isFeatured: Get.parameters['page'] == 'featured', isNearbyStore: Get.parameters['nearby'] == 'true',
     ))),
@@ -580,6 +596,11 @@ class RouteHelper {
     GetPage(name: brandsItemScreen, page: () => BrandsItemScreen(
       brandId: int.parse(Get.parameters['brandId']!), brandName: Get.parameters['brandName']!,
     )),
+
+    GetPage(name: subscriptionSuccess, page: () => getRoute(SubscriptionSuccessOrFailedScreen(success: Get.parameters['flag'] == 'success', fromSubscription: Get.parameters['from_subscription'] == 'true', storeId: (Get.parameters['store_id'] != null && Get.parameters['store_id'] != 'null') ? int.parse(Get.parameters['store_id']!) : null))),
+    //GetPage(name: businessPlan, page: () => BusinessPlanScreen(storeId: int.parse(Get.parameters['id']!))),
+    GetPage(name: businessPlan, page: () => const BusinessPlan()),
+    GetPage(name: subscriptionPayment, page: () => const SubscriptionPaymentScreen()),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen, bool byPuss = false}) {

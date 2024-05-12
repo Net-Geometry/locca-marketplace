@@ -178,7 +178,7 @@ class _WebBestStoreNearbyViewWidgetState extends State<WebBestStoreNearbyViewWid
                                     color: Theme.of(context).cardColor,
                                     borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                     border: isPharmacy ? null : Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 2),
-                                    boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 3)],
+                                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                                   ),
                                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -243,7 +243,7 @@ class _WebBestStoreNearbyViewWidgetState extends State<WebBestStoreNearbyViewWid
                                               decoration: BoxDecoration(
                                                 color: Theme.of(context).cardColor,
                                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                                boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 3)],
+                                                boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                                               ),
                                               child: Row(children: [
 
@@ -336,7 +336,7 @@ class WebBestStoreNearbyShimmerView extends StatelessWidget {
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 3)],
+              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
             ),
             child: Shimmer(
               duration: const Duration(seconds: 2),
@@ -403,7 +403,7 @@ class WebBestStoreNearbyShimmerView extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
                             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 3)],
+                            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                           ),
                           child: Row(children: [
                               Container(height: 10, width: 20, color: Colors.grey[300]),
@@ -426,7 +426,7 @@ class WebBestStoreNearbyShimmerView extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Theme.of(context).cardColor,
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                      boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 3)],
+                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                     ),
                     child: Row(children: [
                       Container(height: 10, width: 20, color: Colors.grey[300]),

@@ -22,7 +22,7 @@ class WebPaymentButton extends StatelessWidget {
             color: Theme.of(context).cardColor,
             border: Border.all(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withOpacity(0.30) ),
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
+            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
           ),
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: Row(children: [

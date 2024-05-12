@@ -51,4 +51,9 @@ class StoreRegistrationService implements StoreRegistrationServiceInterface {
     }
   }
 
+  @override
+  Future<bool> checkInZone(String? lat, String? lng, int zoneId) async {
+    return await storeRegistrationRepoInterface.checkInZone(lat, lng, zoneId);
+  }
+
 }

@@ -23,7 +23,7 @@ import 'package:sixam_mart/features/payment/widgets/offline_info_edit_dialog_wid
 import 'package:sixam_mart/features/order/widgets/order_banner_view_widget.dart';
 import 'package:sixam_mart/features/order/widgets/order_item_widget.dart';
 import 'package:sixam_mart/features/parcel/widgets/details_widget.dart';
-import 'package:sixam_mart/features/store/widgets/review_dialog_widget.dart';
+import 'package:sixam_mart/features/review/widgets/review_dialog_widget.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class OrderInfoWidget extends StatelessWidget {

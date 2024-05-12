@@ -78,54 +78,58 @@ class Store {
   List<Items>? items;
   bool? extraPackagingStatus;
   double? extraPackagingAmount;
+  List<int>? ratings;
+  int? reviewsCommentsCount;
 
-  Store(
-      {this.id,
-        this.name,
-        this.phone,
-        this.email,
-        this.logo,
-        this.latitude,
-        this.longitude,
-        this.address,
-        this.minimumOrder,
-        this.currency,
-        this.freeDelivery,
-        this.coverPhoto,
-        this.delivery,
-        this.takeAway,
-        this.scheduleOrder,
-        this.avgRating,
-        this.tax,
-        this.featured,
-        this.zoneId,
-        this.ratingCount,
-        this.selfDeliverySystem,
-        this.posSystem,
-        this.minimumShippingCharge,
-        this.maximumShippingCharge,
-        this.perKmShippingCharge,
-        this.open,
-        this.active,
-        this.deliveryTime,
-        this.categoryIds,
-        this.veg,
-        this.nonVeg,
-        this.moduleId,
-        this.orderPlaceToScheduleInterval,
-        this.discount,
-        this.schedules,
-        this.vendorId,
-        this.prescriptionOrder,
-        this.cutlery,
-        this.slug,
-        this.announcementActive,
-        this.announcementMessage,
-        this.itemCount,
-        this.items,
-        this.extraPackagingStatus,
-        this.extraPackagingAmount,
-      });
+  Store({
+    this.id,
+    this.name,
+    this.phone,
+    this.email,
+    this.logo,
+    this.latitude,
+    this.longitude,
+    this.address,
+    this.minimumOrder,
+    this.currency,
+    this.freeDelivery,
+    this.coverPhoto,
+    this.delivery,
+    this.takeAway,
+    this.scheduleOrder,
+    this.avgRating,
+    this.tax,
+    this.featured,
+    this.zoneId,
+    this.ratingCount,
+    this.selfDeliverySystem,
+    this.posSystem,
+    this.minimumShippingCharge,
+    this.maximumShippingCharge,
+    this.perKmShippingCharge,
+    this.open,
+    this.active,
+    this.deliveryTime,
+    this.categoryIds,
+    this.veg,
+    this.nonVeg,
+    this.moduleId,
+    this.orderPlaceToScheduleInterval,
+    this.discount,
+    this.schedules,
+    this.vendorId,
+    this.prescriptionOrder,
+    this.cutlery,
+    this.slug,
+    this.announcementActive,
+    this.announcementMessage,
+    this.itemCount,
+    this.items,
+    this.extraPackagingStatus,
+    this.extraPackagingAmount,
+    this.ratings,
+    this.reviewsCommentsCount,
+  });
 
   Store.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -149,7 +153,8 @@ class Store {
     selfDeliverySystem = json['self_delivery_system'];
     posSystem = json['pos_system'];
     minimumShippingCharge = json['minimum_shipping_charge']?.toDouble();
-    maximumShippingCharge = /*(json['maximum_shipping_charge'] != null && json['maximum_shipping_charge'] == 0) ? null : */json['maximum_shipping_charge']?.toDouble();
+    maximumShippingCharge = /*(json['maximum_shipping_charge'] != null && json['maximum_shipping_charge'] == 0) ? null : */
+        json['maximum_shipping_charge']?.toDouble();
     perKmShippingCharge = json['per_km_shipping_charge'] != null ? json['per_km_shipping_charge'].toDouble() : 0;
     open = json['open'];
     active = json['active'];
@@ -183,6 +188,13 @@ class Store {
     }
     extraPackagingStatus = json['extra_packaging_status'] ?? false;
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble() ?? 0;
+    if(json['ratings'] != null && json['ratings'] != 0){
+      ratings = [];
+      json['ratings'].forEach((v){
+        ratings!.add(v);
+      });
+    }
+    reviewsCommentsCount = json['reviews_comments_count'];
   }
 
   Map<String, dynamic> toJson() {
@@ -238,6 +250,8 @@ class Store {
     }
     data['extra_packaging_status'] = extraPackagingStatus;
     data['extra_packaging_amount'] = extraPackagingAmount;
+    data['ratings'] = ratings;
+    data['reviews_comments_count'] = reviewsCommentsCount;
     return data;
   }
 }
@@ -256,19 +270,20 @@ class Discount {
   String? createdAt;
   String? updatedAt;
 
-  Discount(
-      {this.id,
-        this.startDate,
-        this.endDate,
-        this.startTime,
-        this.endTime,
-        this.minPurchase,
-        this.maxDiscount,
-        this.discount,
-        this.discountType,
-        this.storeId,
-        this.createdAt,
-        this.updatedAt});
+  Discount({
+    this.id,
+    this.startDate,
+    this.endDate,
+    this.startTime,
+    this.endTime,
+    this.minPurchase,
+    this.maxDiscount,
+    this.discount,
+    this.discountType,
+    this.storeId,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Discount.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -310,12 +325,13 @@ class Schedules {
   String? openingTime;
   String? closingTime;
 
-  Schedules(
-      {this.id,
-        this.storeId,
-        this.day,
-        this.openingTime,
-        this.closingTime});
+  Schedules({
+    this.id,
+    this.storeId,
+    this.day,
+    this.openingTime,
+    this.closingTime,
+  });
 
   Schedules.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -344,19 +360,19 @@ class Refund {
   String? customerNote;
   String? adminNote;
 
-  Refund(
-      {this.id,
-        this.orderId,
-        this.image,
-        this.customerReason,
-        this.customerNote,
-        this.adminNote,
-      });
+  Refund({
+    this.id,
+    this.orderId,
+    this.image,
+    this.customerReason,
+    this.customerNote,
+    this.adminNote,
+  });
 
   Refund.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     orderId = json['order_id'];
-    if(json['image'] != null){
+    if (json['image'] != null) {
       image = [];
       jsonDecode(json['image']).forEach((v) => image!.add(v));
     }
@@ -416,45 +432,45 @@ class Items {
   int? isApproved;
   String? unitType;
 
-  Items(
-      {this.id,
-        this.name,
-        this.description,
-        this.image,
-        this.categoryId,
-        this.categoryIds,
-        this.variations,
-        this.addOns,
-        this.attributes,
-        this.choiceOptions,
-        this.price,
-        this.tax,
-        this.taxType,
-        this.discount,
-        this.discountType,
-        this.availableTimeStarts,
-        this.availableTimeEnds,
-        this.veg,
-        this.status,
-        this.storeId,
-        this.createdAt,
-        this.updatedAt,
-        this.orderCount,
-        this.avgRating,
-        this.ratingCount,
-        this.rating,
-        this.moduleId,
-        this.stock,
-        this.unitId,
-        this.images,
-        this.foodVariations,
-        this.slug,
-        this.recommended,
-        this.organic,
-        this.maximumCartQuantity,
-        this.isApproved,
-        this.unitType,
-      });
+  Items({
+    this.id,
+    this.name,
+    this.description,
+    this.image,
+    this.categoryId,
+    this.categoryIds,
+    this.variations,
+    this.addOns,
+    this.attributes,
+    this.choiceOptions,
+    this.price,
+    this.tax,
+    this.taxType,
+    this.discount,
+    this.discountType,
+    this.availableTimeStarts,
+    this.availableTimeEnds,
+    this.veg,
+    this.status,
+    this.storeId,
+    this.createdAt,
+    this.updatedAt,
+    this.orderCount,
+    this.avgRating,
+    this.ratingCount,
+    this.rating,
+    this.moduleId,
+    this.stock,
+    this.unitId,
+    this.images,
+    this.foodVariations,
+    this.slug,
+    this.recommended,
+    this.organic,
+    this.maximumCartQuantity,
+    this.isApproved,
+    this.unitType,
+  });
 
   Items.fromJson(Map<String, dynamic> json) {
     id = json['id'];

@@ -31,7 +31,7 @@ class VisitAgainCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           color: Theme.of(context).cardColor,
           border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 1),
-          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10)]
+          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
         ),
         child: CustomInkWell(
           onTap: () {

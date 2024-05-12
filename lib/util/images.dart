@@ -276,5 +276,11 @@ class Images {
   static const String referBg = 'assets/image/refer_bg.svg';
   static const String halalTag = 'assets/image/halal_tag.svg';
   static const String cashBack = 'assets/image/cash_back.svg';
+  static const String shopIcon = 'assets/image/shop_icon.svg';
+  static const String pickStoreMarker = 'assets/image/pick_store_marker.svg';
+  static const String vatTaxIcon = 'assets/image/vat_tax_icon.svg';
+  static const String storeRegistrationSuccess = 'assets/image/store_registration_success.svg';
+  static const String checkGif = 'assets/image/check.gif';
+  static const String cancelGif = 'assets/image/cancel.gif';
 
 }

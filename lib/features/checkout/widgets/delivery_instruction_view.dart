@@ -57,7 +57,7 @@ class _DeliveryInstructionViewState extends State<DeliveryInstructionView> {
                         decoration: BoxDecoration(
                           color: isSelected ? Theme.of(context).primaryColor.withOpacity(0.5) : Colors.grey[200],
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          // boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
+                          // boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                         ),
                         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                         margin: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),

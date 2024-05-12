@@ -159,7 +159,7 @@ class StoreDescriptionViewWidget extends StatelessWidget {
        child: Row(children: [
          const Expanded(child: SizedBox()),
          InkWell(
-           onTap: () => Get.toNamed(RouteHelper.getStoreReviewRoute(store!.id)),
+           onTap: () => Get.toNamed(RouteHelper.getStoreReviewRoute(store!.id, store!.name, store!)),
            child: Column(children: [
              Row(children: [
                Icon(Icons.star, color: Theme.of(context).primaryColor, size: 20),
@@ -220,7 +220,7 @@ class StoreDescriptionViewWidget extends StatelessWidget {
      Row(children: [
        const Expanded(child: SizedBox()),
        InkWell(
-         onTap: () => Get.toNamed(RouteHelper.getStoreReviewRoute(store!.id)),
+         onTap: () => Get.toNamed(RouteHelper.getStoreReviewRoute(store!.id, store!.name, store!)),
          child: Column(children: [
            Row(children: [
              Icon(Icons.star, color: Theme.of(context).primaryColor, size: 20),
