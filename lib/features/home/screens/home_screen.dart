@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/rendering.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/brands/controllers/brands_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
@@ -122,6 +123,18 @@ class _HomeScreenState extends State<HomeScreen> {
           AddressHelper.getUserAddressFromSharedPref()!.longitude, false, updateInAddress: true
       );
     }
+
+    _scrollController.addListener(() {
+      if(_scrollController.position.userScrollDirection == ScrollDirection.reverse){
+        if(Get.find<HomeController>().showFavButton){
+          Get.find<HomeController>().changeFavVisibility();
+        }
+      }else {
+        if(!Get.find<HomeController>().showFavButton){
+          Get.find<HomeController>().changeFavVisibility();
+        }
+      }
+    });
   }
 
   @override
@@ -386,13 +399,14 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
-          floatingActionButton: AuthHelper.isLoggedIn() && homeController.cashBackOfferList != null && homeController.cashBackOfferList!.isNotEmpty ? Padding(
+          floatingActionButton: AuthHelper.isLoggedIn() && homeController.cashBackOfferList != null && homeController.cashBackOfferList!.isNotEmpty ?
+          homeController.showFavButton ? Padding(
             padding: EdgeInsets.only(bottom: 50.0, right: ResponsiveHelper.isDesktop(context) ? 50 : 0),
             child: InkWell(
               onTap: () => Get.dialog(const CashBackDialogWidget()),
               child: const CashBackLogoWidget(),
             ),
-          ) : null,
+          ) : null : null,
 
         );
       });

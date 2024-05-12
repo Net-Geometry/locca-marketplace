@@ -13,6 +13,9 @@ class HomeController extends GetxController implements GetxService {
   CashBackModel? _cashBackData;
   CashBackModel? get cashBackData => _cashBackData;
 
+  bool _showFavButton = true;
+  bool get showFavButton => _showFavButton;
+
   // bool _canShoeReferrerBottomSheet = false;
   // bool get canShoeReferrerBottomSheet => _canShoeReferrerBottomSheet;
 
@@ -46,6 +49,11 @@ class HomeController extends GetxController implements GetxService {
     if(cashBackModel != null) {
       _cashBackData = cashBackModel;
     }
+    update();
+  }
+
+  void changeFavVisibility(){
+    _showFavButton = !_showFavButton;
     update();
   }
 

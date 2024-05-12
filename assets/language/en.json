@@ -1236,5 +1236,6 @@
   "location_info" : "Location Info",
   "store_information" : "Store Information",
   "back" : "Back",
-  "choose_subscription_package" : "Choose Subscription Package"
+  "choose_subscription_package" : "Choose Subscription Package",
+  "write_order_id" : "Write order id"
 }

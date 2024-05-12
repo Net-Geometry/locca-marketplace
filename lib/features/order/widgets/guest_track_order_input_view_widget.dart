@@ -8,6 +8,7 @@ import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/helper/validate_check.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
@@ -51,19 +52,21 @@ class _GuestTrackOrderInputViewWidgetState extends State<GuestTrackOrderInputVie
                 SizedBox(height: ResponsiveHelper.isDesktop(context) ? 100 : 0),
 
                 CustomTextField(
-                  titleText: 'order_id'.tr,
-                  hintText: '',
+                  labelText: 'order_id'.tr,
+                  titleText: 'write_order_id'.tr,
                   controller: _orderIdController,
                   focusNode: _orderFocus,
                   nextFocus: _phoneFocus,
                   inputType: TextInputType.number,
                   showTitle: ResponsiveHelper.isDesktop(context),
+                  required: true,
+                  validator: (value) => ValidateCheck.validateEmptyText(value, null),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 
                 CustomTextField(
                   titleText: 'enter_phone_number'.tr,
-                  hintText: '',
+                  labelText: 'phone'.tr,
                   controller: _phoneNumberController,
                   focusNode: _phoneFocus,
                   inputType: TextInputType.phone,
@@ -74,6 +77,8 @@ class _GuestTrackOrderInputViewWidgetState extends State<GuestTrackOrderInputVie
                     _countryDialCode = countryCode.dialCode;
                   },
                   countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
+                  required: true,
+                  validator: (value) => ValidateCheck.validateEmptyText(value, null),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
