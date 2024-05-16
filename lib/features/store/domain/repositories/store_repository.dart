@@ -10,6 +10,7 @@ import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/store/domain/repositories/store_repository_interface.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
+import 'package:sixam_mart/helper/header_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 class StoreRepository implements StoreRepositoryInterface {
@@ -70,7 +71,10 @@ class StoreRepository implements StoreRepositoryInterface {
   }
 
   Future<Response> _getFeaturedStoreList() async {
-    return await apiClient.getData('${AppConstants.storeUri}/all?featured=1&offset=1&limit=50');
+    return await apiClient.getData(
+      '${AppConstants.storeUri}/all?featured=1&offset=1&limit=50',
+      headers: HeaderHelper.featuredHeader(),
+    );
   }
 
   Future<Response> _getVisitAgainStoreList() async {

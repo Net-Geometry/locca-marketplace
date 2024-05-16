@@ -78,8 +78,10 @@ class HomeScreen extends StatefulWidget {
       Get.find<StoreController>().getVisitAgainStoreList(fromModule: fromModule);
       Get.find<CouponController>().getCouponList();
     }
+    print('============rrr======>> ${Get.find<SplashController>().module == null} && ${Get.find<SplashController>().configModel!.module == null}');
     Get.find<SplashController>().getModules();
     if(Get.find<SplashController>().module == null && Get.find<SplashController>().configModel!.module == null) {
+      print('=====here=======');
       Get.find<BannerController>().getFeaturedBanner();
       Get.find<StoreController>().getFeaturedStoreList();
       if(AuthHelper.isLoggedIn()) {

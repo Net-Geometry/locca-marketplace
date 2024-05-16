@@ -4,6 +4,7 @@ import 'package:sixam_mart/features/banner/domain/models/banner_model.dart';
 import 'package:sixam_mart/features/banner/domain/models/others_banner_model.dart';
 import 'package:sixam_mart/features/banner/domain/models/promotional_banner_model.dart';
 import 'package:sixam_mart/features/banner/domain/repositories/banner_repository_interface.dart';
+import 'package:sixam_mart/helper/header_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 class BannerRepository implements BannerRepositoryInterface {
@@ -45,7 +46,7 @@ class BannerRepository implements BannerRepositoryInterface {
 
   Future<BannerModel?> _getFeaturedBannerList() async {
     BannerModel? bannerModel;
-    Response response = await apiClient.getData('${AppConstants.bannerUri}?featured=1');
+    Response response = await apiClient.getData('${AppConstants.bannerUri}?featured=1', headers: HeaderHelper.featuredHeader());
     if (response.statusCode == 200) {
       bannerModel = BannerModel.fromJson(response.body);
     }
