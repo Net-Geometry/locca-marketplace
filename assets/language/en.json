@@ -1237,5 +1237,8 @@
   "store_information" : "Store Information",
   "back" : "Back",
   "choose_subscription_package" : "Choose Subscription Package",
-  "write_order_id" : "Write order id"
+  "write_order_id" : "Write order id",
+  "self_delivery" : "Self Delivery",
+  "mobile_app" : "Mobile App",
+  "pos" : "Pos"
 }

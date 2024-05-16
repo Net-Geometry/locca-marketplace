@@ -4,7 +4,6 @@ import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/brands/screens/brands_product_screen.dart';
 import 'package:sixam_mart/features/brands/screens/brands_screen.dart';
-import 'package:sixam_mart/features/business/screens/business_plan.dart';
 import 'package:sixam_mart/features/business/screens/business_plan_screen.dart';
 import 'package:sixam_mart/features/business/screens/subscription_payment_screen.dart';
 import 'package:sixam_mart/features/business/screens/subscription_success_or_failed_screen.dart';
@@ -346,7 +345,7 @@ class RouteHelper {
 
   static String getSubscriptionSuccessRoute({String? status, required bool fromSubscription, int? storeId}) => '$subscriptionSuccess?flag=$status&from_subscription=$fromSubscription&store_id=$storeId';
   //static String getBusinessPlanRoute(int? storeId) => '$businessPlan?id=$storeId';
-  static String getBusinessPlanRoute() => businessPlan;
+  static String getBusinessPlanRoute(int? restaurantId) => '$businessPlan?id=$restaurantId';
   static String getSubscriptionPaymentRoute() => subscriptionPayment;
 
   static List<GetPage> routes = [
@@ -599,7 +598,7 @@ class RouteHelper {
 
     GetPage(name: subscriptionSuccess, page: () => getRoute(SubscriptionSuccessOrFailedScreen(success: Get.parameters['flag'] == 'success', fromSubscription: Get.parameters['from_subscription'] == 'true', storeId: (Get.parameters['store_id'] != null && Get.parameters['store_id'] != 'null') ? int.parse(Get.parameters['store_id']!) : null))),
     //GetPage(name: businessPlan, page: () => BusinessPlanScreen(storeId: int.parse(Get.parameters['id']!))),
-    GetPage(name: businessPlan, page: () => const BusinessPlan()),
+    GetPage(name: businessPlan, page: () => BusinessPlanScreen(storeId: int.parse(Get.parameters['id']!))),
     GetPage(name: subscriptionPayment, page: () => const SubscriptionPaymentScreen()),
   ];
 

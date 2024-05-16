@@ -37,11 +37,12 @@ class BusinessController extends GetxController implements GetxService {
   }
 
   void resetBusiness(){
-    //_businessIndex = Get.find<SplashController>().configModel!.businessPlan!.commission == 0 ? 1 : 0;
+    print('=====check : ${Get.find<SplashController>().configModel!.businessPlan}');
+    _businessIndex = Get.find<SplashController>().configModel!.businessPlan!.commission == 0 ? 1 : 0;
     _activeSubscriptionIndex = 0;
     _businessPlanStatus = 'business';
     _isFirstTime = true;
-    //_paymentIndex = Get.find<SplashController>().configModel!.freeTrialPeriodStatus == 0 ? 1 : 0;
+    _paymentIndex = Get.find<SplashController>().configModel!.freeTrialPeriodStatus == 0 ? 1 : 0;
   }
 
   Future<void> getPackageList({bool isUpdate = true}) async {

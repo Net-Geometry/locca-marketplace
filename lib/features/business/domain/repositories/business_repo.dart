@@ -32,7 +32,7 @@ class BusinessRepo implements BusinessRepoInterface<dynamic> {
   @override
   Future<PackageModel?> getList({int? offset}) async {
     PackageModel? packageModel;
-    Response response = await apiClient.getData(AppConstants.restaurantPackagesUri);
+    Response response = await apiClient.getData(AppConstants.storePackagesUri);
     if(response.statusCode == 200) {
       packageModel = PackageModel.fromJson(response.body);
     }

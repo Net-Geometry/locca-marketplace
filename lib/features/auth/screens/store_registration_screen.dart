@@ -1124,14 +1124,6 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
 
       Row(mainAxisAlignment: MainAxisAlignment.end, children: [
 
-        ElevatedButton(
-          onPressed: () {
-            Get.toNamed(RouteHelper.getBusinessPlanRoute());
-          },
-          child: Text('Subscription Flow'.tr),
-        ),
-        const SizedBox(width: 20),
-
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -1191,7 +1183,8 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
           margin: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeSmall),
           buttonText: storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context) ? 'next'.tr : 'submit'.tr,
           color: ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor.withOpacity(0.9) : Theme.of(context).primaryColor,
-          onPressed: () {
+          onPressed: (storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context) && !storeRegController.inZone)
+              || (ResponsiveHelper.isDesktop(context) && !storeRegController.inZone) ? null :() {
             bool defaultDataNull = false;
             for(int index=0; index<_languageList!.length; index++) {
               if(_languageList[index].key == 'en') {

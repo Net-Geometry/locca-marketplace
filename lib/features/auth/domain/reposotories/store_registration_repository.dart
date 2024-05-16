@@ -10,11 +10,11 @@ class StoreRegistrationRepository implements StoreRegistrationRepositoryInterfac
   StoreRegistrationRepository({required this.apiClient});
 
   @override
-  Future<bool> registerStore(StoreBodyModel store, XFile? logo, XFile? cover) async {
+  Future<Response> registerStore(StoreBodyModel store, XFile? logo, XFile? cover) async {
     Response response = await apiClient.postMultipartData(
       AppConstants.storeRegisterUri, store.toJson(), [MultipartBody('logo', logo), MultipartBody('cover_photo', cover)],
     );
-    return (response.statusCode == 200);
+    return response;
   }
 
   @override

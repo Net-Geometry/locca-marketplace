@@ -141,9 +141,9 @@ class AppConstants {
   static const String brandItemUri = '/api/v1/brand/items';
 
   //TODO: Subscription
-  static const String businessPlanUri = '/api/v1/auth/vendor/business_plan';
-  static const String businessPlanPaymentUri = '/api/v1/auth/vendor/subscription/payment/api';
-  static const String restaurantPackagesUri = '/api/v1/auth/vendor/package-view';
+  static const String businessPlanUri = '/api/v1/vendor/business_plan';
+  static const String businessPlanPaymentUri = '/api/v1/vendor/subscription/payment/api';
+  static const String storePackagesUri = '/api/v1/vendor/package-view';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';

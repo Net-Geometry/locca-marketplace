@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/location/domain/services/location_service_interface.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -9,6 +10,7 @@ import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart'
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/auth/domain/models/store_body_model.dart';
 import 'package:sixam_mart/features/auth/domain/services/store_registration_service_interface.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 
 class StoreRegistrationController extends GetxController implements GetxService {
   final StoreRegistrationServiceInterface storeRegistrationServiceInterface;
@@ -239,7 +241,12 @@ class StoreRegistrationController extends GetxController implements GetxService 
   Future<void> registerStore(StoreBodyModel storeBody) async {
     _isLoading = true;
     update();
-    await storeRegistrationServiceInterface.registerStore(storeBody, _pickedLogo, _pickedCover);
+    Response? response = await storeRegistrationServiceInterface.registerStore(storeBody, _pickedLogo, _pickedCover);
+    if(response.statusCode == 200) {
+      int? storeId = response.body['store_id'];
+      Get.offAllNamed(RouteHelper.getBusinessPlanRoute(storeId));
+      showCustomSnackBar('store_registration_successful'.tr, isError: false);
+    }
     _isLoading = false;
     update();
   }

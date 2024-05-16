@@ -39,16 +39,8 @@ class StoreRegistrationService implements StoreRegistrationServiceInterface {
   }
 
   @override
-  Future<void> registerStore(StoreBodyModel store, XFile? logo, XFile? cover) async {
-    bool success = await storeRegistrationRepoInterface.registerStore(store, logo, cover);
-    if(success) {
-      if(ResponsiveHelper.isDesktop(Get.context)){
-        Get.offAllNamed(RouteHelper.getInitialRoute());
-      }else {
-        Get.back();
-      }
-      showCustomSnackBar('store_registration_successful'.tr, isError: false);
-    }
+  Future<Response> registerStore(StoreBodyModel store, XFile? logo, XFile? cover) async {
+    return await storeRegistrationRepoInterface.registerStore(store, logo, cover);
   }
 
   @override
