@@ -180,7 +180,7 @@ class StoreRegistrationController extends GetxController implements GetxService 
       setLocation(LatLng(
         double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lat ?? '0'),
         double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
-      ));
+      ), forStoreRegistration: true, zoneId: _zoneList![0].id);
       await getModules(_zoneList![0].id);
     }
     update();
@@ -192,13 +192,23 @@ class StoreRegistrationController extends GetxController implements GetxService 
     // );
     ZoneResponseModel response = await locationServiceInterface.getZone(location.latitude.toString(), location.longitude.toString(), handleError: true);
 
-    //_inZone = await storeRegistrationServiceInterface.checkInZone(location.latitude.toString(), location.longitude.toString(), zoneId!);
+    if(zoneId != null) {
+      _inZone = await storeRegistrationServiceInterface.checkInZone(location.latitude.toString(), location.longitude.toString(), zoneId!);
+    }
 
     _storeAddress = await Get.find<LocationController>().getAddressFromGeocode(LatLng(location.latitude, location.longitude));
     if(response.isSuccess && response.zoneIds.isNotEmpty) {
       _restaurantLocation = location;
       _zoneIds = response.zoneIds;
-      _selectedZoneIndex = storeRegistrationServiceInterface.prepareSelectedZoneIndex(_zoneIds, _zoneList);
+      // _selectedZoneIndex = storeRegistrationServiceInterface.prepareSelectedZoneIndex(_zoneIds, _zoneList);
+      for(int index=0; index<zoneList!.length; index++) {
+        if(zoneIds!.contains(zoneList![index].id)) {
+          if(!forStoreRegistration) {
+            _selectedZoneIndex = index;
+          }
+          break;
+        }
+      }
     }else {
       _restaurantLocation = null;
       _zoneIds = null;

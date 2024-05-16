@@ -48,7 +48,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
   late CameraPosition _cameraPosition;
   Set<Polygon> _polygons = {};
   GoogleMapController? _mapController;
-  GoogleMapController? _screenMapController;
+  // GoogleMapController? _screenMapController;
   bool isSelected = false;
 
   @override
@@ -80,13 +80,13 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
         height: widget.fromView ? null : context.height,
         padding: widget.fromView && !isDesktop ? const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeDefault) : EdgeInsets.zero,
         child: SizedBox(width: Dimensions.webMaxWidth, child: Padding(
-          padding: EdgeInsets.all(widget.fromView ? 0 : Dimensions.paddingSizeSmall),
+          padding: EdgeInsets.all(widget.fromView ? 0 : 0),
           child: SingleChildScrollView(
             child: isDesktop ? webView(storeRegController, zoneList): Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               widget.fromView ? ZoneSelectionWidget(storeRegController: storeRegController, zoneList: zoneList, callBack: (){
-                //_setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
+                _setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
               }) : const SizedBox(),
               widget.fromView ? const SizedBox(height: Dimensions.paddingSizeExtraOverLarge) : const SizedBox(),
 
@@ -108,13 +108,13 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
                 },
               ) : const SizedBox(),
 
-              /*!storeRegController.inZone ? Padding(
+              !storeRegController.inZone ? Padding(
                 padding: const EdgeInsets.only(top: 5.0),
                 child: Row(children: [
                   Text('* ', style: robotoBold.copyWith(color: Colors.red)),
                   Text('please_place_the_marker_inside_the_zone'.tr, style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error)),
                 ]),
-              ) : const SizedBox(),*/
+              ) : const SizedBox(),
 
               !isDesktop ? SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0) : const SizedBox(),
 
@@ -235,14 +235,15 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
   Widget mapView(StoreRegistrationController storeRegController) {
     return storeRegController.zoneList!.isNotEmpty ? Center(
       child: Container(
-        height: ResponsiveHelper.isDesktop(context) ? widget.fromView ? 180 : 300 : widget.fromView ? 125 : (context.height * 0.55),
-        width: Dimensions.webMaxWidth,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+        height: ResponsiveHelper.isDesktop(context) ? widget.fromView ? 180 : MediaQuery.of(context).size.height * 0.8
+            : widget.fromView ? 150 : (context.height * 0.87),
+        width: MediaQuery.of(context).size.width,
+        decoration: widget.fromView ? BoxDecoration(
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           border: Border.all(width: 1, color: Theme.of(context).primaryColor),
-        ),
+        ) : null,
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           child: Stack(clipBehavior: Clip.none, children: [
             GoogleMap(
               initialCameraPosition: CameraPosition(
@@ -260,292 +261,170 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
               zoomGesturesEnabled: true,
               polygons: _polygons,
               onCameraIdle: () {
-                storeRegController.setLocation(_cameraPosition.target);
+                storeRegController.setLocation(
+                  _cameraPosition.target, forStoreRegistration: true,
+                  zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id,
+                );
                 if(!widget.fromView) {
                   widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
                 }
               },
               onCameraMove: ((position) => _cameraPosition = position),
               onMapCreated: (GoogleMapController controller) {
-                if(widget.fromView) {
-                  _mapController = controller;
-                }else {
-                  _screenMapController = controller;
-                }
+                _mapController = controller;
+                _setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
+              },
+              gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{
+                Factory<OneSequenceGestureRecognizer>(() => EagerGestureRecognizer()),
+                Factory<PanGestureRecognizer>(() => PanGestureRecognizer()),
+                Factory<ScaleGestureRecognizer>(() => ScaleGestureRecognizer()),
+                Factory<TapGestureRecognizer>(() => TapGestureRecognizer()),
+                Factory<VerticalDragGestureRecognizer>(() => VerticalDragGestureRecognizer()),
               },
             ),
-            Center(child: Image.asset(Images.pickMarker, height: 50, width: 50)),
+            const Center(child: CustomAssetImageWidget(Images.pickStoreMarker, height: 50, width: 50)),
 
-             Positioned(top: 10, left: 10,
-              child: InkWell(
-                onTap: () async {
-                  var p = await Get.dialog(LocationSearchDialogWidget(mapController: widget.fromView ? _mapController : _screenMapController));
-                  Position? position = p;
-                  if(position != null) {
-                    _cameraPosition = CameraPosition(target: LatLng(position.latitude, position.longitude), zoom: 16);
-                    if(!widget.fromView) {
-                      widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
-                      storeRegController.setLocation(_cameraPosition.target);
+             Positioned(
+               top: widget.fromView ? 10 : 20, left: widget.fromView ? 10 : 20, right: widget.fromView ? null : 20,
+               child: InkWell(
+                 onTap: () async {
+                    var p = await Get.dialog(LocationSearchDialogWidget(mapController: _mapController));
+                    Position? position = p;
+                    if(position != null) {
+                      _cameraPosition = CameraPosition(target: LatLng(position.latitude, position.longitude), zoom: 16);
+                      if(!widget.fromView) {
+                        widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
+                        storeRegController.setLocation(
+                          _cameraPosition.target, forStoreRegistration: true,
+                          zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id,
+                        );
+                      }
                     }
-                  }
-                },
-                child: Container(
-                  height: 30, width: 200,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    color: Theme.of(context).cardColor,
-                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
-                  ),
-                  padding: const EdgeInsets.only(left: 10),
-                  alignment: Alignment.centerLeft,
-                  child: Text('search'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-                ),
-              ),
+                    },
+                 child: Container(
+                   height: widget.fromView ? 30 : 40, width: 200,
+                   decoration: BoxDecoration(
+                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                     color: Theme.of(context).cardColor,
+                     boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+                   ),
+                   padding: const EdgeInsets.only(left: 10),
+                   alignment: Alignment.centerLeft,
+                   child: Text('search'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+                 ),
+               ),
             ),
 
+            widget.inDialog ? Positioned(
+              top: 0, right: 0,
+              child: IconButton(onPressed: () => Get.back(), icon: const Icon(Icons.clear)),
+            ) : const SizedBox(),
+
             widget.fromView ? Positioned(
-              top: 10, right: 0,
+              bottom: 50, right: 0,
               child: InkWell(
                 onTap: () {
-                    Get.to(() => Scaffold(
+                  if(ResponsiveHelper.isDesktop(context)) {
+                    showGeneralDialog(context: context, pageBuilder: (_,__,___) {
+                      return SelectLocationViewWidget(fromView: false, mapController: _mapController, inDialog: true);
+                    });
+                  } else {
+                    Get.to(Scaffold(
                       appBar: CustomAppBar(title: 'set_your_store_location'.tr),
                       body: SelectLocationViewWidget(fromView: false, mapController: _mapController),
                     ));
+                  }
                 },
                 child: Container(
                   width: 30, height: 30,
-                  margin: const EdgeInsets.only(right: Dimensions.paddingSizeLarge),
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.white),
+                  margin: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
+                  decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.white),
                   child: Icon(Icons.fullscreen, color: Theme.of(context).primaryColor, size: 20),
                 ),
               ),
             ) : const SizedBox(),
+
+            Positioned(
+              bottom: widget.fromView ? 10 : 210, right: 0,
+              child: InkWell(
+                onTap: () => _checkPermission(() {
+                  Get.find<LocationController>().getCurrentLocation(false, mapController: _mapController);
+                }),
+                child: Container(
+                  padding: EdgeInsets.all(widget.fromView ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall),
+                  margin: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(50), color: Colors.white),
+                  child: Icon(Icons.my_location_outlined, color: Theme.of(context).primaryColor, size: widget.fromView ? 20 : 25),
+                ),
+              ),
+            ),
+
+            !widget.fromView ? Positioned(
+              bottom: 100, right: 0,
+              child: Container(
+                margin: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  color: Theme.of(context).cardColor,
+                ),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  InkWell(
+                    onTap: () async {
+                      var currentZoomLevel = await _mapController?.getZoomLevel();
+                      currentZoomLevel = (currentZoomLevel! + 1);
+                      _mapController?.animateCamera(
+                        CameraUpdate.newCameraPosition(
+                          CameraPosition(
+                            target: _cameraPosition.target,
+                            zoom: currentZoomLevel,
+                          ),
+                        ),
+                      );
+                    },
+                    child: const Icon(Icons.add, size: 25),
+                  ),
+                  const Divider(),
+
+                  InkWell(
+                    onTap: () async {
+                      var currentZoomLevel = await _mapController?.getZoomLevel();
+                      currentZoomLevel = (currentZoomLevel! - 1);
+                      _mapController?.animateCamera(
+                        CameraUpdate.newCameraPosition(
+                          CameraPosition(
+                            target: _cameraPosition.target,
+                            zoom: currentZoomLevel,
+                          ),
+                        ),
+                      );
+                    },
+                    child: const Icon(Icons.remove, size: 25),
+                  ),
+                ]),
+              ),
+            ) : const SizedBox(),
+
+            !widget.fromView ? Positioned(
+              left: 20, right: 20, bottom: ResponsiveHelper.isDesktop(context) ? 40 : 20,
+              child: CustomButton(
+                buttonText: storeRegController.inZone ? 'set_location'.tr : 'not_in_zone'.tr,
+                onPressed: storeRegController.inZone ? () {
+                  try{
+                    widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
+                    Get.back();
+                  } catch(e){
+                    showCustomSnackBar('please_setup_the_marker_in_your_required_location'.tr);
+                  }
+                } : null,
+              ),
+            ) : const SizedBox(),
+
           ]),
         ),
       ),
     ) : const SizedBox();
   }
-
-
-  /*Widget mapView(StoreRegistrationController storeRegController) {
-    return storeRegController.zoneList!.isNotEmpty ? Container(
-      height: ResponsiveHelper.isDesktop(context) ? widget.fromView ? 180 : MediaQuery.of(context).size.height * 0.8
-          : widget.fromView ? 150 : (context.height * 0.87),
-      width: MediaQuery.of(context).size.width,
-      decoration: widget.fromView ? BoxDecoration(
-        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-        border: Border.all(width: 1, color: Theme.of(context).primaryColor),
-      ) : null,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-        child: Stack(clipBehavior: Clip.none, children: [
-          GoogleMap(
-            initialCameraPosition: CameraPosition(
-              target: LatLng(
-                double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lat ?? '0'),
-                double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
-              ), zoom: 16,
-            ),
-            minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
-            zoomControlsEnabled: false,
-            compassEnabled: false,
-            indoorViewEnabled: true,
-            mapToolbarEnabled: false,
-            myLocationEnabled: false,
-            zoomGesturesEnabled: true,
-            polygons: _polygons,
-            onCameraIdle: () {
-              storeRegController.setLocation(
-                _cameraPosition.target, forStoreRegistration: true,
-                zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id,
-              );
-              if(!widget.fromView) {
-                widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
-              }
-            },
-            onCameraMove: ((position) => _cameraPosition = position),
-            onMapCreated: (GoogleMapController controller) {
-              _mapController = controller;
-              _setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
-            },
-            gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{
-              Factory<OneSequenceGestureRecognizer>(() => EagerGestureRecognizer()),
-              Factory<PanGestureRecognizer>(() => PanGestureRecognizer()),
-              Factory<ScaleGestureRecognizer>(() => ScaleGestureRecognizer()),
-              Factory<TapGestureRecognizer>(() => TapGestureRecognizer()),
-              Factory<VerticalDragGestureRecognizer>(() => VerticalDragGestureRecognizer()),
-            },
-            style: Get.isDarkMode ? Get.find<ThemeController>().darkMap : Get.find<ThemeController>().lightMap,
-          ),
-          const Center(child: CustomAssetImageWidget(Images.pickStoreMarker, height: 50, width: 50)),
-
-          *//*Positioned(
-            top: widget.fromView ? 10 : 20, left: widget.fromView ? 10 : 20, right: widget.fromView ? null : 20,
-            child: LocationSearchDialog(
-              mapController: _mapController,
-              pickedLocation: storeRegController.restaurantAddress.toString(),
-              callBack: (Position? position) {
-                if(position != null) {
-                  _cameraPosition = CameraPosition(target: LatLng(position.latitude, position.longitude), zoom: 16);
-                  if(!widget.fromView) {
-                    widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
-                    storeRegController.setLocation(
-                      _cameraPosition.target, forRestaurantRegistration: true,
-                      zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id,
-                    );
-                  }
-                }
-              },
-              child: Container(
-                height: widget.fromView ? 30 : 40, width: 200,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(widget.fromView ? Dimensions.radiusSmall : 50),
-                  color: Theme.of(context).cardColor,
-                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2)],
-                ),
-                padding: const EdgeInsets.only(left: 10),
-                alignment: Alignment.centerLeft,
-                child: Text('search'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-              ),
-            ),
-          ),*//*
-
-          Positioned(top: 10, left: 10,
-            child: InkWell(
-              onTap: () async {
-                var p = await Get.dialog(LocationSearchDialogWidget(mapController: widget.fromView ? _mapController : _screenMapController));
-                Position? position = p;
-                if(position != null) {
-                  _cameraPosition = CameraPosition(target: LatLng(position.latitude, position.longitude), zoom: 16);
-                  if(!widget.fromView) {
-                    widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
-                    storeRegController.setLocation(_cameraPosition.target);
-                  }
-                }
-              },
-              child: Container(
-                height: 30, width: 200,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  color: Theme.of(context).cardColor,
-                  boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
-                ),
-                padding: const EdgeInsets.only(left: 10),
-                alignment: Alignment.centerLeft,
-                child: Text('search'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-              ),
-            ),
-          ),
-
-          widget.inDialog ? Positioned(
-            top: 0, right: 0,
-            child: IconButton(onPressed: () => Get.back(), icon: const Icon(Icons.clear)),
-          ) : const SizedBox(),
-
-          widget.fromView ? Positioned(
-            bottom: 50, right: 0,
-            child: InkWell(
-              onTap: () {
-                if(ResponsiveHelper.isDesktop(context)) {
-                  showGeneralDialog(context: context, pageBuilder: (_,__,___) {
-                    return SelectLocationViewWidget(fromView: false, mapController: _mapController, inDialog: true);
-                  });
-                } else {
-                  Get.to(Scaffold(
-                    appBar: CustomAppBar(title: 'set_your_store_location'.tr),
-                    body: SelectLocationViewWidget(fromView: false, mapController: _mapController),
-                  ));
-                }
-              },
-              child: Container(
-                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                margin: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(50), color: Colors.white),
-                child: Icon(Icons.fullscreen, color: Theme.of(context).primaryColor, size: 20),
-              ),
-            ),
-          ) : const SizedBox(),
-
-          Positioned(
-            bottom: widget.fromView ? 10 : 210, right: 0,
-            child: InkWell(
-              onTap: () => _checkPermission(() {
-                Get.find<LocationController>().getCurrentLocation(false, mapController: _mapController);
-              }),
-              child: Container(
-                padding: EdgeInsets.all(widget.fromView ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall),
-                margin: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(50), color: Colors.white),
-                child: Icon(Icons.my_location_outlined, color: Theme.of(context).primaryColor, size: widget.fromView ? 20 : 25),
-              ),
-            ),
-          ),
-
-          !widget.fromView ? Positioned(
-            bottom: 100, right: 0,
-            child: Container(
-              margin: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                color: Theme.of(context).cardColor,
-              ),
-              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                InkWell(
-                  onTap: () async {
-                    var currentZoomLevel = await _mapController?.getZoomLevel();
-                    currentZoomLevel = (currentZoomLevel! + 1);
-                    _mapController?.animateCamera(
-                      CameraUpdate.newCameraPosition(
-                        CameraPosition(
-                          target: _cameraPosition.target,
-                          zoom: currentZoomLevel,
-                        ),
-                      ),
-                    );
-                  },
-                  child: const Icon(Icons.add, size: 25),
-                ),
-                const Divider(),
-
-                InkWell(
-                  onTap: () async {
-                    var currentZoomLevel = await _mapController?.getZoomLevel();
-                    currentZoomLevel = (currentZoomLevel! - 1);
-                    _mapController?.animateCamera(
-                      CameraUpdate.newCameraPosition(
-                        CameraPosition(
-                          target: _cameraPosition.target,
-                          zoom: currentZoomLevel,
-                        ),
-                      ),
-                    );
-                  },
-                  child: const Icon(Icons.remove, size: 25),
-                ),
-              ]),
-            ),
-          ) : const SizedBox(),
-
-          !widget.fromView ? Positioned(
-            left: 20, right: 20, bottom: ResponsiveHelper.isDesktop(context) ? 40 : 20,
-            child: CustomButton(
-              buttonText: storeRegController.inZone ? 'set_location'.tr : 'not_in_zone'.tr,
-              onPressed: storeRegController.inZone ? () {
-                try{
-                  widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
-                  Get.back();
-                }catch(e){
-                  showCustomSnackBar('please_setup_the_marker_in_your_required_location'.tr);
-                }
-              } : null,
-            ),
-          ) : const SizedBox()
-
-        ]),
-      ),
-    ) : const SizedBox();
-  }*/
 
   _setPolygon(ZoneDataModel zoneModel) {
     List<Polygon> polygonList = [];

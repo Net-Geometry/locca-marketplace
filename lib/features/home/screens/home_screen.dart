@@ -130,10 +130,12 @@ class _HomeScreenState extends State<HomeScreen> {
       if(_scrollController.position.userScrollDirection == ScrollDirection.reverse){
         if(Get.find<HomeController>().showFavButton){
           Get.find<HomeController>().changeFavVisibility();
+          Future.delayed(const Duration(milliseconds: 800), () => Get.find<HomeController>().changeFavVisibility());
         }
       }else {
-        if(!Get.find<HomeController>().showFavButton){
+        if(Get.find<HomeController>().showFavButton){
           Get.find<HomeController>().changeFavVisibility();
+          Future.delayed(const Duration(milliseconds: 800), () => Get.find<HomeController>().changeFavVisibility());
         }
       }
     });
