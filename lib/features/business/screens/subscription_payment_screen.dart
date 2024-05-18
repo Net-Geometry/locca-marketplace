@@ -31,6 +31,7 @@ class _SubscriptionPaymentScreenState extends State<SubscriptionPaymentScreen> {
     super.initState();
 
     Get.find<BusinessController>().getPackageList(isUpdate: false);
+    print('===store if 44 : >>> ${widget.storeId}');
   }
 
   @override

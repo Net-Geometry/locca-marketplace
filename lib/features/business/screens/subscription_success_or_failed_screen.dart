@@ -154,7 +154,7 @@ class _SubscriptionSuccessOrFailedScreenState extends State<SubscriptionSuccessO
 
                           TextButton(
                             onPressed: () {
-                              //Get.offAllNamed(RouteHelper.getBusinessPlanRoute(widget.restaurantId));
+                              Get.toNamed(RouteHelper.getBusinessPlanRoute(widget.storeId));
                             },
                             child: Text(
                               'try_again'.tr,

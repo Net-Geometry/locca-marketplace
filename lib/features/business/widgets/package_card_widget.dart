@@ -15,20 +15,25 @@ class PackageCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
+    print('========is selected : ${canSelect}');
     bool isDesktop = ResponsiveHelper.isDesktop(context);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       child: Stack(children: [
 
-        Container(
-          height: 350,
-          decoration: BoxDecoration(
-            color: canSelect ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
-          ),
+        Builder(
+          builder: (context) {
+            return Container(
+              height: 350,
+              decoration: BoxDecoration(
+                color: canSelect ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                border: Border.all(color: Colors.black12, width: 0.5),
+                boxShadow: canSelect ? const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)] : null,
+              ),
+            );
+          }
         ),
 
         Positioned(
