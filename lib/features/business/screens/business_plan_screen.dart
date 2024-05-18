@@ -182,7 +182,9 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
                 buttonText: businessController.businessIndex == 0 ? 'complete'.tr : 'next'.tr,
                 onPressed: () {
                   if(businessController.businessIndex == 0) {
-                    Get.toNamed(RouteHelper.getSubscriptionSuccessRoute(fromSubscription: false, status: 'success'));
+                    businessController.submitBusinessPlan(storeId: widget.storeId!, packageId: null);
+
+                    // Get.toNamed(RouteHelper.getSubscriptionSuccessRoute(fromSubscription: false, status: 'success'));
                   } else {
                     Get.toNamed(RouteHelper.getSubscriptionPaymentRoute(
                       storeId: widget.storeId,

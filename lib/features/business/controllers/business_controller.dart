@@ -84,9 +84,13 @@ class BusinessController extends GetxController implements GetxService {
     _isLoading = true;
     update();
 
+    if(packageId != null) {
       _businessPlanStatus = 'payment';
       _businessPlanStatus = await businessServiceInterface.processesBusinessPlan(_businessPlanStatus, _paymentIndex, storeId, _packageModel, _digitalPaymentName, packageId);
-
+    } else {
+      String businessPlan = 'commission';
+      await businessServiceInterface.setUpBusinessPlan(BusinessPlanBody(businessPlan: businessPlan, storeId: storeId.toString()), _digitalPaymentName, businessPlanStatus, storeId);
+    }
 
     _isLoading = false;
     update();
