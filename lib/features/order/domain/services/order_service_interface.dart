@@ -16,5 +16,5 @@ abstract class OrderServiceInterface {
   OrderModel? prepareOrderModel(PaginatedOrderModel? runningOrderModel, int? orderID);
   Future<bool> switchToCOD(String? orderID);
   void paymentRedirect({required String url, required bool canRedirect, required String? contactNumber,
-    required Function onClose, required final String? addFundUrl, required final String orderID});
+    required Function onClose, required final String? addFundUrl, required final String? subscriptionUrl, required final String orderID, int? storeId});
 }

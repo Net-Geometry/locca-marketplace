@@ -97,17 +97,15 @@ class OrderService implements OrderServiceInterface {
 
   @override
   void paymentRedirect({required String url, required bool canRedirect, required String? contactNumber,
-    required Function onClose, required final String? addFundUrl, required final String orderID}) {
+    required Function onClose, required final String? addFundUrl, required final String? subscriptionUrl,
+    required final String orderID, int? storeId}) {
 
-    bool forOrder = (addFundUrl == '' && addFundUrl!.isEmpty);
+    bool forOrder = (addFundUrl == '' && addFundUrl!.isEmpty && subscriptionUrl == '' && subscriptionUrl!.isEmpty);
 
     if(canRedirect) {
-      bool isSuccess = forOrder ? url.startsWith('${AppConstants.baseUrl}/payment-success')
-          : url.contains('success') && url.contains(AppConstants.baseUrl);
-      bool isFailed = forOrder ? url.startsWith('${AppConstants.baseUrl}/payment-fail')
-          : url.contains('fail') && url.contains(AppConstants.baseUrl);
-      bool isCancel = forOrder ? url.startsWith('${AppConstants.baseUrl}/payment-cancel')
-          : url.contains('cancel') && url.contains(AppConstants.baseUrl);
+      bool isSuccess = url.startsWith('${AppConstants.baseUrl}/payment-success');
+      bool isFailed = url.startsWith('${AppConstants.baseUrl}/payment-fail');
+      bool isCancel = url.startsWith('${AppConstants.baseUrl}/payment-cancel');
       if (isSuccess || isFailed || isCancel) {
         canRedirect = false;
         onClose();
@@ -124,8 +122,14 @@ class OrderService implements OrderServiceInterface {
           if(Get.currentRoute.contains(RouteHelper.payment)) {
             Get.back();
           }
-          Get.back();
-          Get.toNamed(RouteHelper.getWalletRoute(fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel', token: UniqueKey().toString()));
+          if(subscriptionUrl != null && subscriptionUrl.isNotEmpty && addFundUrl == '' && addFundUrl!.isEmpty) {
+            // Get.find<DashboardController>().saveRegistrationSuccessfulSharedPref(true);
+            // Get.find<DashboardController>().saveIsRestaurantRegistrationSharedPref(true);
+            Get.offAllNamed(RouteHelper.getSubscriptionSuccessRoute(status: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel', fromSubscription: true, storeId: storeId));
+          } else {
+            Get.back();
+            Get.toNamed(RouteHelper.getWalletRoute(fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel', token: UniqueKey().toString()));
+          }
         }
       }
 

@@ -1176,7 +1176,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
           boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
         ),
         child: CustomButton(
-          fontSize: Dimensions.fontSizeSmall,
+          fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeDefault,
           isBold: ResponsiveHelper.isDesktop(context) ? false : true,
           radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
           isLoading: storeRegController.isLoading,

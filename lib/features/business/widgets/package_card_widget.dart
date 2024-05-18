@@ -25,9 +25,9 @@ class PackageCardWidget extends StatelessWidget {
         Container(
           height: 350,
           decoration: BoxDecoration(
-            color: canSelect ? Colors.cyan.shade700 : Theme.of(context).cardColor,
+            color: canSelect ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            boxShadow:  const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
+            boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
           ),
         ),
 

@@ -23,8 +23,8 @@ class BusinessController extends GetxController implements GetxService {
   int _paymentIndex = 0;
   int get paymentIndex => _paymentIndex;
 
-  bool _isFirstTime = true;
-  bool get isFirstTime => _isFirstTime;
+  // bool _isFirstTime = true;
+  // bool get isFirstTime => _isFirstTime;
 
   String? _digitalPaymentName;
   String? get digitalPaymentName => _digitalPaymentName;
@@ -32,16 +32,16 @@ class BusinessController extends GetxController implements GetxService {
   PackageModel? _packageModel;
   PackageModel? get packageModel => _packageModel;
 
-  void changeFirstTimeStatus() {
-    _isFirstTime = !_isFirstTime;
-  }
+  // void changeFirstTimeStatus() {
+  //   _isFirstTime = !_isFirstTime;
+  // }
 
   void resetBusiness(){
     print('=====check : ${Get.find<SplashController>().configModel!.businessPlan}');
     _businessIndex = Get.find<SplashController>().configModel!.businessPlan!.commission == 0 ? 1 : 0;
     _activeSubscriptionIndex = 0;
     _businessPlanStatus = 'business';
-    _isFirstTime = true;
+    // _isFirstTime = true;
     _paymentIndex = Get.find<SplashController>().configModel!.freeTrialPeriodStatus == 0 ? 1 : 0;
   }
 
@@ -80,21 +80,13 @@ class BusinessController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> submitBusinessPlan({required int storeId})async {
+  Future<void> submitBusinessPlan({required int storeId, required int? packageId})async {
     _isLoading = true;
     update();
-    if(businessIndex == 0){
-      String businessPlan = 'commission';
-      await businessServiceInterface.setUpBusinessPlan(BusinessPlanBody(businessPlan: businessPlan, storeId: storeId.toString()), _digitalPaymentName, businessPlanStatus, storeId);
 
-    }else{
       _businessPlanStatus = 'payment';
-      if(!_isFirstTime) {
-        _businessPlanStatus = await businessServiceInterface.processesBusinessPlan(_businessPlanStatus, _paymentIndex, storeId, _packageModel, _digitalPaymentName, _activeSubscriptionIndex);
-      }else{
-        _isFirstTime = false;
-      }
-    }
+      _businessPlanStatus = await businessServiceInterface.processesBusinessPlan(_businessPlanStatus, _paymentIndex, storeId, _packageModel, _digitalPaymentName, packageId);
+
 
     _isLoading = false;
     update();

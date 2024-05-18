@@ -9,10 +9,12 @@ import 'package:sixam_mart/features/business/widgets/package_card_widget.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class WebBusinessPlanWidget extends StatelessWidget {
-  const WebBusinessPlanWidget({super.key});
+  final int? storeId;
+  const WebBusinessPlanWidget({super.key, this.storeId});
 
   @override
   Widget build(BuildContext context) {
@@ -57,24 +59,30 @@ class WebBusinessPlanWidget extends StatelessWidget {
               Text('choose_subscription_package'.tr, style: robotoBold),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              SizedBox(
+              businessController.packageModel != null ? SizedBox(
                 height: 350, width: 700,
-                child: Swiper(
-                  itemCount: 4,
+                child: businessController.packageModel!.packages!.isNotEmpty ? Swiper(
+                  itemCount: businessController.packageModel!.packages!.length,
                   viewportFraction: 0.34,
                   scale: 0.8,
                   itemBuilder: (context, index) {
                     return PackageCardWidget(
                       canSelect: businessController.activeSubscriptionIndex == index,
-                      packages: Packages(),
+                      packages: businessController.packageModel!.packages![index],
                     );
                   },
                   onIndexChanged: (index) {
                     businessController.selectSubscriptionCard(index);
                   },
 
+                ) : Center(child: Column(mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Image.asset(Images.emptyBox, height: 150),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
+                      Text('no_package_available'.tr, style: robotoMedium),
+                    ]),
                 ),
-              ),
+              ) : const CircularProgressIndicator(),
 
             ]) : const SizedBox(),
 
@@ -113,7 +121,10 @@ class WebBusinessPlanWidget extends StatelessWidget {
               if(businessController.businessIndex == 0) {
                 Get.toNamed(RouteHelper.getSubscriptionSuccessRoute(fromSubscription: false, status: 'success'));
               } else {
-                Get.toNamed(RouteHelper.getSubscriptionPaymentRoute());
+                Get.toNamed(RouteHelper.getSubscriptionPaymentRoute(
+                  storeId: storeId,
+                  packageId: businessController.packageModel!.packages![businessController.activeSubscriptionIndex].id,
+                ));
               }
             },
             buttonText: businessController.businessIndex == 0 ? 'complete'.tr : 'next'.tr,

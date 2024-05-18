@@ -227,8 +227,8 @@ class RouteHelper {
   static String getOrderSuccessRoute(String orderID, String? contactNumber) {
     return '$orderSuccess?id=$orderID&contact_number=$contactNumber';
   }
-  static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {required String guestId, String? contactNumber, String? addFundUrl}
-      ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod&guest-id=$guestId&number=$contactNumber';
+  static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {required String guestId, String? contactNumber, String? addFundUrl, String? subscriptionUrl, int? storeId}
+      ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod&guest-id=$guestId&number=$contactNumber&subscription-url=$subscriptionUrl&store_id=$storeId';
   static String getCheckoutRoute(String page,{int? storeId}) => '$checkout?page=$page&store-id=$storeId';
   static String getOrderTrackingRoute(int? id, String? contactNumber) => '$orderTracking?id=$id&number=$contactNumber';
   static String getBasicCampaignRoute(BasicCampaignModel basicCampaignModel) {
@@ -345,8 +345,8 @@ class RouteHelper {
 
   static String getSubscriptionSuccessRoute({String? status, required bool fromSubscription, int? storeId}) => '$subscriptionSuccess?flag=$status&from_subscription=$fromSubscription&store_id=$storeId';
   //static String getBusinessPlanRoute(int? storeId) => '$businessPlan?id=$storeId';
-  static String getBusinessPlanRoute(int? restaurantId) => '$businessPlan?id=$restaurantId';
-  static String getSubscriptionPaymentRoute() => subscriptionPayment;
+  static String getBusinessPlanRoute(int? storeId) => '$businessPlan?id=$storeId';
+  static String getSubscriptionPaymentRoute({required int? storeId, required int? packageId}) => '$subscriptionPayment?store-id=$storeId&package-id=$packageId';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
@@ -439,18 +439,23 @@ class RouteHelper {
       );
       bool isCodActive = Get.parameters['cod-delivery'] == 'true';
       String addFundUrl = '';
+      String subscriptionUrl = '';
       String paymentMethod = Get.parameters['payment-method']!;
       if(Get.parameters['add-fund-url'] != null && Get.parameters['add-fund-url'] != 'null'){
         addFundUrl = Get.parameters['add-fund-url']!;
       }
+      if(Get.parameters['subscription-url'] != null && Get.parameters['subscription-url'] != 'null'){
+        subscriptionUrl = Get.parameters['subscription-url']!;
+      }
       String guestId = Get.parameters['guest-id']!;
       String number = Get.parameters['number']!;
+      int? storeId = (Get.parameters['store_id'] != null && Get.parameters['store_id'] != 'null') ? int.parse(Get.parameters['store_id']!) : null;
       return getRoute(AppConstants.payInWevView ? PaymentWebViewScreen(
         orderModel: order, isCashOnDelivery: isCodActive, addFundUrl: addFundUrl, paymentMethod: paymentMethod, guestId: guestId,
-        contactNumber: number,
+        contactNumber: number, subscriptionUrl: subscriptionUrl, storeId: storeId,
       ) : PaymentScreen(
         orderModel: order, isCashOnDelivery: isCodActive, addFundUrl: addFundUrl, paymentMethod: paymentMethod, guestId: guestId,
-        contactNumber: number,
+        contactNumber: number, subscriptionUrl: subscriptionUrl, storeId: storeId,
       ));
     }),
     GetPage(name: checkout, page: () {
@@ -599,7 +604,7 @@ class RouteHelper {
     GetPage(name: subscriptionSuccess, page: () => getRoute(SubscriptionSuccessOrFailedScreen(success: Get.parameters['flag'] == 'success', fromSubscription: Get.parameters['from_subscription'] == 'true', storeId: (Get.parameters['store_id'] != null && Get.parameters['store_id'] != 'null') ? int.parse(Get.parameters['store_id']!) : null))),
     //GetPage(name: businessPlan, page: () => BusinessPlanScreen(storeId: int.parse(Get.parameters['id']!))),
     GetPage(name: businessPlan, page: () => BusinessPlanScreen(storeId: int.parse(Get.parameters['id']!))),
-    GetPage(name: subscriptionPayment, page: () => const SubscriptionPaymentScreen()),
+    GetPage(name: subscriptionPayment, page: () => SubscriptionPaymentScreen(storeId: int.parse(Get.parameters['store-id']!), packageId: int.parse(Get.parameters['package-id']!))),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen, bool byPuss = false}) {

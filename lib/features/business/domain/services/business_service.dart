@@ -6,6 +6,7 @@ import 'package:sixam_mart/features/business/domain/models/package_model.dart';
 import 'package:sixam_mart/features/business/domain/repositories/business_repo_interface.dart';
 import 'package:sixam_mart/features/business/widgets/business_payment_method_bottom_sheet_widget.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'business_service_interface.dart';
@@ -21,11 +22,11 @@ class BusinessService implements BusinessServiceInterface{
   }
 
   @override
-  Future<String> processesBusinessPlan(String businessPlanStatus, int paymentIndex, int storeId, PackageModel? packageModel, String? digitalPaymentName, int activeSubscriptionIndex) async {
-    if (businessPlanStatus == 'payment' && packageModel!.packages!.isNotEmpty) {
+  Future<String> processesBusinessPlan(String businessPlanStatus, int paymentIndex, int storeId, PackageModel? packageModel, String? digitalPaymentName, int? selectedPackageId) async {
+    if (packageModel!.packages!.isNotEmpty) {
 
       String businessPlan = 'subscription';
-      int? packageId = packageModel.packages![activeSubscriptionIndex].id;
+      int? packageId = selectedPackageId;
       String payment = paymentIndex == 0 ? 'free_trial' : 'paying_now';
 
       if(paymentIndex == 1 && digitalPaymentName == null) {
@@ -35,15 +36,14 @@ class BusinessService implements BusinessServiceInterface{
           showCustomSnackBar('please_select_payment_method'.tr);
         }
       } else {
-        businessPlanStatus = await setUpBusinessPlan(BusinessPlanBody(businessPlan: businessPlan,
-            packageId: packageId.toString(),
-            storeId: storeId.toString(),
-            payment: payment),
+        businessPlanStatus = await setUpBusinessPlan(
+          BusinessPlanBody(businessPlan: businessPlan, packageId: packageId.toString(),
+            storeId: storeId.toString(), payment: payment),
           digitalPaymentName, businessPlanStatus, storeId,
         );
       }
 
-    } else if(packageModel!.packages!.isEmpty && packageModel.packages!.isEmpty){
+    } else if(packageModel.packages!.isEmpty && packageModel.packages!.isEmpty){
       showCustomSnackBar('no_package_found'.tr);
     } else {
       showCustomSnackBar('please Select Any Process');
@@ -62,7 +62,7 @@ class BusinessService implements BusinessServiceInterface{
         //Get.find<DashboardController>().saveRegistrationSuccessfulSharedPref(true);
         //Get.find<DashboardController>().saveIsstoreRegistrationSharedPref(true);
         //Future.delayed(const Duration(seconds: 2),()=> Get.offAllNamed(RouteHelper.getInitialRoute()));
-        //Get.offAllNamed(RouteHelper.getSubscriptionSuccessRoute('success', false, storeId));
+        Get.offAllNamed(RouteHelper.getSubscriptionSuccessRoute(status: 'success', fromSubscription: true, storeId: storeId));
       }
     }
     return businessPlanStatus;
@@ -76,7 +76,9 @@ class BusinessService implements BusinessServiceInterface{
       if(GetPlatform.isWeb) {
         html.window.open(redirectUrl,"_self");
       } else{
-        //Get.toNamed(RouteHelper.getPaymentRoute(OrderModel(), digitalPaymentName, subscriptionUrl: redirectUrl, guestId: Get.find<AuthController>().getGuestId(), storeId: storeId));
+        // Get.toNamed(RouteHelper.getPaymentRoute(OrderModel(), digitalPaymentName, subscriptionUrl: redirectUrl, guestId: Get.find<AuthController>().getGuestId(), storeId: storeId));
+        Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, digitalPaymentName, subscriptionUrl: redirectUrl, guestId: AuthHelper.getGuestId()));
+
       }
     }
   }

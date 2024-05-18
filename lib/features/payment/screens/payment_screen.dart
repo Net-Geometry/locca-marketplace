@@ -21,8 +21,10 @@ class PaymentScreen extends StatefulWidget {
   final String paymentMethod;
   final String guestId;
   final String contactNumber;
+  final String? subscriptionUrl;
+  final int? storeId;
   const PaymentScreen({super.key, required this.orderModel, required this.isCashOnDelivery, this.addFundUrl, required this.paymentMethod,
-    required this.guestId, required this.contactNumber});
+    required this.guestId, required this.contactNumber, this.storeId, this.subscriptionUrl});
 
   @override
   PaymentScreenState createState() => PaymentScreenState();
@@ -40,19 +42,23 @@ class PaymentScreenState extends State<PaymentScreen> {
   void initState() {
     super.initState();
 
-    if(widget.addFundUrl == null  || (widget.addFundUrl != null && widget.addFundUrl!.isEmpty)){
+    if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty && widget.subscriptionUrl == '' && widget.subscriptionUrl!.isEmpty){
       selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId == 0 ? widget.guestId : widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
+    } else if(widget.subscriptionUrl != '' && widget.subscriptionUrl!.isNotEmpty){
+      selectedUrl = widget.subscriptionUrl!;
     } else{
       selectedUrl = widget.addFundUrl!;
     }
 
-    print('==========url=======> $selectedUrl');
+    if (kDebugMode) {
+      print('==========url=======> $selectedUrl');
+    }
 
     _initData();
   }
 
   void _initData() async {
-    if(widget.addFundUrl == null  || (widget.addFundUrl != null && widget.addFundUrl!.isEmpty)){
+    if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty && widget.subscriptionUrl == '' && widget.subscriptionUrl!.isEmpty){
       for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
         for(Modules m in zData.modules!) {
           if(m.id == Get.find<SplashController>().module!.id) {
@@ -63,7 +69,7 @@ class PaymentScreenState extends State<PaymentScreen> {
       }
     }
 
-    browser = MyInAppBrowser(orderID: widget.orderModel.id.toString(), orderType: widget.orderModel.orderType, orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount, isCashOnDelivery: widget.isCashOnDelivery, addFundUrl: widget.addFundUrl, contactNumber: widget.contactNumber);
+    browser = MyInAppBrowser(orderID: widget.orderModel.id.toString(), orderType: widget.orderModel.orderType, orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount, isCashOnDelivery: widget.isCashOnDelivery, addFundUrl: widget.addFundUrl, contactNumber: widget.contactNumber, storeId: widget.storeId, subscriptionUrl: widget.subscriptionUrl);
 
     if(!GetPlatform.isIOS) {
       await InAppWebViewController.setWebContentsDebuggingEnabled(true);
@@ -133,9 +139,11 @@ class MyInAppBrowser extends InAppBrowser {
   final double? maxCodOrderAmount;
   final bool isCashOnDelivery;
   final String? addFundUrl;
+  final String? subscriptionUrl;
   final String? contactNumber;
+  final int? storeId;
   MyInAppBrowser({required this.orderID, required this.orderType, required this.orderAmount, required this.maxCodOrderAmount, required this.isCashOnDelivery,
-    this.addFundUrl, this.contactNumber, super.windowId, super.initialUserScripts});
+    this.addFundUrl, this.subscriptionUrl, this.contactNumber, super.windowId, super.initialUserScripts, this.storeId});
 
   final bool _canRedirect = true;
 
@@ -151,7 +159,11 @@ class MyInAppBrowser extends InAppBrowser {
     if (kDebugMode) {
       print("\n\nStarted: $url\n\n");
     }
-    Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: () => close(), addFundUrl: addFundUrl, orderID: orderID, contactNumber: contactNumber);
+    Get.find<OrderController>().paymentRedirect(
+      url: url.toString(), canRedirect: _canRedirect, onClose: () => close(),
+      addFundUrl: addFundUrl, orderID: orderID, contactNumber: contactNumber, storeId: storeId,
+      subscriptionUrl: subscriptionUrl,
+    );
 
   }
 
@@ -162,7 +174,11 @@ class MyInAppBrowser extends InAppBrowser {
     if (kDebugMode) {
       print("\n\nStopped: $url\n\n");
     }
-    Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: () => close(), addFundUrl: addFundUrl, orderID: orderID, contactNumber: contactNumber);
+    Get.find<OrderController>().paymentRedirect(
+      url: url.toString(), canRedirect: _canRedirect, onClose: () => close(),
+      addFundUrl: addFundUrl, orderID: orderID, contactNumber: contactNumber, storeId: storeId,
+      subscriptionUrl: subscriptionUrl,
+    );
   }
 
   @override

@@ -15,8 +15,23 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
-class SubscriptionPaymentScreen extends StatelessWidget {
-  const SubscriptionPaymentScreen({super.key});
+class SubscriptionPaymentScreen extends StatefulWidget {
+  final int storeId;
+  final int packageId;
+  const SubscriptionPaymentScreen({super.key, required this.storeId, required this.packageId});
+
+  @override
+  State<SubscriptionPaymentScreen> createState() => _SubscriptionPaymentScreenState();
+}
+
+class _SubscriptionPaymentScreenState extends State<SubscriptionPaymentScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    Get.find<BusinessController>().getPackageList(isUpdate: false);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,13 +98,13 @@ class SubscriptionPaymentScreen extends StatelessWidget {
                         padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                         child: Column(children: [
 
-                          /*Get.find<SplashController>().configModel!.freeTrialPeriodStatus == 1 ?*/ PaymentCartWidget(
-                            title: '${'continue_with'.tr} ${/*Get.find<SplashController>().configModel!.freeTrialPeriodDay*/7} ${'days_free_trial'.tr}',
+                          Get.find<SplashController>().configModel!.freeTrialPeriodStatus == 1 ? PaymentCartWidget(
+                            title: '${'continue_with'.tr} ${Get.find<SplashController>().configModel!.freeTrialPeriodDay} ${'days_free_trial'.tr}',
                             index: 0,
                             onTap: () {
                               businessController.setPaymentIndex(0);
                             },
-                          )/* : const SizedBox()*/,
+                          ) : const SizedBox(),
 
                           const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
@@ -191,7 +206,8 @@ class SubscriptionPaymentScreen extends StatelessWidget {
                         width: 140,
                         buttonText: 'confirm'.tr,
                         onPressed: () {
-                          Get.toNamed(RouteHelper.getSubscriptionSuccessRoute(fromSubscription: true, status: 'success'));
+                          businessController.submitBusinessPlan(storeId: widget.storeId, packageId: widget.packageId);
+                          // Get.toNamed(RouteHelper.getSubscriptionSuccessRoute(fromSubscription: true, status: 'success'));
                         },
                         isBold: false,
                         fontSize: Dimensions.fontSizeSmall,
@@ -213,8 +229,9 @@ class SubscriptionPaymentScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
             child: CustomButton(
               buttonText: 'confirm'.tr,
+              isLoading: businessController.isLoading,
               onPressed: () {
-                Get.toNamed(RouteHelper.getSubscriptionSuccessRoute(fromSubscription: true, status: 'success'));
+                businessController.submitBusinessPlan(storeId: widget.storeId, packageId: widget.packageId);
               },
             ),
           ) : const SizedBox(),

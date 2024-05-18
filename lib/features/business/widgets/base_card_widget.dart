@@ -28,7 +28,7 @@ class BaseCardWidget extends StatelessWidget {
             color: businessController.businessIndex == index ? Theme.of(context).primaryColor.withOpacity(0.05) : Theme.of(context).cardColor,
             border: businessController.businessIndex == index && isDesktop ? Border.all(color: Theme.of(context).primaryColor) : !isDesktop ? Border.all(color: businessController.businessIndex == index ? Theme.of(context).primaryColor
                 : Theme.of(context).disabledColor.withOpacity(0.5), width: 0.5) : null,
-            boxShadow: businessController.businessIndex == index && isDesktop ? null : [BoxShadow(color: Colors.grey[200]!, offset: const Offset(5, 5), blurRadius: 10)],
+            boxShadow: businessController.businessIndex == index ? null : [BoxShadow(color: Colors.grey[200]!, offset: const Offset(5, 5), blurRadius: 10)],
           ),
           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeLarge),
           child: Column(crossAxisAlignment : isDesktop ? CrossAxisAlignment.start : CrossAxisAlignment.center, children: [
