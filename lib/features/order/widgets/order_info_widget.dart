@@ -9,6 +9,7 @@ import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/features/review/domain/models/review_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -245,7 +246,9 @@ class OrderInfoWidget extends StatelessWidget {
                     }),
                     child: CustomImage(
                       height: 40, width: 40, fit: BoxFit.cover,
-                      image: order.refund != null ? '${Get.find<SplashController>().configModel!.baseUrls!.refundImageUrl}/${order.refund!.image!.isNotEmpty ? order.refund!.image![0] : ''}' : '',
+                      storage: order.storage,
+                      type: ImageBaseUrlType.refund_image_url.name,
+                      image: order.refund != null ? order.refund!.image!.isNotEmpty ? order.refund!.image![0] : '' : '',
                     ),
                   ) : const SizedBox(),
                 ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -335,7 +338,9 @@ class OrderInfoWidget extends StatelessWidget {
                         child: Center(child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}',
+                            storage: order.storage,
+                            type: ImageBaseUrlType.order_attachment_url.name,
+                            image: '${order.orderAttachment![index]}',
                             width: 100, height: 100,
                           ),
                         )),
@@ -395,7 +400,9 @@ class OrderInfoWidget extends StatelessWidget {
                     child: Center(child: ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       child: CustomImage(
-                        image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderProof![index]}',
+                        storage: order.storage,
+                        type: ImageBaseUrlType.order_attachment_url.name,
+                        image: order.orderProof![index],
                         width: 100, height: 100,
                       ),
                     )),
@@ -425,7 +432,9 @@ class OrderInfoWidget extends StatelessWidget {
               Row(children: [
 
                 ClipOval(child: CustomImage(
-                  image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${order.deliveryMan!.image}',
+                  storage: order.deliveryMan?.storage,
+                  type: ImageBaseUrlType.delivery_man_image_url.name,
+                  image: '${order.deliveryMan!.image}',
                   height: 35, width: 35, fit: BoxFit.cover,
                 )),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -534,8 +543,9 @@ class OrderInfoWidget extends StatelessWidget {
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
               )) : Row(children: [
                 ClipOval(child: CustomImage(
-                  image: parcel ? '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${order.parcelCategory!.image}'
-                      : '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${order.store!.logo}',
+                  storage: parcel ? order.parcelCategory!.storage : order.store!.storage,
+                  type: parcel ? ImageBaseUrlType.parcel_category_image_url.name : ImageBaseUrlType.store_image_url.name,
+                  image: parcel ? '${order.parcelCategory!.image}' : '${order.store!.logo}',
                   height: 35, width: 35, fit: BoxFit.cover,
                 )),
                 const SizedBox(width: Dimensions.paddingSizeSmall),

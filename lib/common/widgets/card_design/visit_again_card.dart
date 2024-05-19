@@ -7,6 +7,7 @@ import 'package:sixam_mart/features/language/controllers/language_controller.dar
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -88,8 +89,9 @@ class VisitAgainCard extends StatelessWidget {
                         ClipRRect(
                           borderRadius: BorderRadius.circular((isPharmacy || isFood) ? 100 : Dimensions.radiusSmall),
                           child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
-                              '/${store.items![index].image}',
+                            storage: store.items![index].storage,
+                            type: ImageBaseUrlType.item_image_url.name,
+                            image: '${store.items![index].image}',
                               fit: BoxFit.cover, height: 25, width: 25,
                           ),
                         ),
@@ -128,8 +130,9 @@ class VisitAgainCard extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(fromFood ? 100 : Dimensions.radiusDefault),
             child: CustomImage(
-              image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}'
-                  '/${store.coverPhoto}',
+              storage: store.storage,
+              type: ImageBaseUrlType.store_cover_photo_url.name,
+              image: '${store.coverPhoto}',
               fit: BoxFit.cover, height: 54, width: 54,
             ),
           ),

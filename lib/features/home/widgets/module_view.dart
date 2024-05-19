@@ -8,6 +8,7 @@ import 'package:sixam_mart/features/address/controllers/address_controller.dart'
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -55,7 +56,9 @@ class ModuleView extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   child: CustomImage(
-                    image: '${splashController.configModel!.baseUrls!.moduleImageUrl}/${splashController.moduleList![index].icon}',
+                    storage: splashController.moduleList![index].storage,
+                    type: ImageBaseUrlType.module_image_url.name,
+                    image: '${splashController.moduleList![index].icon}',
                     height: 50, width: 50,
                   ),
                 ),

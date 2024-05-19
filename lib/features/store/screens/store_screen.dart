@@ -12,6 +12,7 @@ import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -131,8 +132,10 @@ class _StoreScreenState extends State<StoreScreen> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                           child: CustomImage(
+                            storage: store!.storage,
+                            type: ImageBaseUrlType.store_cover_photo_url.name,
                             fit: BoxFit.cover, height: 240, width: 590,
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${store!.coverPhoto}',
+                            image: '${store.coverPhoto}',
                           ),
                         ),
                       ),
@@ -209,7 +212,9 @@ class _StoreScreenState extends State<StoreScreen> {
                                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                       child: Stack(children: [
                                         CustomImage(
-                                          image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store.logo}',
+                                          storage: store.storage,
+                                          type: ImageBaseUrlType.store_image_url.name,
+                                          image: '${store.logo}',
                                           height: 60 - (scrollingRate * 15), width: 70 - (scrollingRate * 15), fit: BoxFit.cover,
                                         ),
 
@@ -315,7 +320,9 @@ class _StoreScreenState extends State<StoreScreen> {
                   ),
                   background: CustomImage(
                     fit: BoxFit.cover,
-                    image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${store!.coverPhoto}',
+                    storage: store?.storage,
+                    type: ImageBaseUrlType.store_cover_photo_url.name,
+                    image: '${store!.coverPhoto}',
                   ),
                 ),
                 actions: const [

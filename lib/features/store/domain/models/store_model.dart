@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:sixam_mart/common/models/storage_model.dart';
+
 class StoreModel {
   int? totalSize;
   String? limit;
@@ -80,6 +82,7 @@ class Store {
   double? extraPackagingAmount;
   List<int>? ratings;
   int? reviewsCommentsCount;
+  Storage? storage;
 
   Store({
     this.id,
@@ -129,6 +132,7 @@ class Store {
     this.extraPackagingAmount,
     this.ratings,
     this.reviewsCommentsCount,
+    this.storage,
   });
 
   Store.fromJson(Map<String, dynamic> json) {
@@ -195,6 +199,7 @@ class Store {
       });
     }
     reviewsCommentsCount = json['reviews_comments_count'];
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -252,6 +257,9 @@ class Store {
     data['extra_packaging_amount'] = extraPackagingAmount;
     data['ratings'] = ratings;
     data['reviews_comments_count'] = reviewsCommentsCount;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }
@@ -359,6 +367,7 @@ class Refund {
   String? customerReason;
   String? customerNote;
   String? adminNote;
+  Storage? storage;
 
   Refund({
     this.id,
@@ -367,6 +376,7 @@ class Refund {
     this.customerReason,
     this.customerNote,
     this.adminNote,
+    this.storage,
   });
 
   Refund.fromJson(Map<String, dynamic> json) {
@@ -379,6 +389,7 @@ class Refund {
     customerReason = json['customer_reason'];
     customerNote = json['customer_note'];
     adminNote = json['admin_note'];
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -389,6 +400,9 @@ class Refund {
     data['customer_reason'] = customerReason;
     data['customer_note'] = customerNote;
     data['admin_note'] = adminNote;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }
@@ -431,6 +445,7 @@ class Items {
   int? maximumCartQuantity;
   int? isApproved;
   String? unitType;
+  Storage? storage;
 
   Items({
     this.id,
@@ -470,6 +485,7 @@ class Items {
     this.maximumCartQuantity,
     this.isApproved,
     this.unitType,
+    this.storage,
   });
 
   Items.fromJson(Map<String, dynamic> json) {
@@ -510,6 +526,7 @@ class Items {
     maximumCartQuantity = json['maximum_cart_quantity'];
     isApproved = json['is_approved'];
     unitType = json['unit_type'];
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -551,6 +568,9 @@ class Items {
     data['maximum_cart_quantity'] = maximumCartQuantity;
     data['is_approved'] = isApproved;
     data['unit_type'] = unitType;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }

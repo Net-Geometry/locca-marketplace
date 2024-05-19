@@ -5,6 +5,7 @@ import 'package:sixam_mart/features/favourite/controllers/favourite_controller.d
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -40,7 +41,9 @@ class StoreDescriptionViewWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           child: Stack(children: [
             CustomImage(
-              image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store!.logo}',
+              storage: store!.storage,
+              type: ImageBaseUrlType.store_image_url.name,
+              image: '${store!.logo}',
               height: ResponsiveHelper.isDesktop(context) ? 140 : 60, width: ResponsiveHelper.isDesktop(context) ? 140 : 70, fit: BoxFit.cover,
             ),
             isAvailable ? const SizedBox() : Positioned(

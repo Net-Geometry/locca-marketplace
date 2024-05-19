@@ -1,5 +1,6 @@
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -60,7 +61,9 @@ class CategoryPopUp extends StatelessWidget {
                                     boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                                   ),
                                   child: CustomImage(
-                                    image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
+                                    storage: categoryController.categoryList![index].storage,
+                                    type: ImageBaseUrlType.category_image_url.name,
+                                    image: '${categoryController.categoryList![index].image}',
                                     height: 50, width: 50, fit: BoxFit.cover,
                                   ),
                                 ),

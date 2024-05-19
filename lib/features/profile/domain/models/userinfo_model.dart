@@ -1,3 +1,4 @@
+import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 
 class UserInfoModel {
@@ -21,6 +22,7 @@ class UserInfoModel {
   String? discountAmountType;
   String? validity;
   List<int>? selectedModuleForInterest;
+  Storage? storage;
 
   UserInfoModel({
     this.id,
@@ -43,6 +45,7 @@ class UserInfoModel {
     this.discountAmountType,
     this.validity,
     this.selectedModuleForInterest,
+    this.storage,
   });
 
   UserInfoModel.fromJson(Map<String, dynamic> json) {
@@ -73,6 +76,7 @@ class UserInfoModel {
         }
       });
     }
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -98,6 +102,9 @@ class UserInfoModel {
     data['discount_amount_type'] = discountAmountType;
     data['validity'] = validity;
     data['selected_modules_for_interest'] = selectedModuleForInterest;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }

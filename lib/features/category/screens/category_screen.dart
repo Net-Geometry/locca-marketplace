@@ -1,5 +1,6 @@
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -73,7 +74,9 @@ class _CategoryScreenState extends State<CategoryScreen> {
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImage(
                             height: 50, width: 50, fit: BoxFit.cover,
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${catController.categoryList![index].image}',
+                            storage: catController.categoryList![index].storage,
+                            type: ImageBaseUrlType.category_image_url.name,
+                            image: '${catController.categoryList![index].image}',
                           ),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall),

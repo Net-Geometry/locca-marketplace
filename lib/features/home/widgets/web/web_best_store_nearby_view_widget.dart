@@ -9,6 +9,7 @@ import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -197,8 +198,9 @@ class _WebBestStoreNearbyViewWidgetState extends State<WebBestStoreNearbyViewWid
                                             ClipRRect(
                                               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                               child: CustomImage(
-                                                image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}'
-                                                    '/${storeList[index].logo}',
+                                                storage: storeList[index].storage,
+                                                type: ImageBaseUrlType.store_image_url.name,
+                                                image: '${storeList[index].logo}',
                                                 fit: BoxFit.cover, height: double.infinity, width: double.infinity,
                                               ),
                                             ),

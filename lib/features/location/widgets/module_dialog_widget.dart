@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -56,7 +57,9 @@ class ModuleDialogWidget extends StatelessWidget {
                       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                         CustomImage(
-                          image: '${splashController.configModel!.baseUrls!.moduleImageUrl}/${splashController.moduleList![index].icon}',
+                          storage: splashController.moduleList![index].storage,
+                          type: ImageBaseUrlType.module_image_url.name,
+                          image: '${splashController.moduleList![index].icon}',
                           height: 80, width: 80,
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),

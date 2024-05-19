@@ -6,6 +6,7 @@ import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -48,8 +49,9 @@ class WebProfileWidget extends StatelessWidget {
                       left: (Dimensions.webMaxWidth/2) - 60,
                       child: ClipOval(child: CustomImage(
                         placeholder: Images.guestIcon,
-                        image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
-                            '/${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.image : ''}',
+                        storage: profileController.userInfoModel?.storage,
+                        type: ImageBaseUrlType.customer_image_url.name,
+                        image: '${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.image : ''}',
                         height: 120, width: 120, fit: BoxFit.cover,
                     ))),
 
@@ -99,8 +101,9 @@ class WebProfileWidget extends StatelessWidget {
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       ClipOval(child: CustomImage(
                         placeholder: Images.guestIcon,
-                        image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
-                            '/${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.image : ''}',
+                        storage: profileController.userInfoModel?.storage,
+                        type: ImageBaseUrlType.customer_image_url.name,
+                        image: '${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.image : ''}',
                         height: 30, width: 30, fit: BoxFit.cover,
                       )),
                       const SizedBox(height: Dimensions.paddingSizeSmall),

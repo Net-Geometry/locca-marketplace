@@ -1,0 +1,26 @@
+
+enum ImageBaseUrlType {
+  // @item_image_url
+  item_image_url,
+  refund_image_url,
+  customer_image_url,
+  banner_image_url,
+  category_image_url,
+  brand_image_url,
+  review_image_url,
+  notification_image_url,
+  store_image_url,
+  vendor_image_url,
+  store_cover_photo_url,
+  delivery_man_image_url,
+  chat_image_url,
+  campaign_image_url,
+  business_logo_url,
+  order_attachment_url,
+  module_image_url,
+  parcel_category_image_url,
+  landing_page_image_url,
+  react_landing_page_images,
+  react_landing_page_feature_images,
+  gateway_image_url,
+}

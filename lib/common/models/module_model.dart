@@ -1,3 +1,5 @@
+import 'package:sixam_mart/common/models/storage_model.dart';
+
 class ModuleModel {
   int? id;
   String? moduleName;
@@ -10,6 +12,7 @@ class ModuleModel {
   String? createdAt;
   String? updatedAt;
   List<ModuleZoneData>? zones;
+  Storage? storage;
 
   ModuleModel({
     this.id,
@@ -23,6 +26,7 @@ class ModuleModel {
     this.createdAt,
     this.updatedAt,
     this.zones,
+    this.storage,
   });
 
   ModuleModel.fromJson(Map<String, dynamic> json) {
@@ -40,6 +44,7 @@ class ModuleModel {
       zones = <ModuleZoneData>[];
       json['zones'].forEach((v) => zones!.add(ModuleZoneData.fromJson(v)));
     }
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -56,6 +61,9 @@ class ModuleModel {
     data['updated_at'] = updatedAt;
     if (zones != null) {
       data['zones'] = zones!.map((v) => v.toJson()).toList();
+    }
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
     }
     return data;
   }

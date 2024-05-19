@@ -1,3 +1,4 @@
+import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 
 class BasicCampaignModel {
@@ -10,6 +11,7 @@ class BasicCampaignModel {
   String? startTime;
   String? endTime;
   List<Store>? store;
+  Storage? storage;
 
   BasicCampaignModel({
     this.id,
@@ -21,6 +23,7 @@ class BasicCampaignModel {
     this.startTime,
     this.endTime,
     this.store,
+    this.storage,
   });
 
   BasicCampaignModel.fromJson(Map<String, dynamic> json) {
@@ -38,6 +41,7 @@ class BasicCampaignModel {
         store!.add(Store.fromJson(v));
       });
     }
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -52,6 +56,9 @@ class BasicCampaignModel {
     data['end_time'] = endTime;
     if (store != null) {
       data['stores'] = store!.map((v) => v.toJson()).toList();
+    }
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
     }
     return data;
   }

@@ -6,6 +6,7 @@ import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/home/widgets/components/item_that_you_love_card_widget.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -88,8 +89,9 @@ class _WebItemThatYouLoveViewWidgetState extends State<WebItemThatYouLoveViewWid
                                   child: ClipRRect(
                                     borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
                                     child: CustomImage(
-                                      image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
-                                          '/${recommendItems[index].image}',
+                                      storage: recommendItems[index].storage,
+                                      type: ImageBaseUrlType.item_image_url.name,
+                                      image: '${recommendItems[index].image}',
                                       fit: BoxFit.cover, width: double.infinity, height: double.infinity,
                                     ),
                                   ),
@@ -281,8 +283,9 @@ class _WebItemThatYouLoveForShopState extends State<WebItemThatYouLoveForShop> {
                                 child: ClipRRect(
                                   borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
                                   child: CustomImage(
-                                    image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
-                                        '/${recommendItems[index].image}',
+                                    storage: recommendItems[index].storage,
+                                    type: ImageBaseUrlType.item_image_url.name,
+                                    image: '${recommendItems[index].image}',
                                     fit: BoxFit.cover, width: double.infinity, height: double.infinity,
                                   ),
                                 ),

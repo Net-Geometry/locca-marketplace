@@ -4,6 +4,7 @@ import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/features/order/widgets/order_shimmer_widget.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -108,10 +109,11 @@ class OrderViewWidget extends StatelessWidget {
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                       child: CustomImage(
-                                        image: isParcel ? '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
-                                            '/${paginatedOrderModel.orders![index].parcelCategory != null ? paginatedOrderModel.orders![index].parcelCategory!.image : ''}'
-                                            : '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${paginatedOrderModel.orders![index].store != null
-                                            ? paginatedOrderModel.orders![index].store!.logo : ''}',
+                                        storage: isParcel ? paginatedOrderModel.orders![index].parcelCategory?.storage : paginatedOrderModel.orders![index].store?.storage,
+                                        type: isParcel ? ImageBaseUrlType.parcel_category_image_url.name : ImageBaseUrlType.store_image_url.name,
+
+                                        image: isParcel ? '${paginatedOrderModel.orders![index].parcelCategory != null ? paginatedOrderModel.orders![index].parcelCategory!.image : ''}'
+                                            : '${paginatedOrderModel.orders![index].store != null ? paginatedOrderModel.orders![index].store!.logo : ''}',
                                         height: isParcel ? 35 : ResponsiveHelper.isDesktop(context) ? 80 : 60,
                                         width: isParcel ? 35 : ResponsiveHelper.isDesktop(context) ? 80 : 60, fit: isParcel ? null : BoxFit.cover,
                                       ),

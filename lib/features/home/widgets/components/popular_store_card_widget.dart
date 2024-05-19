@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -35,8 +36,9 @@ class PopularStoreCard extends StatelessWidget {
           child: Stack(
             children: [
               CustomImage(
-                image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}'
-                    '/${store.coverPhoto}',
+                storage: store.storage,
+                type: ImageBaseUrlType.store_cover_photo_url.name,
+                image: '${store.coverPhoto}',
                 fit: BoxFit.cover, width: double.infinity, height: 170,
               ),
 
@@ -68,8 +70,9 @@ class PopularStoreCard extends StatelessWidget {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(100),
                               child: CustomImage(
-                                image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}'
-                                    '/${store.logo}',
+                                storage: store.storage,
+                                type: ImageBaseUrlType.store_image_url.name,
+                                image: '${store.logo}',
                                 height: 40, width: 40,
                               ),
                             ),

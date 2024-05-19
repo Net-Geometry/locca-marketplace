@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/basic_medicine_model.dart';
 
@@ -100,6 +101,7 @@ class Item {
   bool? isStoreHalalActive;
   bool? isHalalItem;
   bool? isPrescriptionRequired;
+  Storage? storage;
 
   Item({
     this.id,
@@ -137,6 +139,7 @@ class Item {
     this.isStoreHalalActive,
     this.isHalalItem,
     this.isPrescriptionRequired,
+    this.storage,
   });
 
   Item.fromJson(Map<String, dynamic> json) {
@@ -207,6 +210,7 @@ class Item {
     isStoreHalalActive = json['halal_tag_status'] == 1;
     isHalalItem = json['is_halal'] == 1;
     isPrescriptionRequired = json['is_prescription_required'] == 1;
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -257,6 +261,9 @@ class Item {
     data['halal_tag_status'] = isStoreHalalActive;
     data['is_halal'] = isHalalItem;
     data['is_prescription_required'] = isPrescriptionRequired;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }

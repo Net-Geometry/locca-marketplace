@@ -5,6 +5,7 @@ import 'package:sixam_mart/features/favourite/controllers/favourite_controller.d
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -83,8 +84,9 @@ class PopularStoreView extends StatelessWidget {
                           ClipRRect(
                             borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
                             child: CustomImage(
-                              image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}'
-                                  '/${storeList[index].coverPhoto}',
+                              storage: storeList[index].storage,
+                              type: ImageBaseUrlType.store_cover_photo_url.name,
+                              image: '${storeList[index].coverPhoto}',
                               height: 90, width: 200, fit: BoxFit.cover,
                             ),
                           ),

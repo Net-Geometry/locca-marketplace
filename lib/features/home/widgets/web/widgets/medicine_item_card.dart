@@ -4,6 +4,7 @@ import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -50,8 +51,9 @@ class MedicineItemCard extends StatelessWidget {
                   ),
                   child: CustomImage(
                     placeholder: Images.placeholder,
-                    image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
-                        '/${item.image}',
+                    storage: item.storage,
+                    type: ImageBaseUrlType.item_image_url.name,
+                    image: '${item.image}',
                     fit: BoxFit.cover, width: double.infinity, height: double.infinity,
                   ),
                 ),

@@ -1,3 +1,5 @@
+import 'package:sixam_mart/common/models/storage_model.dart';
+
 class ReviewModel {
   int? id;
   String? comment;
@@ -8,6 +10,7 @@ class ReviewModel {
   String? createdAt;
   String? updatedAt;
   String? reply;
+  Storage? storage;
 
   ReviewModel({
     this.id,
@@ -19,6 +22,7 @@ class ReviewModel {
     this.createdAt,
     this.updatedAt,
     this.reply,
+    this.storage,
   });
 
   ReviewModel.fromJson(Map<String, dynamic> json) {
@@ -31,6 +35,7 @@ class ReviewModel {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     reply = json['reply'];
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -44,6 +49,9 @@ class ReviewModel {
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     data['reply'] = reply;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }

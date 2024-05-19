@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -63,8 +64,9 @@ class WebRecommendedStoreView extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       child: CustomImage(
-                        image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}'
-                            '/${storeController.recommendedStoreList![index].logo}',
+                        storage: storeController.recommendedStoreList![index].storage,
+                        type: ImageBaseUrlType.store_image_url.name,
+                        image: '${storeController.recommendedStoreList![index].logo}',
                         fit: BoxFit.cover, height: 60, width: double.infinity,
                       ),
                     ),

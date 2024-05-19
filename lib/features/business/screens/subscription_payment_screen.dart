@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -10,6 +11,7 @@ import 'package:sixam_mart/features/auth/widgets/web_registration_stepper_widget
 import 'package:sixam_mart/features/business/controllers/business_controller.dart';
 import 'package:sixam_mart/features/business/widgets/payment_cart_widget.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -162,7 +164,9 @@ class _SubscriptionPaymentScreenState extends State<SubscriptionPaymentScreen> {
 
                                     CustomImage(
                                       height: 20, fit: BoxFit.contain,
-                                      image: '${Get.find<SplashController>().configModel!.baseUrls!.gatewayImageUrl}/${Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImage}',
+                                      storage: Storage(value: Get.find<SplashController>().configModel!.activePaymentMethodList![index].storage),
+                                      type: ImageBaseUrlType.gateway_image_url.name,
+                                      image: '${Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImage}',
                                     ),
                                     const SizedBox(width: Dimensions.paddingSizeDefault),
 

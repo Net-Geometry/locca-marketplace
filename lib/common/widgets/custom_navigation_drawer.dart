@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -96,8 +98,7 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer> with Sin
                   return CollapsingListTile(
                     onTap: () {},
                     isSelected: currentselectedIndex == counter,
-                    title: splashController.moduleList![counter].moduleName,
-                    icon: splashController.moduleList![counter].icon,
+                    moduleModel: splashController.moduleList![counter],
                     animationController: _animationController,
                     selectedColor: widget.selectedColor,
                     defaultTextStyle: widget.defaultTextStyle,
@@ -115,8 +116,7 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer> with Sin
 }
 
 class CollapsingListTile extends StatefulWidget {
-  final String? title;
-  final String? icon;
+  final ModuleModel moduleModel;
   final Color selectedColor;
   final TextStyle defaultTextStyle;
   final TextStyle selectedTextStyle;
@@ -124,8 +124,8 @@ class CollapsingListTile extends StatefulWidget {
   final bool isSelected;
   final Function? onTap;
 
-  const CollapsingListTile({super.key, required this.title, required this.icon, required this.selectedColor, required this.animationController,
-    required this.defaultTextStyle, required this.selectedTextStyle, this.isSelected = false, this.onTap});
+  const CollapsingListTile({super.key, required this.selectedColor, required this.animationController,
+    required this.defaultTextStyle, required this.selectedTextStyle, this.isSelected = false, this.onTap, required this.moduleModel});
 
   @override
   CollapsingListTileState createState() => CollapsingListTileState();
@@ -160,13 +160,15 @@ class CollapsingListTileState extends State<CollapsingListTile> {
             ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               child: CustomImage(
-                image: '${Get.find<SplashController>().configModel!.baseUrls!.moduleImageUrl}/${widget.icon}',
+                storage: widget.moduleModel.storage,
+                type: ImageBaseUrlType.module_image_url.name,
+                image: '${widget.moduleModel.icon}',
                 width: 25, height: 25,
               ),
             ),
             SizedBox(width: sizedBoxAnimation.value),
             (widthAnimation.value >= 190)
-                ? Text(widget.title!,
+                ? Text(widget.moduleModel.moduleName ?? '',
                 style: widget.isSelected ? widget.selectedTextStyle : widget.defaultTextStyle)
                 : Container()
           ],

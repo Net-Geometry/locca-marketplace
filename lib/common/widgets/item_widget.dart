@@ -12,6 +12,7 @@ import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -114,9 +115,9 @@ class ItemWidget extends StatelessWidget {
                     ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       child: CustomImage(
-                        image: '${isCampaign ? baseUrls!.campaignImageUrl : isStore ? baseUrls!.storeImageUrl
-                            : baseUrls!.itemImageUrl}'
-                            '/${isStore ? store != null ? store!.logo : '' : item!.image}',
+                        storage: isStore ? store?.storage : item?.storage,
+                        type: isCampaign ? ImageBaseUrlType.campaign_image_url.name : isStore ? ImageBaseUrlType.store_image_url.name : ImageBaseUrlType.item_image_url.name,
+                        image: '${isStore ? store != null ? store!.logo : '' : item!.image}',
                         height: imageHeight ?? (desktop ? 120 : length == null ? 100 : 65), width: imageWidth ?? (desktop ? 120 : 80), fit: BoxFit.cover,
                       ),
                     ),

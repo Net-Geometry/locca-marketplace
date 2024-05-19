@@ -7,6 +7,7 @@ class ConfigModel {
   String? phone;
   String? email;
   BaseUrls? baseUrls;
+  BaseUrls? s3BaseUrls;
   String? country;
   DefaultLocation? defaultLocation;
   String? currencySymbol;
@@ -85,6 +86,7 @@ class ConfigModel {
     this.phone,
     this.email,
     this.baseUrls,
+    this.s3BaseUrls,
     this.country,
     this.defaultLocation,
     this.currencySymbol,
@@ -163,6 +165,7 @@ class ConfigModel {
     phone = json['phone'];
     email = json['email'];
     baseUrls = json['base_urls'] != null ? BaseUrls.fromJson(json['base_urls']) : null;
+    s3BaseUrls = json['s3_base_urls'] != null ? BaseUrls.fromJson(json['s3_base_urls']) : null;
     country = json['country'];
     defaultLocation = json['default_location'] != null ? DefaultLocation.fromJson(json['default_location']) : null;
     currencySymbol = json['currency_symbol'];
@@ -268,6 +271,8 @@ class ConfigModel {
     data['email'] = email;
     if (baseUrls != null) {
       data['base_urls'] = baseUrls!.toJson();
+    }if (s3BaseUrls != null) {
+      data['s3_base_urls'] = s3BaseUrls!.toJson();
     }
     data['country'] = country;
     if (defaultLocation != null) {
@@ -702,13 +707,15 @@ class PaymentBody {
   String? getWay;
   String? getWayTitle;
   String? getWayImage;
+  String? storage;
 
-  PaymentBody({this.getWay, this.getWayTitle, this.getWayImage});
+  PaymentBody({this.getWay, this.getWayTitle, this.getWayImage, this.storage});
 
   PaymentBody.fromJson(Map<String, dynamic> json) {
     getWay = json['gateway'];
     getWayTitle = json['gateway_title'];
     getWayImage = json['gateway_image'] ?? '';
+    storage = json['storage'];
   }
 
   Map<String, dynamic> toJson() {
@@ -716,6 +723,7 @@ class PaymentBody {
     data['gateway'] = getWay;
     data['gateway_title'] = getWayTitle;
     data['gateway_image'] = getWayImage;
+    data['storage'] = storage;
     return data;
   }
 }

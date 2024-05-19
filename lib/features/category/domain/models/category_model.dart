@@ -1,3 +1,5 @@
+import 'package:sixam_mart/common/models/storage_model.dart';
+
 class CategoryModel {
   int? _id;
   String? _name;
@@ -6,6 +8,7 @@ class CategoryModel {
   String? _createdAt;
   String? _updatedAt;
   String? _image;
+  Storage? _storage;
 
   CategoryModel(
     {int? id,
@@ -14,7 +17,8 @@ class CategoryModel {
     int? position,
     String? createdAt,
     String? updatedAt,
-    String? image}) {
+    String? image,
+    Storage? storage}) {
     _id = id;
     _name = name;
     _parentId = parentId;
@@ -22,6 +26,7 @@ class CategoryModel {
     _createdAt = createdAt;
     _updatedAt = updatedAt;
     _image = image;
+    _storage = storage;
   }
 
   int? get id => _id;
@@ -31,6 +36,7 @@ class CategoryModel {
   String? get createdAt => _createdAt;
   String? get updatedAt => _updatedAt;
   String? get image => _image;
+  Storage? get storage => _storage;
 
   CategoryModel.fromJson(Map<String, dynamic> json) {
     _id = json['id'];
@@ -40,6 +46,7 @@ class CategoryModel {
     _createdAt = json['created_at'];
     _updatedAt = json['updated_at'];
     _image = json['image'];
+    _storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -51,6 +58,9 @@ class CategoryModel {
     data['created_at'] = _createdAt;
     data['updated_at'] = _updatedAt;
     data['image'] = _image;
+    if (_storage != null) {
+      data['storage'] = _storage!.toJson();
+    }
     return data;
   }
 }

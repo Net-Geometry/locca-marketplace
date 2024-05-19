@@ -1,6 +1,7 @@
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -61,7 +62,9 @@ class CategoryView extends StatelessWidget {
                                     ClipRRect(
                                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                       child: CustomImage(
-                                        image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
+                                        storage: categoryController.categoryList![index].storage,
+                                        type: ImageBaseUrlType.category_image_url.name,
+                                        image: '${categoryController.categoryList![index].image}',
                                         height: 75, width: 75, fit: BoxFit.cover,
                                       ),
                                     ),
@@ -196,7 +199,9 @@ class PharmacyCategoryView extends StatelessWidget {
                         ClipRRect(
                           borderRadius: const BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
                           child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
+                            storage: categoryController.categoryList![index].storage,
+                            type: ImageBaseUrlType.category_image_url.name,
+                            image: '${categoryController.categoryList![index].image}',
                             height: 60, width: double.infinity, fit: BoxFit.cover,
                           ),
                         ),
@@ -287,7 +292,9 @@ class FoodCategoryView extends StatelessWidget {
                           ClipRRect(
                             borderRadius: const BorderRadius.all(Radius.circular(100)),
                             child: CustomImage(
-                              image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
+                              storage: categoryController.categoryList![index].storage,
+                              type: ImageBaseUrlType.category_image_url.name,
+                              image: '${categoryController.categoryList![index].image}',
                               height: 60, width: double.infinity, fit: BoxFit.cover,
                             ),
                           ),

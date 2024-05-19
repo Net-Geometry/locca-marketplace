@@ -6,6 +6,7 @@ import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -140,7 +141,9 @@ class _WebNewOnMartViewWidgetState extends State<WebNewOnMartViewWidget> {
                                       ClipRRect(
                                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                         child: CustomImage(
-                                          image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}''/${storeList[index].logo}',
+                                          storage: storeList[index].storage,
+                                          type: ImageBaseUrlType.store_image_url.name,
+                                          image: '${storeList[index].logo}',
                                           height: 90, width: 90, fit: BoxFit.cover,
                                         ),
                                       ),

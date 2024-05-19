@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
@@ -98,6 +99,7 @@ class OrderModel {
   double? flashStoreDiscountAmount;
   double? extraPackagingAmount;
   double? referrerBonusAmount;
+  Storage? storage;
 
   OrderModel(
       {this.id,
@@ -160,6 +162,7 @@ class OrderModel {
         this.flashStoreDiscountAmount,
         this.extraPackagingAmount,
         this.referrerBonusAmount,
+        this.storage,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -264,6 +267,7 @@ class OrderModel {
     flashStoreDiscountAmount = json['flash_store_discount_amount']?.toDouble();
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble();
     referrerBonusAmount = json['ref_bonus_amount']?.toDouble();
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -342,6 +346,9 @@ class OrderModel {
     data['flash_store_discount_amount'] = flashStoreDiscountAmount;
     data['extra_packaging_amount'] = extraPackagingAmount;
     data['ref_bonus_amount'] = referrerBonusAmount;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }
@@ -361,6 +368,7 @@ class DeliveryMan {
   String? lat;
   String? lng;
   String? location;
+  Storage? storage;
 
   DeliveryMan(
       {this.id,
@@ -376,7 +384,8 @@ class DeliveryMan {
         this.ratingCount,
         this.lat,
         this.lng,
-        this.location
+        this.location,
+        this.storage,
       });
 
   DeliveryMan.fromJson(Map<String, dynamic> json) {
@@ -394,6 +403,7 @@ class DeliveryMan {
     lat = json['lat'];
     lng = json['lng'];
     location = json['location'];
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -412,6 +422,9 @@ class DeliveryMan {
     data['lat'] = lat;
     data['lng'] = lng;
     data['location'] = location;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }
