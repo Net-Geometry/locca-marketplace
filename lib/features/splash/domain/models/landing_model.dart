@@ -1,8 +1,12 @@
+import 'package:sixam_mart/common/models/storage_model.dart';
+
 class LandingModel {
   BaseUrls? baseUrls;
+  S3BaseUrls? s3BaseUrls;
   String? fixedHeaderTitle;
   String? fixedHeaderSubTitle;
   String? fixedHeaderImage;
+  String? fixedHeaderImageStorage;
   String? fixedModuleTitle;
   String? fixedModuleSubTitle;
   String? fixedLocationTitle;
@@ -17,38 +21,43 @@ class LandingModel {
   String? downloadUserAppTitle;
   String? downloadUserAppSubTitle;
   String? downloadUserAppImage;
+  String? downloadUserAppImageStorage;
   List<SpecialCriterias>? specialCriterias;
   DownloadUserAppLinks? downloadUserAppLinks;
 
-  LandingModel(
-      {this.baseUrls,
-        this.fixedHeaderTitle,
-        this.fixedHeaderSubTitle,
-        this.fixedHeaderImage,
-        this.fixedModuleTitle,
-        this.fixedModuleSubTitle,
-        this.fixedLocationTitle,
-        this.joinSellerTitle,
-        this.joinSellerSubTitle,
-        this.joinSellerButtonName,
-        this.joinSellerButtonUrl,
-        this.joinDeliveryManTitle,
-        this.joinDeliveryManSubTitle,
-        this.joinDeliveryManButtonName,
-        this.joinDeliveryManButtonUrl,
-        this.downloadUserAppTitle,
-        this.downloadUserAppSubTitle,
-        this.downloadUserAppImage,
-        this.specialCriterias,
-        this.downloadUserAppLinks});
+  LandingModel({
+    this.baseUrls,
+    this.s3BaseUrls,
+    this.fixedHeaderTitle,
+    this.fixedHeaderSubTitle,
+    this.fixedHeaderImage,
+    this.fixedHeaderImageStorage,
+    this.fixedModuleTitle,
+    this.fixedModuleSubTitle,
+    this.fixedLocationTitle,
+    this.joinSellerTitle,
+    this.joinSellerSubTitle,
+    this.joinSellerButtonName,
+    this.joinSellerButtonUrl,
+    this.joinDeliveryManTitle,
+    this.joinDeliveryManSubTitle,
+    this.joinDeliveryManButtonName,
+    this.joinDeliveryManButtonUrl,
+    this.downloadUserAppTitle,
+    this.downloadUserAppSubTitle,
+    this.downloadUserAppImage,
+    this.downloadUserAppImageStorage,
+    this.specialCriterias,
+    this.downloadUserAppLinks,
+  });
 
   LandingModel.fromJson(Map<String, dynamic> json) {
-    baseUrls = json['base_urls'] != null
-        ? BaseUrls.fromJson(json['base_urls'])
-        : null;
+    baseUrls = json['base_urls'] != null ? BaseUrls.fromJson(json['base_urls']) : null;
+    s3BaseUrls = json['s3_base_urls'] != null ? S3BaseUrls.fromJson(json['s3_base_urls']) : null;
     fixedHeaderTitle = json['fixed_header_title'];
     fixedHeaderSubTitle = json['fixed_header_sub_title'];
     fixedHeaderImage = json['fixed_header_image'];
+    fixedHeaderImageStorage = json['fixed_header_image_storage'];
     fixedModuleTitle = json['fixed_module_title'];
     fixedModuleSubTitle = json['fixed_module_sub_title'];
     fixedLocationTitle = json['fixed_location_title'];
@@ -63,15 +72,14 @@ class LandingModel {
     downloadUserAppTitle = json['download_user_app_title'];
     downloadUserAppSubTitle = json['download_user_app_sub_title'];
     downloadUserAppImage = json['download_user_app_image'];
+    downloadUserAppImageStorage = json['download_user_app_image_storage'];
     if (json['special_criterias'] != null) {
       specialCriterias = <SpecialCriterias>[];
       json['special_criterias'].forEach((v) {
         specialCriterias!.add(SpecialCriterias.fromJson(v));
       });
     }
-    downloadUserAppLinks = json['download_user_app_links'] != null
-        ? DownloadUserAppLinks.fromJson(json['download_user_app_links'])
-        : null;
+    downloadUserAppLinks = json['download_user_app_links'] != null ? DownloadUserAppLinks.fromJson(json['download_user_app_links']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -79,9 +87,13 @@ class LandingModel {
     if (baseUrls != null) {
       data['base_urls'] = baseUrls!.toJson();
     }
+    if (s3BaseUrls != null) {
+      data['s3_base_urls'] = s3BaseUrls!.toJson();
+    }
     data['fixed_header_title'] = fixedHeaderTitle;
     data['fixed_header_sub_title'] = fixedHeaderSubTitle;
     data['fixed_header_image'] = fixedHeaderImage;
+    data['fixed_header_image_storage'] = fixedHeaderImageStorage;
     data['fixed_module_title'] = fixedModuleTitle;
     data['fixed_module_sub_title'] = fixedModuleSubTitle;
     data['fixed_location_title'] = fixedLocationTitle;
@@ -96,6 +108,7 @@ class LandingModel {
     data['download_user_app_title'] = downloadUserAppTitle;
     data['download_user_app_sub_title'] = downloadUserAppSubTitle;
     data['download_user_app_image'] = downloadUserAppImage;
+    data['download_user_app_image_storage'] = downloadUserAppImageStorage;
     if (specialCriterias != null) {
       data['special_criterias'] = specialCriterias!.map((v) => v.toJson()).toList();
     }
@@ -111,12 +124,39 @@ class BaseUrls {
   String? specialCriteriaImage;
   String? downloadUserAppImage;
 
-  BaseUrls(
-      {this.fixedHeaderImage,
-        this.specialCriteriaImage,
-        this.downloadUserAppImage});
+  BaseUrls({
+    this.fixedHeaderImage,
+    this.specialCriteriaImage,
+    this.downloadUserAppImage,
+  });
 
   BaseUrls.fromJson(Map<String, dynamic> json) {
+    fixedHeaderImage = json['fixed_header_image'];
+    specialCriteriaImage = json['special_criteria_image'];
+    downloadUserAppImage = json['download_user_app_image'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['fixed_header_image'] = fixedHeaderImage;
+    data['special_criteria_image'] = specialCriteriaImage;
+    data['download_user_app_image'] = downloadUserAppImage;
+    return data;
+  }
+}
+
+class S3BaseUrls {
+  String? fixedHeaderImage;
+  String? specialCriteriaImage;
+  String? downloadUserAppImage;
+
+  S3BaseUrls({
+    this.fixedHeaderImage,
+    this.specialCriteriaImage,
+    this.downloadUserAppImage,
+  });
+
+  S3BaseUrls.fromJson(Map<String, dynamic> json) {
     fixedHeaderImage = json['fixed_header_image'];
     specialCriteriaImage = json['special_criteria_image'];
     downloadUserAppImage = json['download_user_app_image'];
@@ -139,15 +179,18 @@ class SpecialCriterias {
   String? createdAt;
   String? updatedAt;
   List<Translations>? translations;
+  Storage? storage;
 
-  SpecialCriterias(
-      {this.id,
-        this.title,
-        this.image,
-        this.status,
-        this.createdAt,
-        this.updatedAt,
-        this.translations});
+  SpecialCriterias({
+    this.id,
+    this.title,
+    this.image,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.translations,
+    this.storage,
+  });
 
   SpecialCriterias.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -162,6 +205,7 @@ class SpecialCriterias {
         translations!.add(Translations.fromJson(v));
       });
     }
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -174,6 +218,9 @@ class SpecialCriterias {
     data['updated_at'] = updatedAt;
     if (translations != null) {
       data['translations'] = translations!.map((v) => v.toJson()).toList();
+    }
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
     }
     return data;
   }
@@ -189,15 +236,16 @@ class Translations {
   String? createdAt;
   String? updatedAt;
 
-  Translations(
-      {this.id,
-        this.translationableType,
-        this.translationableId,
-        this.locale,
-        this.key,
-        this.value,
-        this.createdAt,
-        this.updatedAt});
+  Translations({
+    this.id,
+    this.translationableType,
+    this.translationableId,
+    this.locale,
+    this.key,
+    this.value,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Translations.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -230,11 +278,12 @@ class DownloadUserAppLinks {
   String? appleStoreUrlStatus;
   String? appleStoreUrl;
 
-  DownloadUserAppLinks(
-      {this.playstoreUrlStatus,
-        this.playstoreUrl,
-        this.appleStoreUrlStatus,
-        this.appleStoreUrl});
+  DownloadUserAppLinks({
+    this.playstoreUrlStatus,
+    this.playstoreUrl,
+    this.appleStoreUrlStatus,
+    this.appleStoreUrl,
+  });
 
   DownloadUserAppLinks.fromJson(Map<String, dynamic> json) {
     playstoreUrlStatus = json['playstore_url_status'];

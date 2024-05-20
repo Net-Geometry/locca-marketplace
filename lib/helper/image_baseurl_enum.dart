@@ -23,4 +23,7 @@ enum ImageBaseUrlType {
   react_landing_page_images,
   react_landing_page_feature_images,
   gateway_image_url,
+  fixed_header_image,
+  special_criteria_image,
+  download_user_app_image,
 }

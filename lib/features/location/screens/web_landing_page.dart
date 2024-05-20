@@ -4,17 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
-import 'package:sixam_mart/common/models/config_model.dart';
 import 'package:sixam_mart/features/location/domain/models/prediction_model.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/location/widgets/web_landing_page_shimmer_widget.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -47,7 +48,6 @@ class _WebLandingPageState extends State<WebLandingPage> {
   final TextEditingController _controller = TextEditingController();
   final PageController _pageController = PageController();
   AddressModel? _address;
-  final ConfigModel? _config = Get.find<SplashController>().configModel;
   Timer? _timer;
   bool? _isRtl;
 
@@ -105,8 +105,10 @@ class _WebLandingPageState extends State<WebLandingPage> {
                     left: _isRtl! ? const Radius.circular(Dimensions.radiusDefault) : const Radius.circular(0),
                   ),
                   child: CustomImage(
-                    image: '${splashController.landingModel?.baseUrls?.fixedHeaderImage ?? ''}/${splashController.landingModel != null
-                        ? splashController.landingModel!.fixedHeaderImage : ''}',
+                    image: '${splashController.landingModel != null ? splashController.landingModel!.fixedHeaderImage : ''}',
+                    type: ImageBaseUrlType.fixed_header_image.name,
+                    storage: Storage(value: splashController.landingModel?.fixedHeaderImageStorage),
+                    isLandingImage: true,
                     height: 270, fit: BoxFit.cover,
                   ),
                 ))),
@@ -321,7 +323,9 @@ class _WebLandingPageState extends State<WebLandingPage> {
                           )),
                         ])),
                         CustomImage(
-                          image: '${_config!.baseUrls!.moduleImageUrl}/${splashController.moduleList![index].thumbnail}',
+                          image: '${splashController.moduleList![index].thumbnail}',
+                          type: ImageBaseUrlType.module_image_url.name,
+                          storage: splashController.moduleList![index].storage,
                           height: 450, width: 450,
                         ),
                       ]),
@@ -348,7 +352,9 @@ class _WebLandingPageState extends State<WebLandingPage> {
                               _pageController.animateToPage(index, duration: const Duration(seconds: 2), curve: Curves.easeInOut);
                             },
                             child: CustomImage(
-                              image: '${_config!.baseUrls!.moduleImageUrl}/${splashController.moduleList![index].icon}',
+                              image: '${splashController.moduleList![index].icon}',
+                              type: ImageBaseUrlType.module_image_url.name,
+                              storage: splashController.moduleList![index].storage,
                               height: 45, width: 45,
                             ),
                           ),
@@ -375,7 +381,10 @@ class _WebLandingPageState extends State<WebLandingPage> {
             splashController.landingModel != null && (splashController.landingModel!.downloadUserAppLinks!.playstoreUrlStatus == '1' || splashController.landingModel!.downloadUserAppLinks!.appleStoreUrlStatus == '1')
             ? Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
               CustomImage(
-                image: '${splashController.landingModel!.baseUrls!.downloadUserAppImage!}/${splashController.landingModel!.downloadUserAppImage}',
+                image: '${splashController.landingModel!.downloadUserAppImage}',
+                type: ImageBaseUrlType.download_user_app_image.name,
+                storage: Storage(value: splashController.landingModel!.downloadUserAppImageStorage),
+                isLandingImage: true,
                 width: 500,
               ),
               Column(children: [
@@ -431,8 +440,11 @@ class _WebLandingPageState extends State<WebLandingPage> {
     List<Widget> chooseUsList = [];
     for(int index=0; index < (splashController.landingModel != null && splashController.landingModel!.specialCriterias!.length > 4 ? 4 : splashController.landingModel!.specialCriterias!.length); index++) {
       chooseUsList.add(Expanded(child: Row(children: [
-        Expanded(child: LandingCardWidget(icon: '${splashController.landingModel!.baseUrls!.specialCriteriaImage}/${splashController.landingModel!.specialCriterias![index].image}',
-            title: splashController.landingModel!.specialCriterias![index].title ?? '',
+        Expanded(child: LandingCardWidget(
+          icon: '${splashController.landingModel!.specialCriterias![index].image}',
+          imageBaseUrlType: ImageBaseUrlType.special_criteria_image.name,
+          storage: splashController.landingModel!.specialCriterias![index].storage,
+          title: splashController.landingModel!.specialCriterias![index].title ?? '',
         )),
         SizedBox(width: index != splashController.landingModel!.specialCriterias!.length-1 ? 30 : 0),
       ])));

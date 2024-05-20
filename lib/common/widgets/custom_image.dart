@@ -16,11 +16,12 @@ class CustomImage extends StatelessWidget {
   final String placeholder;
   final Storage? storage;
   final String? type;
-  const CustomImage({super.key, required this.image, this.height, this.width, this.fit = BoxFit.cover, this.isNotification = false, this.placeholder = '', this.storage, this.type});
+  final bool isLandingImage;
+  const CustomImage({super.key, required this.image, this.height, this.width, this.fit = BoxFit.cover, this.isNotification = false, this.placeholder = '', this.storage, this.type, this.isLandingImage = false});
 
   @override
   Widget build(BuildContext context) {
-    String imageBaseUrl = _decideBaseUrl(storage, type) ?? '';
+    String? imageBaseUrl = isLandingImage ? _decideLandingUrl(storage, type) : _decideBaseUrl(storage, type);
     print('========$type======> $imageBaseUrl');
     return CachedNetworkImage(
       imageUrl: '$imageBaseUrl/$image', height: height, width: width, fit: fit,
@@ -35,6 +36,14 @@ class CustomImage extends StatelessWidget {
       return Get.find<SplashController>().configModel!.s3BaseUrls!.toJson()[type??''];
     }
     return Get.find<SplashController>().configModel!.baseUrls!.toJson()[type??''];
+  }
+
+  String? _decideLandingUrl(Storage? storage, String? type) {
+
+    if(storage != null && storage.value != null && storage.value == 's3') {
+      return Get.find<SplashController>().landingModel!.s3BaseUrls!.toJson()[type??''];
+    }
+    return Get.find<SplashController>().landingModel!.baseUrls!.toJson()[type??''];
   }
 
 }
