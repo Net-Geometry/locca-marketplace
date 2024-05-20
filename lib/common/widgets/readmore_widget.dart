@@ -3,7 +3,12 @@ import 'dart:ui' as ui show TextHeightBehavior;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
-enum TrimMode { Length, Line }
+enum TrimMode {
+  // ignore: constant_identifier_names
+  Length,
+  // ignore: constant_identifier_names
+  Line,
+}
 
 @immutable
 class Annotation {
