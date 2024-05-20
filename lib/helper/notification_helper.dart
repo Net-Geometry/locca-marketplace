@@ -50,8 +50,7 @@ class NotificationHelper {
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       if (kDebugMode) {
-        print("onMessage: ${message.notification?.title}/${message.notification?.body}/${message.notification?.titleLocKey}");
-        print("onMessage type: ${message.data['type']}/${message.data}");
+        print("onMessage: ${message.data['type']}/${message.data}");
       }
       if(message.data['type'] == 'demo_reset') {
         Get.dialog(const DemoResetDialogWidget(), barrierDismissible: false);
@@ -69,16 +68,16 @@ class NotificationHelper {
               null, int.parse(message.data['conversation_id'].toString()),
             );
           }else {
-            NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin, false);
+            NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
           }
         }
       }else if(message.data['type'] == 'message' && Get.currentRoute.startsWith(RouteHelper.conversation)) {
         if(AuthHelper.isLoggedIn()) {
           Get.find<ChatController>().getConversationList(1);
         }
-        NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin, false);
+        NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
       }else {
-        NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin, false);
+        NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
         if(AuthHelper.isLoggedIn()) {
           Get.find<OrderController>().getRunningOrders(1);
           Get.find<OrderController>().getHistoryOrders(1);
@@ -109,10 +108,10 @@ class NotificationHelper {
 
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       if (kDebugMode) {
-        print("onOpenApp: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");
+        print("onOpenApp: ${message.data}");
       }
       try{
-        if(/*message.data != null ||*/ message.data.isNotEmpty) {
+        if(message.data.isNotEmpty) {
           NotificationBodyModel notificationBody = convertNotification(message.data);
           if(notificationBody.notificationType == NotificationType.order) {
             Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(message.data['order_id']), fromNotification: true));
@@ -126,34 +125,19 @@ class NotificationHelper {
     });
   }
 
-  static Future<void> showNotification(RemoteMessage message, FlutterLocalNotificationsPlugin fln, bool data) async {
+  static Future<void> showNotification(RemoteMessage message, FlutterLocalNotificationsPlugin fln) async {
     if(!GetPlatform.isIOS) {
       String? title;
       String? body;
       String? orderID;
       String? image;
       NotificationBodyModel notificationBody = convertNotification(message.data);
-      if(data) {
-        title = message.data['title'];
-        body = message.data['body'];
-        orderID = message.data['order_id'];
-        image = (message.data['image'] != null && message.data['image'].isNotEmpty)
-            ? message.data['image'].startsWith('http') ? message.data['image']
-            : '${AppConstants.baseUrl}/storage/app/public/notification/${message.data['image']}' : null;
-      }else {
-        title = message.notification!.title;
-        body = message.notification!.body;
-        orderID = message.notification!.titleLocKey;
-        if(GetPlatform.isAndroid) {
-          image = (message.notification!.android!.imageUrl != null && message.notification!.android!.imageUrl!.isNotEmpty)
-              ? message.notification!.android!.imageUrl!.startsWith('http') ? message.notification!.android!.imageUrl
-              : '${AppConstants.baseUrl}/storage/app/public/notification/${message.notification!.android!.imageUrl}' : null;
-        }else if(GetPlatform.isIOS) {
-          image = (message.notification!.apple!.imageUrl != null && message.notification!.apple!.imageUrl!.isNotEmpty)
-              ? message.notification!.apple!.imageUrl!.startsWith('http') ? message.notification!.apple!.imageUrl
-              : '${AppConstants.baseUrl}/storage/app/public/notification/${message.notification!.apple!.imageUrl}' : null;
-        }
-      }
+
+      title = message.data['title'];
+      body = message.data['body'];
+      orderID = message.data['order_id'];
+      image = (message.data['image'] != null && message.data['image'].isNotEmpty) ? message.data['image'].startsWith('http') ? message.data['image']
+        : '${AppConstants.baseUrl}/storage/app/public/notification/${message.data['image']}' : null;
 
       if(image != null && image.isNotEmpty) {
         try{
@@ -238,7 +222,7 @@ class NotificationHelper {
 @pragma('vm:entry-point')
 Future<dynamic> myBackgroundMessageHandler(RemoteMessage message) async {
   if (kDebugMode) {
-    print("onBackground: ${message.notification!.title}/${message.notification!.body}/${message.notification!.titleLocKey}");
+    print("onBackground: ${message.data}");
   }
 }
 
