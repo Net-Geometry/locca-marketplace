@@ -2,6 +2,7 @@ enum NotificationType{
   message,
   order,
   general,
+  //ignore: constant_identifier_names
   referral_code,
 }
 
@@ -17,6 +18,9 @@ class NotificationBodyModel {
   String? image;
   String? name;
   String? receiverType;
+  String? imageType;
+  String? storage;
+
 
   NotificationBodyModel({
     this.notificationType,
@@ -30,6 +34,8 @@ class NotificationBodyModel {
     this.image,
     this.name,
     this.receiverType,
+    this.imageType,
+    this.storage,
   });
 
   NotificationBodyModel.fromJson(Map<String, dynamic> json) {
@@ -44,6 +50,8 @@ class NotificationBodyModel {
     image = json['image'];
     name = json['name'];
     receiverType = json['receiver_type'];
+    imageType = json['image_type'];
+    storage = json['storage'];
   }
 
   Map<String, dynamic> toJson() {
@@ -59,6 +67,8 @@ class NotificationBodyModel {
     data['image'] = image;
     data['name'] = name;
     data['receiver_type'] = receiverType;
+    data['image_type'] = imageType;
+    data['storage'] = storage;
     return data;
   }
 

@@ -10,6 +10,7 @@ import 'package:sixam_mart/features/notification/domain/models/notification_body
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -74,11 +75,11 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
 
               String? baseUrl = '';
               if(type == UserType.vendor.name) {
-                baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
+                baseUrl = ImageBaseUrlType.store_image_url.name;
               }else if(type == UserType.delivery_man.name) {
-                baseUrl = Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl;
+                baseUrl = ImageBaseUrlType.delivery_man_image_url.name;
               }else if(type == UserType.admin.name){
-                baseUrl = Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl;
+                baseUrl = ImageBaseUrlType.business_logo_url.name;
               }
 
               return Column(
@@ -150,7 +151,9 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                           child: Row(children: [
                             ClipOval(child: CustomImage(
                               height: 50, width: 50,
-                              image: '$baseUrl/${user != null ? user?.image : ''}',
+                              image: '${user != null ? user?.image : ''}',
+                              type: baseUrl,
+                              storage: user?.storage,
                             )),
                             const SizedBox(width: Dimensions.paddingSizeSmall),
 

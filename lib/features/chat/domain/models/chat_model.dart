@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 
 class ChatModel {
@@ -50,6 +51,7 @@ class Message {
   int? isSeen;
   String? createdAt;
   String? updatedAt;
+  Storage? storage;
 
   Message({
     this.id,
@@ -60,6 +62,7 @@ class Message {
     this.isSeen,
     this.createdAt,
     this.updatedAt,
+    this.storage,
   });
 
   Message.fromJson(Map<String, dynamic> json) {
@@ -71,6 +74,7 @@ class Message {
     isSeen = json['is_seen'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -83,6 +87,9 @@ class Message {
     data['is_seen'] = isSeen;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }

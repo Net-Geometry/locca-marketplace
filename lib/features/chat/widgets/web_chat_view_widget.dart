@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -8,6 +9,7 @@ import 'package:sixam_mart/features/profile/controllers/profile_controller.dart'
 import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -156,7 +158,9 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                                     restaurantId: null,
                                     deliverymanId: null,
                                     conversationId: 0,
-                                    image: '${Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl}/${Get.find<SplashController>().configModel!.logo}',
+                                    image: '${Get.find<SplashController>().configModel!.logo}',
+                                    imageType: ImageBaseUrlType.business_logo_url.name,
+                                    storage: Get.find<SplashController>().configModel!.logoStorage,
                                     name: '${Get.find<SplashController>().configModel!.businessName}',
                                     receiverType: 'admin',
                                   ),
@@ -178,7 +182,9 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                                         child: Row(children: [
                                           ClipOval(child: CustomImage(
                                             height: 50, width: 50,
-                                            image: '${Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl}/${Get.find<SplashController>().configModel!.logo}',
+                                            image: '${Get.find<SplashController>().configModel!.logo}',
+                                            type: ImageBaseUrlType.business_logo_url.name,
+                                            storage: Storage(value: Get.find<SplashController>().configModel!.logoStorage),
                                           )),
                                           const SizedBox(width: Dimensions.paddingSizeSmall),
 
@@ -300,6 +306,8 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                               ClipOval(child: CustomImage(
                                 height: 50, width: 50,
                                 image: widget.chatController.notificationBody!.image!,
+                                type: widget.chatController.notificationBody!.imageType,
+                                storage: Storage(value: widget.chatController.notificationBody!.storage),
                               )),
                               const SizedBox(width: Dimensions.paddingSizeSmall),
 

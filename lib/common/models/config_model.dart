@@ -3,6 +3,7 @@ import 'package:sixam_mart/common/models/module_model.dart';
 class ConfigModel {
   String? businessName;
   String? logo;
+  String? logoStorage;
   String? address;
   String? phone;
   String? email;
@@ -82,6 +83,7 @@ class ConfigModel {
   ConfigModel({
     this.businessName,
     this.logo,
+    this.logoStorage,
     this.address,
     this.phone,
     this.email,
@@ -161,6 +163,7 @@ class ConfigModel {
   ConfigModel.fromJson(Map<String, dynamic> json) {
     businessName = json['business_name'];
     logo = json['logo'];
+    logoStorage = json['logo_storage'];
     address = json['address'];
     phone = json['phone'];
     email = json['email'];
@@ -266,6 +269,7 @@ class ConfigModel {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['business_name'] = businessName;
     data['logo'] = logo;
+    data['logo_storage'] = logoStorage;
     data['address'] = address;
     data['phone'] = phone;
     data['email'] = email;

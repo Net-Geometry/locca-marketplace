@@ -4,11 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -71,11 +71,11 @@ class _ChatScreenState extends State<ChatScreen> {
 
       String? baseUrl = '';
       if(widget.notificationBody!.adminId != null) {
-        baseUrl = Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl;
+        baseUrl = ImageBaseUrlType.business_logo_url.name;
       }else if(widget.notificationBody!.deliverymanId != null) {
-        baseUrl = Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl;
+        baseUrl = ImageBaseUrlType.delivery_man_image_url.name;
       }else {
-        baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
+        baseUrl = ImageBaseUrlType.store_image_url.name;
       }
 
       return PopScope(
@@ -114,8 +114,9 @@ class _ChatScreenState extends State<ChatScreen> {
                     color: Theme.of(context).cardColor,
                   ),
                   child: ClipOval(child: CustomImage(
-                    image:'$baseUrl'
-                        '/${chatController.messageModel != null ? chatController.messageModel!.conversation!.receiver!.image : ''}',
+                    image: '${chatController.messageModel != null ? chatController.messageModel!.conversation!.receiver!.image : ''}',
+                    type: baseUrl,
+                    storage: chatController.messageModel?.conversation!.receiver!.storage,
                     fit: BoxFit.cover, height: 40, width: 40,
                   )),
                 ),
