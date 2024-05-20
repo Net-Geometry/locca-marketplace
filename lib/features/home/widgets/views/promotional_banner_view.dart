@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -21,7 +22,11 @@ class PromotionalBannerView extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
           child: CustomImage(
-            image: '${bannerController.promotionalBanner!.promotionalBannerUrl}/${bannerController.promotionalBanner!.bottomSectionBanner}',
+            isBannerImage: true,
+            image: '${bannerController.promotionalBanner!.bottomSectionBanner}',
+            publicType: bannerController.promotionalBanner!.promotionalBannerUrl,
+            s3Type: bannerController.promotionalBanner!.promotionalBanners3Url,
+            storage: Storage(value: bannerController.promotionalBanner?.bottomSectionBannerStorage),
             fit: BoxFit.cover, height: 80, width: double.infinity,
           ),
         ),

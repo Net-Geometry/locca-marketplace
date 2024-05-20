@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/features/business/controllers/business_controller.dart';
-import 'package:sixam_mart/features/business/domain/models/package_model.dart';
 import 'package:sixam_mart/features/business/widgets/base_card_widget.dart';
 import 'package:sixam_mart/features/business/widgets/package_card_widget.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';

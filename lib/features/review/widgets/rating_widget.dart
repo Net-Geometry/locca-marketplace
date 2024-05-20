@@ -16,11 +16,11 @@ class RatingWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    /*List<double>? percentages = ratings?.map((rating) {
+    List<double>? percentages = ratings?.map((rating) {
       return (rating / ratings!.reduce((value, element) => value + element)) * 100;
     }).toList();
 
-    List<double> progressForEach = calculateProgressForEach(ratings!);*/
+    List<double> progressForEach = calculateProgressForEach(percentages);
 
     return Container(
       padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
@@ -40,7 +40,7 @@ class RatingWidget extends StatelessWidget {
         ]),
         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-        const RatingBar(rating: 30, ratingCount: null, size: 20),
+        RatingBar(rating: averageRating, ratingCount: null, size: 20),
         const SizedBox(height: Dimensions.paddingSizeDefault),
 
         Row(children: [
@@ -52,19 +52,19 @@ class RatingWidget extends StatelessWidget {
         ]),
         const SizedBox(height: 35),
 
-        const RatingProgressWidget(ratingNumber: '5', ratingPercent: 4.5 /*percentages![0]*/, progressValue: /*progressForEach[0]*/ 0.5),
+        RatingProgressWidget(ratingNumber: '5', ratingPercent: percentages![0], progressValue: progressForEach[0]),
         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-        const RatingProgressWidget(ratingNumber: '4', ratingPercent: 4.5 /*percentages[1]*/, progressValue: /*progressForEach[1]*/ 0.5),
+        RatingProgressWidget(ratingNumber: '4', ratingPercent: percentages[1], progressValue: progressForEach[1]),
         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-        const RatingProgressWidget(ratingNumber: '3', ratingPercent: 4.5 /*percentages[2]*/, progressValue: /*progressForEach[2]*/ 0.5),
+        RatingProgressWidget(ratingNumber: '3', ratingPercent: percentages[2], progressValue: progressForEach[2]),
         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-        const RatingProgressWidget(ratingNumber: '2', ratingPercent: 4.5 /*percentages[3]*/, progressValue: /*progressForEach[3]*/ 0.5),
+        RatingProgressWidget(ratingNumber: '2', ratingPercent: percentages[3], progressValue: progressForEach[3]),
         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-        const RatingProgressWidget(ratingNumber: '1', ratingPercent: 4.5 /*percentages[4]*/, progressValue: /*progressForEach[4]*/ 0.5),
+        RatingProgressWidget(ratingNumber: '1', ratingPercent: percentages[4], progressValue: progressForEach[4]),
 
       ]) : Row(children: [
 
@@ -103,23 +103,23 @@ class RatingWidget extends StatelessWidget {
           color: Theme.of(context).hintColor.withOpacity(0.5),
         ),
 
-        const Expanded(
+        Expanded(
           flex: 3,
           child: Column(children: [
 
-            RatingProgressWidget(ratingNumber: '5', ratingPercent: 4.5 /*percentages![0]*/, progressValue: /*progressForEach[0]*/ 0.5),
-            SizedBox(height: Dimensions.paddingSizeExtraSmall),
+            RatingProgressWidget(ratingNumber: '5', ratingPercent: percentages![0], progressValue: progressForEach[0]),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-            RatingProgressWidget(ratingNumber: '4', ratingPercent: 4.5 /*percentages[1]*/, progressValue: /*progressForEach[1]*/ 0.5),
-            SizedBox(height: Dimensions.paddingSizeExtraSmall),
+            RatingProgressWidget(ratingNumber: '4', ratingPercent: percentages[1], progressValue: progressForEach[1]),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-            RatingProgressWidget(ratingNumber: '3', ratingPercent: 4.5 /*percentages[2]*/, progressValue: /*progressForEach[2]*/ 0.5),
-            SizedBox(height: Dimensions.paddingSizeExtraSmall),
+            RatingProgressWidget(ratingNumber: '3', ratingPercent: percentages[2], progressValue: progressForEach[2]),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-            RatingProgressWidget(ratingNumber: '2', ratingPercent: 4.5 /*percentages[3]*/, progressValue: /*progressForEach[3]*/ 0.5),
-            SizedBox(height: Dimensions.paddingSizeExtraSmall),
+            RatingProgressWidget(ratingNumber: '2', ratingPercent: percentages[3], progressValue: progressForEach[3]),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-            RatingProgressWidget(ratingNumber: '1', ratingPercent: 4.5 /*percentages[4]*/, progressValue: /*progressForEach[4]*/ 0.5),
+            RatingProgressWidget(ratingNumber: '1', ratingPercent: percentages[4], progressValue: progressForEach[4]),
 
           ]),
 
@@ -129,10 +129,16 @@ class RatingWidget extends StatelessWidget {
     );
   }
 
-/*  List<double> calculateProgressForEach(List<int> ratings) {
-    int maxRating = ratings.reduce((value, element) => value > element ? value : element);
-    return ratings.map((rating) => (rating / maxRating)).toList();
-  }*/
+  List<double> calculateProgressForEach(List<double>? percentages) {
+    if (percentages == null) return [];
+
+    List<double> progressList = [];
+    for (double percent in percentages) {
+      double progress = percent / 100;
+      progressList.add(progress);
+    }
+    return progressList;
+  }
 
 }
 

@@ -6,6 +6,7 @@ import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -35,8 +36,7 @@ class DetailsWebViewWidget extends StatelessWidget {
       imageList.add(itemController.item!.image);
       imageList.addAll(itemController.item!.images!);
 
-      String? baseUrl = itemController.item!.availableDateStarts == null ? Get.find<SplashController>().
-      configModel!.baseUrls!.itemImageUrl : Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl;
+      String? baseUrl = itemController.item!.availableDateStarts == null ? ImageBaseUrlType.item_image_url.name : ImageBaseUrlType.campaign_image_url.name;
 
       return SingleChildScrollView(child: FooterView(
         child: ConstrainedBox(
@@ -55,7 +55,9 @@ class DetailsWebViewWidget extends StatelessWidget {
                           height: Get.size.height*0.5,
                           child: CustomImage(
                             fit: BoxFit.cover,
-                            image: '$baseUrl/${imageList[itemController.productSelect]}',
+                            image: '${imageList[itemController.productSelect]}',
+                            type: baseUrl,
+                            storage: itemController.item!.storage,
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -77,7 +79,9 @@ class DetailsWebViewWidget extends StatelessWidget {
                                   padding: const EdgeInsets.all(2),
                                   child: CustomImage(
                                     fit: BoxFit.cover,
-                                    image: '$baseUrl/${imageList[index]}',
+                                    image: '${imageList[index]}',
+                                    type: baseUrl,
+                                    storage: itemController.item!.storage,
                                   ),
                                 ),
                               ),

@@ -6,12 +6,14 @@ class Storage {
   String? createdAt;
   String? updatedAt;
 
-  Storage({this.id,
+  Storage({
+    this.id,
     this.dataType,
     this.dataId,
     this.value,
     this.createdAt,
-    this.updatedAt});
+    this.updatedAt,
+  });
 
   Storage.fromJson(Map<String, dynamic> json) {
     id = json['id'];

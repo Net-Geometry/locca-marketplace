@@ -1,7 +1,7 @@
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/basic_campaign_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -56,7 +56,9 @@ class _CampaignScreenState extends State<CampaignScreen> {
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImage(
                             fit: BoxFit.cover, height: 200, width: 1150,
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}/${widget.campaign.image}',
+                            image: '${widget.campaign.image}',
+                            type: ImageBaseUrlType.campaign_image_url.name,
+                            storage: widget.campaign.storage,
                           ),
                         ),
                       ),
@@ -139,7 +141,9 @@ class _CampaignScreenState extends State<CampaignScreen> {
                 // ),
                 background: CustomImage(
                   fit: BoxFit.cover,
-                  image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}/${widget.campaign.image}',
+                  image: '${widget.campaign.image}',
+                  type: ImageBaseUrlType.campaign_image_url.name,
+                  storage: widget.campaign.storage,
                 ),
               ),
               actions: const [
@@ -163,7 +167,9 @@ class _CampaignScreenState extends State<CampaignScreen> {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(
-                          image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}/${campaignController.basicCampaign!.image}',
+                          image: '${campaignController.basicCampaign!.image}',
+                          type: ImageBaseUrlType.campaign_image_url.name,
+                          storage: campaignController.basicCampaign!.storage,
                           height: 40, width: 50, fit: BoxFit.cover,
                         ),
                       ),

@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -25,7 +26,9 @@ class CustomImage extends StatelessWidget {
   Widget build(BuildContext context) {
     String? imageBaseUrl = isLandingImage ? _decideLandingUrl(storage, type) : isBannerImage ?_decideBannerUrl(storage, s3Type, publicType) : _decideBaseUrl(storage, type);
 
-    print('========Image======> $imageBaseUrl/$image');
+    if (kDebugMode) {
+      print('========Image======> $imageBaseUrl/$image');
+    }
 
     return CachedNetworkImage(
       imageUrl: '$imageBaseUrl/$image', height: height, width: width, fit: fit,

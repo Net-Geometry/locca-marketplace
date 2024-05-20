@@ -1,11 +1,11 @@
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/features/menu/domain/models/menu_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -95,8 +95,9 @@ class ProfileImageWidget extends StatelessWidget {
         decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(width: 2, color: Colors.white)),
         child: ClipOval(
           child: CustomImage(
-            image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
-                '/${(profileController.userInfoModel != null && AuthHelper.isLoggedIn()) ? profileController.userInfoModel!.image ?? '' : ''}',
+            image: (profileController.userInfoModel != null && AuthHelper.isLoggedIn()) ? profileController.userInfoModel!.image ?? '' : '',
+            type: ImageBaseUrlType.customer_image_url.name,
+            storage: profileController.userInfoModel!.storage,
             width: size, height: size, fit: BoxFit.cover,
           ),
         ),

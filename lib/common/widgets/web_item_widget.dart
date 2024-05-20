@@ -1,7 +1,6 @@
 import 'package:sixam_mart/common/widgets/hover/on_hover.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/common/models/config_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
@@ -37,7 +36,6 @@ class WebItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    BaseUrls? baseUrls = Get.find<SplashController>().configModel!.baseUrls;
     bool desktop = ResponsiveHelper.isDesktop(context);
     double? discount;
     String? discountType;

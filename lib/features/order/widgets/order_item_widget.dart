@@ -3,6 +3,7 @@ import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -63,9 +64,9 @@ class OrderItemWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             child: CustomImage(
               height: 50, width: 50, fit: BoxFit.cover,
-              image: '${orderDetails.itemCampaignId != null ? Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl
-                  : Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}/'
-                  '${orderDetails.itemDetails!.image}',
+              image: '${orderDetails.itemDetails!.image}',
+              type: orderDetails.itemCampaignId != null ? ImageBaseUrlType.campaign_image_url.name : ImageBaseUrlType.item_image_url.name,
+              storage: orderDetails.itemDetails!.storage,
             ),
           ),
           const SizedBox(width: Dimensions.paddingSizeSmall),

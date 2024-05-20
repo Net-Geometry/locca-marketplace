@@ -1,4 +1,5 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -6,6 +7,7 @@ import 'package:sixam_mart/features/item/domain/models/basic_campaign_model.dart
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -49,8 +51,12 @@ class BannerView extends StatelessWidget {
                 ),
                 itemCount: bannerList.isEmpty ? 1 : bannerList.length,
                 itemBuilder: (context, index, _) {
-                  String? baseUrl = bannerDataList![index] is BasicCampaignModel ? Get.find<SplashController>()
-                      .configModel!.baseUrls!.campaignImageUrl : Get.find<SplashController>().configModel!.baseUrls!.bannerImageUrl;
+
+                  String? baseUrl = bannerDataList![index] is BasicCampaignModel ? ImageBaseUrlType.campaign_image_url.name : ImageBaseUrlType.banner_image_url.name;
+
+                  Storage? storage = bannerDataList[index] is BasicCampaignModel ? BasicCampaignModel.fromJson(bannerDataList[index]).storage : bannerDataList[index] is Store ? Store.fromJson(bannerDataList[index]).storage
+                      : bannerDataList[index] is Item ? Item.fromJson(bannerDataList[index]).storage : null;
+
                   return InkWell(
                     onTap: () async {
                       if(bannerDataList[index] is Item) {
@@ -92,7 +98,9 @@ class BannerView extends StatelessWidget {
                         borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
                         child: GetBuilder<SplashController>(builder: (splashController) {
                           return CustomImage(
-                            image: '$baseUrl/${bannerList[index]}',
+                            image: '${bannerList[index]}',
+                            type: baseUrl,
+                            storage: storage,
                             fit: BoxFit.cover,
                           );
                         }),

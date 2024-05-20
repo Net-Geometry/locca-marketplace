@@ -1,6 +1,6 @@
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/basic_campaign_model.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -34,9 +34,6 @@ class WebMostPopularItemBannerViewWidget extends StatelessWidget {
                   int index2 = (index * 2) + 1;
                   bool hasSecond = index2 < campaignController.basicCampaignList!.length;
 
-                  String? baseUrl1 = Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl;
-                  String? baseUrl2 = hasSecond ? Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl : '';
-
                   return Row(children: [
 
                     Expanded(child: InkWell(
@@ -44,7 +41,10 @@ class WebMostPopularItemBannerViewWidget extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(
-                          image: '$baseUrl1/${campaignController.basicCampaignList![index1].image}', fit: BoxFit.cover, height: 220,
+                          image: '${campaignController.basicCampaignList![index1].image}',
+                          type: ImageBaseUrlType.campaign_image_url.name,
+                          storage: campaignController.basicCampaignList![index1].storage,
+                          fit: BoxFit.cover, height: 220,
                         ),
                       ),
                     )),
@@ -56,7 +56,10 @@ class WebMostPopularItemBannerViewWidget extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(
-                          image: '$baseUrl2/${campaignController.basicCampaignList![index2].image}', fit: BoxFit.cover, height: 220,
+                          fit: BoxFit.cover, height: 220,
+                          image: '${campaignController.basicCampaignList![index2].image}',
+                          type: ImageBaseUrlType.campaign_image_url.name,
+                          storage: campaignController.basicCampaignList![index2].storage,
                         ),
                       ),
                     ) : const SizedBox()),

@@ -1,7 +1,7 @@
 import 'package:sixam_mart/features/review/controllers/review_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/review/domain/models/review_body_model.dart';
 import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
+import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -50,8 +50,9 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       child: CustomImage(
                         height: 70, width: 85, fit: BoxFit.cover,
-                        image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
-                            '/${widget.orderDetailsList[index].itemDetails!.image}',
+                        image: '${widget.orderDetailsList[index].itemDetails!.image}',
+                        type: ImageBaseUrlType.item_image_url.name,
+                        storage: widget.orderDetailsList[index].itemDetails!.storage,
                       ),
                     ),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
