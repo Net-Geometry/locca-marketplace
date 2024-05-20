@@ -23,10 +23,6 @@ class ParcelAppBarWidget extends StatelessWidget implements PreferredSizeWidget 
         width: .4,
         color: Theme.of(context).primaryColorLight.withOpacity(.2)),
       ),
-      // systemOverlayStyle: SystemUiOverlayStyle(
-      //   statusBarIconBrightness: Brightness.dark,
-      //   statusBarBrightness: Brightness.dark,
-      // ),
       elevation: 0, leadingWidth: backButton! ? Dimensions.paddingSizeLarge : 0,
       title: GetBuilder<SplashController>(
         builder: (splashController) {

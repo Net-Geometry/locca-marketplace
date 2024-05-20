@@ -1,27 +1,41 @@
+import 'package:sixam_mart/common/models/storage_model.dart';
+
 class VideoContentModel {
   String? promotionalBannerUrl;
   String? bannerVideoContentUrl;
+  String? promotionalBanner3Url;
+  String? bannerVideoContentS3Url;
   List<BannerContents>? bannerContents;
   String? sectionTitle;
   String? bannerType;
   String? bannerVideo;
   String? bannerImage;
   String? bannerVideoContent;
+  String? bannerVideoStorage;
+  String? bannerImageStorage;
+  String? bannerVideoContentStorage;
 
-  VideoContentModel(
-      {this.promotionalBannerUrl,
-        this.bannerVideoContentUrl,
-        this.bannerContents,
-        this.sectionTitle,
-        this.bannerType,
-        this.bannerVideo,
-        this.bannerImage,
-        this.bannerVideoContent,
-      });
+  VideoContentModel({
+    this.promotionalBannerUrl,
+    this.bannerVideoContentUrl,
+    this.promotionalBanner3Url,
+    this.bannerVideoContentS3Url,
+    this.bannerContents,
+    this.sectionTitle,
+    this.bannerType,
+    this.bannerVideo,
+    this.bannerImage,
+    this.bannerVideoContent,
+    this.bannerVideoStorage,
+    this.bannerImageStorage,
+    this.bannerVideoContentStorage,
+  });
 
   VideoContentModel.fromJson(Map<String, dynamic> json) {
     promotionalBannerUrl = json['promotional_banner_url'];
     bannerVideoContentUrl = json['banner_video_content_url'];
+    promotionalBanner3Url = json['promotional_banner_s3_url'];
+    bannerVideoContentS3Url = json['banner_video_content_s3_url'];
     if (json['banner_contents'] != null) {
       bannerContents = <BannerContents>[];
       json['banner_contents'].forEach((v) {
@@ -33,15 +47,19 @@ class VideoContentModel {
     bannerVideo = json['banner_video'];
     bannerImage = json['banner_image'];
     bannerVideoContent = json['banner_video_content'];
+    bannerVideoStorage = json['banner_video_storage'];
+    bannerImageStorage = json['banner_image_storage'];
+    bannerVideoContentStorage = json['banner_video_content_storage'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['promotional_banner_url'] = promotionalBannerUrl;
     data['banner_video_content_url'] = bannerVideoContentUrl;
+    data['promotional_banner_s3_url'] = promotionalBanner3Url;
+    data['banner_video_content_s3_url'] = bannerVideoContentS3Url;
     if (bannerContents != null) {
-      data['banner_contents'] =
-          bannerContents!.map((v) => v.toJson()).toList();
+      data['banner_contents'] = bannerContents!.map((v) => v.toJson()).toList();
     }
     data['section_title'] = sectionTitle;
     data['banner_type'] = bannerType;
@@ -62,17 +80,20 @@ class BannerContents {
   String? createdAt;
   String? updatedAt;
   List<Translations>? translations;
+  Storage? storage;
 
-  BannerContents(
-      {this.id,
-        this.moduleId,
-        this.key,
-        this.value,
-        this.type,
-        this.status,
-        this.createdAt,
-        this.updatedAt,
-        this.translations});
+  BannerContents({
+    this.id,
+    this.moduleId,
+    this.key,
+    this.value,
+    this.type,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.translations,
+    this.storage,
+  });
 
   BannerContents.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -89,6 +110,7 @@ class BannerContents {
         translations!.add(Translations.fromJson(v));
       });
     }
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -104,6 +126,9 @@ class BannerContents {
     if (translations != null) {
       data['translations'] = translations!.map((v) => v.toJson()).toList();
     }
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }
@@ -118,15 +143,16 @@ class Translations {
   String? createdAt;
   String? updatedAt;
 
-  Translations(
-      {this.id,
-        this.translationableType,
-        this.translationableId,
-        this.locale,
-        this.key,
-        this.value,
-        this.createdAt,
-        this.updatedAt});
+  Translations({
+    this.id,
+    this.translationableType,
+    this.translationableId,
+    this.locale,
+    this.key,
+    this.value,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Translations.fromJson(Map<String, dynamic> json) {
     id = json['id'];

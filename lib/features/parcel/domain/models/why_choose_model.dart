@@ -1,11 +1,19 @@
+import 'package:sixam_mart/common/models/storage_model.dart';
+
 class WhyChooseModel {
   String? whyChooseUrl;
+  String? whyChooses3Url;
   List<Banners>? banners;
 
-  WhyChooseModel({this.whyChooseUrl, this.banners});
+  WhyChooseModel({
+    this.whyChooseUrl,
+    this.whyChooses3Url,
+    this.banners,
+  });
 
   WhyChooseModel.fromJson(Map<String, dynamic> json) {
     whyChooseUrl = json['why_choose_url'];
+    whyChooses3Url = json['why_choose_s3_url'];
     if (json['banners'] != null) {
       banners = <Banners>[];
       json['banners'].forEach((v) {
@@ -17,6 +25,7 @@ class WhyChooseModel {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['why_choose_url'] = whyChooseUrl;
+    data['why_choose_s3_url'] = whyChooses3Url;
     if (banners != null) {
       data['banners'] = banners!.map((v) => v.toJson()).toList();
     }
@@ -34,17 +43,20 @@ class Banners {
   String? createdAt;
   String? updatedAt;
   List<Translations>? translations;
+  Storage? storage;
 
-  Banners(
-      {this.id,
-        this.moduleId,
-        this.title,
-        this.shortDescription,
-        this.image,
-        this.status,
-        this.createdAt,
-        this.updatedAt,
-        this.translations});
+  Banners({
+    this.id,
+    this.moduleId,
+    this.title,
+    this.shortDescription,
+    this.image,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.translations,
+    this.storage,
+  });
 
   Banners.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -61,6 +73,7 @@ class Banners {
         translations!.add(Translations.fromJson(v));
       });
     }
+    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -76,6 +89,9 @@ class Banners {
     if (translations != null) {
       data['translations'] = translations!.map((v) => v.toJson()).toList();
     }
+    if (storage != null) {
+      data['storage'] = storage!.toJson();
+    }
     return data;
   }
 }
@@ -90,15 +106,16 @@ class Translations {
   String? createdAt;
   String? updatedAt;
 
-  Translations(
-      {this.id,
-        this.translationableType,
-        this.translationableId,
-        this.locale,
-        this.key,
-        this.value,
-        this.createdAt,
-        this.updatedAt});
+  Translations({
+    this.id,
+    this.translationableType,
+    this.translationableId,
+    this.locale,
+    this.key,
+    this.value,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Translations.fromJson(Map<String, dynamic> json) {
     id = json['id'];
