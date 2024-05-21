@@ -140,7 +140,7 @@ class _LoyaltyScreenState extends State<LoyaltyScreen> {
                              : Column(children: [
 
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                                  padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
                                   child: LoyaltyCardWidget(tooltipController: tooltipController),
                                 ),
 

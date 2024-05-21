@@ -54,8 +54,20 @@ class WebNewBannerViewWidget extends StatelessWidget {
 
                     String? baseUrl = bannerDataList![index] is BasicCampaignModel ? ImageBaseUrlType.campaign_image_url.name : ImageBaseUrlType.banner_image_url.name;
 
-                    Storage? storage = bannerDataList[index] is BasicCampaignModel ? BasicCampaignModel.fromJson(bannerDataList[index]).storage : bannerDataList[index] is Store ? Store.fromJson(bannerDataList[index]).storage
-                        : bannerDataList[index] is Item ? Item.fromJson(bannerDataList[index]).storage : null;
+                    Storage? storage;
+
+                    if(bannerDataList[index] is BasicCampaignModel){
+                      BasicCampaignModel campaign = bannerDataList[index];
+                      storage = campaign.storage;
+                    }else if(bannerDataList[index] is Store){
+                      Store store = bannerDataList[index];
+                      storage = store.storage;
+                    }else if(bannerDataList[index] is Item){
+                      Item item = bannerDataList[index];
+                      storage = item.storage;
+                    }else{
+                      storage = null;
+                    }
 
                     return InkWell(
                       onTap: () async {

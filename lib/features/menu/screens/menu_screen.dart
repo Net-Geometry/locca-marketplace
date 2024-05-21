@@ -56,7 +56,7 @@ class _MenuScreenState extends State<MenuScreen> {
                     placeholder: Images.guestIconLight,
                     image: '${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.image : ''}',
                     type: ImageBaseUrlType.customer_image_url.name,
-                    storage: profileController.userInfoModel!.storage,
+                    storage: profileController.userInfoModel?.storage,
                     height: 70, width: 70, fit: BoxFit.cover,
                   )),
                 ),

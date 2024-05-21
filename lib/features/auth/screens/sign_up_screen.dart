@@ -258,7 +258,6 @@ class SignUpScreenState extends State<SignUpScreen> {
                           prefixImage: Images.referCode,
                           prefixSize: 14,
                           showTitle: ResponsiveHelper.isDesktop(context),
-                          validator: (value) => ValidateCheck.validateEmptyText(value, null),
                         ) : const SizedBox(),
                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
