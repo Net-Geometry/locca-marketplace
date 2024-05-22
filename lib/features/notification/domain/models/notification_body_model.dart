@@ -2,6 +2,7 @@ enum NotificationType{
   message,
   order,
   general,
+  // ignore: constant_identifier_names
   referral_code,
 }
 

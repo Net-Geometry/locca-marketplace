@@ -170,7 +170,7 @@ class _HomeScreenState extends State<HomeScreen> {
           appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
           endDrawer: const MenuDrawer(),
           endDrawerEnableOpenDragGesture: false,
-          backgroundColor: Theme.of(context).colorScheme.background,
+          backgroundColor: Theme.of(context).colorScheme.surface,
           body: isParcel ? const ParcelCategoryScreen() : SafeArea(
             child: RefreshIndicator(
               onRefresh: () async {
@@ -227,10 +227,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     floating: true,
                     elevation: 0,
                     automaticallyImplyLeading: false,
-                    surfaceTintColor: Theme.of(context).colorScheme.background,
-                    backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).colorScheme.background,
+                    surfaceTintColor: Theme.of(context).colorScheme.surface,
+                    backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).colorScheme.surface,
                     title: Center(child: Container(
-                      width: Dimensions.webMaxWidth, height: Get.find<LocalizationController>().isLtr ? 60 : 70, color: Theme.of(context).colorScheme.background,
+                      width: Dimensions.webMaxWidth, height: Get.find<LocalizationController>().isLtr ? 60 : 70, color: Theme.of(context).colorScheme.surface,
                       child: Row(children: [
                         (splashController.module != null && splashController.configModel!.module == null) ? InkWell(
                           onTap: () => splashController.removeModule(),

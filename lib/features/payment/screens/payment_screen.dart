@@ -46,7 +46,9 @@ class PaymentScreenState extends State<PaymentScreen> {
       selectedUrl = widget.addFundUrl!;
     }
 
-    print('==========url=======> $selectedUrl');
+    if (kDebugMode) {
+      print('==========url=======> $selectedUrl');
+    }
 
     _initData();
   }

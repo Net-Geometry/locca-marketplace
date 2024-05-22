@@ -1,6 +1,4 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter_html/flutter_html.dart';
-import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:sixam_mart/features/html/controllers/html_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/html_type.dart';
@@ -10,7 +8,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/footer_view.dart';
 import 'package:sixam_mart/common/widgets/menu_drawer.dart';
 import 'package:sixam_mart/common/widgets/web_page_title_widget.dart';
-import 'package:universal_html/html.dart' as html;
+import 'package:sixam_mart/util/styles.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class HtmlViewerScreen extends StatefulWidget {
@@ -57,22 +55,31 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
 
-                    (htmlController.htmlText!.contains('<ol>') || htmlController.htmlText!.contains('<ul>')) ? HtmlWidget(
+                    // (htmlController.htmlText!.contains('<ol>') || htmlController.htmlText!.contains('<ul>')) ? HtmlWidget(
+                    //   htmlController.htmlText ?? '',
+                    //   key: Key(widget.htmlType.toString()),
+                    //   onTapUrl: (String url) {
+                    //     return launchUrlString(url, mode: LaunchMode.externalApplication);
+                    //   },
+                    // ) : SelectableHtml(
+                    //   data: htmlController.htmlText, shrinkWrap: true,
+                    //   onLinkTap: (String? url, RenderContext context, Map<String, String> attributes, element) {
+                    //     if(url!.startsWith('www.')) {
+                    //       url = 'https://$url';
+                    //     }
+                    //     if (kDebugMode) {
+                    //       print('Redirect to url: $url');
+                    //     }
+                    //     html.window.open(url, "_blank");
+                    //   },
+                    // ),
+
+                    HtmlWidget(
                       htmlController.htmlText ?? '',
                       key: Key(widget.htmlType.toString()),
-                      onTapUrl: (String url) {
-                        return launchUrlString(url, mode: LaunchMode.externalApplication);
-                      },
-                    ) : SelectableHtml(
-                      data: htmlController.htmlText, shrinkWrap: true,
-                      onLinkTap: (String? url, RenderContext context, Map<String, String> attributes, element) {
-                        if(url!.startsWith('www.')) {
-                          url = 'https://$url';
-                        }
-                        if (kDebugMode) {
-                          print('Redirect to url: $url');
-                        }
-                        html.window.open(url, "_blank");
+                      textStyle: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.6)),
+                      onTapUrl: (String url){
+                        return launchUrlString(url);
                       },
                     ),
 
