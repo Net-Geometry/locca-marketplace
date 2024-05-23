@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
@@ -30,7 +30,6 @@ import 'package:sixam_mart/common/widgets/footer_view.dart';
 import 'package:sixam_mart/features/location/screens/pick_map_screen.dart';
 import 'package:sixam_mart/features/location/widgets/landing_card_widget.dart';
 import 'package:sixam_mart/features/location/widgets/registration_card_widget.dart';
-import 'package:universal_html/html.dart' as html;
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:intl/intl.dart' as intl;
 
@@ -308,16 +307,12 @@ class _WebLandingPageState extends State<WebLandingPage> {
                           Expanded(child: SingleChildScrollView(
                             physics: const BouncingScrollPhysics(),
                             padding: EdgeInsets.zero,
-                            child: Html(
-                              data: splashController.moduleList![index].description ?? '', shrinkWrap: true,
-                              onLinkTap: (url, context, attributes, element) {
-                                if(url!.startsWith('www.')) {
-                                  url = 'https://$url';
-                                }
-                                if (kDebugMode) {
-                                  print('Redirect to url: $url');
-                                }
-                                html.window.open(url, "_blank");
+                            child: HtmlWidget(
+                              splashController.moduleList![index].description ?? '',
+                              key: Key(widget.route.toString()),
+                              textStyle: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.6)),
+                              onTapUrl: (String url){
+                                return launchUrlString(url);
                               },
                             ),
                           )),
