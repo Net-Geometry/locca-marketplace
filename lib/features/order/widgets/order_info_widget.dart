@@ -35,7 +35,9 @@ class OrderInfoWidget extends StatelessWidget {
   final OrderController orderController;
   final Function timerCancel;
   final Function startApiCall;
-  const OrderInfoWidget({super.key, required this.order, required this.ongoing, required this.parcel, required this.prescriptionOrder, required this.orderController, required this.timerCancel, required this.startApiCall});
+  final bool showChatPermission;
+  const OrderInfoWidget({super.key, required this.order, required this.ongoing, required this.parcel, required this.prescriptionOrder, required this.orderController,
+    required this.timerCancel, required this.startApiCall, required this.showChatPermission});
 
   @override
   Widget build(BuildContext context) {
@@ -452,7 +454,7 @@ class OrderInfoWidget extends StatelessWidget {
 
                 (order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled' && order.orderStatus != 'refunded') ? Row(children: [
 
-                  InkWell(
+                  showChatPermission ? InkWell(
                     onTap: () async{
                       timerCancel();
                       await Get.toNamed(RouteHelper.getChatRoute(
@@ -462,8 +464,8 @@ class OrderInfoWidget extends StatelessWidget {
                       startApiCall();
                     },
                     child: Image.asset(Images.chatOrderDetails, height: 20, width: 20),
-                  ),
-                  const SizedBox(width: Dimensions.paddingSizeSmall),
+                  ) : const SizedBox(),
+                  SizedBox(width: showChatPermission ? Dimensions.paddingSizeSmall : 0),
 
                   InkWell(
                     onTap: () async {
@@ -577,7 +579,7 @@ class OrderInfoWidget extends StatelessWidget {
 
                 ) : const SizedBox(),
 
-                (!parcel && order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled' && order.orderStatus != 'refunded') ? InkWell(
+                (showChatPermission && !parcel && order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled' && order.orderStatus != 'refunded') ? InkWell(
                   onTap: () async {
                     await Get.toNamed(RouteHelper.getChatRoute(
                       notificationBody: NotificationBodyModel(orderId: order.id, restaurantId: order.store!.vendorId),

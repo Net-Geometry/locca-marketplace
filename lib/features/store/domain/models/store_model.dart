@@ -82,6 +82,8 @@ class Store {
   double? extraPackagingAmount;
   List<int>? ratings;
   int? reviewsCommentsCount;
+  StoreSubscription? storeSubscription;
+  String? storeBusinessModel;
   Storage? storage;
 
   Store({
@@ -132,6 +134,8 @@ class Store {
     this.extraPackagingAmount,
     this.ratings,
     this.reviewsCommentsCount,
+    this.storeSubscription,
+    this.storeBusinessModel,
     this.storage,
   });
 
@@ -192,13 +196,15 @@ class Store {
     }
     extraPackagingStatus = json['extra_packaging_status'] ?? false;
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble() ?? 0;
-    if(json['ratings'] != null && json['ratings'] != 0){
+    if (json['ratings'] != null && json['ratings'] != 0) {
       ratings = [];
-      json['ratings'].forEach((v){
+      json['ratings'].forEach((v) {
         ratings!.add(v);
       });
     }
     reviewsCommentsCount = json['reviews_comments_count'];
+    storeSubscription = json['store_sub'] != null ? StoreSubscription.fromJson(json['store_sub']) : null;
+    storeBusinessModel = json['store_business_model'];
     storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
@@ -257,6 +263,10 @@ class Store {
     data['extra_packaging_amount'] = extraPackagingAmount;
     data['ratings'] = ratings;
     data['reviews_comments_count'] = reviewsCommentsCount;
+    if (storeSubscription != null) {
+      data['store_sub'] = storeSubscription!.toJson();
+    }
+    data['store_business_model'] = storeBusinessModel;
     if (storage != null) {
       data['storage'] = storage!.toJson();
     }
@@ -571,6 +581,80 @@ class Items {
     if (storage != null) {
       data['storage'] = storage!.toJson();
     }
+    return data;
+  }
+}
+
+class StoreSubscription {
+  int? id;
+  int? packageId;
+  int? storeId;
+  String? expiryDate;
+  String? maxOrder;
+  String? maxProduct;
+  int? pos;
+  int? mobileApp;
+  int? chat;
+  int? review;
+  int? selfDelivery;
+  int? status;
+  int? totalPackageRenewed;
+  String? createdAt;
+  String? updatedAt;
+
+  StoreSubscription({
+    this.id,
+    this.packageId,
+    this.storeId,
+    this.expiryDate,
+    this.maxOrder,
+    this.maxProduct,
+    this.pos,
+    this.mobileApp,
+    this.chat,
+    this.review,
+    this.selfDelivery,
+    this.status,
+    this.totalPackageRenewed,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  StoreSubscription.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    packageId = json['package_id'];
+    storeId = json['store_id'];
+    expiryDate = json['expiry_date'];
+    maxOrder = json['max_order'];
+    maxProduct = json['max_product'];
+    pos = json['pos'];
+    mobileApp = json['mobile_app'];
+    chat = (json['chat'] != null && json['chat'] != 'null') ? json['chat'] : 0;
+    review = json['review'] ?? 0;
+    selfDelivery = json['self_delivery'];
+    status = json['status'];
+    totalPackageRenewed = json['total_package_renewed'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['package_id'] = packageId;
+    data['store_id'] = storeId;
+    data['expiry_date'] = expiryDate;
+    data['max_order'] = maxOrder;
+    data['max_product'] = maxProduct;
+    data['pos'] = pos;
+    data['mobile_app'] = mobileApp;
+    data['chat'] = chat;
+    data['review'] = review;
+    data['self_delivery'] = selfDelivery;
+    data['status'] = status;
+    data['total_package_renewed'] = totalPackageRenewed;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }
