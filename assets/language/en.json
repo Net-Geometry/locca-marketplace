@@ -1240,5 +1240,8 @@
   "write_order_id" : "Write order id",
   "self_delivery" : "Self Delivery",
   "mobile_app" : "Mobile App",
-  "pos" : "Pos"
+  "pos" : "Pos",
+  "write_street_number" : "Write street number",
+  "write_house_number" : "Write house number",
+  "write_floor_number" : "Write floor number"
 }

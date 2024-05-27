@@ -92,7 +92,7 @@ class DeliverySection extends StatelessWidget {
                     icon: const Icon(Icons.keyboard_arrow_down),
                     onSelected: (value) {},
                     itemBuilder: (context)  => List.generate(
-                        address.length, (index) => PopupMenuItem(
+                      address.length, (index) => PopupMenuItem(
                       child: InkWell(
                         onTap: () {
                           checkoutController.getDistanceInKM(
@@ -193,8 +193,8 @@ class DeliverySection extends StatelessWidget {
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
           !isDesktop ? CustomTextField(
-            hintText: ' ',
-            titleText: 'street_number'.tr,
+            labelText: 'street_number'.tr,
+            titleText: 'write_street_number'.tr,
             inputType: TextInputType.streetAddress,
             focusNode: checkoutController.streetNode,
             nextFocus: checkoutController.houseNode,
@@ -207,8 +207,8 @@ class DeliverySection extends StatelessWidget {
                 isDesktop ? Expanded(
                   child: CustomTextField(
                     showTitle: true,
-                    hintText: ' ',
                     titleText: 'street_number'.tr,
+                    labelText: 'write_street_number'.tr,
                     inputType: TextInputType.streetAddress,
                     focusNode: checkoutController.streetNode,
                     nextFocus: checkoutController.houseNode,
@@ -220,8 +220,8 @@ class DeliverySection extends StatelessWidget {
                 Expanded(
                   child: CustomTextField(
                     showTitle: isDesktop,
-                    hintText: ' ',
-                    titleText: 'house'.tr,
+                    titleText: 'write_house_number'.tr,
+                    labelText: 'house'.tr,
                     inputType: TextInputType.text,
                     focusNode: checkoutController.houseNode,
                     nextFocus: checkoutController.floorNode,
@@ -233,8 +233,8 @@ class DeliverySection extends StatelessWidget {
                 Expanded(
                   child: CustomTextField(
                     showTitle: isDesktop,
-                    hintText: ' ',
-                    titleText: 'floor'.tr,
+                    titleText: 'write_floor_number'.tr,
+                    labelText: 'floor'.tr,
                     inputType: TextInputType.text,
                     focusNode: checkoutController.floorNode,
                     inputAction: TextInputAction.done,
