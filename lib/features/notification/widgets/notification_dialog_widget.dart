@@ -1,5 +1,4 @@
 import 'package:sixam_mart/features/notification/domain/models/notification_model.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -30,7 +29,7 @@ class NotificationDialogWidget extends StatelessWidget {
                 ),
               ),
 
-              (notificationModel.data!.image != null && notificationModel.data!.image!.isNotEmpty) ? Container(
+              (notificationModel.data!.imageFullUrl != null && notificationModel.data!.imageFullUrl!.isNotEmpty) ? Container(
                 width: MediaQuery.of(context).size.width,
                 margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).primaryColor.withOpacity(0.20)),
@@ -38,14 +37,12 @@ class NotificationDialogWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   child: CustomImage(
                     isNotification: true,
-                    storage: notificationModel.data!.storage,
-                    type: ImageBaseUrlType.notification_image_url.name,
-                    image: '${notificationModel.data!.image}',
+                    image: '${notificationModel.data!.imageFullUrl}',
                     width: MediaQuery.of(context).size.width, fit: BoxFit.contain,
                   ),
                 ),
               ) : const SizedBox(),
-              SizedBox(height: (notificationModel.data!.image != null && notificationModel.data!.image!.isNotEmpty)
+              SizedBox(height: (notificationModel.data!.imageFullUrl != null && notificationModel.data!.imageFullUrl!.isNotEmpty)
                   ? Dimensions.paddingSizeLarge : 0),
 
               Padding(

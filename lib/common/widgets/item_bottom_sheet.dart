@@ -10,7 +10,6 @@ import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -178,9 +177,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                 child: CustomImage(
-                                  storage: widget.item!.storage,
-                                  type: widget.isCampaign ? ImageBaseUrlType.campaign_image_url.name : ImageBaseUrlType.item_image_url.name,
-                                  image: '${widget.item!.image}',
+                                  image: '${widget.item!.imageFullUrl}',
                                   width: ResponsiveHelper.isMobile(context) ? 100 : 140,
                                   height: ResponsiveHelper.isMobile(context) ? 100 : 140,
                                   fit: BoxFit.cover,

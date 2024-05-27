@@ -24,11 +24,7 @@ class WebPromotionalBannerView extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
             child: CustomImage(
-              isBannerImage: true,
-              image: '${bannerController.promotionalBanner!.bottomSectionBanner}',
-              publicType: bannerController.promotionalBanner!.promotionalBannerUrl,
-              s3Type: bannerController.promotionalBanner!.promotionalBanners3Url,
-              storage: Storage(value: bannerController.promotionalBanner?.bottomSectionBannerStorage),
+              image: '${bannerController.promotionalBanner!.bottomSectionBannerFullUrl}',
               fit: BoxFit.cover, height: 235, width: double.infinity,
             ),
           ),

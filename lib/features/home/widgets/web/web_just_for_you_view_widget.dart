@@ -4,7 +4,6 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -97,9 +96,7 @@ class _WebJustForYouViewWidgetState extends State<WebJustForYouViewWidget> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                           child: CustomImage(
-                            storage: campaignController.itemCampaignList![index].storage,
-                            type: ImageBaseUrlType.campaign_image_url.name,
-                            image: '${campaignController.itemCampaignList![index].image}',
+                            image: '${campaignController.itemCampaignList![index].imageFullUrl}',
                             fit: BoxFit.cover, height: 185, width: 185,
                           ),
                         ),

@@ -6,7 +6,6 @@ import 'package:sixam_mart/features/language/controllers/language_controller.dar
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -70,9 +69,7 @@ class PopularItemView extends StatelessWidget {
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                 child: CustomImage(
-                                  storage: itemList[index].storage,
-                                  type: ImageBaseUrlType.item_image_url.name,
-                                  image: '${itemList[index].image}',
+                                  image: '${itemList[index].imageFullUrl}',
                                   height: 80, width: 80, fit: BoxFit.cover,
                                 ),
                               ),

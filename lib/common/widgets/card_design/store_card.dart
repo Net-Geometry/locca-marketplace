@@ -9,7 +9,6 @@ import 'package:sixam_mart/features/favourite/controllers/favourite_controller.d
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -71,8 +70,7 @@ class StoreCard extends StatelessWidget {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                     child: CustomImage(
-                      storage: store.storage, type: ImageBaseUrlType.store_image_url.name,
-                      image: '${store.logo}',
+                      image: '${store.logoFullUrl}',
                       height: 50, width: 50, fit: BoxFit.cover,
                     ),
                   ),

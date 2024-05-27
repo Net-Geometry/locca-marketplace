@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -58,9 +57,7 @@ class _MiddleSectionBannerViewState extends State<MiddleSectionBannerView> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
                       child: CustomImage(
-                        storage: campaignController.basicCampaignList![itemIndex].storage,
-                        type: ImageBaseUrlType.campaign_image_url.name,
-                        image: '${campaignController.basicCampaignList![itemIndex].image}',
+                        image: '${campaignController.basicCampaignList![itemIndex].imageFullUrl}',
                         fit: BoxFit.cover, height: 80, width: double.infinity,
                       ),
                     ),

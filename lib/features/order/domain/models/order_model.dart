@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
@@ -70,7 +69,7 @@ class OrderModel {
   double? storeDiscountAmount;
   String? failed;
   int? detailsCount;
-  List<String?>? orderAttachment;
+  List<String?>? orderAttachmentFullUrl;
   String? chargePayer;
   String? moduleType;
   DeliveryMan? deliveryMan;
@@ -93,7 +92,7 @@ class OrderModel {
   double? additionalCharge;
   double? partiallyPaidAmount;
   List<Payments>? payments;
-  List<String>? orderProof;
+  List<String>? orderProofFullUrl;
   OfflinePayment? offlinePayment;
   double? flashAdminDiscountAmount;
   double? flashStoreDiscountAmount;
@@ -140,7 +139,7 @@ class OrderModel {
         this.receiverDetails,
         this.parcelCategory,
         this.store,
-        this.orderAttachment,
+        this.orderAttachmentFullUrl,
         this.dmTips,
         this.refundCancellationNote,
         this.refundCustomerNote,
@@ -156,7 +155,7 @@ class OrderModel {
         this.additionalCharge,
         this.partiallyPaidAmount,
         this.payments,
-        this.orderProof,
+        this.orderProofFullUrl,
         this.offlinePayment,
         this.flashAdminDiscountAmount,
         this.flashStoreDiscountAmount,
@@ -197,22 +196,28 @@ class OrderModel {
     storeDiscountAmount = json['store_discount_amount'].toDouble();
     failed = json['failed'];
     detailsCount = json['details_count'];
-    if (json['order_attachment'] != null) {
-      if(json['order_attachment'].toString().startsWith('["')){
-        orderAttachment = [];
-        if(json['order_attachment'] is String) {
-          jsonDecode(json['order_attachment']).forEach((v) {
-            orderAttachment!.add(v);
-          });
-        }else {
-          json['order_attachment'].forEach((v) {
-            orderAttachment!.add(v);
-          });
-        }
-      }else{
-        orderAttachment = [];
-        orderAttachment!.add(json['order_attachment']);
-      }
+    // if (json['order_attachment_full_url'] != null) {
+    //   if(json['order_attachment_full_url'].toString().startsWith('["')){
+    //     orderAttachmentFullUrl = [];
+    //     if(json['order_attachment_full_url'] is String) {
+    //       jsonDecode(json['order_attachment_full_url']).forEach((v) {
+    //         orderAttachmentFullUrl!.add(v);
+    //       });
+    //     }else {
+    //       json['order_attachment_full_url'].forEach((v) {
+    //         orderAttachmentFullUrl!.add(v);
+    //       });
+    //     }
+    //   }else{
+    //     orderAttachmentFullUrl = [];
+    //     orderAttachmentFullUrl!.add(json['order_attachment_full_url']);
+    //   }
+    // }
+    if (json['order_attachment_full_url'] != null) {
+      orderAttachmentFullUrl = [];
+      json['order_attachment_full_url'].forEach((v) {
+        orderAttachmentFullUrl!.add(v);
+      });
     }
     chargePayer = json['charge_payer'];
     moduleType = json['module_type'];
@@ -243,24 +248,11 @@ class OrderModel {
         payments!.add(Payments.fromJson(v));
       });
     }
-    if(json['order_proof'] != null){
-      if(json['order_proof'].toString().startsWith('[')){
-        orderProof = [];
-        if(json['order_proof'] is String) {
-          jsonDecode(json['order_proof']).forEach((v) {
-            orderProof!.add(v);
-          });
-        }else{
-          json['order_proof'].forEach((v) {
-            orderProof!.add(v);
-          });
-        }
-      }else{
-        orderProof = [];
-        if(json['order_proof'] != '') {
-          orderProof!.add(json['order_proof'].toString());
-        }
-      }
+    if(json['order_proof_full_url'] != null){
+      orderProofFullUrl = [];
+      json['order_proof_full_url'].forEach((v) {
+        orderProofFullUrl!.add(v);
+      });
     }
     offlinePayment = json['offline_payment'] != null ? OfflinePayment.fromJson(json['offline_payment']) : null;
     flashAdminDiscountAmount = json['flash_admin_discount_amount']?.toDouble();
@@ -302,7 +294,7 @@ class OrderModel {
     data['scheduled'] = scheduled;
     data['store_discount_amount'] = storeDiscountAmount;
     data['failed'] = failed;
-    data['order_attachment'] = orderAttachment;
+    data['order_attachment_full_url'] = orderAttachmentFullUrl;
     data['charge_payer'] = chargePayer;
     data['module_type'] = moduleType;
     data['details_count'] = detailsCount;
@@ -337,7 +329,7 @@ class OrderModel {
     if (payments != null) {
       data['payments'] = payments!.map((v) => v.toJson()).toList();
     }
-    data['order_proof'] = orderProof;
+    data['order_proof_full_url'] = orderProofFullUrl;
     if (offlinePayment != null) {
       data['offline_payment'] = offlinePayment!.toJson();
     }
@@ -359,7 +351,7 @@ class DeliveryMan {
   String? lName;
   String? phone;
   String? email;
-  String? image;
+  String? imageFullUrl;
   int? zoneId;
   int? active;
   int? available;
@@ -368,7 +360,6 @@ class DeliveryMan {
   String? lat;
   String? lng;
   String? location;
-  Storage? storage;
 
   DeliveryMan(
       {this.id,
@@ -376,7 +367,7 @@ class DeliveryMan {
         this.lName,
         this.phone,
         this.email,
-        this.image,
+        this.imageFullUrl,
         this.zoneId,
         this.active,
         this.available,
@@ -385,7 +376,6 @@ class DeliveryMan {
         this.lat,
         this.lng,
         this.location,
-        this.storage,
       });
 
   DeliveryMan.fromJson(Map<String, dynamic> json) {
@@ -394,7 +384,7 @@ class DeliveryMan {
     lName = json['l_name'];
     phone = json['phone'];
     email = json['email'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     zoneId = json['zone_id'];
     active = json['active'];
     available = json['available'];
@@ -403,7 +393,6 @@ class DeliveryMan {
     lat = json['lat'];
     lng = json['lng'];
     location = json['location'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -413,7 +402,7 @@ class DeliveryMan {
     data['l_name'] = lName;
     data['phone'] = phone;
     data['email'] = email;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['zone_id'] = zoneId;
     data['active'] = active;
     data['available'] = available;
@@ -422,9 +411,6 @@ class DeliveryMan {
     data['lat'] = lat;
     data['lng'] = lng;
     data['location'] = location;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

@@ -101,13 +101,13 @@ class ChatController extends GetxController implements GetxService {
           _conversationModel!.conversations![index0]!.sender = User(
             id: 0, fName: Get.find<SplashController>().configModel!.businessName, lName: '',
             phone: Get.find<SplashController>().configModel!.phone, email: Get.find<SplashController>().configModel!.email,
-            image: Get.find<SplashController>().configModel!.logo,
+            imageFullUrl: Get.find<SplashController>().configModel!.logoFullUrl,
           );
         }else {
           _conversationModel!.conversations![index0]!.receiver = User(
             id: 0, fName: Get.find<SplashController>().configModel!.businessName, lName: '',
             phone: Get.find<SplashController>().configModel!.phone, email: Get.find<SplashController>().configModel!.email,
-            image: Get.find<SplashController>().configModel!.logo,
+            imageFullUrl: Get.find<SplashController>().configModel!.logoFullUrl,
           );
         }
       }
@@ -128,13 +128,13 @@ class ChatController extends GetxController implements GetxService {
           _searchConversationModel!.conversations![index0]!.sender = User(
             id: 0, fName: Get.find<SplashController>().configModel!.businessName, lName: '',
             phone: Get.find<SplashController>().configModel!.phone, email: Get.find<SplashController>().configModel!.email,
-            image: Get.find<SplashController>().configModel!.logo,
+            imageFullUrl: Get.find<SplashController>().configModel!.logoFullUrl,
           );
         }else {
           _searchConversationModel!.conversations![index0]!.receiver = User(
             id: 0, fName: Get.find<SplashController>().configModel!.businessName, lName: '',
             phone: Get.find<SplashController>().configModel!.phone, email: Get.find<SplashController>().configModel!.email,
-            image: Get.find<SplashController>().configModel!.logo,
+            imageFullUrl: Get.find<SplashController>().configModel!.logoFullUrl,
           );
         }
       }
@@ -178,11 +178,11 @@ class ChatController extends GetxController implements GetxService {
         _messageModel = ChatModel.fromJson(response.body);
         if(_messageModel!.conversation == null) {
           _messageModel!.conversation = Conversation(sender: User(
-            id: Get.find<ProfileController>().userInfoModel!.id, image: Get.find<ProfileController>().userInfoModel!.image,
+            id: Get.find<ProfileController>().userInfoModel!.id, imageFullUrl: Get.find<ProfileController>().userInfoModel!.imageFullUrl,
             fName: Get.find<ProfileController>().userInfoModel!.fName, lName: Get.find<ProfileController>().userInfoModel!.lName,
           ), receiver: notificationBody!.adminId != null ? User(
             id: 0, fName: Get.find<SplashController>().configModel!.businessName, lName: '',
-            image: Get.find<SplashController>().configModel!.logo,
+            imageFullUrl: Get.find<SplashController>().configModel!.logoFullUrl,
           ) : user);
         }
         _sortMessage(notificationBody!.adminId);
@@ -278,7 +278,7 @@ class ChatController extends GetxController implements GetxService {
     if(adminId != null) {
       _messageModel!.conversation!.receiver = User(
         id: 0, fName: Get.find<SplashController>().configModel!.businessName, lName: '',
-        image: Get.find<SplashController>().configModel!.logo,
+        imageFullUrl: Get.find<SplashController>().configModel!.logoFullUrl,
       );
     }
   }

@@ -1,12 +1,11 @@
 import 'package:sixam_mart/common/models/storage_model.dart';
 
 class LandingModel {
-  BaseUrls? baseUrls;
-  S3BaseUrls? s3BaseUrls;
+  // BaseUrls? baseUrls;
+  // S3BaseUrls? s3BaseUrls;
   String? fixedHeaderTitle;
   String? fixedHeaderSubTitle;
-  String? fixedHeaderImage;
-  String? fixedHeaderImageStorage;
+  String? fixedHeaderImageFullUrl;
   String? fixedModuleTitle;
   String? fixedModuleSubTitle;
   String? fixedLocationTitle;
@@ -20,18 +19,14 @@ class LandingModel {
   String? joinDeliveryManButtonUrl;
   String? downloadUserAppTitle;
   String? downloadUserAppSubTitle;
-  String? downloadUserAppImage;
-  String? downloadUserAppImageStorage;
+  String? downloadUserAppImageFullUrl;
   List<SpecialCriterias>? specialCriterias;
   DownloadUserAppLinks? downloadUserAppLinks;
 
   LandingModel({
-    this.baseUrls,
-    this.s3BaseUrls,
     this.fixedHeaderTitle,
     this.fixedHeaderSubTitle,
-    this.fixedHeaderImage,
-    this.fixedHeaderImageStorage,
+    this.fixedHeaderImageFullUrl,
     this.fixedModuleTitle,
     this.fixedModuleSubTitle,
     this.fixedLocationTitle,
@@ -45,19 +40,15 @@ class LandingModel {
     this.joinDeliveryManButtonUrl,
     this.downloadUserAppTitle,
     this.downloadUserAppSubTitle,
-    this.downloadUserAppImage,
-    this.downloadUserAppImageStorage,
+    this.downloadUserAppImageFullUrl,
     this.specialCriterias,
     this.downloadUserAppLinks,
   });
 
   LandingModel.fromJson(Map<String, dynamic> json) {
-    baseUrls = json['base_urls'] != null ? BaseUrls.fromJson(json['base_urls']) : null;
-    s3BaseUrls = json['s3_base_urls'] != null ? S3BaseUrls.fromJson(json['s3_base_urls']) : null;
     fixedHeaderTitle = json['fixed_header_title'];
     fixedHeaderSubTitle = json['fixed_header_sub_title'];
-    fixedHeaderImage = json['fixed_header_image'];
-    fixedHeaderImageStorage = json['fixed_header_image_storage'];
+    fixedHeaderImageFullUrl = json['fixed_header_image_full_url'];
     fixedModuleTitle = json['fixed_module_title'];
     fixedModuleSubTitle = json['fixed_module_sub_title'];
     fixedLocationTitle = json['fixed_location_title'];
@@ -71,8 +62,7 @@ class LandingModel {
     joinDeliveryManButtonUrl = json['join_delivery_man_button_url'];
     downloadUserAppTitle = json['download_user_app_title'];
     downloadUserAppSubTitle = json['download_user_app_sub_title'];
-    downloadUserAppImage = json['download_user_app_image'];
-    downloadUserAppImageStorage = json['download_user_app_image_storage'];
+    downloadUserAppImageFullUrl = json['download_user_app_image_full_url'];
     if (json['special_criterias'] != null) {
       specialCriterias = <SpecialCriterias>[];
       json['special_criterias'].forEach((v) {
@@ -84,16 +74,9 @@ class LandingModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    if (baseUrls != null) {
-      data['base_urls'] = baseUrls!.toJson();
-    }
-    if (s3BaseUrls != null) {
-      data['s3_base_urls'] = s3BaseUrls!.toJson();
-    }
     data['fixed_header_title'] = fixedHeaderTitle;
     data['fixed_header_sub_title'] = fixedHeaderSubTitle;
-    data['fixed_header_image'] = fixedHeaderImage;
-    data['fixed_header_image_storage'] = fixedHeaderImageStorage;
+    data['fixed_header_image_full_url'] = fixedHeaderImageFullUrl;
     data['fixed_module_title'] = fixedModuleTitle;
     data['fixed_module_sub_title'] = fixedModuleSubTitle;
     data['fixed_location_title'] = fixedLocationTitle;
@@ -107,8 +90,7 @@ class LandingModel {
     data['join_delivery_man_button_url'] = joinDeliveryManButtonUrl;
     data['download_user_app_title'] = downloadUserAppTitle;
     data['download_user_app_sub_title'] = downloadUserAppSubTitle;
-    data['download_user_app_image'] = downloadUserAppImage;
-    data['download_user_app_image_storage'] = downloadUserAppImageStorage;
+    data['download_user_app_image_full_url'] = downloadUserAppImageFullUrl;
     if (specialCriterias != null) {
       data['special_criterias'] = specialCriterias!.map((v) => v.toJson()).toList();
     }
@@ -119,83 +101,29 @@ class LandingModel {
   }
 }
 
-class BaseUrls {
-  String? fixedHeaderImage;
-  String? specialCriteriaImage;
-  String? downloadUserAppImage;
-
-  BaseUrls({
-    this.fixedHeaderImage,
-    this.specialCriteriaImage,
-    this.downloadUserAppImage,
-  });
-
-  BaseUrls.fromJson(Map<String, dynamic> json) {
-    fixedHeaderImage = json['fixed_header_image'];
-    specialCriteriaImage = json['special_criteria_image'];
-    downloadUserAppImage = json['download_user_app_image'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['fixed_header_image'] = fixedHeaderImage;
-    data['special_criteria_image'] = specialCriteriaImage;
-    data['download_user_app_image'] = downloadUserAppImage;
-    return data;
-  }
-}
-
-class S3BaseUrls {
-  String? fixedHeaderImage;
-  String? specialCriteriaImage;
-  String? downloadUserAppImage;
-
-  S3BaseUrls({
-    this.fixedHeaderImage,
-    this.specialCriteriaImage,
-    this.downloadUserAppImage,
-  });
-
-  S3BaseUrls.fromJson(Map<String, dynamic> json) {
-    fixedHeaderImage = json['fixed_header_image'];
-    specialCriteriaImage = json['special_criteria_image'];
-    downloadUserAppImage = json['download_user_app_image'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['fixed_header_image'] = fixedHeaderImage;
-    data['special_criteria_image'] = specialCriteriaImage;
-    data['download_user_app_image'] = downloadUserAppImage;
-    return data;
-  }
-}
-
 class SpecialCriterias {
   int? id;
   String? title;
-  String? image;
+  String? imageFullUrl;
   int? status;
   String? createdAt;
   String? updatedAt;
   List<Translations>? translations;
-  Storage? storage;
 
   SpecialCriterias({
     this.id,
     this.title,
-    this.image,
+    this.imageFullUrl,
     this.status,
     this.createdAt,
     this.updatedAt,
     this.translations,
-    this.storage,
   });
 
   SpecialCriterias.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -205,22 +133,18 @@ class SpecialCriterias {
         translations!.add(Translations.fromJson(v));
       });
     }
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['title'] = title;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['status'] = status;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     if (translations != null) {
       data['translations'] = translations!.map((v) => v.toJson()).toList();
-    }
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
     }
     return data;
   }

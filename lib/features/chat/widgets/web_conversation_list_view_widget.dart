@@ -4,13 +4,11 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -73,15 +71,6 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                 type = widget.conversation?.conversations![index]!.senderType;
               }
 
-              String? baseUrl = '';
-              if(type == UserType.vendor.name) {
-                baseUrl = ImageBaseUrlType.store_image_url.name;
-              }else if(type == UserType.delivery_man.name) {
-                baseUrl = ImageBaseUrlType.delivery_man_image_url.name;
-              }else if(type == UserType.admin.name){
-                baseUrl = ImageBaseUrlType.business_logo_url.name;
-              }
-
               return Column(
                 children: [
 
@@ -102,14 +91,6 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                           type = widget.conversation?.conversations![index]!.senderType;
                         }
 
-                        String? baseUrl = '';
-                        if(type == UserType.vendor.name) {
-                          baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
-                        }else if(type == UserType.delivery_man.name) {
-                          baseUrl = Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl;
-                        }else if(type == UserType.admin.name){
-                          baseUrl = Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl;
-                        }
 
                         if(AuthHelper.isLoggedIn()) {
                           Get.find<ChatController>().getMessages(1, NotificationBodyModel(
@@ -132,7 +113,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                               deliverymanId: type == UserType.delivery_man.name ? user?.id : null,
                               conversationId: widget.conversation?.conversations![index]!.id,
                               index: index,
-                              image: '$baseUrl/${user != null ? user?.image : ''}',
+                              image: '${user != null ? user?.imageFullUrl : ''}',
                               name:  '${user?.fName} ${user?.lName}',
                               receiverType: type,
                             ),
@@ -151,9 +132,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                           child: Row(children: [
                             ClipOval(child: CustomImage(
                               height: 50, width: 50,
-                              image: '${user != null ? user?.image : ''}',
-                              type: baseUrl,
-                              storage: user?.storage,
+                              image: '${user != null ? user?.imageFullUrl : ''}',
                             )),
                             const SizedBox(width: Dimensions.paddingSizeSmall),
 

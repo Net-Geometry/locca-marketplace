@@ -6,7 +6,6 @@ import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -33,10 +32,8 @@ class DetailsWebViewWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<ItemController>(builder: (itemController) {
       List<String?> imageList = [];
-      imageList.add(itemController.item!.image);
-      imageList.addAll(itemController.item!.images!);
-
-      String? baseUrl = itemController.item!.availableDateStarts == null ? ImageBaseUrlType.item_image_url.name : ImageBaseUrlType.campaign_image_url.name;
+      imageList.add(itemController.item!.imageFullUrl);
+      imageList.addAll(itemController.item!.imagesFullUrl!);
 
       return SingleChildScrollView(child: FooterView(
         child: ConstrainedBox(
@@ -56,12 +53,10 @@ class DetailsWebViewWidget extends StatelessWidget {
                           child: CustomImage(
                             fit: BoxFit.cover,
                             image: '${imageList[itemController.productSelect]}',
-                            type: baseUrl,
-                            storage: itemController.item!.storage,
                           ),
                         ),
                         const SizedBox(height: 10),
-                        SizedBox(height: 70, child: itemController.item!.image != null ? ListView.builder(
+                        SizedBox(height: 70, child: itemController.item!.imageFullUrl != null ? ListView.builder(
                           itemCount: imageList.length,
                           scrollDirection: Axis.horizontal,
                           itemBuilder: (context,index){
@@ -80,8 +75,6 @@ class DetailsWebViewWidget extends StatelessWidget {
                                   child: CustomImage(
                                     fit: BoxFit.cover,
                                     image: '${imageList[index]}',
-                                    type: baseUrl,
-                                    storage: itemController.item!.storage,
                                   ),
                                 ),
                               ),

@@ -1,35 +1,32 @@
-import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 
 class BasicCampaignModel {
   int? id;
   String? title;
-  String? image;
+  String? imageFullUrl;
   String? description;
   String? availableDateStarts;
   String? availableDateEnds;
   String? startTime;
   String? endTime;
   List<Store>? store;
-  Storage? storage;
 
   BasicCampaignModel({
     this.id,
     this.title,
-    this.image,
+    this.imageFullUrl,
     this.description,
     this.availableDateStarts,
     this.availableDateEnds,
     this.startTime,
     this.endTime,
     this.store,
-    this.storage,
   });
 
   BasicCampaignModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     description = json['description'];
     availableDateStarts = json['available_date_starts'];
     availableDateEnds = json['available_date_ends'];
@@ -41,14 +38,13 @@ class BasicCampaignModel {
         store!.add(Store.fromJson(v));
       });
     }
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['title'] = title;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['description'] = description;
     data['available_date_starts'] = availableDateStarts;
     data['available_date_ends'] = availableDateEnds;
@@ -56,9 +52,6 @@ class BasicCampaignModel {
     data['end_time'] = endTime;
     if (store != null) {
       data['stores'] = store!.map((v) => v.toJson()).toList();
-    }
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
     }
     return data;
   }

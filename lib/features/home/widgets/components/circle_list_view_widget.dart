@@ -6,7 +6,6 @@ import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/home/widgets/components/custom_circle_list_view_package.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/title_widget.dart';
@@ -76,9 +75,7 @@ class _CircleListViewState extends State<CircleListView> {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                               child: CustomImage(
-                                storage: itemCampaignList[index].storage,
-                                type: ImageBaseUrlType.campaign_image_url.name,
-                                image: '${itemCampaignList[index].image}',
+                                image: '${itemCampaignList[index].imageFullUrl}',
                                 fit: BoxFit.cover,
                               ),
                             ),

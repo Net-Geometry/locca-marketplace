@@ -4,7 +4,6 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/title_widget.dart';
 import 'package:sixam_mart/features/brands/controllers/brands_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
@@ -49,9 +48,7 @@ class WebBrandsViewWidget extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         child: CustomImage(
-                          storage: brandsController.brandList![index].storage,
-                          type: ImageBaseUrlType.brand_image_url.name,
-                          image: '${brandsController.brandList![index].image}',
+                          image: '${brandsController.brandList![index].imageFullUrl}',
                           height: 100, width: 100, fit: BoxFit.cover,
                         ),
                       ),

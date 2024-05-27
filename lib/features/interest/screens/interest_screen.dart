@@ -1,5 +1,4 @@
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -75,9 +74,7 @@ class _InterestScreenState extends State<InterestScreen> {
                             ClipRRect(
                               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                               child: CustomImage(
-                                storage: categoryController.categoryList![index].storage,
-                                type: ImageBaseUrlType.category_image_url.name,
-                                image: '${categoryController.categoryList![index].image}',
+                                image: '${categoryController.categoryList![index].imageFullUrl}',
                                 height: 30, width: 30,
                               ),
                             ),

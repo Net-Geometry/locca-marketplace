@@ -1,4 +1,3 @@
-import 'package:sixam_mart/common/models/storage_model.dart';
 
 class ParcelOtherBannerModel {
   String? promotionalBannerUrl;
@@ -37,35 +36,32 @@ class Banners {
   int? id;
   int? moduleId;
   String? key;
-  String? image;
+  String? imageFullUrl;
   String? type;
   int? status;
   String? createdAt;
   String? updatedAt;
-  Storage? storage;
 
   Banners({
     this.id,
     this.moduleId,
     this.key,
-    this.image,
+    this.imageFullUrl,
     this.type,
     this.status,
     this.createdAt,
     this.updatedAt,
-    this.storage,
   });
 
   Banners.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     moduleId = json['module_id'];
     key = json['key'];
-    image = json['value'];
+    imageFullUrl = json['value_full_url'];
     type = json['type'];
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -73,14 +69,11 @@ class Banners {
     data['id'] = id;
     data['module_id'] = moduleId;
     data['key'] = key;
-    data['value'] = image;
+    data['value_full_url'] = imageFullUrl;
     data['type'] = type;
     data['status'] = status;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

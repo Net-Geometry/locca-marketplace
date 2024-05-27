@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -57,9 +56,7 @@ class ModuleWidget extends StatelessWidget {
                         child: SizedBox(
                           height: 25,
                           child: CustomImage(
-                            storage: splashController.moduleList![index].storage,
-                            type: ImageBaseUrlType.module_image_url.name,
-                            image: '${splashController.moduleList![index].icon}',
+                            image: '${splashController.moduleList![index].iconFullUrl}',
                             height: 30, width: 30, fit: BoxFit.contain,
                           ),
                         ),

@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/features/flash_sale/controllers/flash_sale_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/flash_sale/domain/models/flash_sale_model.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -109,9 +108,7 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         child: CustomImage(
-                          storage: activeProduct.item!.storage,
-                          type: ImageBaseUrlType.item_image_url.name,
-                          image: '${activeProduct.item!.image}',
+                          image: '${activeProduct.item!.imageFullUrl}',
                           fit: BoxFit.cover, width: double.infinity, height: double.infinity,
                         ),
                       ),

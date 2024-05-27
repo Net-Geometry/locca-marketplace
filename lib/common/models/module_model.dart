@@ -4,37 +4,35 @@ class ModuleModel {
   int? id;
   String? moduleName;
   String? moduleType;
-  String? thumbnail;
-  String? icon;
+  String? thumbnailFullUrl;
+  String? iconFullUrl;
   int? themeId;
   String? description;
   int? storesCount;
   String? createdAt;
   String? updatedAt;
   List<ModuleZoneData>? zones;
-  Storage? storage;
 
   ModuleModel({
     this.id,
     this.moduleName,
     this.moduleType,
-    this.thumbnail,
+    this.thumbnailFullUrl,
     this.storesCount,
-    this.icon,
+    this.iconFullUrl,
     this.themeId,
     this.description,
     this.createdAt,
     this.updatedAt,
     this.zones,
-    this.storage,
   });
 
   ModuleModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     moduleName = json['module_name'];
     moduleType = json['module_type'];
-    thumbnail = json['thumbnail'];
-    icon = json['icon'];
+    thumbnailFullUrl = json['thumbnail_full_url'];
+    iconFullUrl = json['icon_full_url'];
     themeId = json['theme_id'];
     description = json['description'];
     storesCount = json['stores_count'];
@@ -44,7 +42,6 @@ class ModuleModel {
       zones = <ModuleZoneData>[];
       json['zones'].forEach((v) => zones!.add(ModuleZoneData.fromJson(v)));
     }
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -52,8 +49,8 @@ class ModuleModel {
     data['id'] = id;
     data['module_name'] = moduleName;
     data['module_type'] = moduleType;
-    data['thumbnail'] = thumbnail;
-    data['icon'] = icon;
+    data['thumbnail_full_url'] = thumbnailFullUrl;
+    data['icon_full_url'] = iconFullUrl;
     data['theme_id'] = themeId;
     data['description'] = description;
     data['stores_count'] = storesCount;
@@ -61,9 +58,6 @@ class ModuleModel {
     data['updated_at'] = updatedAt;
     if (zones != null) {
       data['zones'] = zones!.map((v) => v.toJson()).toList();
-    }
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
     }
     return data;
   }

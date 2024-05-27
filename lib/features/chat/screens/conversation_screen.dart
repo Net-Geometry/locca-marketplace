@@ -9,7 +9,6 @@ import 'package:sixam_mart/features/notification/domain/models/notification_body
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -149,15 +148,6 @@ class _ConversationScreenState extends State<ConversationScreen> {
                           type = conversation.conversations![index]!.senderType;
                         }
 
-                        String? baseUrl = '';
-                        if(type == UserType.vendor.name) {
-                          baseUrl = ImageBaseUrlType.store_image_url.name;
-                        }else if(type == UserType.delivery_man.name) {
-                          baseUrl = ImageBaseUrlType.delivery_man_image_url.name;
-                        }else if(type == UserType.admin.name){
-                          baseUrl = ImageBaseUrlType.business_logo_url.name;
-                        }
-
                         return Container(
                           margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
 
@@ -191,9 +181,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                 child: Row(children: [
                                   ClipOval(child: CustomImage(
                                     height: 50, width: 50,
-                                    image: '${user != null ? user.image : ''}',
-                                    type: baseUrl,
-                                    storage: user?.storage,
+                                    image: '${user != null ? user.imageFullUrl : ''}',
                                   )),
                                   const SizedBox(width: Dimensions.paddingSizeSmall),
 

@@ -39,14 +39,14 @@ class Store {
   String? name;
   String? phone;
   String? email;
-  String? logo;
+  String? logoFullUrl;
   String? latitude;
   String? longitude;
   String? address;
   double? minimumOrder;
   String? currency;
   bool? freeDelivery;
-  String? coverPhoto;
+  String? coverPhotoFullUrl;
   bool? delivery;
   bool? takeAway;
   bool? scheduleOrder;
@@ -84,21 +84,20 @@ class Store {
   int? reviewsCommentsCount;
   StoreSubscription? storeSubscription;
   String? storeBusinessModel;
-  Storage? storage;
 
   Store({
     this.id,
     this.name,
     this.phone,
     this.email,
-    this.logo,
+    this.logoFullUrl,
     this.latitude,
     this.longitude,
     this.address,
     this.minimumOrder,
     this.currency,
     this.freeDelivery,
-    this.coverPhoto,
+    this.coverPhotoFullUrl,
     this.delivery,
     this.takeAway,
     this.scheduleOrder,
@@ -136,7 +135,6 @@ class Store {
     this.reviewsCommentsCount,
     this.storeSubscription,
     this.storeBusinessModel,
-    this.storage,
   });
 
   Store.fromJson(Map<String, dynamic> json) {
@@ -144,14 +142,14 @@ class Store {
     name = json['name'];
     phone = json['phone'];
     email = json['email'];
-    logo = json['logo'] ?? '';
+    logoFullUrl = json['logo_full_url'] ?? '';
     latitude = json['latitude'];
     longitude = json['longitude'];
     address = json['address'];
     minimumOrder = json['minimum_order'] == null ? 0 : json['minimum_order']?.toDouble();
     currency = json['currency'];
     freeDelivery = json['free_delivery'];
-    coverPhoto = json['cover_photo'] ?? '';
+    coverPhotoFullUrl = json['cover_photo_full_url'] ?? '';
     delivery = json['delivery'];
     takeAway = json['take_away'];
     scheduleOrder = json['schedule_order'];
@@ -205,7 +203,6 @@ class Store {
     reviewsCommentsCount = json['reviews_comments_count'];
     storeSubscription = json['store_sub'] != null ? StoreSubscription.fromJson(json['store_sub']) : null;
     storeBusinessModel = json['store_business_model'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -214,14 +211,14 @@ class Store {
     data['name'] = name;
     data['phone'] = phone;
     data['email'] = email;
-    data['logo'] = logo;
+    data['logo_full_url'] = logoFullUrl;
     data['latitude'] = latitude;
     data['longitude'] = longitude;
     data['address'] = address;
     data['minimum_order'] = minimumOrder;
     data['currency'] = currency;
     data['free_delivery'] = freeDelivery;
-    data['cover_photo'] = coverPhoto;
+    data['cover_photo_full_url'] = coverPhotoFullUrl;
     data['delivery'] = delivery;
     data['take_away'] = takeAway;
     data['schedule_order'] = scheduleOrder;
@@ -267,9 +264,6 @@ class Store {
       data['store_sub'] = storeSubscription!.toJson();
     }
     data['store_business_model'] = storeBusinessModel;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }
@@ -373,7 +367,7 @@ class Schedules {
 class Refund {
   int? id;
   int? orderId;
-  List<String>? image;
+  List<String>? imageFullUrl;
   String? customerReason;
   String? customerNote;
   String? adminNote;
@@ -382,7 +376,7 @@ class Refund {
   Refund({
     this.id,
     this.orderId,
-    this.image,
+    this.imageFullUrl,
     this.customerReason,
     this.customerNote,
     this.adminNote,
@@ -392,9 +386,9 @@ class Refund {
   Refund.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     orderId = json['order_id'];
-    if (json['image'] != null) {
-      image = [];
-      jsonDecode(json['image']).forEach((v) => image!.add(v));
+    if (json['image_full_url'] != null) {
+      imageFullUrl = [];
+      jsonDecode(json['image_full_url']).forEach((v) => imageFullUrl!.add(v));
     }
     customerReason = json['customer_reason'];
     customerNote = json['customer_note'];
@@ -406,7 +400,7 @@ class Refund {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['order_id'] = orderId;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['customer_reason'] = customerReason;
     data['customer_note'] = customerNote;
     data['admin_note'] = adminNote;
@@ -421,7 +415,7 @@ class Items {
   int? id;
   String? name;
   String? description;
-  String? image;
+  String? imageFullUrl;
   int? categoryId;
   String? categoryIds;
   String? variations;
@@ -455,13 +449,12 @@ class Items {
   int? maximumCartQuantity;
   int? isApproved;
   String? unitType;
-  Storage? storage;
 
   Items({
     this.id,
     this.name,
     this.description,
-    this.image,
+    this.imageFullUrl,
     this.categoryId,
     this.categoryIds,
     this.variations,
@@ -495,14 +488,13 @@ class Items {
     this.maximumCartQuantity,
     this.isApproved,
     this.unitType,
-    this.storage,
   });
 
   Items.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     categoryId = json['category_id'];
     categoryIds = json['category_ids'];
     variations = json['variations'];
@@ -536,7 +528,6 @@ class Items {
     maximumCartQuantity = json['maximum_cart_quantity'];
     isApproved = json['is_approved'];
     unitType = json['unit_type'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -544,7 +535,7 @@ class Items {
     data['id'] = id;
     data['name'] = name;
     data['description'] = description;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['category_id'] = categoryId;
     data['category_ids'] = categoryIds;
     data['variations'] = variations;
@@ -578,9 +569,6 @@ class Items {
     data['maximum_cart_quantity'] = maximumCartQuantity;
     data['is_approved'] = isApproved;
     data['unit_type'] = unitType;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

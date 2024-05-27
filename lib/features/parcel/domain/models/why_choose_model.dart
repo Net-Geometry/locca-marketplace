@@ -38,7 +38,7 @@ class Banners {
   int? moduleId;
   String? title;
   String? shortDescription;
-  String? image;
+  String? imageFullUrl;
   int? status;
   String? createdAt;
   String? updatedAt;
@@ -50,7 +50,7 @@ class Banners {
     this.moduleId,
     this.title,
     this.shortDescription,
-    this.image,
+    this.imageFullUrl,
     this.status,
     this.createdAt,
     this.updatedAt,
@@ -63,7 +63,7 @@ class Banners {
     moduleId = json['module_id'];
     title = json['title'];
     shortDescription = json['short_description'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -82,7 +82,7 @@ class Banners {
     data['module_id'] = moduleId;
     data['title'] = title;
     data['short_description'] = shortDescription;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['status'] = status;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;

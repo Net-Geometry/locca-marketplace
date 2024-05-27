@@ -9,7 +9,6 @@ import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/features/review/domain/models/review_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -240,17 +239,15 @@ class OrderInfoWidget extends StatelessWidget {
                       style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                     ),
                   ) : const SizedBox(),
-                  SizedBox(height: (order.refund != null && order.refund!.image != null) ? Dimensions.paddingSizeSmall : 0),
+                  SizedBox(height: (order.refund != null && order.refund!.imageFullUrl != null) ? Dimensions.paddingSizeSmall : 0),
 
-                  (order.refund != null && order.refund!.image != null && order.refund!.image!.isNotEmpty) ? InkWell(
+                  (order.refund != null && order.refund!.imageFullUrl != null && order.refund!.imageFullUrl!.isNotEmpty) ? InkWell(
                     onTap: () => showDialog(context: context, builder: (context) {
-                      return ImageDialogWidget(imageUrl: '${Get.find<SplashController>().configModel!.baseUrls!.refundImageUrl}/${order.refund!.image!.isNotEmpty ? order.refund!.image![0] : ''}');
+                      return ImageDialogWidget(imageUrl: order.refund!.imageFullUrl!.isNotEmpty ? order.refund!.imageFullUrl![0] : '');
                     }),
                     child: CustomImage(
                       height: 40, width: 40, fit: BoxFit.cover,
-                      storage: order.storage,
-                      type: ImageBaseUrlType.refund_image_url.name,
-                      image: order.refund != null ? order.refund!.image!.isNotEmpty ? order.refund!.image![0] : '' : '',
+                      image: order.refund != null ? order.refund!.imageFullUrl!.isNotEmpty ? order.refund!.imageFullUrl![0] : '' : '',
                     ),
                   ) : const SizedBox(),
                 ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -303,16 +300,16 @@ class OrderInfoWidget extends StatelessWidget {
           ) : const SizedBox() : const SizedBox(),
 
 
-          (isDesktop && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
-              && order.orderAttachment!.isNotEmpty ) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+          (isDesktop && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachmentFullUrl != null
+              && order.orderAttachmentFullUrl!.isNotEmpty ) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
-          (isDesktop && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
-              && order.orderAttachment!.isNotEmpty )  ? Text('prescription'.tr, style: robotoMedium) :  const SizedBox(),
+          (isDesktop && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachmentFullUrl != null
+              && order.orderAttachmentFullUrl!.isNotEmpty )  ? Text('prescription'.tr, style: robotoMedium) :  const SizedBox(),
 
-          (isDesktop && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
-              && order.orderAttachment!.isNotEmpty ) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
+          (isDesktop && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachmentFullUrl != null
+              && order.orderAttachmentFullUrl!.isNotEmpty ) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
 
-          (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Container(
+          (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachmentFullUrl != null && order.orderAttachmentFullUrl!.isNotEmpty) ? Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(isDesktop ? Dimensions.radiusDefault : 0),
@@ -331,18 +328,16 @@ class OrderInfoWidget extends StatelessWidget {
                   ),
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: order.orderAttachment!.length,
+                  itemCount: order.orderAttachmentFullUrl!.length,
                   itemBuilder: (BuildContext context, index) {
                     return Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: InkWell(
-                        onTap: () => openDialog(context, '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}'),
+                        onTap: () => openDialog(context, '${order.orderAttachmentFullUrl![index]}'),
                         child: Center(child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImage(
-                            storage: order.storage,
-                            type: ImageBaseUrlType.order_attachment_url.name,
-                            image: '${order.orderAttachment![index]}',
+                            image: '${order.orderAttachmentFullUrl![index]}',
                             width: 100, height: 100,
                           ),
                         )),
@@ -354,7 +349,7 @@ class OrderInfoWidget extends StatelessWidget {
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
               SizedBox(width: (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment!
-                  && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
+                  && order.orderAttachmentFullUrl != null && order.orderAttachmentFullUrl!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
 
               (order.orderNote  != null && order.orderNote!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('additional_note'.tr, style: robotoRegular),
@@ -371,9 +366,9 @@ class OrderInfoWidget extends StatelessWidget {
               ]) : const SizedBox(),
             ]),
           ) : const SizedBox(),
-          SizedBox(height: Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null && order.orderAttachment!.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
+          SizedBox(height: Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachmentFullUrl != null && order.orderAttachmentFullUrl!.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
 
-        (order.orderStatus == 'delivered' && order.orderProof != null && order.orderProof!.isNotEmpty) ? Container(
+        (order.orderStatus == 'delivered' && order.orderProofFullUrl != null && order.orderProofFullUrl!.isNotEmpty) ? Container(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
@@ -393,18 +388,16 @@ class OrderInfoWidget extends StatelessWidget {
               ),
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: order.orderProof!.length,
+              itemCount: order.orderProofFullUrl!.length,
               itemBuilder: (BuildContext context, index) {
                 return Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: InkWell(
-                    onTap: () => openDialog(context, '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderProof![index]}'),
+                    onTap: () => openDialog(context, order.orderProofFullUrl![index]),
                     child: Center(child: ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       child: CustomImage(
-                        storage: order.storage,
-                        type: ImageBaseUrlType.order_attachment_url.name,
-                        image: order.orderProof![index],
+                        image: order.orderProofFullUrl![index],
                         width: 100, height: 100,
                       ),
                     )),
@@ -434,9 +427,7 @@ class OrderInfoWidget extends StatelessWidget {
               Row(children: [
 
                 ClipOval(child: CustomImage(
-                  storage: order.deliveryMan?.storage,
-                  type: ImageBaseUrlType.delivery_man_image_url.name,
-                  image: '${order.deliveryMan!.image}',
+                  image: '${order.deliveryMan!.imageFullUrl}',
                   height: 35, width: 35, fit: BoxFit.cover,
                 )),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -459,7 +450,7 @@ class OrderInfoWidget extends StatelessWidget {
                       timerCancel();
                       await Get.toNamed(RouteHelper.getChatRoute(
                         notificationBody: NotificationBodyModel(deliverymanId: order.deliveryMan!.id, orderId: int.parse(order.id.toString())),
-                        user: User(id: order.deliveryMan!.id, fName: order.deliveryMan!.fName, lName: order.deliveryMan!.lName, image: order.deliveryMan!.image),
+                        user: User(id: order.deliveryMan!.id, fName: order.deliveryMan!.fName, lName: order.deliveryMan!.lName, imageFullUrl: order.deliveryMan!.imageFullUrl),
                       ));
                       startApiCall();
                     },
@@ -545,9 +536,7 @@ class OrderInfoWidget extends StatelessWidget {
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
               )) : Row(children: [
                 ClipOval(child: CustomImage(
-                  storage: parcel ? order.parcelCategory!.storage : order.store!.storage,
-                  type: parcel ? ImageBaseUrlType.parcel_category_image_url.name : ImageBaseUrlType.store_image_url.name,
-                  image: parcel ? '${order.parcelCategory!.image}' : '${order.store!.logo}',
+                  image: parcel ? '${order.parcelCategory!.imageFullUrl}' : '${order.store!.logoFullUrl}',
                   height: 35, width: 35, fit: BoxFit.cover,
                 )),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -583,7 +572,7 @@ class OrderInfoWidget extends StatelessWidget {
                   onTap: () async {
                     await Get.toNamed(RouteHelper.getChatRoute(
                       notificationBody: NotificationBodyModel(orderId: order.id, restaurantId: order.store!.vendorId),
-                      user: User(id: order.store!.vendorId, fName: order.store!.name, lName: '', image: order.store!.logo),
+                      user: User(id: order.store!.vendorId, fName: order.store!.name, lName: '', imageFullUrl: order.store!.logoFullUrl),
                     ));
                   },
                   child: Image.asset(Images.chatOrderDetails, height: 20, width: 20),

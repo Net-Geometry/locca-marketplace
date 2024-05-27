@@ -3,7 +3,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
@@ -15,7 +14,6 @@ import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.d
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -139,9 +137,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(200),
                         child: CustomImage(
-                          storage: widget.parcelCategory.storage,
-                          type: ImageBaseUrlType.parcel_category_image_url.name,
-                          image: '${widget.parcelCategory.image}',
+                          image: '${widget.parcelCategory.imageFullUrl}',
                           height: 60, width: 60,
                         ),
                       ),
@@ -470,9 +466,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
                               CustomImage(
                                 height: 20, fit: BoxFit.contain,
-                                storage: Storage(value: Get.find<SplashController>().configModel!.activePaymentMethodList![index].storage),
-                                type: ImageBaseUrlType.gateway_image_url.name,
-                                image: Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImage!,
+                                image: Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImageFullUrl!,
                               ),
                               const SizedBox(width: Dimensions.paddingSizeSmall),
 

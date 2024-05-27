@@ -3,7 +3,6 @@ import 'package:sixam_mart/common/widgets/rating_bar.dart';
 import 'package:sixam_mart/common/widgets/readmore_widget.dart';
 import 'package:sixam_mart/features/review/domain/models/review_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -66,9 +65,7 @@ class ReviewWidget extends StatelessWidget {
             child:  ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               child: CustomImage(
-                storage: review.storage,
-                type: ImageBaseUrlType.item_image_url.name,
-                image: review.itemImage ?? '',
+                image: review.itemImageFullUrl ?? '',
                 height: 45, width: 45, fit: BoxFit.cover,
               ),
             ),
@@ -96,9 +93,7 @@ class ReviewWidget extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               child: CustomImage(
-                storage: review.storage,
-                type: ImageBaseUrlType.item_image_url.name,
-                image: review.itemImage ?? '',
+                image: review.itemImageFullUrl ?? '',
                 height: 45, width: 45, fit: BoxFit.cover,
               ),
             ),

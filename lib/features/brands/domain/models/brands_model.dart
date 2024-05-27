@@ -4,32 +4,30 @@ class BrandModel {
   int? id;
   String? name;
   String? slug;
-  String? image;
+  String? imageFullUrl;
   int? status;
   String? createdAt;
   String? updatedAt;
   int? itemsCount;
   List<Translations>? translations;
-  Storage? storage;
 
   BrandModel({
     this.id,
     this.name,
     this.slug,
-    this.image,
+    this.imageFullUrl,
     this.status,
     this.createdAt,
     this.updatedAt,
     this.itemsCount,
     this.translations,
-    this.storage,
   });
 
   BrandModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     slug = json['slug'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     status = json['status'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -40,7 +38,6 @@ class BrandModel {
         translations!.add(Translations.fromJson(v));
       });
     }
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -48,16 +45,13 @@ class BrandModel {
     data['id'] = id;
     data['name'] = name;
     data['slug'] = slug;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['status'] = status;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     data['items_count'] = itemsCount;
     if (translations != null) {
       data['translations'] = translations!.map((v) => v.toJson()).toList();
-    }
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
     }
     return data;
   }

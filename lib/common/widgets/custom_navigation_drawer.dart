@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -160,9 +159,7 @@ class CollapsingListTileState extends State<CollapsingListTile> {
             ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               child: CustomImage(
-                storage: widget.moduleModel.storage,
-                type: ImageBaseUrlType.module_image_url.name,
-                image: '${widget.moduleModel.icon}',
+                image: '${widget.moduleModel.iconFullUrl}',
                 width: 25, height: 25,
               ),
             ),

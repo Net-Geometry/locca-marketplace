@@ -1,6 +1,5 @@
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/basic_campaign_model.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -41,9 +40,7 @@ class WebMostPopularItemBannerViewWidget extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(
-                          image: '${campaignController.basicCampaignList![index1].image}',
-                          type: ImageBaseUrlType.campaign_image_url.name,
-                          storage: campaignController.basicCampaignList![index1].storage,
+                          image: '${campaignController.basicCampaignList![index1].imageFullUrl}',
                           fit: BoxFit.cover, height: 220,
                         ),
                       ),
@@ -57,9 +54,7 @@ class WebMostPopularItemBannerViewWidget extends StatelessWidget {
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(
                           fit: BoxFit.cover, height: 220,
-                          image: '${campaignController.basicCampaignList![index2].image}',
-                          type: ImageBaseUrlType.campaign_image_url.name,
-                          storage: campaignController.basicCampaignList![index2].storage,
+                          image: '${campaignController.basicCampaignList![index2].imageFullUrl}',
                         ),
                       ),
                     ) : const SizedBox()),

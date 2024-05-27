@@ -68,8 +68,8 @@ class Item {
   int? id;
   String? name;
   String? description;
-  String? image;
-  List<String>? images;
+  String? imageFullUrl;
+  List<String>? imagesFullUrl;
   int? categoryId;
   List<CategoryIds>? categoryIds;
   List<Variation>? variations;
@@ -101,14 +101,13 @@ class Item {
   bool? isStoreHalalActive;
   bool? isHalalItem;
   bool? isPrescriptionRequired;
-  Storage? storage;
 
   Item({
     this.id,
     this.name,
     this.description,
-    this.image,
-    this.images,
+    this.imageFullUrl,
+    this.imagesFullUrl,
     this.categoryId,
     this.categoryIds,
     this.variations,
@@ -139,15 +138,14 @@ class Item {
     this.isStoreHalalActive,
     this.isHalalItem,
     this.isPrescriptionRequired,
-    this.storage,
   });
 
   Item.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
-    image = json['image'];
-    images = json['images'] != null ? json['images'].cast<String>() : [];
+    imageFullUrl = json['image_full_url'];
+    imagesFullUrl = json['images_full_url'] != null ? json['images_full_url'].cast<String>() : [];
     categoryId = json['category_id'];
     if (json['category_ids'] != null) {
       categoryIds = [];
@@ -210,7 +208,6 @@ class Item {
     isStoreHalalActive = json['halal_tag_status'] == 1;
     isHalalItem = json['is_halal'] == 1;
     isPrescriptionRequired = json['is_prescription_required'] == 1;
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -218,8 +215,8 @@ class Item {
     data['id'] = id;
     data['name'] = name;
     data['description'] = description;
-    data['image'] = image;
-    data['images'] = images;
+    data['image_full_url'] = imageFullUrl;
+    data['images_full_url'] = imagesFullUrl;
     data['category_id'] = categoryId;
     if (categoryIds != null) {
       data['category_ids'] = categoryIds!.map((v) => v.toJson()).toList();
@@ -261,9 +258,6 @@ class Item {
     data['halal_tag_status'] = isStoreHalalActive;
     data['is_halal'] = isHalalItem;
     data['is_prescription_required'] = isPrescriptionRequired;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

@@ -2,7 +2,6 @@ import 'package:sixam_mart/features/category/controllers/category_controller.dar
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -106,9 +105,7 @@ class _WebCategoryViewWidgetState extends State<WebCategoryViewWidget> {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               child: CustomImage(
-                                storage: widget.categoryController.categoryList![index].storage,
-                                type: ImageBaseUrlType.category_image_url.name,
-                                image: '${widget.categoryController.categoryList![index].image}',
+                                image: '${widget.categoryController.categoryList![index].imageFullUrl}',
                                 height: 80, width: double.infinity, fit: BoxFit.cover,
                               ),
                             ),
@@ -249,9 +246,7 @@ class _PharmacyCategoryViewState extends State<PharmacyCategoryView> {
                           ClipRRect(
                             borderRadius: const BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
                             child: CustomImage(
-                              storage: widget.categoryController.categoryList![index].storage,
-                              type: ImageBaseUrlType.category_image_url.name,
-                              image: '${widget.categoryController.categoryList![index].image}',
+                              image: '${widget.categoryController.categoryList![index].imageFullUrl}',
                               height: 80, width: double.infinity, fit: BoxFit.cover,
                             ),
                           ),
@@ -383,9 +378,7 @@ class _FoodCategoryViewState extends State<FoodCategoryView> {
                           child: ClipRRect(
                             borderRadius: const BorderRadius.all(Radius.circular(100)),
                             child: CustomImage(
-                              storage: widget.categoryController.categoryList![index].storage,
-                              type: ImageBaseUrlType.category_image_url.name,
-                              image: '${widget.categoryController.categoryList![index].image}',
+                              image: '${widget.categoryController.categoryList![index].imageFullUrl}',
                               height: 120, width: double.infinity, fit: BoxFit.cover,
                             ),
                           ),

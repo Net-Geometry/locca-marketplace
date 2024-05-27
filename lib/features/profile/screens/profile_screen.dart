@@ -5,7 +5,6 @@ import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -84,9 +83,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                           ClipOval(child: CustomImage(
                             placeholder: Images.guestIcon,
-                            storage: profileController.userInfoModel?.storage,
-                            type: ImageBaseUrlType.customer_image_url.name,
-                            image: '${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.image : ''}',
+                            image: '${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.imageFullUrl : ''}',
                             height: 70, width: 70, fit: BoxFit.cover,
                           )),
                           const SizedBox(width: Dimensions.paddingSizeDefault),

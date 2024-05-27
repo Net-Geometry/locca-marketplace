@@ -24,9 +24,6 @@ class LandingCardWidget extends StatelessWidget {
 
         CustomImage(
           image: icon,
-          type: imageBaseUrlType,
-          storage: storage,
-          isLandingImage: true,
           height: 45, width: 45,
         ),
         const SizedBox(height: Dimensions.paddingSizeDefault),

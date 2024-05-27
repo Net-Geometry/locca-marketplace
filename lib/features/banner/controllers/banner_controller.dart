@@ -45,11 +45,11 @@ class BannerController extends GetxController implements GetxService {
       List<int?> moduleIdList = bannerServiceInterface.moduleIdList();
 
       for (var campaign in bannerModel.campaigns!) {
-        _featuredBannerList!.add(campaign.image);
+        _featuredBannerList!.add(campaign.imageFullUrl);
         _featuredBannerDataList!.add(campaign);
       }
       for (var banner in bannerModel.banners!) {
-        _featuredBannerList!.add(banner.image);
+        _featuredBannerList!.add(banner.imageFullUrl);
         if(banner.item != null && moduleIdList.contains(banner.item!.moduleId)) {
           _featuredBannerDataList!.add(banner.item);
         }else if(banner.store != null && moduleIdList.contains(banner.store!.moduleId)) {
@@ -72,11 +72,11 @@ class BannerController extends GetxController implements GetxService {
         _bannerImageList = [];
         _bannerDataList = [];
         for (var campaign in bannerModel.campaigns!) {
-          _bannerImageList!.add(campaign.image);
+          _bannerImageList!.add(campaign.imageFullUrl);
           _bannerDataList!.add(campaign);
         }
         for (var banner in bannerModel.banners!) {
-          _bannerImageList!.add(banner.image);
+          _bannerImageList!.add(banner.imageFullUrl);
           if(banner.item != null) {
             _bannerDataList!.add(banner.item);
           }else if(banner.store != null){
@@ -100,11 +100,11 @@ class BannerController extends GetxController implements GetxService {
         _taxiBannerImageList = [];
         _taxiBannerDataList = [];
         for (var campaign in bannerModel.campaigns!) {
-          _taxiBannerImageList!.add(campaign.image);
+          _taxiBannerImageList!.add(campaign.imageFullUrl);
           _taxiBannerDataList!.add(campaign);
         }
         for (var banner in bannerModel.banners!) {
-          _taxiBannerImageList!.add(banner.image);
+          _taxiBannerImageList!.add(banner.imageFullUrl);
           if(banner.item != null) {
             _taxiBannerDataList!.add(banner.item);
           }else if(banner.store != null){

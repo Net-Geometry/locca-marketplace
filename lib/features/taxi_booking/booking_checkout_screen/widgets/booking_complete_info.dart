@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/taxi_booking/controllers/booking_checkout_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/profile/domain/models/user_information_body.dart';
@@ -71,7 +70,7 @@ class BookingCompleteInfo extends StatelessWidget {
                     borderRadius:const BorderRadius.all(Radius.circular(8)),
                     child: CustomImage(
                       width: 120, height: 120,
-                      image: '${Get.find<SplashController>().configModel!.baseUrls!.vehicleImageUrl}/${vehicle.carImages!.isNotEmpty ? vehicle.carImages![0] : ''}',
+                      image: vehicle.carImages!.isNotEmpty ? vehicle.carImages![0] : '',
                     ),
                   ),
                   const SizedBox(width: Dimensions.paddingSizeDefault),
@@ -84,9 +83,9 @@ class BookingCompleteInfo extends StatelessWidget {
 
                       Row(
                         children: [
-                          CustomImage(
+                          const CustomImage(
                             width: 20, height: 20,
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.vehicleBrandImageUrl}/${''}',
+                            image: '',
                           ),
                           Text(vehicle.brandName!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),)
                         ],
@@ -125,7 +124,7 @@ class BookingCompleteInfo extends StatelessWidget {
                             onPressed: () async {
                               await Get.toNamed(RouteHelper.getChatRoute(
                                 notificationBody: NotificationBodyModel(orderId: Get.find<BookingCheckoutController>().tripId, restaurantId: vehicle.provider!.vendorId),
-                                user: User(id: vehicle.provider!.vendorId, fName: vehicle.provider!.name, lName: '', image: vehicle.provider!.logo),
+                                user: User(id: vehicle.provider!.vendorId, fName: vehicle.provider!.name, lName: '', imageFullUrl: vehicle.provider!.logo),
                               ));
                             },
                             icon: Icon(Icons.chat, color: Theme.of(context).primaryColor, size: 20),

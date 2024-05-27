@@ -1,6 +1,5 @@
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -108,9 +107,7 @@ class TrackDetailsViewWidget extends StatelessWidget {
 
         Row(children: [
           ClipOval(child: CustomImage(
-            storage: takeAway ? track.store?.storage : track.deliveryMan?.storage,
-            type: takeAway ? ImageBaseUrlType.store_image_url.name : ImageBaseUrlType.delivery_man_image_url.name,
-            image: '${takeAway ? (track.store != null ? track.store!.logo : '') : track.deliveryMan!.image}',
+            image: '${takeAway ? (track.store != null ? track.store!.logoFullUrl : '') : track.deliveryMan!.imageFullUrl}',
             height: 35, width: 35, fit: BoxFit.cover,
           )),
           const SizedBox(width: Dimensions.paddingSizeSmall),

@@ -30,16 +30,16 @@ class NotificationModel {
 class Data {
   String? title;
   String? description;
-  String? image;
+  String? imageFullUrl;
   String? type;
   Storage? storage;
 
-  Data({this.title, this.description, this.image, this.type, this.storage});
+  Data({this.title, this.description, this.imageFullUrl, this.type, this.storage});
 
   Data.fromJson(Map<String, dynamic> json) {
     title = json['title'];
     description = json['description'].toString();
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     type = json['type'];
     storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
@@ -48,7 +48,7 @@ class Data {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['title'] = title;
     data['description'] = description;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['type'] = type;
     if (storage != null) {
       data['storage'] = storage!.toJson();

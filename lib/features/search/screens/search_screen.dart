@@ -3,7 +3,6 @@ import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/search/controllers/search_controller.dart' as search;
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -277,9 +276,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                 child: CustomImage(
-                                  storage: searchController.suggestedItemList![index].storage,
-                                  type: ImageBaseUrlType.item_image_url.name,
-                                  image: '${searchController.suggestedItemList![index].image}',
+                                  image: '${searchController.suggestedItemList![index].imageFullUrl}',
                                   width: 45, height: 45, fit: BoxFit.cover,
                                 ),
                               ),

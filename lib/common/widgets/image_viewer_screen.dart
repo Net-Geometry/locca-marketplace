@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 
@@ -15,15 +14,14 @@ class ImageViewerScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.find<ItemController>().setImageIndex(0, false);
     List<String?> imageList = [];
-    imageList.add(item.image);
-    imageList.addAll(item.images!);
+    imageList.add(item.imageFullUrl);
+    imageList.addAll(item.imagesFullUrl!);
     final PageController pageController = PageController();
 
     return Scaffold(
       appBar: CustomAppBar(title: 'product_images'.tr),
       body: GetBuilder<ItemController>(builder: (itemController) {
-        String? baseUrl = item.availableDateStarts == null ? Get.find<SplashController>().
-        configModel!.baseUrls!.itemImageUrl : Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl;
+
         return Column(children: [
 
           Expanded(child: Stack(children: [
@@ -35,7 +33,7 @@ class ImageViewerScreen extends StatelessWidget {
               pageController: pageController,
               builder: (BuildContext context, int index) {
                 return PhotoViewGalleryPageOptions(
-                  imageProvider: NetworkImage('$baseUrl/${imageList[index]}'),
+                  imageProvider: NetworkImage('${imageList[index]}'),
                   initialScale: PhotoViewComputedScale.contained,
                   heroAttributes: PhotoViewHeroAttributes(tag: index.toString()),
                 );

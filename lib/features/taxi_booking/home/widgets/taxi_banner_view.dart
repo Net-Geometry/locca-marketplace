@@ -1,7 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/item/domain/models/basic_campaign_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +15,6 @@ class TaxiBannerView extends StatelessWidget {
 
     return GetBuilder<BannerController>(builder: (bannerController) {
       List<String?>? bannerList =  bannerController.taxiBannerImageList;
-      List<dynamic>? bannerDataList = bannerController.taxiBannerDataList;
 
       return (bannerList != null && bannerList.isEmpty) ? const SizedBox() : SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -37,8 +35,6 @@ class TaxiBannerView extends StatelessWidget {
                 ),
                 itemCount: bannerList.isEmpty ? 1 : bannerList.length,
                 itemBuilder: (context, index, _) {
-                  String? baseUrl = bannerDataList![index] is BasicCampaignModel ? Get.find<SplashController>()
-                      .configModel!.baseUrls!.campaignImageUrl  : Get.find<SplashController>().configModel!.baseUrls!.bannerImageUrl;
                   return InkWell(
                     onTap: () async {},
                     child: Container(
@@ -52,7 +48,7 @@ class TaxiBannerView extends StatelessWidget {
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: GetBuilder<SplashController>(builder: (splashController) {
                           return CustomImage(
-                            image: '$baseUrl/${bannerList[index]}',
+                            image: '${bannerList[index]}',
                             fit: BoxFit.cover,
                           );
                         }),

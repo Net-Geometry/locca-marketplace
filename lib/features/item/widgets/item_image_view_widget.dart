@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -18,12 +17,10 @@ class ItemImageViewWidget extends StatelessWidget {
   Widget build(BuildContext context) {
 
     List<String?> imageList = [];
-    imageList.add(item!.image);
-    imageList.addAll(item!.images!);
+    imageList.add(item!.imageFullUrl);
+    imageList.addAll(item!.imagesFullUrl!);
 
     return GetBuilder<ItemController>(builder: (itemController) {
-
-      String? baseUrl = item!.availableDateStarts == null ? ImageBaseUrlType.item_image_url.name : ImageBaseUrlType.campaign_image_url.name;
 
       return Column(mainAxisSize: MainAxisSize.min, children: [
 
@@ -43,8 +40,6 @@ class ItemImageViewWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       child: CustomImage(
                         image: '${imageList[index]}',
-                        type: baseUrl,
-                        storage: item!.storage,
                         height: 200,
                         width: MediaQuery.of(context).size.width,
                       ),

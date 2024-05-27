@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/taxi_booking/controllers/rider_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -55,8 +54,8 @@ class TopRatedCars extends StatelessWidget {
                                         ClipRRect(
                                           borderRadius: const BorderRadius.all(Radius.circular(5)),
                                           child: CustomImage(
-                                              image: '${Get.find<SplashController>().configModel!.baseUrls!.vehicleImageUrl}/${riderController.topRatedVehicleModel!.vehicles![index].carImages!.isNotEmpty
-                                                  ? riderController.topRatedVehicleModel!.vehicles![index].carImages![0] : ''}',
+                                              image: riderController.topRatedVehicleModel!.vehicles![index].carImages!.isNotEmpty
+                                                  ? riderController.topRatedVehicleModel!.vehicles![index].carImages![0] : '',
                                               height: 130,width: Get.width),
                                         ),
                                         ReviewStackTag(value: "${riderController.topRatedVehicleModel!.vehicles![index].avgRating}, (${riderController.topRatedVehicleModel!.vehicles![index].ratingCount} ${'review'.tr})")
@@ -78,8 +77,7 @@ class TopRatedCars extends StatelessWidget {
                                 children: [
                                   ClipRRect(
                                       borderRadius: const BorderRadius.all(Radius.circular(3)),
-                                      child: CustomImage(height: 18, width: 18, image: '${Get.find<SplashController>().configModel!.baseUrls!.vehicleImageUrl}/'
-                                          '${riderController.topRatedVehicleModel!.vehicles![index].provider != null ? riderController.topRatedVehicleModel!.vehicles![index].provider!.logo : ''}'),
+                                      child: CustomImage(height: 18, width: 18, image: '${riderController.topRatedVehicleModel!.vehicles![index].provider != null ? riderController.topRatedVehicleModel!.vehicles![index].provider!.logo : ''}'),
                                   ),
                                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 

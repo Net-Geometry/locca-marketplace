@@ -10,12 +10,7 @@ class DeliverItemCardWidget extends StatelessWidget {
   final String itemName;
   final String description;
   final bool isDeliverItem;
-  final String? imageBaseUrlType;
-  final String? s3Type;
-  final Storage? storage;
-  final bool isWhyChooseBanner;
-  const DeliverItemCardWidget({super.key, required this.image, required this.itemName, required this.description, this.isDeliverItem = false, this.imageBaseUrlType,
-    this.storage, this.isWhyChooseBanner = false, this.s3Type});
+  const DeliverItemCardWidget({super.key, required this.image, required this.itemName, required this.description, this.isDeliverItem = false});
 
   @override
   Widget build(BuildContext context) {
@@ -27,17 +22,8 @@ class DeliverItemCardWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        isWhyChooseBanner ? CustomImage(
-          isBannerImage: true,
+        CustomImage(
           image: image,
-          s3Type: s3Type,
-          publicType: imageBaseUrlType,
-          storage: storage,
-          height: 30, width: 30,
-        ) : CustomImage(
-          image: image,
-          type: imageBaseUrlType,
-          storage: storage,
           height: 30, width: 30,
         ),
         const SizedBox(width: Dimensions.paddingSizeSmall),

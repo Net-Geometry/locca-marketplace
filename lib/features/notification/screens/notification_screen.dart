@@ -2,7 +2,6 @@ import 'package:sixam_mart/features/notification/controllers/notification_contro
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -108,9 +107,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             ClipOval(child: CustomImage(
                               isNotification: true,
                               height: 40, width: 40, fit: BoxFit.cover,
-                              storage: notificationController.notificationList![index].data!.storage,
-                              type: ImageBaseUrlType.notification_image_url.name,
-                              image: '${notificationController.notificationList![index].data!.image}',
+                              image: '${notificationController.notificationList![index].data!.imageFullUrl}',
                             )),
                             const SizedBox(width: Dimensions.paddingSizeSmall),
 

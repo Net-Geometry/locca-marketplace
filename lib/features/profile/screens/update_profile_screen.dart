@@ -1,4 +1,3 @@
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/features/profile/domain/models/userinfo_model.dart';
@@ -68,7 +67,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         return isLoggedIn ? profileController.userInfoModel != null ? ProfileBgWidget(
           backButton: true,
           circularImage: ImagePickerWidget(
-            image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${profileController.userInfoModel!.image}',
+            image: '${profileController.userInfoModel!.imageFullUrl}',
             onTap: () => profileController.pickImage(), rawFile: profileController.rawFile,
           ),
           mainWidget: Column(children: [

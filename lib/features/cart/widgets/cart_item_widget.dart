@@ -6,7 +6,6 @@ import 'package:sixam_mart/features/language/controllers/language_controller.dar
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -86,9 +85,7 @@ class CartItemWidget extends StatelessWidget {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         child: CustomImage(
-                          storage: cart.item!.storage,
-                          type: ImageBaseUrlType.item_image_url.name,
-                          image: '${cart.item!.image}',
+                          image: '${cart.item!.imageFullUrl}',
                           height: ResponsiveHelper.isDesktop(context) ? 90 : 70, width: ResponsiveHelper.isDesktop(context) ? 90 : 70, fit: BoxFit.cover,
                         ),
                       ),

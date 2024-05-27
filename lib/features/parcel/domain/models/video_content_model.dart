@@ -1,41 +1,23 @@
 import 'package:sixam_mart/common/models/storage_model.dart';
 
 class VideoContentModel {
-  String? promotionalBannerUrl;
-  String? bannerVideoContentUrl;
-  String? promotionalBanner3Url;
-  String? bannerVideoContentS3Url;
   List<BannerContents>? bannerContents;
   String? sectionTitle;
   String? bannerType;
   String? bannerVideo;
-  String? bannerImage;
-  String? bannerVideoContent;
-  String? bannerVideoStorage;
-  String? bannerImageStorage;
-  String? bannerVideoContentStorage;
+  String? bannerImageFullUrl;
+  String? bannerVideoContentFullUrl;
 
   VideoContentModel({
-    this.promotionalBannerUrl,
-    this.bannerVideoContentUrl,
-    this.promotionalBanner3Url,
-    this.bannerVideoContentS3Url,
     this.bannerContents,
     this.sectionTitle,
     this.bannerType,
     this.bannerVideo,
-    this.bannerImage,
-    this.bannerVideoContent,
-    this.bannerVideoStorage,
-    this.bannerImageStorage,
-    this.bannerVideoContentStorage,
+    this.bannerImageFullUrl,
+    this.bannerVideoContentFullUrl,
   });
 
   VideoContentModel.fromJson(Map<String, dynamic> json) {
-    promotionalBannerUrl = json['promotional_banner_url'];
-    bannerVideoContentUrl = json['banner_video_content_url'];
-    promotionalBanner3Url = json['promotional_banner_s3_url'];
-    bannerVideoContentS3Url = json['banner_video_content_s3_url'];
     if (json['banner_contents'] != null) {
       bannerContents = <BannerContents>[];
       json['banner_contents'].forEach((v) {
@@ -45,27 +27,20 @@ class VideoContentModel {
     sectionTitle = json['section_title'];
     bannerType = json['banner_type'];
     bannerVideo = json['banner_video'];
-    bannerImage = json['banner_image'];
-    bannerVideoContent = json['banner_video_content'];
-    bannerVideoStorage = json['banner_video_storage'];
-    bannerImageStorage = json['banner_image_storage'];
-    bannerVideoContentStorage = json['banner_video_content_storage'];
+    bannerImageFullUrl = json['banner_image_full_url'];
+    bannerVideoContentFullUrl = json['banner_video_content_full_url'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['promotional_banner_url'] = promotionalBannerUrl;
-    data['banner_video_content_url'] = bannerVideoContentUrl;
-    data['promotional_banner_s3_url'] = promotionalBanner3Url;
-    data['banner_video_content_s3_url'] = bannerVideoContentS3Url;
     if (bannerContents != null) {
       data['banner_contents'] = bannerContents!.map((v) => v.toJson()).toList();
     }
     data['section_title'] = sectionTitle;
     data['banner_type'] = bannerType;
     data['banner_video'] = bannerVideo;
-    data['banner_image'] = bannerImage;
-    data['banner_video_content'] = bannerVideoContent;
+    data['banner_image_full_url'] = bannerImageFullUrl;
+    data['banner_video_content_full_url'] = bannerVideoContentFullUrl;
     return data;
   }
 }
@@ -74,32 +49,30 @@ class BannerContents {
   int? id;
   int? moduleId;
   String? key;
-  String? value;
+  String? valueFullUrl;
   String? type;
   int? status;
   String? createdAt;
   String? updatedAt;
   List<Translations>? translations;
-  Storage? storage;
 
   BannerContents({
     this.id,
     this.moduleId,
     this.key,
-    this.value,
+    this.valueFullUrl,
     this.type,
     this.status,
     this.createdAt,
     this.updatedAt,
     this.translations,
-    this.storage,
   });
 
   BannerContents.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     moduleId = json['module_id'];
     key = json['key'];
-    value = json['value'];
+    valueFullUrl = json['value_full_url'];
     type = json['type'];
     status = json['status'];
     createdAt = json['created_at'];
@@ -110,7 +83,6 @@ class BannerContents {
         translations!.add(Translations.fromJson(v));
       });
     }
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -118,16 +90,13 @@ class BannerContents {
     data['id'] = id;
     data['module_id'] = moduleId;
     data['key'] = key;
-    data['value'] = value;
+    data['value_full_url'] = valueFullUrl;
     data['type'] = type;
     data['status'] = status;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     if (translations != null) {
       data['translations'] = translations!.map((v) => v.toJson()).toList();
-    }
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
     }
     return data;
   }

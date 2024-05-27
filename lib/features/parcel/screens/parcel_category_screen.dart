@@ -2,14 +2,12 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/home/widgets/web/module_widget.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -49,7 +47,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
       body: GetBuilder<ParcelController>(builder: (parcelController) {
         return GetBuilder<BannerController>(builder: (bannerController) {
 
-          bool showVideoAndServices = parcelController.videoContentDetails != null && (parcelController.videoContentDetails!.bannerVideo != null || parcelController.videoContentDetails!.bannerImage != null);
+          bool showVideoAndServices = parcelController.videoContentDetails != null && (parcelController.videoContentDetails!.bannerVideo != null || parcelController.videoContentDetails!.bannerImageFullUrl != null);
           return Stack(clipBehavior: Clip.none, children: [
 
             RefreshIndicator(
@@ -81,11 +79,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                           return ClipRRect(
                             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                             child: CustomImage(
-                              isBannerImage: true,
-                              image: '${bannerController.parcelOtherBannerModel!.banners![index].image}',
-                              publicType: bannerController.parcelOtherBannerModel!.promotionalBannerUrl,
-                              s3Type: bannerController.parcelOtherBannerModel!.promotionalBanners3Url,
-                              storage: bannerController.parcelOtherBannerModel!.banners![index].storage,
+                              image: '${bannerController.parcelOtherBannerModel!.banners![index].imageFullUrl}',
                             ),
                           );
                         },
@@ -131,9 +125,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                             radius: Dimensions.radiusDefault,
                             child: DeliverItemCardWidget(
                               isDeliverItem: true,
-                              image: '${parcelController.parcelCategoryList![index].image}',
-                              imageBaseUrlType: ImageBaseUrlType.parcel_category_image_url.name,
-                              storage: parcelController.parcelCategoryList![index].storage,
+                              image: '${parcelController.parcelCategoryList![index].imageFullUrl}',
                               itemName: parcelController.parcelCategoryList![index].name!,
                               description: parcelController.parcelCategoryList![index].description!,
                             ),
@@ -158,11 +150,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                           padding: EdgeInsets.zero,
                           itemBuilder: (context, index) {
                             return DeliverItemCardWidget(
-                              isWhyChooseBanner: true,
-                              image: '${parcelController.whyChooseDetails!.banners![index].image}',
-                              imageBaseUrlType: parcelController.whyChooseDetails!.whyChooseUrl,
-                              s3Type: parcelController.whyChooseDetails!.whyChooses3Url,
-                              storage: parcelController.whyChooseDetails!.banners![index].storage,
+                              image: '${parcelController.whyChooseDetails!.banners![index].imageFullUrl}',
                               itemName: parcelController.whyChooseDetails!.banners![index].title!,
                               description: parcelController.whyChooseDetails!.banners![index].shortDescription!,
                             );
@@ -183,16 +171,11 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                           child: parcelController.videoContentDetails!.bannerType == 'image' ? ClipRRect(
                             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             child: CustomImage(
-                              isBannerImage: true,
-                              image: '${parcelController.videoContentDetails!.bannerImage}',
-                              publicType: parcelController.videoContentDetails!.promotionalBannerUrl,
-                              s3Type: parcelController.videoContentDetails!.promotionalBanner3Url,
-                              storage: Storage(value: parcelController.videoContentDetails!.bannerImageStorage),
+                              image: '${parcelController.videoContentDetails!.bannerImageFullUrl}',
                             ),
                           ) : parcelController.videoContentDetails!.bannerType == 'video' ? GetServiceVideoWidget(youtubeVideoUrl: parcelController.videoContentDetails!.bannerVideo ?? '', fileVideoUrl: '',) : GetServiceVideoWidget(
                             youtubeVideoUrl: '',
-                            fileVideoUrl: '${parcelController.videoContentDetails?.bannerVideoContentStorage == 's3' ? parcelController.videoContentDetails!.bannerVideoContentS3Url
-                                : parcelController.videoContentDetails!.bannerVideoContentUrl}/${parcelController.videoContentDetails!.bannerVideoContent}',
+                            fileVideoUrl: '${parcelController.videoContentDetails!.bannerVideoContentFullUrl}',
                           ),
                         ) : const SizedBox(),
                         const SizedBox(width: 125),
@@ -207,16 +190,11 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                         parcelController.videoContentDetails!.bannerType == 'image' ? ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImage(
-                            isBannerImage: true,
-                            image: '${parcelController.videoContentDetails!.bannerImage}',
-                            publicType: parcelController.videoContentDetails!.promotionalBannerUrl,
-                            s3Type: parcelController.videoContentDetails!.promotionalBanner3Url,
-                            storage: Storage(value: parcelController.videoContentDetails!.bannerImageStorage),
+                            image: '${parcelController.videoContentDetails!.bannerImageFullUrl}',
                           ),
                         ) : parcelController.videoContentDetails!.bannerType == 'video' ? GetServiceVideoWidget(youtubeVideoUrl: parcelController.videoContentDetails!.bannerVideo ?? '', fileVideoUrl: '',) : GetServiceVideoWidget(
                           youtubeVideoUrl: '',
-                          fileVideoUrl: '${parcelController.videoContentDetails?.bannerVideoContentStorage == 's3' ? parcelController.videoContentDetails!.bannerVideoContentS3Url
-                              : parcelController.videoContentDetails!.bannerVideoContentUrl}/${parcelController.videoContentDetails!.bannerVideoContent}',
+                          fileVideoUrl: '${parcelController.videoContentDetails!.bannerVideoContentFullUrl}',
                         ),
                         
                         const SizedBox(height: Dimensions.paddingSizeLarge),

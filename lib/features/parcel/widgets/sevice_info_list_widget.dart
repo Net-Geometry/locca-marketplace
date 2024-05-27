@@ -16,9 +16,9 @@ class ServiceInfoListWidget extends StatelessWidget {
       subTitle = [];
       for(int i=0; i<parcelController.videoContentDetails!.bannerContents!.length; i++) {
         if(i%2 == 0){
-          title.add(parcelController.videoContentDetails!.bannerContents![i].value ?? '');
+          title.add(parcelController.videoContentDetails!.bannerContents![i].valueFullUrl ?? '');
         } else {
-          subTitle.add(parcelController.videoContentDetails!.bannerContents![i].value ?? '');
+          subTitle.add(parcelController.videoContentDetails!.bannerContents![i].valueFullUrl ?? '');
         }
       }
     }

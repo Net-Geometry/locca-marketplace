@@ -1,5 +1,4 @@
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -28,9 +27,7 @@ class DeliveryManWidget extends StatelessWidget {
         ListTile(
           leading: ClipOval(
             child: CustomImage(
-              storage: deliveryMan!.storage,
-              type: ImageBaseUrlType.delivery_man_image_url.name,
-              image: '${deliveryMan!.image}',
+              image: '${deliveryMan!.imageFullUrl}',
               height: 40, width: 40, fit: BoxFit.cover,
             ),
           ),

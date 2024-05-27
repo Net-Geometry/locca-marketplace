@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/features/profile/domain/models/userinfo_model.dart';
@@ -64,7 +63,7 @@ class _WebUpdateProfileWidgetState extends State<WebUpdateProfileWidget> {
                         top: 96,
                         left: (Dimensions.webMaxWidth/2) - 60,
                         child: ImagePickerWidget(
-                          image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${profileController.userInfoModel!.image}',
+                          image: '${profileController.userInfoModel!.imageFullUrl}',
                           onTap: () => profileController.pickImage(), rawFile: profileController.rawFile,
                         )),
                   ],

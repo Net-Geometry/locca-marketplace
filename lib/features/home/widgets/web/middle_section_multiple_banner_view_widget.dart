@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -40,9 +39,7 @@ class MiddleSectionMultipleBannerViewWidget extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
                   child: CustomImage(
-                    storage: campaignController.basicCampaignList![index].storage,
-                    type: ImageBaseUrlType.campaign_image_url.name,
-                    image: '${campaignController.basicCampaignList![index].image}',
+                    image: '${campaignController.basicCampaignList![index].imageFullUrl}',
                     fit: BoxFit.cover, height: 230, width: double.infinity,
                   ),
                 ),

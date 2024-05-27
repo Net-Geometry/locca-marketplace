@@ -5,7 +5,6 @@ import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -51,9 +50,7 @@ class ReviewItemCard extends StatelessWidget {
                     borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
                     child: CustomImage(
                       placeholder: Images.placeholder,
-                      storage: item!.storage,
-                      type: ImageBaseUrlType.item_image_url.name,
-                      image: '${item!.image}',
+                      image: '${item!.imageFullUrl}',
                       fit: BoxFit.cover, width: double.infinity, height: double.infinity,
                     ),
                   ),
@@ -134,9 +131,7 @@ class ReviewItemCard extends StatelessWidget {
                   borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
                   child: CustomImage(
                     placeholder: Images.placeholder,
-                    storage: item!.storage,
-                    type: ImageBaseUrlType.item_image_url.name,
-                    image: '${item!.image}',
+                    image: '${item!.imageFullUrl}',
                     fit: BoxFit.cover, width: double.infinity, height: double.infinity,
                   ),
                 ),

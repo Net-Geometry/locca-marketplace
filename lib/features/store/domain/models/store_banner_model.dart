@@ -1,10 +1,9 @@
-import 'package:sixam_mart/common/models/storage_model.dart';
 
 class StoreBannerModel {
   int? id;
   String? title;
   String? type;
-  String? image;
+  String? imageFullUrl;
   bool? status;
   int? data;
   String? createdAt;
@@ -14,13 +13,12 @@ class StoreBannerModel {
   bool? featured;
   String? defaultLink;
   String? createdBy;
-  Storage? storage;
 
   StoreBannerModel({
     this.id,
     this.title,
     this.type,
-    this.image,
+    this.imageFullUrl,
     this.status,
     this.data,
     this.createdAt,
@@ -30,14 +28,13 @@ class StoreBannerModel {
     this.featured,
     this.defaultLink,
     this.createdBy,
-    this.storage,
   });
 
   StoreBannerModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
     type = json['type'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     status = json['status'];
     data = json['data'];
     createdAt = json['created_at'];
@@ -47,7 +44,6 @@ class StoreBannerModel {
     featured = json['featured'];
     defaultLink = json['default_link'];
     createdBy = json['created_by'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -55,7 +51,7 @@ class StoreBannerModel {
     data['id'] = id;
     data['title'] = title;
     data['type'] = type;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['status'] = status;
     data['data'] = data;
     data['created_at'] = createdAt;
@@ -65,9 +61,6 @@ class StoreBannerModel {
     data['featured'] = featured;
     data['default_link'] = defaultLink;
     data['created_by'] = createdBy;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

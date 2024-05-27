@@ -8,7 +8,6 @@ import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -54,9 +53,7 @@ class _MenuScreenState extends State<MenuScreen> {
                   padding: const EdgeInsets.all(1),
                   child: ClipOval(child: CustomImage(
                     placeholder: Images.guestIconLight,
-                    image: '${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.image : ''}',
-                    type: ImageBaseUrlType.customer_image_url.name,
-                    storage: profileController.userInfoModel?.storage,
+                    image: '${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.imageFullUrl : ''}',
                     height: 70, width: 70, fit: BoxFit.cover,
                   )),
                 ),

@@ -6,7 +6,7 @@ class UserInfoModel {
   String? fName;
   String? lName;
   String? email;
-  String? image;
+  String? imageFullUrl;
   String? phone;
   String? createdAt;
   String? password;
@@ -22,14 +22,13 @@ class UserInfoModel {
   String? discountAmountType;
   String? validity;
   List<int>? selectedModuleForInterest;
-  Storage? storage;
 
   UserInfoModel({
     this.id,
     this.fName,
     this.lName,
     this.email,
-    this.image,
+    this.imageFullUrl,
     this.phone,
     this.createdAt,
     this.password,
@@ -45,7 +44,6 @@ class UserInfoModel {
     this.discountAmountType,
     this.validity,
     this.selectedModuleForInterest,
-    this.storage,
   });
 
   UserInfoModel.fromJson(Map<String, dynamic> json) {
@@ -53,7 +51,7 @@ class UserInfoModel {
     fName = json['f_name'];
     lName = json['l_name'];
     email = json['email'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     phone = json['phone'];
     createdAt = json['created_at'];
     password = json['password'];
@@ -76,7 +74,6 @@ class UserInfoModel {
         }
       });
     }
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -85,7 +82,7 @@ class UserInfoModel {
     data['f_name'] = fName;
     data['l_name'] = lName;
     data['email'] = email;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['phone'] = phone;
     data['created_at'] = createdAt;
     data['password'] = password;
@@ -102,9 +99,6 @@ class UserInfoModel {
     data['discount_amount_type'] = discountAmountType;
     data['validity'] = validity;
     data['selected_modules_for_interest'] = selectedModuleForInterest;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

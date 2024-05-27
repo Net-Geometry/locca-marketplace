@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/wallet/controllers/wallet_controller.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
@@ -135,9 +133,7 @@ class _AddFundDialogueWidgetState extends State<AddFundDialogueWidget> {
 
                                     CustomImage(
                                       height: 20, fit: BoxFit.contain,
-                                      image: Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImage ?? '',
-                                      type: ImageBaseUrlType.gateway_image_url.name,
-                                      storage: Storage(value: Get.find<SplashController>().configModel!.activePaymentMethodList![index].storage),
+                                      image: Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImageFullUrl ?? '',
                                     ),
                                     const SizedBox(width: Dimensions.paddingSizeSmall),
 

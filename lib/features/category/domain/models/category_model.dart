@@ -7,8 +7,7 @@ class CategoryModel {
   int? _position;
   String? _createdAt;
   String? _updatedAt;
-  String? _image;
-  Storage? _storage;
+  String? _imageFullUrl;
 
   CategoryModel(
     {int? id,
@@ -17,16 +16,14 @@ class CategoryModel {
     int? position,
     String? createdAt,
     String? updatedAt,
-    String? image,
-    Storage? storage}) {
+    String? imageFullUrl}) {
     _id = id;
     _name = name;
     _parentId = parentId;
     _position = position;
     _createdAt = createdAt;
     _updatedAt = updatedAt;
-    _image = image;
-    _storage = storage;
+    _imageFullUrl = imageFullUrl;
   }
 
   int? get id => _id;
@@ -35,8 +32,7 @@ class CategoryModel {
   int? get position => _position;
   String? get createdAt => _createdAt;
   String? get updatedAt => _updatedAt;
-  String? get image => _image;
-  Storage? get storage => _storage;
+  String? get imageFullUrl => _imageFullUrl;
 
   CategoryModel.fromJson(Map<String, dynamic> json) {
     _id = json['id'];
@@ -45,8 +41,7 @@ class CategoryModel {
     _position = json['position'];
     _createdAt = json['created_at'];
     _updatedAt = json['updated_at'];
-    _image = json['image'];
-    _storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
+    _imageFullUrl = json['image_full_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -57,10 +52,8 @@ class CategoryModel {
     data['position'] = _position;
     data['created_at'] = _createdAt;
     data['updated_at'] = _updatedAt;
-    data['image'] = _image;
-    if (_storage != null) {
-      data['storage'] = _storage!.toJson();
-    }
+    data['image_full_url'] = _imageFullUrl;
+
     return data;
   }
 }

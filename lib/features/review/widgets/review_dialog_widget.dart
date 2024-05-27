@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/features/review/domain/models/review_model.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -23,9 +22,7 @@ class ReviewDialogWidget extends StatelessWidget {
 
           ClipOval(
             child: CustomImage(
-              storage: review.storage,
-              type: ImageBaseUrlType.item_image_url.name,
-              image: review.itemImage ?? '',
+              image: review.itemImageFullUrl ?? '',
               height: 60, width: 60, fit: BoxFit.cover,
             ),
           ),

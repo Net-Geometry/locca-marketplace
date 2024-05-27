@@ -9,7 +9,6 @@ import 'package:sixam_mart/features/favourite/controllers/favourite_controller.d
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -67,8 +66,7 @@ class StoreCardWithDistance extends StatelessWidget {
                   borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
                   child: Stack(clipBehavior: Clip.none, children: [
                     CustomImage(
-                      storage: store.storage, type: ImageBaseUrlType.store_cover_photo_url.name,
-                      image: '${store.coverPhoto}',
+                      image: '${store.coverPhotoFullUrl}',
                       fit: BoxFit.cover, height: double.infinity, width: double.infinity,
                     ),
 
@@ -213,8 +211,7 @@ class StoreCardWithDistance extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   child: CustomImage(
-                    storage: store.storage, type: ImageBaseUrlType.store_image_url.name,
-                    image: '${store.logo}',
+                    image: '${store.logoFullUrl}',
                     fit: BoxFit.cover, height: double.infinity, width: double.infinity,
                   ),
                 ),

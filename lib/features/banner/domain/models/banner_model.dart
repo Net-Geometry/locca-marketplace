@@ -40,7 +40,7 @@ class Banner {
   int? id;
   String? title;
   String? type;
-  String? image;
+  String? imageFullUrl;
   String? link;
   Store? store;
   Item? item;
@@ -50,7 +50,7 @@ class Banner {
     this.id,
     this.title,
     this.type,
-    this.image,
+    this.imageFullUrl,
     this.link,
     this.store,
     this.item,
@@ -61,7 +61,7 @@ class Banner {
     id = json['id'];
     title = json['title'];
     type = json['type'];
-    image = json['image'];
+    imageFullUrl = json['image_full_url'];
     link = json['link'];
     store = json['store'] != null ? Store.fromJson(json['store']) : null;
     item = json['item'] != null ? Item.fromJson(json['item']) : null;
@@ -73,7 +73,7 @@ class Banner {
     data['id'] = id;
     data['title'] = title;
     data['type'] = type;
-    data['image'] = image;
+    data['image_full_url'] = imageFullUrl;
     data['link'] = link;
     if (store != null) {
       data['store'] = store!.toJson();

@@ -2,13 +2,10 @@ import 'package:sixam_mart/common/models/module_model.dart';
 
 class ConfigModel {
   String? businessName;
-  String? logo;
-  String? logoStorage;
+  String? logoFullUrl;
   String? address;
   String? phone;
   String? email;
-  BaseUrls? baseUrls;
-  BaseUrls? s3BaseUrls;
   String? country;
   DefaultLocation? defaultLocation;
   String? currencySymbol;
@@ -82,13 +79,10 @@ class ConfigModel {
 
   ConfigModel({
     this.businessName,
-    this.logo,
-    this.logoStorage,
+    this.logoFullUrl,
     this.address,
     this.phone,
     this.email,
-    this.baseUrls,
-    this.s3BaseUrls,
     this.country,
     this.defaultLocation,
     this.currencySymbol,
@@ -162,13 +156,12 @@ class ConfigModel {
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
     businessName = json['business_name'];
-    logo = json['logo'];
-    logoStorage = json['logo_storage'];
+    logoFullUrl = json['logo_full_url'];
     address = json['address'];
     phone = json['phone'];
     email = json['email'];
-    baseUrls = json['base_urls'] != null ? BaseUrls.fromJson(json['base_urls']) : null;
-    s3BaseUrls = json['s3_base_urls'] != null ? BaseUrls.fromJson(json['s3_base_urls']) : null;
+    // baseUrls = json['base_urls'] != null ? BaseUrls.fromJson(json['base_urls']) : null;
+    // s3BaseUrls = json['s3_base_urls'] != null ? BaseUrls.fromJson(json['s3_base_urls']) : null;
     country = json['country'];
     defaultLocation = json['default_location'] != null ? DefaultLocation.fromJson(json['default_location']) : null;
     currencySymbol = json['currency_symbol'];
@@ -268,16 +261,15 @@ class ConfigModel {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['business_name'] = businessName;
-    data['logo'] = logo;
-    data['logo_storage'] = logoStorage;
+    data['logo_full_url'] = logoFullUrl;
     data['address'] = address;
     data['phone'] = phone;
     data['email'] = email;
-    if (baseUrls != null) {
-      data['base_urls'] = baseUrls!.toJson();
-    }if (s3BaseUrls != null) {
-      data['s3_base_urls'] = s3BaseUrls!.toJson();
-    }
+    // if (baseUrls != null) {
+    //   data['base_urls'] = baseUrls!.toJson();
+    // }if (s3BaseUrls != null) {
+    //   data['s3_base_urls'] = s3BaseUrls!.toJson();
+    // }
     data['country'] = country;
     if (defaultLocation != null) {
       data['default_location'] = defaultLocation!.toJson();
@@ -710,24 +702,21 @@ class SocialLogin {
 class PaymentBody {
   String? getWay;
   String? getWayTitle;
-  String? getWayImage;
-  String? storage;
+  String? getWayImageFullUrl;
 
-  PaymentBody({this.getWay, this.getWayTitle, this.getWayImage, this.storage});
+  PaymentBody({this.getWay, this.getWayTitle, this.getWayImageFullUrl});
 
   PaymentBody.fromJson(Map<String, dynamic> json) {
     getWay = json['gateway'];
     getWayTitle = json['gateway_title'];
-    getWayImage = json['gateway_image'] ?? '';
-    storage = json['storage'];
+    getWayImageFullUrl = json['gateway_image_full_url'] ?? '';
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['gateway'] = getWay;
     data['gateway_title'] = getWayTitle;
-    data['gateway_image'] = getWayImage;
-    data['storage'] = storage;
+    data['gateway_image_full_url'] = getWayImageFullUrl;
     return data;
   }
 }

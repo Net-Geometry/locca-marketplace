@@ -12,7 +12,7 @@ class PromotionalBannerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<BannerController>(builder: (bannerController) {
-      return bannerController.promotionalBanner != null ? bannerController.promotionalBanner!.bottomSectionBanner != null ? Container(
+      return bannerController.promotionalBanner != null ? bannerController.promotionalBanner!.bottomSectionBannerFullUrl != null ? Container(
         height: 90, width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeDefault),
         decoration: BoxDecoration(
@@ -22,11 +22,7 @@ class PromotionalBannerView extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
           child: CustomImage(
-            isBannerImage: true,
-            image: '${bannerController.promotionalBanner!.bottomSectionBanner}',
-            publicType: bannerController.promotionalBanner!.promotionalBannerUrl,
-            s3Type: bannerController.promotionalBanner!.promotionalBanners3Url,
-            storage: Storage(value: bannerController.promotionalBanner?.bottomSectionBannerStorage),
+            image: '${bannerController.promotionalBanner!.bottomSectionBannerFullUrl}',
             fit: BoxFit.cover, height: 80, width: double.infinity,
           ),
         ),

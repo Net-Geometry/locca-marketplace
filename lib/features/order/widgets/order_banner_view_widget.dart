@@ -4,7 +4,6 @@ import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/image_baseurl_enum.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -49,49 +48,37 @@ class OrderBannerViewWidget extends StatelessWidget {
         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
       ]) : CustomImage(
-        storage: order.store!.storage,
-        type: ImageBaseUrlType.store_cover_photo_url.name,
-        image: '${order.store!.coverPhoto}',
+        image: '${order.store!.coverPhotoFullUrl}',
         height: 150, width: double.infinity,
       ) : const SizedBox(),
 
       parcel ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity) : Center(child: CustomImage(
-        image: '${order.parcelCategory?.image}',
-        type: ImageBaseUrlType.parcel_category_image_url.name,
-        storage: order.parcelCategory?.storage,
+        image: '${order.parcelCategory?.imageFullUrl}',
         height: 160,
       )) : const SizedBox(),
 
       prescriptionOrder ? ongoing ? Image.asset(
           order.orderStatus == 'pending' ? Images.pendingOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
               ? Images.preparingGroceryOrderDetails : Images.ongoingAnimation, height: 160, width: double.infinity) : CustomImage(
-        storage: order.store?.storage,
-        type: ImageBaseUrlType.store_cover_photo_url.name,
-        image: '${order.store?.coverPhoto}',
+        image: '${order.store?.coverPhotoFullUrl}',
         height: 160, width: double.infinity,
       ) : const SizedBox(),
 
       orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'grocery'
           ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity) : CustomImage(
-        storage: order.store?.storage,
-        type: ImageBaseUrlType.store_cover_photo_url.name,
-        image: '${order.store?.coverPhoto}',
+        image: '${order.store?.coverPhotoFullUrl}',
         height: 160, width: double.infinity,
       ) : const SizedBox(),
 
       orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'pharmacy'
           ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity) : CustomImage(
-        storage: order.store?.storage,
-        type: ImageBaseUrlType.store_cover_photo_url.name,
-        image: '${order.store?.coverPhoto}',
+        image: '${order.store?.coverPhotoFullUrl}',
         height: 160, width: double.infinity,
       ) : const SizedBox(),
 
       orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'ecommerce'
           ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity) : CustomImage(
-        storage: order.store?.storage,
-        type: ImageBaseUrlType.store_cover_photo_url.name,
-        image: '${order.store?.coverPhoto}',
+        image: '${order.store?.coverPhotoFullUrl}',
         height: 160, width: double.infinity,
       ) : const SizedBox(),
 
