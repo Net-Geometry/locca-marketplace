@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:sixam_mart/common/models/storage_model.dart';
-
 class StoreModel {
   int? totalSize;
   String? limit;
@@ -371,7 +369,6 @@ class Refund {
   String? customerReason;
   String? customerNote;
   String? adminNote;
-  Storage? storage;
 
   Refund({
     this.id,
@@ -380,7 +377,6 @@ class Refund {
     this.customerReason,
     this.customerNote,
     this.adminNote,
-    this.storage,
   });
 
   Refund.fromJson(Map<String, dynamic> json) {
@@ -393,7 +389,6 @@ class Refund {
     customerReason = json['customer_reason'];
     customerNote = json['customer_note'];
     adminNote = json['admin_note'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -404,9 +399,6 @@ class Refund {
     data['customer_reason'] = customerReason;
     data['customer_note'] = customerNote;
     data['admin_note'] = adminNote;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

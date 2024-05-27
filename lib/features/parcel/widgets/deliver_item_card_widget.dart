@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';

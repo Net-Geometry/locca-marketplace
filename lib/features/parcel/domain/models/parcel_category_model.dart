@@ -1,5 +1,3 @@
-import 'package:sixam_mart/common/models/storage_model.dart';
-
 class ParcelCategoryModel {
   int? id;
   String? imageFullUrl;

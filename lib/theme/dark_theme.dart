@@ -20,4 +20,5 @@ ThemeData dark({Color color = const Color(0xFF54b46b)}) => ThemeData(
     padding: EdgeInsets.symmetric(vertical: 5),
   ),
   dividerTheme: const DividerThemeData(thickness: 0.5, color: Color(0xFFA0A4A8)),
+  tabBarTheme: const TabBarTheme(dividerColor: Colors.transparent),
 );

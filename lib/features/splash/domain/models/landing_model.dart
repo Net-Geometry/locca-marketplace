@@ -1,8 +1,5 @@
-import 'package:sixam_mart/common/models/storage_model.dart';
 
 class LandingModel {
-  // BaseUrls? baseUrls;
-  // S3BaseUrls? s3BaseUrls;
   String? fixedHeaderTitle;
   String? fixedHeaderSubTitle;
   String? fixedHeaderImageFullUrl;

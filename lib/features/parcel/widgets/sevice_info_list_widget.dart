@@ -16,9 +16,9 @@ class ServiceInfoListWidget extends StatelessWidget {
       subTitle = [];
       for(int i=0; i<parcelController.videoContentDetails!.bannerContents!.length; i++) {
         if(i%2 == 0){
-          title.add(parcelController.videoContentDetails!.bannerContents![i].valueFullUrl ?? '');
+          title.add(parcelController.videoContentDetails!.bannerContents![i].value ?? '');
         } else {
-          subTitle.add(parcelController.videoContentDetails!.bannerContents![i].valueFullUrl ?? '');
+          subTitle.add(parcelController.videoContentDetails!.bannerContents![i].value ?? '');
         }
       }
     }
@@ -40,7 +40,7 @@ class ServiceInfoListWidget extends StatelessWidget {
             ),
             const SizedBox(width: Dimensions.paddingSizeDefault),
 
-            Text(title![index], style: robotoBold),
+            Flexible(child: Text(title![index], style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis)),
           ]),
 
           Container(

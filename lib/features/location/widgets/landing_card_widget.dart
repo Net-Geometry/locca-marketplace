@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -7,9 +6,8 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 class LandingCardWidget extends StatelessWidget {
   final String icon;
   final String? imageBaseUrlType;
-  final Storage? storage;
   final String title;
-  const LandingCardWidget({super.key, required this.icon, required this.title, this.imageBaseUrlType, this.storage});
+  const LandingCardWidget({super.key, required this.icon, required this.title, this.imageBaseUrlType});
 
   @override
   Widget build(BuildContext context) {

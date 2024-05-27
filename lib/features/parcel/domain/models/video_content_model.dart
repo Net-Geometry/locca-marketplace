@@ -1,5 +1,3 @@
-import 'package:sixam_mart/common/models/storage_model.dart';
-
 class VideoContentModel {
   List<BannerContents>? bannerContents;
   String? sectionTitle;
@@ -49,7 +47,7 @@ class BannerContents {
   int? id;
   int? moduleId;
   String? key;
-  String? valueFullUrl;
+  String? value;
   String? type;
   int? status;
   String? createdAt;
@@ -60,7 +58,7 @@ class BannerContents {
     this.id,
     this.moduleId,
     this.key,
-    this.valueFullUrl,
+    this.value,
     this.type,
     this.status,
     this.createdAt,
@@ -72,7 +70,7 @@ class BannerContents {
     id = json['id'];
     moduleId = json['module_id'];
     key = json['key'];
-    valueFullUrl = json['value_full_url'];
+    value = json['value'];
     type = json['type'];
     status = json['status'];
     createdAt = json['created_at'];
@@ -90,7 +88,7 @@ class BannerContents {
     data['id'] = id;
     data['module_id'] = moduleId;
     data['key'] = key;
-    data['value_full_url'] = valueFullUrl;
+    data['value'] = value;
     data['type'] = type;
     data['status'] = status;
     data['created_at'] = createdAt;

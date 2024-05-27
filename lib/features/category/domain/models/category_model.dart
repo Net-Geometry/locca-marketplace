@@ -1,4 +1,3 @@
-import 'package:sixam_mart/common/models/storage_model.dart';
 
 class CategoryModel {
   int? _id;

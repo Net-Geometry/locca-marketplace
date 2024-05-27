@@ -1,5 +1,3 @@
-import 'package:sixam_mart/common/models/storage_model.dart';
-
 class NotificationModel {
   int? id;
   Data? data;
@@ -32,16 +30,14 @@ class Data {
   String? description;
   String? imageFullUrl;
   String? type;
-  Storage? storage;
 
-  Data({this.title, this.description, this.imageFullUrl, this.type, this.storage});
+  Data({this.title, this.description, this.imageFullUrl, this.type});
 
   Data.fromJson(Map<String, dynamic> json) {
     title = json['title'];
     description = json['description'].toString();
     imageFullUrl = json['image_full_url'];
     type = json['type'];
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -50,9 +46,6 @@ class Data {
     data['description'] = description;
     data['image_full_url'] = imageFullUrl;
     data['type'] = type;
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
-    }
     return data;
   }
 }

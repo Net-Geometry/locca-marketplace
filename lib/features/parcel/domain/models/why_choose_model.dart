@@ -1,4 +1,3 @@
-import 'package:sixam_mart/common/models/storage_model.dart';
 
 class WhyChooseModel {
   String? whyChooseUrl;
@@ -43,7 +42,6 @@ class Banners {
   String? createdAt;
   String? updatedAt;
   List<Translations>? translations;
-  Storage? storage;
 
   Banners({
     this.id,
@@ -55,7 +53,6 @@ class Banners {
     this.createdAt,
     this.updatedAt,
     this.translations,
-    this.storage,
   });
 
   Banners.fromJson(Map<String, dynamic> json) {
@@ -73,7 +70,6 @@ class Banners {
         translations!.add(Translations.fromJson(v));
       });
     }
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -88,9 +84,6 @@ class Banners {
     data['updated_at'] = updatedAt;
     if (translations != null) {
       data['translations'] = translations!.map((v) => v.toJson()).toList();
-    }
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
     }
     return data;
   }

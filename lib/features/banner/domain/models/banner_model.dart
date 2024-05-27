@@ -1,4 +1,3 @@
-import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/item/domain/models/basic_campaign_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
@@ -44,7 +43,6 @@ class Banner {
   String? link;
   Store? store;
   Item? item;
-  Storage? storage;
 
   Banner({
     this.id,
@@ -54,7 +52,6 @@ class Banner {
     this.link,
     this.store,
     this.item,
-    this.storage,
   });
 
   Banner.fromJson(Map<String, dynamic> json) {
@@ -65,7 +62,6 @@ class Banner {
     link = json['link'];
     store = json['store'] != null ? Store.fromJson(json['store']) : null;
     item = json['item'] != null ? Item.fromJson(json['item']) : null;
-    storage = json['storage'] != null ? Storage.fromJson(json['storage']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -80,9 +76,6 @@ class Banner {
     }
     if (item != null) {
       data['item'] = item!.toJson();
-    }
-    if (storage != null) {
-      data['storage'] = storage!.toJson();
     }
     return data;
   }

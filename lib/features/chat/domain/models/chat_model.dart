@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:sixam_mart/common/models/storage_model.dart';
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 
 class ChatModel {
