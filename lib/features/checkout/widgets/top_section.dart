@@ -116,14 +116,15 @@ class TopSection extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
                 itemCount: checkoutController.pickedPrescriptions.length+1,
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
                 itemBuilder: (context, index) {
                   XFile? file = index == checkoutController.pickedPrescriptions.length ? null : checkoutController.pickedPrescriptions[index];
                   if(index < 5 && index == checkoutController.pickedPrescriptions.length) {
                     return InkWell(
                       onTap: () {
-                        if(ResponsiveHelper.isDesktop(context)){
+                        if (ResponsiveHelper.isDesktop(context) || GetPlatform.isIOS){
                           checkoutController.pickPrescriptionImage(isRemove: false, isCamera: false);
-                        }else{
+                        } else {
                           Get.bottomSheet(const CameraButtonSheetWidget());
                         }
                       },

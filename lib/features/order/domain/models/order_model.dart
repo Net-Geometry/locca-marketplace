@@ -192,23 +192,6 @@ class OrderModel {
     storeDiscountAmount = json['store_discount_amount'].toDouble();
     failed = json['failed'];
     detailsCount = json['details_count'];
-    // if (json['order_attachment_full_url'] != null) {
-    //   if(json['order_attachment_full_url'].toString().startsWith('["')){
-    //     orderAttachmentFullUrl = [];
-    //     if(json['order_attachment_full_url'] is String) {
-    //       jsonDecode(json['order_attachment_full_url']).forEach((v) {
-    //         orderAttachmentFullUrl!.add(v);
-    //       });
-    //     }else {
-    //       json['order_attachment_full_url'].forEach((v) {
-    //         orderAttachmentFullUrl!.add(v);
-    //       });
-    //     }
-    //   }else{
-    //     orderAttachmentFullUrl = [];
-    //     orderAttachmentFullUrl!.add(json['order_attachment_full_url']);
-    //   }
-    // }
     if (json['order_attachment_full_url'] != null) {
       orderAttachmentFullUrl = [];
       json['order_attachment_full_url'].forEach((v) {

@@ -179,9 +179,9 @@ class CartController extends GetxController implements GetxService {
 
   }
 
-  void clearCartList() {
+  void clearCartList({bool canRemoveOnline = true}) {
     _cartList = [];
-    if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && (ModuleHelper.getModule() != null || ModuleHelper.getCacheModule() != null)) {
+    if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && (ModuleHelper.getModule() != null || ModuleHelper.getCacheModule() != null) && canRemoveOnline) {
       clearCartOnline();
     }
   }

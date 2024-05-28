@@ -84,7 +84,7 @@ class BestStoreNearbyView extends StatelessWidget {
                 itemCount: storeList.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
+                    padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
                     child: StoreCard(store: storeList[index]),
                   );
                 },
