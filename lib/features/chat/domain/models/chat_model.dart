@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 
 class ChatModel {
@@ -46,7 +45,7 @@ class Message {
   int? conversationId;
   int? senderId;
   String? message;
-  List<String>? files;
+  List<String>? fileFullUrl;
   int? isSeen;
   String? createdAt;
   String? updatedAt;
@@ -56,7 +55,7 @@ class Message {
     this.conversationId,
     this.senderId,
     this.message,
-    this.files,
+    this.fileFullUrl,
     this.isSeen,
     this.createdAt,
     this.updatedAt,
@@ -67,7 +66,10 @@ class Message {
     conversationId = json['conversation_id'];
     senderId = json['sender_id'];
     message = json['message'];
-    files = (json['file'] != 'null' && json['file'] != null) ? jsonDecode(json['file']).cast<String>() : [];
+    if(json['file_full_url'] != null) {
+      fileFullUrl = [];
+      json['file_full_url'].forEach((v) => fileFullUrl!.add(v));
+    }
     isSeen = json['is_seen'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -79,7 +81,7 @@ class Message {
     data['conversation_id'] = conversationId;
     data['sender_id'] = senderId;
     data['message'] = message;
-    data['file'] = files;
+    data['file_full_url'] = fileFullUrl;
     data['is_seen'] = isSeen;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;

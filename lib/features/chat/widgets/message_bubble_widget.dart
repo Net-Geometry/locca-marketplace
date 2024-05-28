@@ -56,7 +56,7 @@ class MessageBubbleWidget extends StatelessWidget {
               ),
               const SizedBox(height: 8.0),
 
-              (message.files != null && message.files!.isNotEmpty) ? GridView.builder(
+              (message.fileFullUrl != null && message.fileFullUrl!.isNotEmpty) ? GridView.builder(
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     childAspectRatio: 1,
                     crossAxisCount: ResponsiveHelper.isDesktop(context) ? 8 : 3,
@@ -65,22 +65,22 @@ class MessageBubbleWidget extends StatelessWidget {
                   ),
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: message.files!.length,
+                  itemCount: message.fileFullUrl!.length,
                   itemBuilder: (BuildContext context, index) {
-                    return  message.files!.isNotEmpty ? Padding(
+                    return  message.fileFullUrl!.isNotEmpty ? Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: InkWell(
                         hoverColor: Colors.transparent,
                         onTap: () => showDialog(context: context, builder: (context) {
                           return ImageDialogWidget(
-                            imageUrl: message.files![index],
+                            imageUrl: message.fileFullUrl![index],
                           );
                         }),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
                           child: CustomImage(
                             height: 100, width: 100, fit: BoxFit.cover,
-                            image: message.files![index],
+                            image: message.fileFullUrl![index],
                           ),
                         ),
                       ),
@@ -129,7 +129,7 @@ class MessageBubbleWidget extends StatelessWidget {
                   ),
                 ) : const SizedBox(),
 
-                (message.files != null && message.files!.isNotEmpty) ? Directionality(
+                (message.fileFullUrl != null && message.fileFullUrl!.isNotEmpty) ? Directionality(
                   textDirection: TextDirection.rtl,
                   child: GridView.builder(
                       reverse: true,
@@ -142,13 +142,13 @@ class MessageBubbleWidget extends StatelessWidget {
                       shrinkWrap: true,
                       padding: EdgeInsets.zero,
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: message.files!.length,
+                      itemCount: message.fileFullUrl!.length,
                       itemBuilder: (BuildContext context, index){
-                        return  message.files!.isNotEmpty ?
+                        return  message.fileFullUrl!.isNotEmpty ?
                         InkWell(
                           onTap: () => showDialog(context: context, builder: (context) {
                             return ImageDialogWidget(
-                              imageUrl: message.files![index],
+                              imageUrl: message.fileFullUrl![index],
                             );
                           }),
                           child: Padding(
@@ -159,7 +159,7 @@ class MessageBubbleWidget extends StatelessWidget {
                               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               child: CustomImage(
                                 height: 100, width: 100, fit: BoxFit.cover,
-                                image: message.files![index],
+                                image: message.fileFullUrl![index],
                               ),
                             ),
                           ),
