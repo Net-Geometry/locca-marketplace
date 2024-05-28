@@ -16,14 +16,17 @@ class WalletCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isDesktop = ResponsiveHelper.isDesktop(context);
     return GetBuilder<ProfileController>(
       builder: (profileController) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            isDesktop ? const SizedBox() : const SizedBox(height: Dimensions.paddingSizeSmall),
+
             Stack(children: [
               Container(
-                padding: EdgeInsets.all( ResponsiveHelper.isDesktop(context) ? 35 : Dimensions.paddingSizeExtraLarge),
+                padding: EdgeInsets.all( isDesktop ? 35 : Dimensions.paddingSizeExtraLarge),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                   color: Theme.of(context).primaryColor,
@@ -81,13 +84,13 @@ class WalletCardWidget extends StatelessWidget {
               ) : const SizedBox(),
 
             ]),
-            ResponsiveHelper.isDesktop(context) ? const SizedBox() : const SizedBox(height: Dimensions.paddingSizeLarge),
-            ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
+            isDesktop ? const SizedBox() : const SizedBox(height: Dimensions.paddingSizeSmall),
+            isDesktop ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
 
-            ResponsiveHelper.isDesktop(context) ? Text('how_to_use'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)) : const SizedBox(),
-            ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
+            isDesktop ? Text('how_to_use'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)) : const SizedBox(),
+            isDesktop ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
 
-            !ResponsiveHelper.isDesktop(context) ? const SizedBox() : const WalletStepper(),
+            !isDesktop ? const SizedBox() : const WalletStepper(),
           ],
         );
       }

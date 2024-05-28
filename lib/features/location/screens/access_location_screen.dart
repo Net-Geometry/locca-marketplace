@@ -85,7 +85,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
               fromSignUp: widget.fromSignUp, fromHome: widget.fromHome, route: widget.route,
             ) : isLoggedIn ? Column(children: [
               Expanded(child: SingleChildScrollView(
-                child: FooterView(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                child: FooterView(child: Column(mainAxisAlignment: (locationController.addressList != null && locationController.addressList!.isNotEmpty) ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
 
                   locationController.addressList != null ? locationController.addressList!.isNotEmpty ? ListView.builder(
                     physics: const NeverScrollableScrollPhysics(),

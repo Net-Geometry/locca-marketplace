@@ -287,8 +287,6 @@ class LocationController extends GetxController implements GetxService {
     if(AuthHelper.isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {
         await Get.find<FavouriteController>().getFavouriteList();
-
-
       } else {
         Get.find<SplashController>().getConfigData();
       }
