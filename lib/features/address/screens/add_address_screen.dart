@@ -614,37 +614,41 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                   SizedBox(height: _otherSelect ? Dimensions.paddingSizeLarge : 0),
 
                   _otherSelect ? CustomTextField(
-                    titleText: '${'level_name'.tr}(${'optional'.tr})',
+                    labelText: '${'level_name'.tr}(${'optional'.tr})',
+                    titleText: 'write_level_name'.tr,
                     inputType: TextInputType.text,
                     controller: _levelController,
                     focusNode: _levelNode,
                     nextFocus: _addressNode,
                     capitalization: TextCapitalization.words,
                   ) : const SizedBox(),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                  const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                   CustomTextField(
-                    titleText: 'delivery_address'.tr,
+                    labelText: 'delivery_address'.tr,
+                    titleText: 'write_delivery_address'.tr,
                     inputType: TextInputType.streetAddress,
                     controller: _addressController,
                     focusNode: _addressNode,
                     nextFocus: _nameNode,
                     onChanged: (text) => locationController.setPlaceMark(text),
                   ),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                  const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                   CustomTextField(
-                    titleText: 'contact_person_name'.tr,
+                    labelText: 'contact_person_name'.tr,
+                    titleText: 'write_name'.tr,
                     inputType: TextInputType.name,
                     controller: _contactPersonNameController,
                     focusNode: _nameNode,
                     nextFocus: _numberNode,
                     capitalization: TextCapitalization.words,
                   ),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                  const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                   CustomTextField(
-                    titleText: 'contact_person_number'.tr,
+                    labelText: 'contact_person_number'.tr,
+                    titleText: 'write_number'.tr,
                     controller: _contactPersonNumberController,
                     focusNode: _numberNode,
                     nextFocus: widget.forGuest ? _emailFocus : _streetNode,
@@ -655,43 +659,46 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                     },
                     countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
                   ),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                  const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                   widget.forGuest ? CustomTextField(
-                    titleText: 'email'.tr,
-                    hintText: 'enter_email'.tr,
+                    labelText: 'email'.tr,
+                    titleText: 'enter_email'.tr,
                     controller: _emailController,
                     focusNode: _emailFocus,
                     nextFocus: _streetNode,
                     inputType: TextInputType.emailAddress,
                     prefixIcon: Icons.mail,
                   ) : const SizedBox(),
-                  SizedBox(height: widget.forGuest ? Dimensions.paddingSizeLarge : 0),
+                  SizedBox(height: widget.forGuest ? Dimensions.paddingSizeExtremeLarge : 0),
 
                   CustomTextField(
-                    titleText: '${'street_number'.tr} (${'optional'.tr})',
+                    labelText: '${'street_number'.tr} (${'optional'.tr})',
+                    titleText: 'write_street_number'.tr,
                     inputType: TextInputType.streetAddress,
                     focusNode: _streetNode,
                     nextFocus: _houseNode,
                     controller: _streetNumberController,
                   ),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                  const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                   Row(children: [
                     Expanded(
                       child: CustomTextField(
-                        titleText: '${'house'.tr} (${'optional'.tr})',
+                        labelText: '${'house'.tr} (${'optional'.tr})',
+                        titleText: 'write_house_number'.tr,
                         inputType: TextInputType.text,
                         focusNode: _houseNode,
                         nextFocus: _floorNode,
                         controller: _houseController,
                       ),
                     ),
-                    const SizedBox(width: Dimensions.paddingSizeSmall),
+                    const SizedBox(width: Dimensions.paddingSizeExtremeLarge),
 
                     Expanded(
                       child: CustomTextField(
-                        titleText: "${'floor'.tr} (${'optional'.tr})",
+                        labelText: "${'floor'.tr} (${'optional'.tr})",
+                        titleText: 'write_floor_number'.tr,
                         inputType: TextInputType.text,
                         focusNode: _floorNode,
                         inputAction: TextInputAction.done,

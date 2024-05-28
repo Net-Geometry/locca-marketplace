@@ -123,6 +123,7 @@ class _SubscriptionPaymentScreenState extends State<SubscriptionPaymentScreen> {
                             mainAxisSpacing: Dimensions.paddingSizeLarge,
                             mainAxisExtent: 55,
                           ),
+                            physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
                             itemCount: Get.find<SplashController>().configModel!.activePaymentMethodList!.length,
                             itemBuilder: (context, index) {
@@ -169,6 +170,7 @@ class _SubscriptionPaymentScreenState extends State<SubscriptionPaymentScreen> {
                               );
                             },
                           ),
+                          SizedBox(height: !isDesktop ? Dimensions.paddingSizeLarge : 0),
 
                         ]),
                       ),

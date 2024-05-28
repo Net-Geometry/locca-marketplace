@@ -77,6 +77,7 @@ class _AddFundDialogueWidgetState extends State<AddFundDialogueWidget> {
                         CustomTextField(
                           titleText: 'enter_amount'.tr,
                           hintText: 'enter_amount'.tr,
+                          showLabelText: false,
                           inputType: TextInputType.number,
                           focusNode: focusNode,
                           inputAction: TextInputAction.done,

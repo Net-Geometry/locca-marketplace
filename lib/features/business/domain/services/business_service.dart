@@ -26,7 +26,7 @@ class BusinessService implements BusinessServiceInterface{
 
       String businessPlan = 'subscription';
       int? packageId = selectedPackageId;
-      String payment = paymentIndex == 0 ? 'free_trial' : 'paying_now';
+      String? payment = paymentIndex == 0 ? 'free_trial' : digitalPaymentName;
 
       if(paymentIndex == 1 && digitalPaymentName == null) {
         if(ResponsiveHelper.isDesktop(Get.context)) {
@@ -36,8 +36,16 @@ class BusinessService implements BusinessServiceInterface{
         }
       } else {
         businessPlanStatus = await setUpBusinessPlan(
-          BusinessPlanBody(businessPlan: businessPlan, packageId: packageId.toString(),
-            storeId: storeId.toString(), payment: payment),
+          BusinessPlanBody(
+            businessPlan: businessPlan,
+            packageId: packageId.toString(),
+            storeId: storeId.toString(),
+            payment: payment,
+            paymentGateway: payment,
+            callBack: paymentIndex == 0 ? '' : RouteHelper.orderSuccess,
+            paymentPlatform: 'app',
+            type: 'new_join',
+          ),
           digitalPaymentName, businessPlanStatus, storeId,
         );
       }
@@ -54,9 +62,11 @@ class BusinessService implements BusinessServiceInterface{
   Future<String> setUpBusinessPlan(BusinessPlanBody businessPlanBody, String? digitalPaymentName, String businessPlanStatus, int storeId) async {
     Response response = await businessRepoInterface.setUpBusinessPlan(businessPlanBody);
     if (response.statusCode == 200) {
-      if(response.body['id'] != null) {
+      /*if(response.body['id'] != null) {
         _subscriptionPayment(response.body['id'], digitalPaymentName, storeId);
-      }else {
+      } else*/ if(response.body['redirect_link'] != null) {
+        _subscriptionPayment(response.body['redirect_link'], digitalPaymentName, storeId);
+      } else {
         businessPlanStatus = 'complete';
         //Get.find<DashboardController>().saveRegistrationSuccessfulSharedPref(true);
         //Get.find<DashboardController>().saveIsstoreRegistrationSharedPref(true);
@@ -67,19 +77,16 @@ class BusinessService implements BusinessServiceInterface{
     return businessPlanStatus;
   }
 
-  Future<void> _subscriptionPayment(String id, String? digitalPaymentName, int storeId) async {
-    Response response = await businessRepoInterface.subscriptionPayment(id, digitalPaymentName);
-    if (response.statusCode == 200) {
-      String redirectUrl = response.body['redirect_link'];
-      Get.back();
-      if(GetPlatform.isWeb) {
-        html.window.open(redirectUrl,"_self");
-      } else{
-        // Get.toNamed(RouteHelper.getPaymentRoute(OrderModel(), digitalPaymentName, subscriptionUrl: redirectUrl, guestId: Get.find<AuthController>().getGuestId(), storeId: storeId));
-        Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, digitalPaymentName, subscriptionUrl: redirectUrl, guestId: AuthHelper.getGuestId(), storeId: storeId));
+  Future<void> _subscriptionPayment(String redirectUrl, String? digitalPaymentName, int storeId) async {
+    // Get.back();
+    if(GetPlatform.isWeb) {
+      html.window.open(redirectUrl,"_self");
+    } else{
+      // Get.toNamed(RouteHelper.getPaymentRoute(OrderModel(), digitalPaymentName, subscriptionUrl: redirectUrl, guestId: Get.find<AuthController>().getGuestId(), storeId: storeId));
+      Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, digitalPaymentName, subscriptionUrl: redirectUrl, guestId: AuthHelper.getGuestId(), storeId: storeId));
 
-      }
     }
+
   }
 
 }
