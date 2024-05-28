@@ -179,22 +179,25 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
 
                               SizedBox(
                                 height: 40,
-                                child: TabBar(
-                                  tabAlignment: TabAlignment.start,
-                                  controller: _tabController,
-                                  indicatorColor: Theme.of(context).primaryColor,
-                                  indicatorWeight: 3,
-                                  labelColor: Theme.of(context).primaryColor,
-                                  unselectedLabelColor: Theme.of(context).disabledColor,
-                                  unselectedLabelStyle: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-                                  labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
-                                  labelPadding: const EdgeInsets.only(right: Dimensions.radiusDefault),
-                                  isScrollable: true,
-                                  indicatorSize: TabBarIndicatorSize.tab,
-                                  tabs: _tabs,
-                                  onTap: (int ? value) {
-                                    setState(() {});
-                                  },
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: TabBar(
+                                    tabAlignment: TabAlignment.start,
+                                    controller: _tabController,
+                                    indicatorColor: Theme.of(context).primaryColor,
+                                    indicatorWeight: 3,
+                                    labelColor: Theme.of(context).primaryColor,
+                                    unselectedLabelColor: Theme.of(context).disabledColor,
+                                    unselectedLabelStyle: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                                    labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
+                                    labelPadding: const EdgeInsets.only(right: Dimensions.radiusDefault),
+                                    isScrollable: true,
+                                    indicatorSize: TabBarIndicatorSize.tab,
+                                    tabs: _tabs,
+                                    onTap: (int ? value) {
+                                      setState(() {});
+                                    },
+                                  ),
                                 ),
                               ),
                               const Padding(

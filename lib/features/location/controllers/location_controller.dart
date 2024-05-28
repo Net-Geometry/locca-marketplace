@@ -298,10 +298,17 @@ class LocationController extends GetxController implements GetxService {
     Get.find<CheckoutController>().clearPrevData();
 
     if(ResponsiveHelper.isDesktop(Get.context) && AuthHelper.isLoggedIn() && Get.find<SplashController>().module != null) {
+      if(Get.find<ProfileController>().userInfoModel == null) {
+        Get.dialog(const CustomLoader(), barrierDismissible: false);
+        await Get.find<ProfileController>().getUserInfo();
+        Get.back();
+      }
       if(!Get.find<ProfileController>().userInfoModel!.selectedModuleForInterest!.contains(Get.find<SplashController>().module!.id)
           && (Get.find<SplashController>().module!.moduleType == 'food' || Get.find<SplashController>().module!.moduleType == 'grocery' || Get.find<SplashController>().module!.moduleType == 'ecommerce')
       ) {
         await Get.toNamed(RouteHelper.getInterestRoute());
+      } else {
+        locationServiceInterface.handleRoute(fromSignUp, route, canRoute);
       }
     } else {
       locationServiceInterface.handleRoute(fromSignUp, route, canRoute);

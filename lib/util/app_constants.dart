@@ -140,7 +140,7 @@ class AppConstants {
   static const String brandListUri = '/api/v1/brand';
   static const String brandItemUri = '/api/v1/brand/items';
 
-  //TODO: Subscription
+  ///Subscription
   static const String businessPlanUri = '/api/v1/vendor/business_plan';
   static const String businessPlanPaymentUri = '/api/v1/vendor/subscription/payment/api';
   static const String storePackagesUri = '/api/v1/vendor/package-view';
