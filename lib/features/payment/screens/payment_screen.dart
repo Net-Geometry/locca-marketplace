@@ -60,9 +60,8 @@ class PaymentScreenState extends State<PaymentScreen> {
   }
 
   void _initData() async {
-    print('=======payment screen=====1');
+
     if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty && widget.subscriptionUrl == '' && widget.subscriptionUrl!.isEmpty){
-      print('=======payment screen=====2');
       for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
         for(Modules m in zData.modules!) {
           if(m.id == Get.find<SplashController>().module!.id) {
@@ -82,14 +81,12 @@ class PaymentScreenState extends State<PaymentScreen> {
     );
 
     if(!GetPlatform.isIOS) {
-      print('=======payment screen=====3');
       await InAppWebViewController.setWebContentsDebuggingEnabled(true);
 
       bool swAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE);
       bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
 
       if (swAvailable && swInterceptAvailable) {
-        print('=======payment screen=====4');
         ServiceWorkerController serviceWorkerController = ServiceWorkerController.instance();
         await serviceWorkerController.setServiceWorkerClient(ServiceWorkerClient(
           shouldInterceptRequest: (request) async {
@@ -99,13 +96,6 @@ class PaymentScreenState extends State<PaymentScreen> {
       }
     }
 
-    // final settings = InAppBrowserClassSettings(
-    //     browserSettings: InAppBrowserSettings(hideUrlBar: false),
-    //     webViewSettings: InAppWebViewSettings(
-    //         javaScriptEnabled: true, isInspectable: kDebugMode));
-
-
-    print('=======payment screen=====5');
     await browser.openUrlRequest(
       urlRequest: URLRequest(url: WebUri(selectedUrl)),
       settings: InAppBrowserClassSettings(
@@ -142,10 +132,10 @@ class PaymentScreenState extends State<PaymentScreen> {
   }
 
   Future<bool?> _exitApp() async {
-    if(widget.addFundUrl == null  || (widget.addFundUrl != null && widget.addFundUrl!.isEmpty)){
+    if((widget.addFundUrl == null || widget.addFundUrl!.isEmpty) && (widget.subscriptionUrl == '' && widget.subscriptionUrl!.isEmpty)){
       return Get.dialog(PaymentFailedDialog(orderID: widget.orderModel.id.toString(), orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount, orderType: widget.orderModel.orderType, isCashOnDelivery: widget.isCashOnDelivery));
     } else{
-      return Get.dialog(const FundPaymentDialogWidget());
+      return Get.dialog(FundPaymentDialogWidget(isSubscription: widget.subscriptionUrl != null && widget.subscriptionUrl!.isNotEmpty));
     }
   }
 
@@ -171,14 +161,7 @@ class MyInAppBrowser extends InAppBrowser {
   final bool _canRedirect = true;
 
   @override
-  void onPrint(Uri? url) {
-    super.onPrint(url);
-    print('======its printing===> $url');
-  }
-
-  @override
   Future onBrowserCreated() async {
-    print('=======payment screen=====6');
     if (kDebugMode) {
       print("\n\nBrowser Created!\n\n");
     }
@@ -247,9 +230,11 @@ class MyInAppBrowser extends InAppBrowser {
 
   @override
   void onExit() {
-    // if(_canRedirect) {
-    //   Get.dialog(PaymentFailedDialog(orderID: orderID, orderAmount: orderAmount, maxCodOrderAmount: maxCodOrderAmount, orderType: orderType, isCashOnDelivery: isCashOnDelivery));
-    // }
+    if((addFundUrl == null || addFundUrl!.isEmpty) && (subscriptionUrl == '' && subscriptionUrl!.isEmpty)){
+      Get.dialog(PaymentFailedDialog(orderID: orderID, orderAmount: orderAmount, maxCodOrderAmount: maxCodOrderAmount, orderType: orderType, isCashOnDelivery: isCashOnDelivery));
+    } else{
+      Get.dialog(FundPaymentDialogWidget(isSubscription: subscriptionUrl != null && subscriptionUrl!.isNotEmpty));
+    }
     if (kDebugMode) {
       print("\n\nBrowser closed!\n\n");
     }

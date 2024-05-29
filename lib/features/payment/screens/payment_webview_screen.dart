@@ -163,7 +163,7 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
         isCashOnDelivery: widget.isCashOnDelivery,
       ));
     }else{
-      return Get.dialog(const FundPaymentDialogWidget());
+      return Get.dialog(FundPaymentDialogWidget(isSubscription: widget.subscriptionUrl != null && widget.subscriptionUrl!.isNotEmpty));
     }
 
   }

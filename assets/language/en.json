@@ -1247,5 +1247,7 @@
   "write_level_name" : "Write level name",
   "write_delivery_address" : "Write delivery address",
   "write_name" : "Write name",
-  "write_number" : "Write number"
+  "write_number" : "Write number",
+  "do_you_want_to_cancel_this_payment" : "Do you want to cancel this payment",
+  "cancel_payment" : "Cancel Payment"
 }

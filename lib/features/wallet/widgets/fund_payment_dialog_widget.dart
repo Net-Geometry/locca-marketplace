@@ -5,7 +5,8 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class FundPaymentDialogWidget extends StatelessWidget {
-  const FundPaymentDialogWidget({super.key});
+  final bool isSubscription;
+  const FundPaymentDialogWidget({super.key, required this.isSubscription});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,7 @@ class FundPaymentDialogWidget extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
               child: Text(
-                'do_you_want_to_cancel_this_add_fund'.tr, textAlign: TextAlign.center,
+                isSubscription ? 'do_you_want_to_cancel_this_payment'.tr : 'do_you_want_to_cancel_this_add_fund'.tr, textAlign: TextAlign.center,
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Colors.red),
               ),
             ),
@@ -43,7 +44,7 @@ class FundPaymentDialogWidget extends StatelessWidget {
                 backgroundColor: Theme.of(context).disabledColor.withOpacity(0.3), minimumSize: const Size(Dimensions.webMaxWidth, 40), padding: EdgeInsets.zero,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
               ),
-              child: Text('cancel_add_fund'.tr, textAlign: TextAlign.center, style: robotoBold.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
+              child: Text(isSubscription ? 'cancel_payment'.tr : 'cancel_add_fund'.tr, textAlign: TextAlign.center, style: robotoBold.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
             ),
           ]),
         ),
