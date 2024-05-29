@@ -74,8 +74,10 @@ class ConfigModel {
 
   BusinessPlan? businessPlan;
   double? adminCommission;
-  int? freeTrialPeriodDay;
-  int? freeTrialPeriodStatus;
+  int? subscriptionFreeTrialDays;
+  bool? subscriptionFreeTrialStatus;
+  int? subscriptionBusinessModel;
+  int? commissionBusinessModel;
 
   ConfigModel({
     this.businessName,
@@ -148,10 +150,10 @@ class ConfigModel {
     this.addFundStatus,
     this.offlinePaymentStatus,
     this.guestCheckoutStatus,
-    // this.businessPlan,
-    // this.adminCommission,
-    // this.freeTrialPeriodDay,
-    // this.freeTrialPeriodStatus,
+    this.subscriptionFreeTrialDays,
+    this.subscriptionFreeTrialStatus,
+    this.subscriptionBusinessModel,
+    this.commissionBusinessModel,
   });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -160,8 +162,6 @@ class ConfigModel {
     address = json['address'];
     phone = json['phone'];
     email = json['email'];
-    // baseUrls = json['base_urls'] != null ? BaseUrls.fromJson(json['base_urls']) : null;
-    // s3BaseUrls = json['s3_base_urls'] != null ? BaseUrls.fromJson(json['s3_base_urls']) : null;
     country = json['country'];
     defaultLocation = json['default_location'] != null ? DefaultLocation.fromJson(json['default_location']) : null;
     currencySymbol = json['currency_symbol'];
@@ -254,8 +254,10 @@ class ConfigModel {
     guestCheckoutStatus = json['guest_checkout_status'] == 1;
     businessPlan = json['business_plan'] != null ? BusinessPlan.fromJson(json['business_plan']) : BusinessPlan(commission: 1, subscription: 1);
     adminCommission = json['admin_commission']?.toDouble() ?? 20;
-    freeTrialPeriodDay = json['free_trial_period_data'] ?? 7;
-    freeTrialPeriodStatus = json['free_trial_period_status'] ?? 1;
+    subscriptionFreeTrialDays = json['subscription_free_trial_days'];
+    subscriptionFreeTrialStatus = json['subscription_free_trial_status'] == 1 ? true : false;
+    subscriptionBusinessModel = json['subscription_business_model'];
+    commissionBusinessModel = json['commission_business_model'];
   }
 
   Map<String, dynamic> toJson() {
@@ -265,11 +267,6 @@ class ConfigModel {
     data['address'] = address;
     data['phone'] = phone;
     data['email'] = email;
-    // if (baseUrls != null) {
-    //   data['base_urls'] = baseUrls!.toJson();
-    // }if (s3BaseUrls != null) {
-    //   data['s3_base_urls'] = s3BaseUrls!.toJson();
-    // }
     data['country'] = country;
     if (defaultLocation != null) {
       data['default_location'] = defaultLocation!.toJson();
@@ -357,8 +354,10 @@ class ConfigModel {
       data['business_plan'] = businessPlan!.toJson();
     }
     data['admin_commission'] = adminCommission;
-    data['free_trial_period_data'] = freeTrialPeriodDay;
-    data['free_trial_period_status'] = freeTrialPeriodStatus;
+    data['subscription_free_trial_days'] = subscriptionFreeTrialDays;
+    data['subscription_free_trial_status'] = subscriptionFreeTrialStatus;
+    data['subscription_business_model'] = subscriptionBusinessModel;
+    data['commission_business_model'] = commissionBusinessModel;
     return data;
   }
 }

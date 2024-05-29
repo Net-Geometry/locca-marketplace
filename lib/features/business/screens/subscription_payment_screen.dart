@@ -108,15 +108,14 @@ class _SubscriptionPaymentScreenState extends State<SubscriptionPaymentScreen> {
                           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                           child: Column(children: [
 
-                            Get.find<SplashController>().configModel!.freeTrialPeriodStatus == 1 ? PaymentCartWidget(
-                              title: '${'continue_with'.tr} ${Get.find<SplashController>().configModel!.freeTrialPeriodDay} ${'days_free_trial'.tr}',
+                            Get.find<SplashController>().configModel!.subscriptionFreeTrialStatus ?? false ? PaymentCartWidget(
+                              title: '${'continue_with'.tr} ${Get.find<SplashController>().configModel!.subscriptionFreeTrialDays} ${'days_free_trial'.tr}',
                               index: 0,
                               onTap: () {
                                 businessController.setPaymentIndex(0);
                               },
                             ) : const SizedBox(),
-
-                            const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
+                            SizedBox(height: Get.find<SplashController>().configModel!.subscriptionFreeTrialStatus??false ? Dimensions.paddingSizeExtremeLarge : 0),
 
                             Row(children: [
                               Text('${'pay_via_online'.tr} ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
@@ -202,7 +201,7 @@ class _SubscriptionPaymentScreenState extends State<SubscriptionPaymentScreen> {
                             textColor: Theme.of(context).disabledColor,
                             radius: Dimensions.radiusSmall,
                             onPressed: () {
-
+                              Get.back();
                             },
                             buttonText: 'back'.tr,
                             isBold: false,
@@ -214,12 +213,10 @@ class _SubscriptionPaymentScreenState extends State<SubscriptionPaymentScreen> {
                         CustomButton(
                           textColor: Theme.of(context).cardColor,
                           radius: Dimensions.radiusSmall,
-                          color: Theme.of(context).disabledColor.withOpacity(0.9),
                           width: 140,
                           buttonText: 'confirm'.tr,
                           onPressed: () {
                             businessController.submitBusinessPlan(storeId: widget.storeId, packageId: widget.packageId);
-                            // Get.toNamed(RouteHelper.getSubscriptionSuccessRoute(fromSubscription: true, status: 'success'));
                           },
                           isBold: false,
                           fontSize: Dimensions.fontSizeSmall,

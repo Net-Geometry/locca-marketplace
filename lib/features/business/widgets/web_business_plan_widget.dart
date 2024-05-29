@@ -35,20 +35,20 @@ class WebBusinessPlanWidget extends StatelessWidget {
 
             Row(children: [
 
-              Expanded(
+              Get.find<SplashController>().configModel!.commissionBusinessModel != 0 ? Expanded(
                 child: BaseCardWidget(businessController: businessController, title: 'commission_base'.tr,
                   description: "${'store_will_pay'.tr} ${Get.find<SplashController>().configModel!.adminCommission}% ${'commission_to'.tr} ${Get.find<SplashController>().configModel!.businessName} ${'from_each_order_You_will_get_access_of_all'.tr}",
                   index: 0, onTap: ()=> businessController.setBusiness(0),
                 ),
-              ),
-              const SizedBox(width: Dimensions.paddingSizeLarge),
+              ) : const SizedBox(),
+              SizedBox(width: Get.find<SplashController>().configModel!.commissionBusinessModel != 0 ? Dimensions.paddingSizeLarge : 0),
 
-              Expanded(
+              Get.find<SplashController>().configModel!.subscriptionBusinessModel != 0 ? Expanded(
                 child: BaseCardWidget(businessController: businessController, title: 'subscription_base'.tr,
                   description: 'run_store_by_purchasing_subscription_packages'.tr,
                   index: 1, onTap: ()=> businessController.setBusiness(1),
                 ),
-              ),
+              ) : const SizedBox(),
 
             ]),
 
@@ -91,30 +91,29 @@ class WebBusinessPlanWidget extends StatelessWidget {
 
         Row(mainAxisAlignment: MainAxisAlignment.end, children: [
 
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.3)),
-            ),
-            width: 120,
-            child: CustomButton(
-              transparent: true,
-              textColor: Theme.of(context).disabledColor,
-              radius: Dimensions.radiusSmall,
-              onPressed: () {
-
-              },
-              buttonText: 'back'.tr,
-              isBold: false,
-              fontSize: Dimensions.fontSizeSmall,
-            ),
-          ),
+          // Container(
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+          //     border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.3)),
+          //   ),
+          //   width: 120,
+          //   child: CustomButton(
+          //     transparent: true,
+          //     textColor: Theme.of(context).disabledColor,
+          //     radius: Dimensions.radiusSmall,
+          //     onPressed: () {
+          //
+          //     },
+          //     buttonText: 'back'.tr,
+          //     isBold: false,
+          //     fontSize: Dimensions.fontSizeSmall,
+          //   ),
+          // ),
           const SizedBox(width: Dimensions.paddingSizeLarge),
 
           CustomButton(
             textColor: Theme.of(context).cardColor,
             radius: Dimensions.radiusSmall,
-            color: Theme.of(context).disabledColor.withOpacity(0.9),
             width: 140,
             onPressed: () {
               if(businessController.businessIndex == 0) {

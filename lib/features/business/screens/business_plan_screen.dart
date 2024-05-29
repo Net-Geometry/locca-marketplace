@@ -107,18 +107,18 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                         child: Row(children: [
 
-                          Expanded(
+                          Get.find<SplashController>().configModel!.commissionBusinessModel != 0 ? Expanded(
                             child: BaseCardWidget(businessController: businessController, title: 'commission_base'.tr,
                               index: 0, onTap: ()=> businessController.setBusiness(0),
                             ),
-                          ),
-                          const SizedBox(width: Dimensions.paddingSizeDefault),
+                          ) : const SizedBox(),
+                          SizedBox(width: Get.find<SplashController>().configModel!.commissionBusinessModel != 0 ? Dimensions.paddingSizeDefault : 0),
 
-                          Expanded(
+                          Get.find<SplashController>().configModel!.subscriptionBusinessModel != 0 ? Expanded(
                             child: BaseCardWidget(businessController: businessController, title: 'subscription_base'.tr,
                               index: 1, onTap: ()=> businessController.setBusiness(1),
                             ),
-                          ),
+                          ) : const SizedBox(),
 
                         ]),
                       ),

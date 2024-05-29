@@ -72,12 +72,13 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
         ) : null,
+        alignment: Alignment.center,
         height: widget.fromView ? null : context.height,
         padding: widget.fromView && !isDesktop ? const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeDefault) : EdgeInsets.zero,
         child: SizedBox(width: Dimensions.webMaxWidth, child: Padding(
           padding: EdgeInsets.all(widget.fromView ? 0 : 0),
           child: SingleChildScrollView(
-            child: isDesktop ? webView(storeRegController, zoneList): Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child: isDesktop && widget.fromView ? webView(storeRegController, zoneList): Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               widget.fromView ? ZoneSelectionWidget(storeRegController: storeRegController, zoneList: zoneList, callBack: (){
@@ -91,7 +92,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
               mapView(storeRegController),
               SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0),
 
-              !widget.fromView ? CustomButton(
+              !widget.fromView && !widget.inDialog ? CustomButton(
                 buttonText: 'set_location'.tr,
                 onPressed: () {
                   try{
@@ -232,7 +233,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
       child: Container(
         height: ResponsiveHelper.isDesktop(context) ? widget.fromView ? 180 : MediaQuery.of(context).size.height * 0.8
             : widget.fromView ? 150 : (context.height * 0.87),
-        width: MediaQuery.of(context).size.width,
+        width: widget.inDialog ? MediaQuery.of(context).size.width * 0.7 : MediaQuery.of(context).size.width,
         decoration: widget.fromView ? BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           border: Border.all(width: 1, color: Theme.of(context).primaryColor),
@@ -322,7 +323,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
                 onTap: () {
                   if(ResponsiveHelper.isDesktop(context)) {
                     showGeneralDialog(context: context, pageBuilder: (_,__,___) {
-                      return SelectLocationViewWidget(fromView: false, mapController: _mapController, inDialog: true);
+                      return Center(child: SelectLocationViewWidget(fromView: false, mapController: _mapController, inDialog: true));
                     });
                   } else {
                     Get.to(Scaffold(

@@ -65,7 +65,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
   TabController? _tabController;
   final List<Tab> _tabs =[];
 
-  GlobalKey<FormState>? _formKeyLogin;
+  GlobalKey<FormState>? _formKeyFirst;
   GlobalKey<FormState>? _formKeySecond;
 
   @override
@@ -92,7 +92,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
     for (var language in _languageList) {
       _tabs.add(Tab(text: language.value));
     }
-    _formKeyLogin = GlobalKey<FormState>();
+    _formKeyFirst = GlobalKey<FormState>();
     _formKeySecond = GlobalKey<FormState>();
   }
 
@@ -162,7 +162,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                     Visibility(
                       visible: storeRegController.storeStatus == 0.1,
                       child: Form(
-                        key: _formKeyLogin,
+                        key: _formKeyFirst,
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                           Text('store_info'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
@@ -974,63 +974,66 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
         ),
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
         margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-        child: Column(children: [
+        child: Form(
+          key: _formKeySecond,
+          child: Column(children: [
 
-          Row(children: [
+            Row(children: [
 
-            Expanded(child: CustomTextField(
-              titleText: 'write_first_name'.tr,
-              controller: _fNameController,
-              focusNode: _fNameFocus,
-              nextFocus: _lNameFocus,
-              inputType: TextInputType.name,
-              capitalization: TextCapitalization.words,
-              prefixIcon: CupertinoIcons.person_crop_circle_fill,
-              iconSize: 25,
-              required: true,
-              labelText: 'first_name'.tr,
-              validator: (value) => ValidateCheck.validateEmptyText(value, "first_name_field_is_required".tr),
-            )),
-            const SizedBox(width: Dimensions.paddingSizeLarge),
-
-            Expanded(child: CustomTextField(
-              titleText: 'write_last_name'.tr,
-              controller: _lNameController,
-              focusNode: _lNameFocus,
-              nextFocus: _phoneFocus,
-              prefixIcon: CupertinoIcons.person_crop_circle_fill,
-              iconSize: 25,
-              inputType: TextInputType.name,
-              capitalization: TextCapitalization.words,
-              required: true,
-              labelText: 'last_name'.tr,
-              validator: (value) => ValidateCheck.validateEmptyText(value, "last_name_field_is_required".tr),
-            )),
-            const SizedBox(width: Dimensions.paddingSizeLarge),
-
-            Expanded(
-              child: CustomTextField(
-                titleText: 'enter_phone_number'.tr,
-                controller: _phoneController,
-                focusNode: _phoneFocus,
-                nextFocus: _emailFocus,
-                inputType: TextInputType.phone,
-                isPhone: true,
-                onCountryChanged: (CountryCode countryCode) {
-                  _countryDialCode = countryCode.dialCode;
-                },
-                countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
-                    : Get.find<LocalizationController>().locale.countryCode,
+              Expanded(child: CustomTextField(
+                titleText: 'write_first_name'.tr,
+                controller: _fNameController,
+                focusNode: _fNameFocus,
+                nextFocus: _lNameFocus,
+                inputType: TextInputType.name,
+                capitalization: TextCapitalization.words,
+                prefixIcon: CupertinoIcons.person_crop_circle_fill,
+                iconSize: 25,
                 required: true,
-                labelText: 'phone'.tr,
-                validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                labelText: 'first_name'.tr,
+                validator: (value) => ValidateCheck.validateEmptyText(value, "first_name_field_is_required".tr),
+              )),
+              const SizedBox(width: Dimensions.paddingSizeLarge),
+
+              Expanded(child: CustomTextField(
+                titleText: 'write_last_name'.tr,
+                controller: _lNameController,
+                focusNode: _lNameFocus,
+                nextFocus: _phoneFocus,
+                prefixIcon: CupertinoIcons.person_crop_circle_fill,
+                iconSize: 25,
+                inputType: TextInputType.name,
+                capitalization: TextCapitalization.words,
+                required: true,
+                labelText: 'last_name'.tr,
+                validator: (value) => ValidateCheck.validateEmptyText(value, "last_name_field_is_required".tr),
+              )),
+              const SizedBox(width: Dimensions.paddingSizeLarge),
+
+              Expanded(
+                child: CustomTextField(
+                  titleText: 'enter_phone_number'.tr,
+                  controller: _phoneController,
+                  focusNode: _phoneFocus,
+                  nextFocus: _emailFocus,
+                  inputType: TextInputType.phone,
+                  isPhone: true,
+                  onCountryChanged: (CountryCode countryCode) {
+                    _countryDialCode = countryCode.dialCode;
+                  },
+                  countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                      : Get.find<LocalizationController>().locale.countryCode,
+                  required: true,
+                  labelText: 'phone'.tr,
+                  validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                ),
               ),
-            ),
+
+            ]),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
           ]),
-          const SizedBox(height: Dimensions.paddingSizeLarge),
-
-        ]),
+        ),
       ),
       const SizedBox(height: Dimensions.paddingSizeDefault),
 
@@ -1183,7 +1186,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
           isLoading: storeRegController.isLoading,
           margin: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeSmall),
           buttonText: storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context) ? 'next'.tr : 'submit'.tr,
-          color: ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor.withOpacity(0.9) : Theme.of(context).primaryColor,
+          color: /*ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor.withOpacity(0.9) :*/ Theme.of(context).primaryColor,
           onPressed: (storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context) && !storeRegController.inZone)
               || (ResponsiveHelper.isDesktop(context) && !storeRegController.inZone) ? null :() {
             bool defaultDataNull = false;
@@ -1214,7 +1217,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             }
 
             if(storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context)){
-              if(_formKeyLogin!.currentState!.validate()){
+              if(_formKeyFirst!.currentState!.validate()){
                 if(defaultDataNull) {
                   showCustomSnackBar('enter_store_name'.tr);
                 }else if(storeRegController.pickedLogo == null) {
@@ -1264,7 +1267,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   showCustomSnackBar('select_store_cover_photo'.tr);
                 }
               }
-              if(_formKeySecond!.currentState!.validate()){
+              if(_formKeySecond!.currentState!.validate() || ResponsiveHelper.isDesktop(context)){
                 if(fName.isEmpty) {
                   showCustomSnackBar('enter_your_first_name'.tr);
                 }else if(lName.isEmpty) {
