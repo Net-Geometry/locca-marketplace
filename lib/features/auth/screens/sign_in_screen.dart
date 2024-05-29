@@ -136,17 +136,15 @@ class SignInScreenState extends State<SignInScreen> {
                                 alignment: Get.find<LocalizationController>().isLtr ? Alignment.topLeft : Alignment.topRight,
                                 child: Text('sign_in'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
                               ),
-                              const SizedBox(height: Dimensions.paddingSizeDefault),
+                              const SizedBox(height: Dimensions.paddingSizeLarge),
 
                               CustomTextField(
-                                titleText: ResponsiveHelper.isDesktop(context) ? 'phone'.tr : 'enter_phone_number'.tr,
-                                hintText: '',
+                                titleText: 'enter_phone_number'.tr,
                                 controller: _phoneController,
                                 focusNode: _phoneFocus,
                                 nextFocus: _passwordFocus,
                                 inputType: TextInputType.phone,
                                 isPhone: true,
-                                showTitle: ResponsiveHelper.isDesktop(context),
                                 onCountryChanged: (CountryCode countryCode) {
                                   _countryDialCode = countryCode.dialCode;
                                 },
@@ -155,24 +153,22 @@ class SignInScreenState extends State<SignInScreen> {
                                 labelText: 'phone'.tr,
                                 validator: (value) => ValidateCheck.validateEmptyText(value, null),
                               ),
-                              const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+                              const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                               CustomTextField(
-                                titleText: ResponsiveHelper.isDesktop(context) ? 'password'.tr : 'enter_your_password'.tr,
-                                hintText: 'enter_your_password'.tr,
+                                titleText: 'enter_your_password'.tr,
                                 controller: _passwordController,
                                 focusNode: _passwordFocus,
                                 inputAction: TextInputAction.done,
                                 inputType: TextInputType.visiblePassword,
                                 prefixIcon: Icons.lock,
                                 isPassword: true,
-                                showTitle: ResponsiveHelper.isDesktop(context),
                                 onSubmit: (text) => (GetPlatform.isWeb) ? _login(authController, _countryDialCode!) : null,
                                 required: true,
                                 labelText: 'password'.tr,
                                 validator: (value) => ValidateCheck.validateEmptyText(value, null),
                               ),
-                              const SizedBox(height: Dimensions.paddingSizeSmall),
+                              const SizedBox(height: Dimensions.paddingSizeLarge),
 
 
                               Row(children: [

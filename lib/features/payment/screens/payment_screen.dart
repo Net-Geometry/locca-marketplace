@@ -268,3 +268,10 @@ class MyInAppBrowser extends InAppBrowser {
 
 
 }
+
+//
+// Get.find<OrderController>().paymentRedirect(
+// url: url.toString(), canRedirect: _canRedirect, onClose: () => close(),
+// addFundUrl: addFundUrl, orderID: orderID, contactNumber: contactNumber, storeId: storeId,
+// subscriptionUrl: subscriptionUrl,
+// );

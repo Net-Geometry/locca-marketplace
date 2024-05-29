@@ -153,7 +153,7 @@ class CustomTextFieldState extends State<CustomTextField> {
 
             prefixIcon: widget.isPhone ? SizedBox(width: 95, child: Row(children: [
               Container(
-                width: 85,height: 50,
+                width: 85, height: ResponsiveHelper.isDesktop(context) ? 40 : 50,
                 decoration: const BoxDecoration(
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(Dimensions.radiusSmall),

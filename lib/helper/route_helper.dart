@@ -165,7 +165,6 @@ class RouteHelper {
   static const String brands = '/brands';
   static const String brandsItemScreen = '/brands-item-screen';
 
-  //ToDo: Subscription
   static const String subscriptionSuccess = '/subscription-success';
   static const String businessPlan = '/business-plan';
   static const String subscriptionPayment = '/subscription-payment';
@@ -433,7 +432,6 @@ class RouteHelper {
     ),
     )),
     GetPage(name: payment, page: () {
-      print('==========here is calling====');
       OrderModel order = OrderModel(
         id: int.parse(Get.parameters['id']!), orderType: Get.parameters['type'], userId: int.parse(Get.parameters['user']!),
         orderAmount: double.parse(Get.parameters['amount']!),

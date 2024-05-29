@@ -113,7 +113,6 @@ class SignUpScreenState extends State<SignUpScreen> {
                               inputType: TextInputType.name,
                               capitalization: TextCapitalization.words,
                               prefixIcon: Icons.person,
-                              showTitle: ResponsiveHelper.isDesktop(context),
                               required: true,
                               validator: (value) => ValidateCheck.validateEmptyText(value, null),
                             ),
@@ -130,13 +129,12 @@ class SignUpScreenState extends State<SignUpScreen> {
                               inputType: TextInputType.name,
                               capitalization: TextCapitalization.words,
                               prefixIcon: Icons.person,
-                              showTitle: ResponsiveHelper.isDesktop(context),
                               required: true,
                               validator: (value) => ValidateCheck.validateEmptyText(value, null),
                             ),
                           )
                         ]),
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
+                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                         Row(children: [
                           ResponsiveHelper.isDesktop(context) ? Expanded(
@@ -148,7 +146,6 @@ class SignUpScreenState extends State<SignUpScreen> {
                               nextFocus: ResponsiveHelper.isDesktop(context) ? _phoneFocus : _passwordFocus,
                               inputType: TextInputType.emailAddress,
                               prefixImage: Images.mail,
-                              showTitle: ResponsiveHelper.isDesktop(context),
                               required: true,
                               validator: (value) => ValidateCheck.validateEmail(value),
                             ),
@@ -164,7 +161,6 @@ class SignUpScreenState extends State<SignUpScreen> {
                               nextFocus: ResponsiveHelper.isDesktop(context) ? _passwordFocus : _emailFocus,
                               inputType: TextInputType.phone,
                               isPhone: true,
-                              showTitle: ResponsiveHelper.isDesktop(context),
                               onCountryChanged: (CountryCode countryCode) {
                                 _countryDialCode = countryCode.dialCode;
                               },
@@ -176,7 +172,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                           ),
 
                         ]),
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
+                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                         !ResponsiveHelper.isDesktop(context) ? CustomTextField(
                           labelText: 'email'.tr,
@@ -203,7 +199,6 @@ class SignUpScreenState extends State<SignUpScreen> {
                                 inputType: TextInputType.visiblePassword,
                                 prefixIcon: Icons.lock,
                                 isPassword: true,
-                                showTitle: ResponsiveHelper.isDesktop(context),
                                 required: true,
                                 validator: (value) => ValidateCheck.validateEmptyText(value, null),
                               ),
@@ -222,14 +217,13 @@ class SignUpScreenState extends State<SignUpScreen> {
                             inputType: TextInputType.visiblePassword,
                             prefixIcon: Icons.lock,
                             isPassword: true,
-                            showTitle: ResponsiveHelper.isDesktop(context),
                             onSubmit: (text) => (GetPlatform.isWeb) ? _register(authController, _countryDialCode!) : null,
                             required: true,
                             validator: (value) => ValidateCheck.validateEmptyText(value, null),
                           )) : const SizedBox()
 
                         ]),
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
+                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                         !ResponsiveHelper.isDesktop(context) ? CustomTextField(
                           labelText: 'confirm_password'.tr,
@@ -257,7 +251,6 @@ class SignUpScreenState extends State<SignUpScreen> {
                           capitalization: TextCapitalization.words,
                           prefixImage: Images.referCode,
                           prefixSize: 14,
-                          showTitle: ResponsiveHelper.isDesktop(context),
                         ) : const SizedBox(),
                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
