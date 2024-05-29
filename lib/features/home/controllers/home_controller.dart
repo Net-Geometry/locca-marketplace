@@ -57,4 +57,20 @@ class HomeController extends GetxController implements GetxService {
     update();
   }
 
+  Future<bool> saveRegistrationSuccessfulSharedPref(bool status) async {
+    return await homeServiceInterface.saveRegistrationSuccessful(status);
+  }
+
+  Future<bool> saveIsStoreRegistrationSharedPref(bool status) async {
+    return await homeServiceInterface.saveIsRestaurantRegistration(status);
+  }
+
+  bool getRegistrationSuccessfulSharedPref() {
+    return homeServiceInterface.getRegistrationSuccessful();
+  }
+
+  bool getIsStoreRegistrationSharedPref() {
+    return homeServiceInterface.getIsRestaurantRegistration();
+  }
+
 }

@@ -433,6 +433,7 @@ class RouteHelper {
     ),
     )),
     GetPage(name: payment, page: () {
+      print('==========here is calling====');
       OrderModel order = OrderModel(
         id: int.parse(Get.parameters['id']!), orderType: Get.parameters['type'], userId: int.parse(Get.parameters['user']!),
         orderAmount: double.parse(Get.parameters['amount']!),

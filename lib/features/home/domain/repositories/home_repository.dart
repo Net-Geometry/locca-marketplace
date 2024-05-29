@@ -1,4 +1,5 @@
 import 'package:get/get_connect/http/src/response/response.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/home/domain/models/cashback_model.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -6,23 +7,21 @@ import 'home_repository_interface.dart';
 
 class HomeRepository implements HomeRepositoryInterface {
   final ApiClient apiClient;
-  HomeRepository({required this.apiClient});
+  final SharedPreferences sharedPreferences;
+  HomeRepository({required this.sharedPreferences, required this.apiClient});
 
   @override
   Future add(value) {
-    // TODO: implement add
     throw UnimplementedError();
   }
 
   @override
   Future delete(int? id) {
-    // TODO: implement delete
     throw UnimplementedError();
   }
 
   @override
   Future get(String? id) {
-    // TODO: implement get
     throw UnimplementedError();
   }
 
@@ -41,7 +40,6 @@ class HomeRepository implements HomeRepositoryInterface {
 
   @override
   Future update(Map<String, dynamic> body, int? id) {
-    // TODO: implement update
     throw UnimplementedError();
   }
 
@@ -55,6 +53,26 @@ class HomeRepository implements HomeRepositoryInterface {
       cashBackModel = CashBackModel.fromJson(response.body);
     }
     return cashBackModel;
+  }
+
+  @override
+  Future<bool> saveRegistrationSuccessful(bool status) async {
+    return await sharedPreferences.setBool(AppConstants.dmRegisterSuccess, status);
+  }
+
+  @override
+  Future<bool> saveIsRestaurantRegistration(bool status) async {
+    return await sharedPreferences.setBool(AppConstants.isRestaurantRegister, status);
+  }
+
+  @override
+  bool getRegistrationSuccessful() {
+    return sharedPreferences.getBool(AppConstants.dmRegisterSuccess) ?? false;
+  }
+
+  @override
+  bool getIsRestaurantRegistration() {
+    return sharedPreferences.getBool(AppConstants.isRestaurantRegister) ?? false;
   }
 
 }

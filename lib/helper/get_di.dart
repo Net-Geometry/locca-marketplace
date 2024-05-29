@@ -232,7 +232,7 @@ Future<Map<String, Map<String, String>>> init() async {
   FlashSaleRepositoryInterface flashSaleRepositoryInterface = FlashSaleRepository(apiClient: Get.find());
   Get.lazyPut(() => flashSaleRepositoryInterface);
 
-  HomeRepositoryInterface homeRepositoryInterface = HomeRepository(apiClient: Get.find());
+  HomeRepositoryInterface homeRepositoryInterface = HomeRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => homeRepositoryInterface);
 
   BannerRepositoryInterface bannerRepositoryInterface = BannerRepository(apiClient: Get.find());

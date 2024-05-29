@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
+import 'package:sixam_mart/features/dashboard/widgets/store_registration_success_bottom_sheet.dart';
+import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
@@ -59,6 +61,8 @@ class DashboardScreenState extends State<DashboardScreen> {
 
     _isLogin = AuthHelper.isLoggedIn();
 
+    _showRegistrationSuccessBottomSheet();
+
     if(_isLogin){
       if(Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 && Get.find<AuthController>().getEarningPint().isNotEmpty
           && !ResponsiveHelper.isDesktop(Get.context)){
@@ -84,6 +88,26 @@ class DashboardScreenState extends State<DashboardScreen> {
       setState(() {});
     });
 
+  }
+
+  _showRegistrationSuccessBottomSheet() {
+    bool canShowBottomSheet = Get.find<HomeController>().getRegistrationSuccessfulSharedPref();
+    if(canShowBottomSheet) {
+      Future.delayed(const Duration(seconds: 1), () {
+        ResponsiveHelper.isDesktop(context) ? Get.dialog(const Dialog(child: StoreRegistrationSuccessBottomSheet())).then((value) {
+          Get.find<HomeController>().saveRegistrationSuccessfulSharedPref(false);
+          Get.find<HomeController>().saveIsStoreRegistrationSharedPref(false);
+          setState(() {});
+        }) : showModalBottomSheet(
+          context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+          builder: (con) => const StoreRegistrationSuccessBottomSheet(),
+        ).then((value) {
+          Get.find<HomeController>().saveRegistrationSuccessfulSharedPref(false);
+          Get.find<HomeController>().saveIsStoreRegistrationSharedPref(false);
+          setState(() {});
+        });
+      });
+    }
   }
 
   Future<void> suggestAddressBottomSheet() async {

@@ -16,4 +16,24 @@ class HomeService implements HomeServiceInterface{
     return await homeRepositoryInterface.getCashBackData(amount);
   }
 
+  @override
+  Future<bool> saveRegistrationSuccessful(bool status) async {
+    return await homeRepositoryInterface.saveRegistrationSuccessful(status);
+  }
+
+  @override
+  Future<bool> saveIsRestaurantRegistration(bool status) async {
+    return await homeRepositoryInterface.saveIsRestaurantRegistration(status);
+  }
+
+  @override
+  bool getRegistrationSuccessful() {
+    return homeRepositoryInterface.getRegistrationSuccessful();
+  }
+
+  @override
+  bool getIsRestaurantRegistration() {
+    return homeRepositoryInterface.getIsRestaurantRegistration();
+  }
+
 }

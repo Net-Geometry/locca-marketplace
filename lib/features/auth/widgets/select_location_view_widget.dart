@@ -44,7 +44,6 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
   late CameraPosition _cameraPosition;
   Set<Polygon> _polygons = {};
   GoogleMapController? _mapController;
-  // GoogleMapController? _screenMapController;
   bool isSelected = false;
 
   @override
@@ -174,7 +173,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
 
             Expanded(
               child: ZoneSelectionWidget(storeRegController: storeRegController, zoneList: zoneList, callBack: (){
-                //_setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
+                _setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
               }),
             ),
             const SizedBox(width: Dimensions.paddingSizeLarge),
@@ -270,6 +269,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
                 _mapController = controller;
                 _setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
               },
+              myLocationButtonEnabled: false,
               gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{
                 Factory<OneSequenceGestureRecognizer>(() => EagerGestureRecognizer()),
                 Factory<PanGestureRecognizer>(() => PanGestureRecognizer()),

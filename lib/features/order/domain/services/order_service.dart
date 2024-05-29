@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_cancellation_body.dart';
 import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
@@ -101,11 +102,15 @@ class OrderService implements OrderServiceInterface {
     required final String orderID, int? storeId}) {
 
     bool forOrder = (addFundUrl == '' && addFundUrl!.isEmpty && subscriptionUrl == '' && subscriptionUrl!.isEmpty);
+    bool forSubscription = (subscriptionUrl != null && subscriptionUrl.isNotEmpty && addFundUrl == '' && addFundUrl!.isEmpty);
 
     if(canRedirect) {
-      bool isSuccess = url.startsWith('${AppConstants.baseUrl}/payment-success');
-      bool isFailed = url.startsWith('${AppConstants.baseUrl}/payment-fail');
-      bool isCancel = url.startsWith('${AppConstants.baseUrl}/payment-cancel');
+      bool isSuccess = forSubscription ? url.startsWith('${AppConstants.baseUrl}/subscription-success')
+          : url.startsWith('${AppConstants.baseUrl}/payment-success');
+      bool isFailed = forSubscription ? url.startsWith('${AppConstants.baseUrl}/subscription-fail')
+          : url.startsWith('${AppConstants.baseUrl}/payment-fail');
+      bool isCancel = forSubscription ? url.startsWith('${AppConstants.baseUrl}/subscription-cancel')
+          : url.startsWith('${AppConstants.baseUrl}/payment-cancel');
       if (isSuccess || isFailed || isCancel) {
         canRedirect = false;
         onClose();
@@ -122,9 +127,9 @@ class OrderService implements OrderServiceInterface {
           if(Get.currentRoute.contains(RouteHelper.payment)) {
             Get.back();
           }
-          if(subscriptionUrl != null && subscriptionUrl.isNotEmpty && addFundUrl == '' && addFundUrl!.isEmpty) {
-            // Get.find<DashboardController>().saveRegistrationSuccessfulSharedPref(true);
-            // Get.find<DashboardController>().saveIsRestaurantRegistrationSharedPref(true);
+          if(forSubscription) {
+            Get.find<HomeController>().saveRegistrationSuccessfulSharedPref(true);
+            Get.find<HomeController>().saveIsStoreRegistrationSharedPref(true);
             Get.offAllNamed(RouteHelper.getSubscriptionSuccessRoute(status: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel', fromSubscription: true, storeId: storeId));
           } else {
             Get.back();

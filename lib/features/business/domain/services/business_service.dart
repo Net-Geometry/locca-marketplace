@@ -5,6 +5,7 @@ import 'package:sixam_mart/features/business/domain/models/business_plan_body.da
 import 'package:sixam_mart/features/business/domain/models/package_model.dart';
 import 'package:sixam_mart/features/business/domain/repositories/business_repo_interface.dart';
 import 'package:sixam_mart/features/business/widgets/business_payment_method_bottom_sheet_widget.dart';
+import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -42,7 +43,7 @@ class BusinessService implements BusinessServiceInterface{
             storeId: storeId.toString(),
             payment: payment,
             paymentGateway: payment,
-            callBack: paymentIndex == 0 ? '' : RouteHelper.orderSuccess,
+            callBack: paymentIndex == 0 ? '' : RouteHelper.subscriptionSuccess,
             paymentPlatform: 'app',
             type: 'new_join',
           ),
@@ -62,15 +63,12 @@ class BusinessService implements BusinessServiceInterface{
   Future<String> setUpBusinessPlan(BusinessPlanBody businessPlanBody, String? digitalPaymentName, String businessPlanStatus, int storeId) async {
     Response response = await businessRepoInterface.setUpBusinessPlan(businessPlanBody);
     if (response.statusCode == 200) {
-      /*if(response.body['id'] != null) {
-        _subscriptionPayment(response.body['id'], digitalPaymentName, storeId);
-      } else*/ if(response.body['redirect_link'] != null) {
+      if(response.body['redirect_link'] != null) {
         _subscriptionPayment(response.body['redirect_link'], digitalPaymentName, storeId);
       } else {
         businessPlanStatus = 'complete';
-        //Get.find<DashboardController>().saveRegistrationSuccessfulSharedPref(true);
-        //Get.find<DashboardController>().saveIsstoreRegistrationSharedPref(true);
-        //Future.delayed(const Duration(seconds: 2),()=> Get.offAllNamed(RouteHelper.getInitialRoute()));
+        Get.find<HomeController>().saveRegistrationSuccessfulSharedPref(true);
+        Get.find<HomeController>().saveIsStoreRegistrationSharedPref(true);
         Get.offAllNamed(RouteHelper.getSubscriptionSuccessRoute(status: 'success', fromSubscription: true, storeId: storeId));
       }
     }

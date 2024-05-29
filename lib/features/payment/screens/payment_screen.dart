@@ -42,6 +42,8 @@ class PaymentScreenState extends State<PaymentScreen> {
   void initState() {
     super.initState();
 
+    print('=======payment screen=====orderModel: ${widget.orderModel.id.toString()}, isCashOnDelivery: ${widget.isCashOnDelivery}, addFundUrl: ${widget.addFundUrl}, paymentMethod: ${widget.paymentMethod}, guestId: ${widget.guestId}, contactNumber: ${widget.contactNumber}, subscriptionUrl: ${widget.subscriptionUrl}, storeId: ${widget.storeId}');
+
     if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty && widget.subscriptionUrl == '' && widget.subscriptionUrl!.isEmpty){
       selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId == 0 ? widget.guestId : widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
     } else if(widget.subscriptionUrl != '' && widget.subscriptionUrl!.isNotEmpty){
@@ -58,7 +60,9 @@ class PaymentScreenState extends State<PaymentScreen> {
   }
 
   void _initData() async {
+    print('=======payment screen=====1');
     if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty && widget.subscriptionUrl == '' && widget.subscriptionUrl!.isEmpty){
+      print('=======payment screen=====2');
       for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
         for(Modules m in zData.modules!) {
           if(m.id == Get.find<SplashController>().module!.id) {
@@ -69,15 +73,23 @@ class PaymentScreenState extends State<PaymentScreen> {
       }
     }
 
-    browser = MyInAppBrowser(orderID: widget.orderModel.id.toString(), orderType: widget.orderModel.orderType, orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount, isCashOnDelivery: widget.isCashOnDelivery, addFundUrl: widget.addFundUrl, contactNumber: widget.contactNumber, storeId: widget.storeId, subscriptionUrl: widget.subscriptionUrl);
+    browser = MyInAppBrowser(
+      orderID: widget.orderModel.id.toString(), orderType: widget.orderModel.orderType,
+      orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount,
+      isCashOnDelivery: widget.isCashOnDelivery, addFundUrl: widget.addFundUrl,
+      contactNumber: widget.contactNumber, storeId: widget.storeId,
+      subscriptionUrl: widget.subscriptionUrl,
+    );
 
     if(!GetPlatform.isIOS) {
+      print('=======payment screen=====3');
       await InAppWebViewController.setWebContentsDebuggingEnabled(true);
 
       bool swAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE);
       bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
 
       if (swAvailable && swInterceptAvailable) {
+        print('=======payment screen=====4');
         ServiceWorkerController serviceWorkerController = ServiceWorkerController.instance();
         await serviceWorkerController.setServiceWorkerClient(ServiceWorkerClient(
           shouldInterceptRequest: (request) async {
@@ -87,10 +99,17 @@ class PaymentScreenState extends State<PaymentScreen> {
       }
     }
 
+    // final settings = InAppBrowserClassSettings(
+    //     browserSettings: InAppBrowserSettings(hideUrlBar: false),
+    //     webViewSettings: InAppWebViewSettings(
+    //         javaScriptEnabled: true, isInspectable: kDebugMode));
+
+
+    print('=======payment screen=====5');
     await browser.openUrlRequest(
       urlRequest: URLRequest(url: WebUri(selectedUrl)),
       settings: InAppBrowserClassSettings(
-        webViewSettings: InAppWebViewSettings(useShouldOverrideUrlLoading: true, useOnLoadResource: true),
+        webViewSettings: InAppWebViewSettings(useShouldOverrideUrlLoading: true, useOnLoadResource: true, isInspectable: kDebugMode),
         browserSettings: InAppBrowserSettings(hideUrlBar: true, hideToolbarTop: GetPlatform.isAndroid),
       ),
     );
@@ -142,13 +161,24 @@ class MyInAppBrowser extends InAppBrowser {
   final String? subscriptionUrl;
   final String? contactNumber;
   final int? storeId;
-  MyInAppBrowser({required this.orderID, required this.orderType, required this.orderAmount, required this.maxCodOrderAmount, required this.isCashOnDelivery,
-    this.addFundUrl, this.subscriptionUrl, this.contactNumber, super.windowId, super.initialUserScripts, this.storeId});
+
+  MyInAppBrowser({
+    super.windowId, super.initialUserScripts,
+    required this.orderID, required this.orderType, required this.orderAmount,
+    required this.maxCodOrderAmount, required this.isCashOnDelivery,
+    this.addFundUrl, this.subscriptionUrl, this.contactNumber, this.storeId});
 
   final bool _canRedirect = true;
 
   @override
+  void onPrint(Uri? url) {
+    super.onPrint(url);
+    print('======its printing===> $url');
+  }
+
+  @override
   Future onBrowserCreated() async {
+    print('=======payment screen=====6');
     if (kDebugMode) {
       print("\n\nBrowser Created!\n\n");
     }
@@ -181,21 +211,21 @@ class MyInAppBrowser extends InAppBrowser {
     );
   }
 
-  @override
-  Future<ServerTrustAuthResponse?>? onReceivedServerTrustAuthRequest(URLAuthenticationChallenge challenge) async {
-    if (kDebugMode) {
-      print("\n\n onReceivedServerTrustAuthRequest: ${challenge.toString()}\n\n");
-    }
-    return ServerTrustAuthResponse(action: ServerTrustAuthResponseAction.PROCEED);
-  }
-
-  @override
-  Future<ShouldAllowDeprecatedTLSAction?>? shouldAllowDeprecatedTLS(URLAuthenticationChallenge challenge) async {
-    if (kDebugMode) {
-      print("\n\n shouldAllowDeprecatedTLS: ${challenge.protectionSpace.host}\n\n");
-    }
-    return ShouldAllowDeprecatedTLSAction.ALLOW;
-  }
+  // @override
+  // Future<ServerTrustAuthResponse?>? onReceivedServerTrustAuthRequest(URLAuthenticationChallenge challenge) async {
+  //   if (kDebugMode) {
+  //     print("\n\n onReceivedServerTrustAuthRequest: ${challenge.toString()}\n\n");
+  //   }
+  //   return ServerTrustAuthResponse(action: ServerTrustAuthResponseAction.PROCEED);
+  // }
+  //
+  // @override
+  // Future<ShouldAllowDeprecatedTLSAction?>? shouldAllowDeprecatedTLS(URLAuthenticationChallenge challenge) async {
+  //   if (kDebugMode) {
+  //     print("\n\n shouldAllowDeprecatedTLS: ${challenge.protectionSpace.host}\n\n");
+  //   }
+  //   return ShouldAllowDeprecatedTLSAction.ALLOW;
+  // }
 
   @override
   void onLoadError(url, code, message) {
