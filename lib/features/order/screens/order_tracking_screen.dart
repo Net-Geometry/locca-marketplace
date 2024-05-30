@@ -227,7 +227,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
           title: parcel ? 'Sender' : 'Destination',
           snippet: addressModel.address,
         ),
-        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(destinationImageData),
+        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.bytes(destinationImageData),
       )) : const SizedBox();
       /*addressModel != null ? _customMarkers.add(MarkerData(
         marker: Marker(markerId: const MarkerId('destination'),
@@ -248,7 +248,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
           title: parcel ? 'Receiver' : Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'store'.tr : 'store'.tr,
           snippet: store.address,
         ),
-        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(restaurantImageData),
+        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.bytes(restaurantImageData),
       )) : const SizedBox();
 
       /*store != null ? _customMarkers.add(MarkerData(
@@ -270,7 +270,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
           snippet: deliveryMan.location,
         ),
         rotation: rotation,
-        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(deliveryBoyImageData),
+        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.bytes(deliveryBoyImageData),
       )) : const SizedBox();
 
       /*deliveryMan != null ? _customMarkers.add(MarkerData(

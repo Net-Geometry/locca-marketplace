@@ -137,7 +137,7 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
           title: parcel ? 'Sender' : 'Destination',
           snippet: addressModel.address,
         ),
-        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(destinationImageData),
+        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.bytes(destinationImageData),
       )) : const SizedBox();
 
       ///store for normal order , but receiver for parcel order
@@ -148,7 +148,7 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
           title: parcel ? 'Receiver' : Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'store'.tr : 'store'.tr,
           snippet: store.address,
         ),
-        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(restaurantImageData),
+        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.bytes(restaurantImageData),
       )) : const SizedBox();
 
       deliveryMan != null ? _markers.add(Marker(
@@ -159,7 +159,7 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
           snippet: deliveryMan.location,
         ),
         rotation: rotation,
-        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(deliveryBoyImageData),
+        icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.bytes(deliveryBoyImageData),
       )) : const SizedBox();
 
     }catch(_) {}

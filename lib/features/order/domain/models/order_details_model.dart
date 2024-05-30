@@ -19,24 +19,25 @@ class OrderDetailsModel {
   int? itemCampaignId;
   double? totalAddOnPrice;
 
-  OrderDetailsModel(
-      {this.id,
-        this.itemId,
-        this.orderId,
-        this.price,
-        this.itemDetails,
-        this.variation,
-        this.foodVariation,
-        this.addOns,
-        this.discountOnItem,
-        this.discountType,
-        this.quantity,
-        this.taxAmount,
-        this.variant,
-        this.createdAt,
-        this.updatedAt,
-        this.itemCampaignId,
-        this.totalAddOnPrice});
+  OrderDetailsModel({
+    this.id,
+    this.itemId,
+    this.orderId,
+    this.price,
+    this.itemDetails,
+    this.variation,
+    this.foodVariation,
+    this.addOns,
+    this.discountOnItem,
+    this.discountType,
+    this.quantity,
+    this.taxAmount,
+    this.variant,
+    this.createdAt,
+    this.updatedAt,
+    this.itemCampaignId,
+    this.totalAddOnPrice,
+  });
 
   OrderDetailsModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -47,11 +48,11 @@ class OrderDetailsModel {
     variation = [];
     foodVariation = [];
     if (json['variation'] != null && json['variation'].isNotEmpty) {
-      if(json['variation'][0]['values'] != null) {
+      if (json['variation'][0]['values'] != null) {
         json['variation'].forEach((v) {
           foodVariation!.add(FoodVariation.fromJson(v));
         });
-      }else {
+      } else {
         json['variation'].forEach((v) {
           variation!.add(Variation.fromJson(v));
         });
@@ -85,7 +86,7 @@ class OrderDetailsModel {
     }
     if (variation != null) {
       data['variation'] = variation!.map((v) => v.toJson()).toList();
-    }else if(foodVariation != null) {
+    } else if (foodVariation != null) {
       data['variation'] = foodVariation!.map((v) => v.toJson()).toList();
     }
     if (addOns != null) {
@@ -109,7 +110,11 @@ class AddOn {
   double? price;
   int? quantity;
 
-  AddOn({this.name, this.price, this.quantity});
+  AddOn({
+    this.name,
+    this.price,
+    this.quantity,
+  });
 
   AddOn.fromJson(Map<String, dynamic> json) {
     name = json['name'];

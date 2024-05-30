@@ -107,7 +107,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                             ClipOval(child: CustomImage(
                               isNotification: true,
                               height: 40, width: 40, fit: BoxFit.cover,
-                              image: '${notificationController.notificationList![index].data!.imageFullUrl}',
+                              image: '${notificationController.notificationList![index].imageFullUrl}',
                             )),
                             const SizedBox(width: Dimensions.paddingSizeSmall),
 

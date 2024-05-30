@@ -3,14 +3,16 @@ class NotificationModel {
   Data? data;
   String? createdAt;
   String? updatedAt;
+  String? imageFullUrl;
 
-  NotificationModel({this.id, this.data, this.createdAt, this.updatedAt});
+  NotificationModel({this.id, this.data, this.createdAt, this.updatedAt, this.imageFullUrl});
 
   NotificationModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     data = json['data'] != null ? Data.fromJson(json['data']) : null;
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    imageFullUrl = json['image_full_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -21,6 +23,7 @@ class NotificationModel {
     }
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    data['image_full_url'] = imageFullUrl;
     return data;
   }
 }

@@ -29,7 +29,7 @@ class NotificationDialogWidget extends StatelessWidget {
                 ),
               ),
 
-              (notificationModel.data!.imageFullUrl != null && notificationModel.data!.imageFullUrl!.isNotEmpty) ? Container(
+              (notificationModel.imageFullUrl != null && notificationModel.imageFullUrl!.isNotEmpty) ? Container(
                 width: MediaQuery.of(context).size.width,
                 margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).primaryColor.withOpacity(0.20)),
@@ -37,18 +37,17 @@ class NotificationDialogWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   child: CustomImage(
                     isNotification: true,
-                    image: '${notificationModel.data!.imageFullUrl}',
+                    image: '${notificationModel.imageFullUrl}',
                     width: MediaQuery.of(context).size.width, fit: BoxFit.contain,
                   ),
                 ),
               ) : const SizedBox(),
-              SizedBox(height: (notificationModel.data!.imageFullUrl != null && notificationModel.data!.imageFullUrl!.isNotEmpty)
-                  ? Dimensions.paddingSizeLarge : 0),
+              SizedBox(height: (notificationModel.imageFullUrl != null && notificationModel.imageFullUrl!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: Text(
-                  notificationModel.data!.title!,
+                  notificationModel.data?.title ?? '',
                   textAlign: TextAlign.center,
                   style: robotoMedium.copyWith(
                     color: Theme.of(context).primaryColor,
@@ -60,7 +59,7 @@ class NotificationDialogWidget extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
                 child: Text(
-                  notificationModel.data!.description!,
+                  notificationModel.data?.description ?? '',
                   textAlign: TextAlign.center,
                   style: robotoRegular.copyWith(
                     color: Theme.of(context).textTheme.bodyLarge!.color,

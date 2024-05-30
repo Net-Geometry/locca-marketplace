@@ -222,7 +222,7 @@ class Store {
     data['schedule_order'] = scheduleOrder;
     data['avg_rating'] = avgRating;
     data['tax'] = tax;
-    data['rating_count '] = ratingCount;
+    data['rating_count'] = ratingCount;
     data['self_delivery_system'] = selfDeliverySystem;
     data['pos_system'] = posSystem;
     data['minimum_shipping_charge'] = minimumShippingCharge;
