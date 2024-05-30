@@ -1,5 +1,6 @@
 
 import 'package:get/get_connect/http/src/response/response.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart';
@@ -10,7 +11,8 @@ import 'package:sixam_mart/util/app_constants.dart';
 
 class DeliverymanRegistrationRepository implements DeliverymanRegistrationRepositoryInterface{
   final ApiClient apiClient;
-  DeliverymanRegistrationRepository({required this.apiClient});
+  final SharedPreferences sharedPreferences;
+  DeliverymanRegistrationRepository({required this.sharedPreferences, required this.apiClient});
 
   @override
   Future<bool> registerDeliveryMan(DeliveryManBody deliveryManBody, List<MultipartBody> multiParts) async {
@@ -42,7 +44,10 @@ class DeliverymanRegistrationRepository implements DeliverymanRegistrationReposi
   Future<List<ModuleModel>?> _getModules(int? zoneId) async {
     List<ModuleModel>? moduleList;
     Response response = await apiClient.getData('${AppConstants.moduleUri}?zone_id=$zoneId',
-      headers: {'Content-Type': 'application/json; charset=UTF-8'},
+      headers: {
+      'Content-Type': 'application/json; charset=UTF-8',
+        AppConstants.localizationKey: sharedPreferences.getString(AppConstants.languageCode) ?? AppConstants.languages[0].languageCode!,
+      },
     );
     if (response.statusCode == 200) {
       moduleList = [];
