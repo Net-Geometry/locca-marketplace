@@ -81,31 +81,42 @@ class PaymentScreenState extends State<PaymentScreen> {
     );
 
     if(!GetPlatform.isIOS) {
-      await InAppWebViewController.setWebContentsDebuggingEnabled(true);
+      await AndroidInAppWebViewController.setWebContentsDebuggingEnabled(true);
 
-      bool swAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE);
-      bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
-
-      if (swAvailable && swInterceptAvailable) {
-        ServiceWorkerController serviceWorkerController = ServiceWorkerController.instance();
-        await serviceWorkerController.setServiceWorkerClient(ServiceWorkerClient(
-          shouldInterceptRequest: (request) async {
-            if (kDebugMode) {
-              print(request);
-            }
-            return null;
-          },
-        ));
-      }
+      // await InAppWebViewController.setWebContentsDebuggingEnabled(true);
+      //
+      // bool swAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE);
+      // bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
+      //
+      // if (swAvailable && swInterceptAvailable) {
+      //   ServiceWorkerController serviceWorkerController = ServiceWorkerController.instance();
+      //   await serviceWorkerController.setServiceWorkerClient(ServiceWorkerClient(
+      //     shouldInterceptRequest: (request) async {
+      //       if (kDebugMode) {
+      //         print(request);
+      //       }
+      //       return null;
+      //     },
+      //   ));
+      // }
     }
 
-    await browser.openUrlRequest(
-      urlRequest: URLRequest(url: WebUri(selectedUrl)),
-      settings: InAppBrowserClassSettings(
-        webViewSettings: InAppWebViewSettings(useShouldOverrideUrlLoading: true, useOnLoadResource: true, isInspectable: kDebugMode),
-        browserSettings: InAppBrowserSettings(hideUrlBar: true, hideToolbarTop: GetPlatform.isAndroid),
-      ),
-    );
+    var options = InAppBrowserClassOptions(
+        crossPlatform: InAppBrowserOptions(hideUrlBar: true, hideToolbarTop: GetPlatform.isAndroid),
+        inAppWebViewGroupOptions: InAppWebViewGroupOptions(
+            crossPlatform: InAppWebViewOptions(useShouldOverrideUrlLoading: true, useOnLoadResource: true, javaScriptEnabled: true)));
+
+    browser.openUrlRequest(
+        urlRequest: URLRequest(url: Uri.parse(selectedUrl)),
+        options: options);
+
+    // await browser.openUrlRequest(
+    //   urlRequest: URLRequest(url: WebUri(selectedUrl)),
+    //   settings: InAppBrowserClassSettings(
+    //     webViewSettings: InAppWebViewSettings(useShouldOverrideUrlLoading: true, useOnLoadResource: true, isInspectable: kDebugMode),
+    //     browserSettings: InAppBrowserSettings(hideUrlBar: true, hideToolbarTop: GetPlatform.isAndroid),
+    //   ),
+    // );
   }
 
   @override
