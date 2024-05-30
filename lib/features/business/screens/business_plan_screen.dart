@@ -9,6 +9,7 @@ import 'package:sixam_mart/features/auth/widgets/web_registration_stepper_widget
 import 'package:sixam_mart/features/business/controllers/business_controller.dart';
 import 'package:sixam_mart/features/business/widgets/package_card_widget.dart';
 import 'package:sixam_mart/features/business/widgets/web_business_plan_widget.dart';
+import 'package:sixam_mart/features/dashboard/screens/dashboard_screen.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/business/widgets/base_card_widget.dart';
@@ -205,12 +206,7 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
     Get.dialog(ConfirmationDialog(icon: Images.support,
       title: title,
       description: 'are_you_sure_to_go_back'.tr, isLogOut: true,
-      onYesPressed: () {
-        if(Get.isDialogOpen!){
-          Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
-        }
-        Get.back();
-      },
+      onYesPressed: () =>  Get.off(() => const DashboardScreen(pageIndex: 4)),
     ), useSafeArea: false);
   }
 }

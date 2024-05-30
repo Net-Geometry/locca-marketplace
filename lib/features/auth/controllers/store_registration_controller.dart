@@ -247,7 +247,6 @@ class StoreRegistrationController extends GetxController implements GetxService 
       Get.find<HomeController>().saveRegistrationSuccessfulSharedPref(true);
       int? storeId = response.body['store_id'];
       Get.offAllNamed(RouteHelper.getBusinessPlanRoute(storeId));
-      showCustomSnackBar('store_registration_successful'.tr, isError: false);
     }
     _isLoading = false;
     update();

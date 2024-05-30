@@ -63,7 +63,7 @@ class OrderItemWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             child: CustomImage(
               height: 50, width: 50, fit: BoxFit.cover,
-              image: '${orderDetails.itemDetails!.imageFullUrl}',
+              image: '${orderDetails.imageFullUrl}',
             ),
           ),
           const SizedBox(width: Dimensions.paddingSizeSmall),

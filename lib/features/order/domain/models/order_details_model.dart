@@ -18,6 +18,7 @@ class OrderDetailsModel {
   String? updatedAt;
   int? itemCampaignId;
   double? totalAddOnPrice;
+  String? imageFullUrl;
 
   OrderDetailsModel({
     this.id,
@@ -37,6 +38,7 @@ class OrderDetailsModel {
     this.updatedAt,
     this.itemCampaignId,
     this.totalAddOnPrice,
+    this.imageFullUrl,
   });
 
   OrderDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -64,15 +66,16 @@ class OrderDetailsModel {
         addOns!.add(AddOn.fromJson(v));
       });
     }
-    discountOnItem = json['discount_on_item'].toDouble();
+    discountOnItem = json['discount_on_item']?.toDouble();
     discountType = json['discount_type'];
     quantity = json['quantity'];
-    taxAmount = json['tax_amount'].toDouble();
+    taxAmount = json['tax_amount']?.toDouble();
     variant = json['variant'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     itemCampaignId = json['item_campaign_id'];
-    totalAddOnPrice = json['total_add_on_price'].toDouble();
+    totalAddOnPrice = json['total_add_on_price']?.toDouble();
+    imageFullUrl = json['image_full_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -101,6 +104,7 @@ class OrderDetailsModel {
     data['updated_at'] = updatedAt;
     data['item_campaign_id'] = itemCampaignId;
     data['total_add_on_price'] = totalAddOnPrice;
+    data['image_full_url'] = imageFullUrl;
     return data;
   }
 }

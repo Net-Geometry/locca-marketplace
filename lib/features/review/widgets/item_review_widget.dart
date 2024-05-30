@@ -49,7 +49,7 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       child: CustomImage(
                         height: 70, width: 85, fit: BoxFit.cover,
-                        image: '${widget.orderDetailsList[index].itemDetails!.imageFullUrl}',
+                        image: '${widget.orderDetailsList[index].imageFullUrl}',
                       ),
                     ),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
