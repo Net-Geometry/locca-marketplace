@@ -46,7 +46,7 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
 
     return GetBuilder<BusinessController>(builder: (businessController) {
       return PopScope(
-        canPop: Navigator.canPop(context),
+        canPop: false,
         onPopInvoked: (val) async{
           if(_canBack) {
           }else {
@@ -127,7 +127,7 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
                       businessController.businessIndex == 0 ? Padding(
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                         child: Text(
-                          "${'store_will_pay'.tr} ${/*Get.find<SplashController>().configModel!.adminCommission*/20}% ${'commission_to'.tr} ${Get.find<SplashController>().configModel!.businessName} ${'from_each_order_You_will_get_access_of_all'.tr}",
+                          "${'store_will_pay'.tr} ${Get.find<SplashController>().configModel!.adminCommission}% ${'commission_to'.tr} ${Get.find<SplashController>().configModel!.businessName} ${'from_each_order_You_will_get_access_of_all'.tr}",
                           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7)), textAlign: TextAlign.justify, textScaler: const TextScaler.linear(1.1),
                         ),
                       ) : Column(children: [
@@ -141,7 +141,7 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         businessController.packageModel != null ? SizedBox(
-                          height: 350,
+                          height: 420,
                           child: businessController.packageModel!.packages!.isNotEmpty ? Swiper(
                             itemCount: businessController.packageModel!.packages!.length,
                             viewportFraction: 0.60,
@@ -207,7 +207,7 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
       description: 'are_you_sure_to_go_back'.tr, isLogOut: true,
       onYesPressed: () {
         if(Get.isDialogOpen!){
-          Get.back();
+          Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
         }
         Get.back();
       },

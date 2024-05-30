@@ -253,7 +253,7 @@ class ConfigModel {
     offlinePaymentStatus = json['offline_payment_status'] == 1;
     guestCheckoutStatus = json['guest_checkout_status'] == 1;
     businessPlan = json['business_plan'] != null ? BusinessPlan.fromJson(json['business_plan']) : BusinessPlan(commission: 1, subscription: 1);
-    adminCommission = json['admin_commission']?.toDouble() ?? 20;
+    adminCommission = json['admin_commission']?.toDouble();
     subscriptionFreeTrialDays = json['subscription_free_trial_days'];
     subscriptionFreeTrialStatus = json['subscription_free_trial_status'] == 1 ? true : false;
     subscriptionBusinessModel = json['subscription_business_model'];

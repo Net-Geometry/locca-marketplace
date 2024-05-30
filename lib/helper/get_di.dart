@@ -199,7 +199,7 @@ Future<Map<String, Map<String, String>>> init() async {
   LocationRepositoryInterface locationRepositoryInterface = LocationRepository(apiClient: Get.find());
   Get.lazyPut(() => locationRepositoryInterface);
 
-  DeliverymanRegistrationRepositoryInterface deliverymanRegistrationRepositoryInterface = DeliverymanRegistrationRepository(apiClient: Get.find());
+  DeliverymanRegistrationRepositoryInterface deliverymanRegistrationRepositoryInterface = DeliverymanRegistrationRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => deliverymanRegistrationRepositoryInterface);
 
   StoreRegistrationRepositoryInterface storeRegistrationRepositoryInterface = StoreRegistrationRepository(apiClient: Get.find());
