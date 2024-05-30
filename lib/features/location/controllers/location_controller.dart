@@ -228,21 +228,6 @@ class LocationController extends GetxController implements GetxService {
   }
 
   void saveAddressAndNavigate(AddressModel? address, bool fromSignUp, String? route, bool canRoute, bool isDesktop) {
-    // if(Get.find<CartController>().cartList.isNotEmpty) {
-    //   Get.dialog(ConfirmationDialog(
-    //     icon: Images.warning, title: 'are_you_sure_to_reset'.tr, description: 'if_you_change_location'.tr,
-    //     onYesPressed: () {
-    //       Get.back();
-    //       _prepareZoneData(address!, fromSignUp, route, canRoute, isDesktop);
-    //     },
-    //     onNoPressed: () {
-    //       Get.back();
-    //       Get.back();
-    //     },
-    //   ));
-    // }else {
-    // _prepareZoneData(address!, fromSignUp, route, canRoute, isDesktop);
-    // }
     _prepareZoneData(address!, fromSignUp, route, canRoute, isDesktop);
   }
 

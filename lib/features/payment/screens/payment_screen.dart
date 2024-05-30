@@ -90,6 +90,9 @@ class PaymentScreenState extends State<PaymentScreen> {
         ServiceWorkerController serviceWorkerController = ServiceWorkerController.instance();
         await serviceWorkerController.setServiceWorkerClient(ServiceWorkerClient(
           shouldInterceptRequest: (request) async {
+            if (kDebugMode) {
+              print(request);
+            }
             return null;
           },
         ));
