@@ -45,7 +45,7 @@ class BusinessService implements BusinessServiceInterface{
             storeId: storeId.toString(),
             payment: payment,
             paymentGateway: payment,
-            callBack: paymentIndex == 0 ? '' : '$protocol//$hostname${RouteHelper.subscriptionSuccess}',
+            callBack: paymentIndex == 0 ? '' : ResponsiveHelper.isDesktop(Get.context) ? '$protocol//$hostname${RouteHelper.subscriptionSuccess}' : RouteHelper.subscriptionSuccess,
             paymentPlatform: GetPlatform.isWeb ? 'web' : 'app',
             type: 'new_join',
           ),
@@ -71,7 +71,7 @@ class BusinessService implements BusinessServiceInterface{
         businessPlanStatus = 'complete';
         Get.find<HomeController>().saveRegistrationSuccessfulSharedPref(true);
         Get.find<HomeController>().saveIsStoreRegistrationSharedPref(true);
-        Get.offAllNamed(RouteHelper.getSubscriptionSuccessRoute(status: 'success', fromSubscription: true, storeId: storeId));
+        Get.offAllNamed(RouteHelper.getSubscriptionSuccessRoute(status: 'success', fromSubscription: false, storeId: storeId));
       }
     }
     return businessPlanStatus;

@@ -206,7 +206,6 @@ class DeliverySection extends StatelessWidget {
               children: [
                 isDesktop ? Expanded(
                   child: CustomTextField(
-                    showTitle: true,
                     titleText: 'street_number'.tr,
                     labelText: 'write_street_number'.tr,
                     inputType: TextInputType.streetAddress,
@@ -219,7 +218,6 @@ class DeliverySection extends StatelessWidget {
 
                 Expanded(
                   child: CustomTextField(
-                    showTitle: isDesktop,
                     titleText: 'write_house_number'.tr,
                     labelText: 'house'.tr,
                     inputType: TextInputType.text,
@@ -232,7 +230,6 @@ class DeliverySection extends StatelessWidget {
 
                 Expanded(
                   child: CustomTextField(
-                    showTitle: isDesktop,
                     titleText: 'write_floor_number'.tr,
                     labelText: 'floor'.tr,
                     inputType: TextInputType.text,

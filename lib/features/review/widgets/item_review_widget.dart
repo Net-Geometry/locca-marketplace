@@ -49,7 +49,7 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       child: CustomImage(
                         height: 70, width: 85, fit: BoxFit.cover,
-                        image: '${widget.orderDetailsList[index].itemDetails!.imageFullUrl}',
+                        image: '${widget.orderDetailsList[index].imageFullUrl}',
                       ),
                     ),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -131,9 +131,9 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                       if(!reviewController.submitList[index]) {
                         if (reviewController.ratingList[index] == 0) {
                           showCustomSnackBar('give_a_rating'.tr);
-                        } else if (reviewController.reviewList[index].isEmpty) {
+                        } /*else if (reviewController.reviewList[index].isEmpty) {
                           showCustomSnackBar('write_a_review'.tr);
-                        } else {
+                        } */else {
                           FocusScopeNode currentFocus = FocusScope.of(context);
                           if (!currentFocus.hasPrimaryFocus) {
                             currentFocus.unfocus();

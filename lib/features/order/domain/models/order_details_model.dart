@@ -18,25 +18,28 @@ class OrderDetailsModel {
   String? updatedAt;
   int? itemCampaignId;
   double? totalAddOnPrice;
+  String? imageFullUrl;
 
-  OrderDetailsModel(
-      {this.id,
-        this.itemId,
-        this.orderId,
-        this.price,
-        this.itemDetails,
-        this.variation,
-        this.foodVariation,
-        this.addOns,
-        this.discountOnItem,
-        this.discountType,
-        this.quantity,
-        this.taxAmount,
-        this.variant,
-        this.createdAt,
-        this.updatedAt,
-        this.itemCampaignId,
-        this.totalAddOnPrice});
+  OrderDetailsModel({
+    this.id,
+    this.itemId,
+    this.orderId,
+    this.price,
+    this.itemDetails,
+    this.variation,
+    this.foodVariation,
+    this.addOns,
+    this.discountOnItem,
+    this.discountType,
+    this.quantity,
+    this.taxAmount,
+    this.variant,
+    this.createdAt,
+    this.updatedAt,
+    this.itemCampaignId,
+    this.totalAddOnPrice,
+    this.imageFullUrl,
+  });
 
   OrderDetailsModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -47,11 +50,11 @@ class OrderDetailsModel {
     variation = [];
     foodVariation = [];
     if (json['variation'] != null && json['variation'].isNotEmpty) {
-      if(json['variation'][0]['values'] != null) {
+      if (json['variation'][0]['values'] != null) {
         json['variation'].forEach((v) {
           foodVariation!.add(FoodVariation.fromJson(v));
         });
-      }else {
+      } else {
         json['variation'].forEach((v) {
           variation!.add(Variation.fromJson(v));
         });
@@ -63,15 +66,16 @@ class OrderDetailsModel {
         addOns!.add(AddOn.fromJson(v));
       });
     }
-    discountOnItem = json['discount_on_item'].toDouble();
+    discountOnItem = json['discount_on_item']?.toDouble();
     discountType = json['discount_type'];
     quantity = json['quantity'];
-    taxAmount = json['tax_amount'].toDouble();
+    taxAmount = json['tax_amount']?.toDouble();
     variant = json['variant'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     itemCampaignId = json['item_campaign_id'];
-    totalAddOnPrice = json['total_add_on_price'].toDouble();
+    totalAddOnPrice = json['total_add_on_price']?.toDouble();
+    imageFullUrl = json['image_full_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -85,7 +89,7 @@ class OrderDetailsModel {
     }
     if (variation != null) {
       data['variation'] = variation!.map((v) => v.toJson()).toList();
-    }else if(foodVariation != null) {
+    } else if (foodVariation != null) {
       data['variation'] = foodVariation!.map((v) => v.toJson()).toList();
     }
     if (addOns != null) {
@@ -100,6 +104,7 @@ class OrderDetailsModel {
     data['updated_at'] = updatedAt;
     data['item_campaign_id'] = itemCampaignId;
     data['total_add_on_price'] = totalAddOnPrice;
+    data['image_full_url'] = imageFullUrl;
     return data;
   }
 }
@@ -109,7 +114,11 @@ class AddOn {
   double? price;
   int? quantity;
 
-  AddOn({this.name, this.price, this.quantity});
+  AddOn({
+    this.name,
+    this.price,
+    this.quantity,
+  });
 
   AddOn.fromJson(Map<String, dynamic> json) {
     name = json['name'];

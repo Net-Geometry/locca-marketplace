@@ -6,9 +6,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/web_registration_stepper_widget.dart';
+import 'package:sixam_mart/features/dashboard/screens/dashboard_screen.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/auth/domain/models/store_body_model.dart';
@@ -59,6 +61,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
   final FocusNode _passwordFocus = FocusNode();
   final FocusNode _confirmPasswordFocus = FocusNode();
   final List<Language>? _languageList = Get.find<SplashController>().configModel!.language;
+  final ScrollController _scrollController = ScrollController();
 
   String? _countryDialCode;
   bool firstTime = true;
@@ -96,27 +99,42 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
     _formKeySecond = GlobalKey<FormState>();
   }
 
+  Future<void> _showBackPressedDialogue(String title)async {
+    Get.dialog(ConfirmationDialog(icon: Images.support,
+      title: title,
+      description: 'are_you_sure_to_go_back'.tr, isLogOut: true,
+      onYesPressed: () {
+        if(Get.isDialogOpen!){
+          Get.back();
+        }
+        if(ResponsiveHelper.isDesktop(Get.context)) {
+          Get.back();
+        }else {
+          Get.off(() => const DashboardScreen(pageIndex: 4));
+        }
+      },
+    ), useSafeArea: false);
+  }
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {
-        if(Get.find<StoreRegistrationController>().storeStatus != 0.1 && !didPop){
+      onPopInvoked: (didPop) async {
+        if(Get.find<StoreRegistrationController>().storeStatus != 0.1 && firstTime){
           Get.find<StoreRegistrationController>().storeStatusChange(0.1);
+          firstTime = false;
         }else{
-          if(ResponsiveHelper.isDesktop(context)) {
-            return;
-          } else {
-            Future.delayed(const Duration(milliseconds: 100), () => Get.back());
-          }
+          await _showBackPressedDialogue('your_registration_not_setup_yet'.tr);
         }
       },
       child: Scaffold(
-        appBar: CustomAppBar(title: 'store_registration'.tr, onBackPressed: (){
-          if(Get.find<StoreRegistrationController>().storeStatus != 0.1){
+        appBar: CustomAppBar(title: 'store_registration'.tr, onBackPressed: () async {
+          if(Get.find<StoreRegistrationController>().storeStatus != 0.1 && firstTime){
             Get.find<StoreRegistrationController>().storeStatusChange(0.1);
+            firstTime = false;
           }else{
-            Future.delayed(const Duration(milliseconds: 0), () => Get.back());
+            await _showBackPressedDialogue('your_registration_not_setup_yet'.tr);
           }
         }),
         endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
@@ -155,6 +173,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
 
             Expanded(
               child: SingleChildScrollView(
+                controller: _scrollController,
                 padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
                 child: FooterView(
                   child: SizedBox(width: Dimensions.webMaxWidth, child: ResponsiveHelper.isDesktop(context) ? webView(storeRegController) : Column( children: [
@@ -1241,6 +1260,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
                   showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
                 }else{
+                  _scrollController.jumpTo(_scrollController.position.minScrollExtent);
                   storeRegController.storeStatusChange(0.6);
                   firstTime = true;
                 }

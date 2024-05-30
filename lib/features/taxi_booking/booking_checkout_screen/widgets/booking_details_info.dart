@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/features/taxi_booking/controllers/booking_checkout_controller.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/profile/domain/models/user_information_body.dart';
 import 'package:sixam_mart/features/taxi_booking/models/vehicle_model.dart';
@@ -76,7 +75,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                           children: [
                             const CustomImage(
                               width: 20, height: 20,
-                              image: '${''}',
+                              image: '',
                             ),
                             Text(widget.vehicle.categoryName!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall))
                           ],

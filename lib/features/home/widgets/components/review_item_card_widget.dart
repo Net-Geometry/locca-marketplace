@@ -27,6 +27,9 @@ class ReviewItemCard extends StatelessWidget {
     bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
     bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
 
+    double? discount = item?.storeDiscount == 0 ? item?.discount : item?.storeDiscount;
+    String? discountType = item?.storeDiscount == 0 ? item?.discountType : 'percent';
+
     return OnHover(
       isItem: true,
       child: isShop ? Container(
@@ -192,7 +195,7 @@ class ReviewItemCard extends StatelessWidget {
                           ]),
 
                           Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            item!.discount! > 0  ? Text(
+                            discount != null && discount > 0 ? Text(
                               PriceConverter.convertPrice(
                                 Get.find<ItemController>().getStartingPrice(item!),
                               ),
@@ -205,8 +208,8 @@ class ReviewItemCard extends StatelessWidget {
                             Text(
                               PriceConverter.convertPrice(
                                 Get.find<ItemController>().getStartingPrice(item!),
-                                discount: item!.discount,
-                                discountType: item!.discountType,
+                                discount: discount,
+                                discountType: discountType,
                               ),
                               style: robotoMedium, textDirection: TextDirection.ltr,
                             ),
@@ -232,7 +235,7 @@ class ReviewItemCard extends StatelessWidget {
                           ) : const SizedBox(),
 
                           Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            item!.discount! > 0  ? Text(
+                          discount != null && discount > 0 ? Text(
                               PriceConverter.convertPrice(
                                 Get.find<ItemController>().getStartingPrice(item!),
                               ),
@@ -245,8 +248,8 @@ class ReviewItemCard extends StatelessWidget {
                             Text(
                               PriceConverter.convertPrice(
                                 Get.find<ItemController>().getStartingPrice(item!),
-                                discount: item!.discount,
-                                discountType: item!.discountType,
+                                discount: discount,
+                                discountType: discountType,
                               ),
                               style: robotoMedium, textDirection: TextDirection.ltr,
                             ),

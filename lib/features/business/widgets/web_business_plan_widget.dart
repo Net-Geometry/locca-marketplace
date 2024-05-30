@@ -59,7 +59,7 @@ class WebBusinessPlanWidget extends StatelessWidget {
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
               businessController.packageModel != null ? SizedBox(
-                height: 350, width: 700,
+                height: 420, width: 700,
                 child: businessController.packageModel!.packages!.isNotEmpty ? Swiper(
                   itemCount: businessController.packageModel!.packages!.length,
                   viewportFraction: 0.34,

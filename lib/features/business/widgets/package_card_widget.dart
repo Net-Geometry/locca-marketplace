@@ -22,7 +22,7 @@ class PackageCardWidget extends StatelessWidget {
         Builder(
           builder: (context) {
             return Container(
-              height: 350,
+              height: 420,
               decoration: BoxDecoration(
                 color: canSelect ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -67,9 +67,9 @@ class PackageCardWidget extends StatelessWidget {
 
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                //PackageWidget(title: '${'max_order'.tr} (${package.maxOrder})'),
+              PackageWidget(title: '${'max_order'.tr} (${packages.maxOrder})', isSelect: canSelect ? true : false),
 
-                //PackageWidget(title: '${'max_product'.tr} (${package.maxProduct})'),
+              PackageWidget(title: '${'max_product'.tr} (${packages.maxProduct})', isSelect: canSelect ? true : false),
 
               packages.pos == 1 ? PackageWidget(title: 'pos'.tr, isSelect: canSelect ? true : false) : const SizedBox(),
 
@@ -80,9 +80,8 @@ class PackageCardWidget extends StatelessWidget {
               packages.review == 1 ? PackageWidget(title: 'review'.tr, isSelect: canSelect ? true : false) : const SizedBox(),
 
               packages.selfDelivery == 1 ? PackageWidget(title: 'self_delivery'.tr, isSelect: canSelect ? true : false) : const SizedBox(),
-              ],
-            ),
 
+            ]),
           ]),
         ),
 

@@ -1249,5 +1249,8 @@
   "write_name" : "Write name",
   "write_number" : "Write number",
   "do_you_want_to_cancel_this_payment" : "Do you want to cancel this payment",
-  "cancel_payment" : "Cancel Payment"
+  "cancel_payment" : "Cancel Payment",
+  "max_order" : "Max Order",
+  "max_product" : "Max Product",
+  "your_registration_not_setup_yet" : "Your registration not setup yet"
 }
