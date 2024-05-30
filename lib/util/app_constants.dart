@@ -13,7 +13,7 @@ class AppConstants {
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
 
   // static const String baseUrl = 'http://192.168.50.19/Backend-6amMart';
-  static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
+  static const String baseUrl = 'https://6ammart-test.6amdev.xyz';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';

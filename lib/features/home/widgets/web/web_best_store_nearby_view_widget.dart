@@ -242,7 +242,7 @@ class _WebBestStoreNearbyViewWidgetState extends State<WebBestStoreNearbyViewWid
                                               decoration: BoxDecoration(
                                                 color: Theme.of(context).cardColor,
                                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                                boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+                                                // boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                                               ),
                                               child: Row(children: [
 

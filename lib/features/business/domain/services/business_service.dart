@@ -28,6 +28,8 @@ class BusinessService implements BusinessServiceInterface{
       String businessPlan = 'subscription';
       int? packageId = selectedPackageId;
       String? payment = paymentIndex == 0 ? 'free_trial' : digitalPaymentName;
+      String? hostname = html.window.location.hostname;
+      String protocol = html.window.location.protocol;
 
       if(paymentIndex == 1 && digitalPaymentName == null) {
         if(ResponsiveHelper.isDesktop(Get.context)) {
@@ -43,8 +45,8 @@ class BusinessService implements BusinessServiceInterface{
             storeId: storeId.toString(),
             payment: payment,
             paymentGateway: payment,
-            callBack: paymentIndex == 0 ? '' : RouteHelper.subscriptionSuccess,
-            paymentPlatform: 'app',
+            callBack: paymentIndex == 0 ? '' : '$protocol//$hostname${RouteHelper.subscriptionSuccess}',
+            paymentPlatform: GetPlatform.isWeb ? 'web' : 'app',
             type: 'new_join',
           ),
           digitalPaymentName, businessPlanStatus, storeId,

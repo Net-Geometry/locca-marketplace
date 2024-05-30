@@ -42,8 +42,6 @@ class PaymentScreenState extends State<PaymentScreen> {
   void initState() {
     super.initState();
 
-    print('=======payment screen=====orderModel: ${widget.orderModel.id.toString()}, isCashOnDelivery: ${widget.isCashOnDelivery}, addFundUrl: ${widget.addFundUrl}, paymentMethod: ${widget.paymentMethod}, guestId: ${widget.guestId}, contactNumber: ${widget.contactNumber}, subscriptionUrl: ${widget.subscriptionUrl}, storeId: ${widget.storeId}');
-
     if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty && widget.subscriptionUrl == '' && widget.subscriptionUrl!.isEmpty){
       selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId == 0 ? widget.guestId : widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
     } else if(widget.subscriptionUrl != '' && widget.subscriptionUrl!.isNotEmpty){
@@ -82,23 +80,6 @@ class PaymentScreenState extends State<PaymentScreen> {
 
     if(!GetPlatform.isIOS) {
       await AndroidInAppWebViewController.setWebContentsDebuggingEnabled(true);
-
-      // await InAppWebViewController.setWebContentsDebuggingEnabled(true);
-      //
-      // bool swAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE);
-      // bool swInterceptAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
-      //
-      // if (swAvailable && swInterceptAvailable) {
-      //   ServiceWorkerController serviceWorkerController = ServiceWorkerController.instance();
-      //   await serviceWorkerController.setServiceWorkerClient(ServiceWorkerClient(
-      //     shouldInterceptRequest: (request) async {
-      //       if (kDebugMode) {
-      //         print(request);
-      //       }
-      //       return null;
-      //     },
-      //   ));
-      // }
     }
 
     var options = InAppBrowserClassOptions(
@@ -106,17 +87,10 @@ class PaymentScreenState extends State<PaymentScreen> {
         inAppWebViewGroupOptions: InAppWebViewGroupOptions(
             crossPlatform: InAppWebViewOptions(useShouldOverrideUrlLoading: true, useOnLoadResource: true, javaScriptEnabled: true)));
 
-    browser.openUrlRequest(
+    await browser.openUrlRequest(
         urlRequest: URLRequest(url: Uri.parse(selectedUrl)),
         options: options);
 
-    // await browser.openUrlRequest(
-    //   urlRequest: URLRequest(url: WebUri(selectedUrl)),
-    //   settings: InAppBrowserClassSettings(
-    //     webViewSettings: InAppWebViewSettings(useShouldOverrideUrlLoading: true, useOnLoadResource: true, isInspectable: kDebugMode),
-    //     browserSettings: InAppBrowserSettings(hideUrlBar: true, hideToolbarTop: GetPlatform.isAndroid),
-    //   ),
-    // );
   }
 
   @override
@@ -244,11 +218,6 @@ class MyInAppBrowser extends InAppBrowser {
 
   @override
   void onExit() {
-    if((addFundUrl == null || addFundUrl!.isEmpty) && (subscriptionUrl == '' && subscriptionUrl!.isEmpty)){
-      Get.dialog(PaymentFailedDialog(orderID: orderID, orderAmount: orderAmount, maxCodOrderAmount: maxCodOrderAmount, orderType: orderType, isCashOnDelivery: isCashOnDelivery));
-    } else{
-      Get.dialog(FundPaymentDialogWidget(isSubscription: subscriptionUrl != null && subscriptionUrl!.isNotEmpty));
-    }
     if (kDebugMode) {
       print("\n\nBrowser closed!\n\n");
     }
@@ -282,10 +251,3 @@ class MyInAppBrowser extends InAppBrowser {
 
 
 }
-
-//
-// Get.find<OrderController>().paymentRedirect(
-// url: url.toString(), canRedirect: _canRedirect, onClose: () => close(),
-// addFundUrl: addFundUrl, orderID: orderID, contactNumber: contactNumber, storeId: storeId,
-// subscriptionUrl: subscriptionUrl,
-// );
