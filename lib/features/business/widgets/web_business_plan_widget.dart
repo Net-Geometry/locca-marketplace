@@ -23,6 +23,7 @@ class WebBusinessPlanWidget extends StatelessWidget {
         Container(
           width: Dimensions.webMaxWidth,
           padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 50),
+          margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),

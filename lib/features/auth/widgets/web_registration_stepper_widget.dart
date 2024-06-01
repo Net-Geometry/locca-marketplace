@@ -19,13 +19,13 @@ class RegistrationStepperWidget extends StatelessWidget {
     }
     return Row(children: [
       RegistrationStepper(
-        title: 'general_information'.tr, isActive: true, haveLeftBar: false, haveRightBar: true, rightActive: true, onGoing: state == 0,
+        title: 'general_information'.tr, isActive: true, haveLeftBar: false, haveRightBar: true, rightActive: true, onGoing: state == 0, state: 1,
       ),
       RegistrationStepper(
-        title: 'business_plan'.tr, isActive: state > 1, haveLeftBar: true, haveRightBar: true, rightActive: state > 1, onGoing: state == 1, processing: state != 3 && state != 0,
+        title: 'business_plan'.tr, isActive: state > 1, haveLeftBar: true, haveRightBar: true, rightActive: state > 1, onGoing: state == 1, processing: state != 3 && state != 0, state: 2,
       ),
       RegistrationStepper(
-        title: 'complete'.tr, isActive: state == 3, haveLeftBar: true, haveRightBar: false, rightActive: state == 3,
+        title: 'complete'.tr, isActive: state == 3, haveLeftBar: true, haveRightBar: false, rightActive: state == 3, state: 3,
       ),
     ]);
   }
@@ -39,31 +39,42 @@ class RegistrationStepper extends StatelessWidget {
   final bool rightActive;
   final bool onGoing;
   final bool processing;
+  final int state;
   const RegistrationStepper({super.key, required this.isActive, required this.haveLeftBar, required this.haveRightBar,
-    required this.title, required this.rightActive, this.onGoing = false, this.processing = false});
+    required this.title, required this.rightActive, this.onGoing = false, this.processing = false, required this.state});
 
   @override
   Widget build(BuildContext context) {
-    Color color = onGoing ? Theme.of(context).primaryColor : isActive ? Theme.of(context).primaryColor : Theme.of(context).disabledColor;
-    Color right = onGoing ? Theme.of(context).disabledColor : rightActive ? Theme.of(context).primaryColor : Theme.of(context).disabledColor;
+    Color color = onGoing ? Theme.of(context).primaryColor : isActive ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withOpacity(0.7);
+    Color right = onGoing ? Theme.of(context).disabledColor.withOpacity(0.7) : rightActive ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withOpacity(0.7);
     return Expanded(
       child: Column(children: [
 
         Row(children: [
           Expanded(child: haveLeftBar ? Divider(color: color, thickness: 2) : const SizedBox()),
-          Icon( onGoing ? Icons.adjust : processing ? Icons.adjust : rightActive ? Icons.check_circle : Icons.circle_outlined, color: color, size: 40),
+
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Icon((onGoing || processing || rightActive) ? Icons.check_circle : Icons.circle, color: color, size: 40),
+
+              (onGoing || processing || rightActive) ? const SizedBox() : Positioned(
+                left: 0, right: 0, top: 0, bottom: 0,
+                child: Center(child: Text( state == 1 ? '' : state == 2 ? '2' : '3', style: robotoMedium.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall),)),
+              ),
+            ],
+          ),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
+            child: Text(
+              title, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
+              style: robotoRegular.copyWith(color: (onGoing || processing || rightActive) ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).disabledColor),
+            ),
+          ),
+
           Expanded(child: haveRightBar ? Divider(color: right, thickness: 2) : const SizedBox()),
         ]),
-
-        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-        SizedBox(
-          height: 30,
-          child: Text(
-            title, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-            style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall),
-          ),
-        ),
       ]),
     );
   }

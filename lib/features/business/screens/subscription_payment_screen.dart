@@ -61,7 +61,10 @@ class _SubscriptionPaymentScreenState extends State<SubscriptionPaymentScreen> {
 
             isDesktop ? SizedBox(
               width: Dimensions.webMaxWidth,
-              child: RegistrationStepperWidget(status: Get.find<BusinessController>().businessPlanStatus),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 30),
+                child: RegistrationStepperWidget(status: Get.find<BusinessController>().businessPlanStatus),
+              ),
             ) : Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical:  Dimensions.paddingSizeSmall),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

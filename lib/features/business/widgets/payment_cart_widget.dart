@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/business/controllers/business_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
@@ -27,11 +28,20 @@ class PaymentCartWidget extends StatelessWidget {
             alignment: Alignment.centerLeft,
             width: context.width,
             padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-            child: Text(title, style: robotoBold.copyWith(color: businessController.paymentIndex == index ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color)),
+            child: Row(children: [
+              Text(title, style: robotoBold.copyWith(color: businessController.paymentIndex == index ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color)),
+              const Spacer(),
+
+              (ResponsiveHelper.isDesktop(context) && businessController.paymentIndex == index) ? Container(
+                padding: const EdgeInsets.all(3),
+                decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
+                child: Icon(Icons.check, size: 18, color: Theme.of(context).cardColor),
+              ) : const SizedBox(),
+            ]),
           ),
         ),
 
-        businessController.paymentIndex == index ? Positioned(
+        (ResponsiveHelper.isMobile(context) && businessController.paymentIndex == index)  ? Positioned(
           top: -8, right: -8,
           child: Container(
             padding: const EdgeInsets.all(3),

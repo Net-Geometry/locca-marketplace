@@ -151,7 +151,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             ResponsiveHelper.isDesktop(context) ? const Center(child: SizedBox(
               width: Dimensions.webMaxWidth,
               child: Padding(
-                padding: EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+                padding: EdgeInsets.only(top: 25, bottom: 35),
                 child: RegistrationStepperWidget(status: ''),
               ),
             )) : Padding(
