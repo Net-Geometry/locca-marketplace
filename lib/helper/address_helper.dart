@@ -30,7 +30,9 @@ class AddressHelper {
     try {
       addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
     }catch(e) {
-      debugPrint('Address Catch exception : ${ResponsiveHelper.isDesktop(Get.context) ? '' : e}');
+      if(!GetPlatform.isWeb) {
+        debugPrint('Address Catch exception : $e');
+      }
     }
     return addressModel;
   }
