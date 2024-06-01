@@ -20,7 +20,6 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/common/widgets/cart_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_dialog.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/checkout/widgets/congratulation_dialogue.dart';
 import 'package:sixam_mart/features/dashboard/widgets/address_bottom_sheet_widget.dart';
 import 'package:sixam_mart/features/dashboard/widgets/parcel_bottom_sheet_widget.dart';
@@ -137,9 +136,6 @@ class DashboardScreenState extends State<DashboardScreen> {
             if (_pageIndex != 0) {
               _setPage(0);
             } else {
-              if(splashController.isRefreshing) {
-                showCustomSnackBar('please_wait_until_refresh_complete'.tr, isError: true);
-              }
               if(!ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().module != null && Get.find<SplashController>().configModel!.module == null) {
                 Get.find<SplashController>().setModule(null);
               }else {
