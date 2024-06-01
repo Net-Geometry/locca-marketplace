@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 class AddressHelper {
@@ -29,7 +30,7 @@ class AddressHelper {
     try {
       addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
     }catch(e) {
-      debugPrint('Address Catch exception : $e');
+      debugPrint('Address Catch exception : ${ResponsiveHelper.isDesktop(Get.context) ? '' : e}');
     }
     return addressModel;
   }
