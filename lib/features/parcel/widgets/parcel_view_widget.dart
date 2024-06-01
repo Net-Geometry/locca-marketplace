@@ -189,8 +189,8 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         !isDesktop ? CustomTextField(
-                          hintText: ' ',
                           titleText: 'street_number'.tr,
+                          labelText: 'street_number'.tr,
                           inputType: TextInputType.streetAddress,
                           focusNode: streetNode,
                           nextFocus: houseNode,
@@ -202,8 +202,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                             children: [
                               isDesktop ? Expanded(
                                 child: CustomTextField(
-                                  showTitle: true,
-                                  hintText: ' ',
+                                  labelText: 'street_number'.tr,
                                   titleText: 'street_number'.tr,
                                   inputType: TextInputType.streetAddress,
                                   focusNode: streetNode,
@@ -215,8 +214,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
 
                               Expanded(
                                 child: CustomTextField(
-                                  showTitle: isDesktop,
-                                  hintText: ' ',
+                                  labelText: 'house'.tr,
                                   titleText: 'house'.tr,
                                   inputType: TextInputType.text,
                                   focusNode: houseNode,
@@ -228,8 +226,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
 
                               Expanded(
                                 child: CustomTextField(
-                                  showTitle: isDesktop,
-                                  hintText: ' ',
+                                  labelText: 'floor'.tr,
                                   titleText: 'floor'.tr,
                                   inputType: TextInputType.text,
                                   focusNode: floorNode,
@@ -257,34 +254,23 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                         const SizedBox(height: Dimensions.paddingSizeDefault),
 
                         CustomTextField(
-                          showTitle: isDesktop,
-                          hintText: ' ',
+                          labelText: parcelController.isSender ? 'sender_name'.tr : 'receiver_name'.tr,
                           titleText: parcelController.isSender ? 'sender_name'.tr : 'receiver_name'.tr,
                           inputType: TextInputType.name,
                           focusNode: nameNode,
                           nextFocus: phoneNode,
                           controller: widget.nameController,
                         ),
-                        const SizedBox(height: Dimensions.paddingSizeDefault),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                        // CustomTextField(
-                        //   showTitle: isDesktop,
-                        //   hintText: ' ',
-                        //   titleText: parcelController.isSender ? 'sender_phone_number'.tr : 'receiver_phone_number'.tr,
-                        //   inputType: TextInputType.phone,
-                        //   focusNode: _phoneNode,
-                        //   inputAction: TextInputAction.done,
-                        //   controller: phoneController,
-                        // ),
                         CustomTextField(
                           titleText: parcelController.isSender ? 'sender_phone_number'.tr : 'receiver_phone_number'.tr,
-                          hintText: ' ',
+                          labelText: parcelController.isSender ? 'sender_phone_number'.tr : 'receiver_phone_number'.tr,
                           controller: widget.phoneController,
                           focusNode: phoneNode,
                           inputType: TextInputType.phone,
                           inputAction: TextInputAction.done,
                           isPhone: true,
-                          showTitle: ResponsiveHelper.isDesktop(context),
                           onCountryChanged: (CountryCode countryCode) {
                             countryDialCode = countryCode.dialCode;
                             parcelController.setCountryCode(countryDialCode!, parcelController.isSender);
