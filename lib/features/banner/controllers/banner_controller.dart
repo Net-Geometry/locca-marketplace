@@ -45,11 +45,19 @@ class BannerController extends GetxController implements GetxService {
       List<int?> moduleIdList = bannerServiceInterface.moduleIdList();
 
       for (var campaign in bannerModel.campaigns!) {
-        _featuredBannerList!.add(campaign.imageFullUrl);
+        if(_featuredBannerList!.contains(campaign.imageFullUrl)) {
+          _featuredBannerList!.add('${campaign.imageFullUrl}${bannerModel.campaigns!.indexOf(campaign)}');
+        } else {
+          _featuredBannerList!.add(campaign.imageFullUrl);
+        }
         _featuredBannerDataList!.add(campaign);
       }
       for (var banner in bannerModel.banners!) {
-        _featuredBannerList!.add(banner.imageFullUrl);
+        if(_featuredBannerList!.contains(banner.imageFullUrl)) {
+          _featuredBannerList!.add('${banner.imageFullUrl}${bannerModel.banners!.indexOf(banner)}');
+        } else {
+          _featuredBannerList!.add(banner.imageFullUrl);
+        }
         if(banner.item != null && moduleIdList.contains(banner.item!.moduleId)) {
           _featuredBannerDataList!.add(banner.item);
         }else if(banner.store != null && moduleIdList.contains(banner.store!.moduleId)) {
@@ -72,11 +80,21 @@ class BannerController extends GetxController implements GetxService {
         _bannerImageList = [];
         _bannerDataList = [];
         for (var campaign in bannerModel.campaigns!) {
-          _bannerImageList!.add(campaign.imageFullUrl);
+          if(_bannerImageList!.contains(campaign.imageFullUrl)) {
+            _bannerImageList!.add('${campaign.imageFullUrl}${bannerModel.campaigns!.indexOf(campaign)}');
+          } else {
+            _bannerImageList!.add(campaign.imageFullUrl);
+          }
           _bannerDataList!.add(campaign);
         }
         for (var banner in bannerModel.banners!) {
-          _bannerImageList!.add(banner.imageFullUrl);
+
+          if(_bannerImageList!.contains(banner.imageFullUrl)) {
+            _bannerImageList!.add('${banner.imageFullUrl}${bannerModel.banners!.indexOf(banner)}');
+          } else {
+            _bannerImageList!.add(banner.imageFullUrl);
+          }
+
           if(banner.item != null) {
             _bannerDataList!.add(banner.item);
           }else if(banner.store != null){
