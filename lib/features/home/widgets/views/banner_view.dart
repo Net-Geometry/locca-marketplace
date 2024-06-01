@@ -28,8 +28,6 @@ class BannerView extends StatelessWidget {
       List<String?>? bannerList = isFeatured ? bannerController.featuredBannerList : bannerController.bannerImageList;
       List<dynamic>? bannerDataList = isFeatured ? bannerController.featuredBannerDataList : bannerController.bannerDataList;
 
-      print('====bannerList length==>>> ${bannerList?.length}');
-
       return (bannerList != null && bannerList.isEmpty) ? const SizedBox() : Container(
         width: MediaQuery.of(context).size.width,
         height: GetPlatform.isDesktop ? 500 : MediaQuery.of(context).size.width * 0.45,
@@ -105,13 +103,12 @@ class BannerView extends StatelessWidget {
             ),
 
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: bannerController.bannerImageList!.map((bnr) {
-                print('========check======> $bnr');
                 int index = bannerController.bannerImageList!.indexOf(bnr);
                 int totalBanner = bannerController.bannerImageList!.length;
-                print('=====sss====sss====> $index == ${bannerController.currentIndex}');
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 3),
                   child: index == bannerController.currentIndex ? Container(

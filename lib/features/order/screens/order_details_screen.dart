@@ -161,7 +161,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
               if (order.store!.storeBusinessModel == 'commission') {
                 showChatPermission = true;
                 showReviewPermission = true;
-              } else if (order.store!.storeSubscription != null) {
+              } else if (order.store!.storeSubscription != null && order.store!.storeBusinessModel == 'subscription') {
                 showChatPermission = order.store!.storeSubscription!.chat == 1;
                 showReviewPermission = order.store!.storeSubscription!.review == 1;
               } else {
