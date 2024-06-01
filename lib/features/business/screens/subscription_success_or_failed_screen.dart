@@ -49,9 +49,13 @@ class _SubscriptionSuccessOrFailedScreenState extends State<SubscriptionSuccessO
 
                   SizedBox(height: isDesktop ? Dimensions.paddingSizeExtremeLarge : 0),
 
-                  isDesktop ? SizedBox(
-                    width: Dimensions.webMaxWidth,
-                    child: RegistrationStepperWidget(status: Get.find<BusinessController>().businessPlanStatus),
+                  isDesktop ? GetBuilder<BusinessController>(
+                    builder: (businessController) {
+                      return const SizedBox(
+                        width: Dimensions.webMaxWidth,
+                        child: RegistrationStepperWidget(status: 'complete'),
+                      );
+                    }
                   ) : Padding(
                     padding: const EdgeInsets.only(
                       left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeLarge, top: Dimensions.paddingSizeExtraOverLarge, bottom: Dimensions.paddingSizeLarge,
@@ -111,17 +115,10 @@ class _SubscriptionSuccessOrFailedScreenState extends State<SubscriptionSuccessO
                               textAlign: TextAlign.center,
                               text: TextSpan(style: robotoRegular.copyWith(color: Theme.of(context).hintColor, height: 1.7), children: [
                                 TextSpan(text: widget.fromSubscription ? '${'subscription_success_message'.tr} ' : '${'commission_base_success_message'.tr} '),
-                                /*TextSpan(
-                                  //recognizer: TapGestureRecognizer()..onTap = () => Get.offAllNamed(RouteHelper.getInitialRoute()),
-                                  text: 'visit_here'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, decoration: TextDecoration.underline),
-                                ),*/
                               ]),
                             ),
                           ),
-                          const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                          Text('or'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-                          const SizedBox(height: Dimensions.paddingSizeDefault),
+                          const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                           TextButton(
                             onPressed: () => Get.offAllNamed(RouteHelper.getInitialRoute()),
