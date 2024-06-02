@@ -242,7 +242,7 @@ class StoreDescriptionViewWidget extends StatelessWidget {
 
        InkWell(
          onTap: () => Get.toNamed(RouteHelper.getMapRoute(
-           AddressModel(                id: store!.id, address: store!.address, latitude: store!.latitude,
+           AddressModel(id: store!.id, address: store!.address, latitude: store!.latitude,
              longitude: store!.longitude, contactPersonNumber: '', contactPersonName: '', addressType: '',
            ), 'store', Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module!.moduleType!).newVariation!
          )),

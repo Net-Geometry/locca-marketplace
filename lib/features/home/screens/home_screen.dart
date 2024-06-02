@@ -352,9 +352,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             : const SizedBox(),
 
                         Padding(
-                          padding: EdgeInsets.fromLTRB(Get
-                              .find<LocalizationController>()
-                              .isLtr ? 10 : 0, 15, 0, 5),
+                          padding: EdgeInsets.fromLTRB(Get.find<LocalizationController>().isLtr ? 10 : 0, 15, 0, 5),
                           child: GetBuilder<StoreController>(
                               builder: (storeController) {
                                 return Row(children: [

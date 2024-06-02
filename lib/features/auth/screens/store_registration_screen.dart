@@ -8,11 +8,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
-import 'package:sixam_mart/common/widgets/custom_dropdown.dart';
 import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/module_view_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/web_registration_stepper_widget.dart';
-import 'package:sixam_mart/features/auth/widgets/zone_selection_widget.dart';
 import 'package:sixam_mart/features/dashboard/screens/dashboard_screen.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -750,7 +748,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
         ),
-        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeLarge),
         margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
         child: Column(children: [
 
@@ -820,158 +818,138 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             Expanded(child:  Row( children: [
 
               Expanded(flex: 4,
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                child: Align(alignment: Alignment.center, child: Stack(children: [
+                  Padding(
+                    padding: const EdgeInsets.all(5.0),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      child: storeRegController.pickedLogo != null ? GetPlatform.isWeb ? Image.network(
+                        storeRegController.pickedLogo!.path, width: 150, height: 120, fit: BoxFit.cover,
+                      ) : Image.file(
+                        File(storeRegController.pickedLogo!.path), width: 150, height: 120, fit: BoxFit.cover,
+                      ) : SizedBox(
+                        width: 150, height: 120,
+                        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                  Row(children: [
-                    const SizedBox(width: Dimensions.paddingSizeExtremeLarge),
-                    Text('store_logo'.tr, style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7))),
-                    Text(' (${'1:1'})', style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall)),
-                  ]),
-                  const SizedBox(height: Dimensions.paddingSizeDefault),
+                          Icon(CupertinoIcons.photo_camera_solid, size: 30, color: Theme.of(context).disabledColor.withOpacity(0.6)),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                  Align(alignment: Alignment.center, child: Stack(children: [
-                    Padding(
-                      padding: const EdgeInsets.all(5.0),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        child: storeRegController.pickedLogo != null ? GetPlatform.isWeb ? Image.network(
-                          storeRegController.pickedLogo!.path, width: 150, height: 120, fit: BoxFit.cover,
-                        ) : Image.file(
-                          File(storeRegController.pickedLogo!.path), width: 150, height: 120, fit: BoxFit.cover,
-                        ) : SizedBox(
-                          width: 150, height: 120,
-                          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-
-                            Icon(CupertinoIcons.photo_camera_solid, size: 30, color: Theme.of(context).disabledColor.withOpacity(0.6)),
-                            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                              child: Text(
-                                'upload_store_logo'.tr,
-                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7)), textAlign: TextAlign.center,
-                              ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                            child: Text(
+                              '${'upload_store_logo'.tr} (${'1:1'})',
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7)), textAlign: TextAlign.center,
                             ),
+                          ),
 
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                              child: Text(
-                                'upload_jpg_png_gif_maximum_2_mb'.tr,
-                                style: robotoRegular.copyWith(color: Theme.of(context).disabledColor.withOpacity(0.6), fontSize: Dimensions.fontSizeOverSmall),
-                                textAlign: TextAlign.center,
-                              ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                            child: Text(
+                              'upload_jpg_png_gif_maximum_2_mb'.tr,
+                              style: robotoRegular.copyWith(color: Theme.of(context).disabledColor.withOpacity(0.6), fontSize: Dimensions.fontSizeOverSmall),
+                              textAlign: TextAlign.center,
                             ),
+                          ),
 
-                          ]),
-                        ),
+                        ]),
                       ),
                     ),
-                    Positioned(
-                      bottom: 0, right: 0, top: 0, left: 0,
-                      child: InkWell(
-                        onTap: () => storeRegController.pickImage(true, false),
-                        child: DottedBorder(
-                          color: Theme.of(context).primaryColor,
-                          strokeWidth: 1,
-                          strokeCap: StrokeCap.butt,
-                          dashPattern: const [5, 5],
-                          padding: const EdgeInsets.all(0),
-                          borderType: BorderType.RRect,
-                          radius: const Radius.circular(Dimensions.radiusDefault),
-                          child: Center(
-                            child: Visibility(
-                              visible: storeRegController.pickedLogo != null,
-                              child: Container(
-                                padding: const EdgeInsets.all(25),
-                                decoration: BoxDecoration(
-                                  border: Border.all(width: 2, color: Colors.white),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(CupertinoIcons.photo_camera_solid, color: Colors.white),
+                  ),
+                  Positioned(
+                    bottom: 0, right: 0, top: 0, left: 0,
+                    child: InkWell(
+                      onTap: () => storeRegController.pickImage(true, false),
+                      child: DottedBorder(
+                        color: Theme.of(context).primaryColor,
+                        strokeWidth: 1,
+                        strokeCap: StrokeCap.butt,
+                        dashPattern: const [5, 5],
+                        padding: const EdgeInsets.all(0),
+                        borderType: BorderType.RRect,
+                        radius: const Radius.circular(Dimensions.radiusDefault),
+                        child: Center(
+                          child: Visibility(
+                            visible: storeRegController.pickedLogo != null,
+                            child: Container(
+                              padding: const EdgeInsets.all(25),
+                              decoration: BoxDecoration(
+                                border: Border.all(width: 2, color: Colors.white),
+                                shape: BoxShape.circle,
                               ),
+                              child: const Icon(CupertinoIcons.photo_camera_solid, color: Colors.white),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ])),
-                ]),
+                  ),
+                ])),
               ),
               //const SizedBox(width: Dimensions.paddingSizeDefault),
 
               Expanded(flex: 6,
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                child: Stack(children: [
+                  Padding(
+                    padding: const EdgeInsets.all(5.0),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      child: storeRegController.pickedCover != null ? GetPlatform.isWeb ? Image.network(
+                        storeRegController.pickedCover!.path, width: context.width, height: 120, fit: BoxFit.cover,
+                      ) : Image.file(
+                        File(storeRegController.pickedCover!.path), width: context.width, height: 120, fit: BoxFit.cover,
+                      ) : SizedBox(
+                        width: context.width, height: 120,
+                        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                  Row(children: [
-                    Text('store_cover'.tr, style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7))),
-                    Text(' (${'3:1'})', style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall)),
-                  ]),
-                  const SizedBox(height: Dimensions.paddingSizeDefault),
+                          Icon(CupertinoIcons.photo_camera_solid, size: 30, color: Theme.of(context).disabledColor.withOpacity(0.6)),
 
-                  Stack(children: [
-                    Padding(
-                      padding: const EdgeInsets.all(5.0),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        child: storeRegController.pickedCover != null ? GetPlatform.isWeb ? Image.network(
-                          storeRegController.pickedCover!.path, width: context.width, height: 120, fit: BoxFit.cover,
-                        ) : Image.file(
-                          File(storeRegController.pickedCover!.path), width: context.width, height: 120, fit: BoxFit.cover,
-                        ) : SizedBox(
-                          width: context.width, height: 120,
-                          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                          Text(
+                            '${'upload_store_cover'.tr} (${'3:1'})',
+                            style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7), fontSize: Dimensions.fontSizeExtraSmall), textAlign: TextAlign.center,
+                          ),
 
-                            Icon(CupertinoIcons.photo_camera_solid, size: 30, color: Theme.of(context).disabledColor.withOpacity(0.6)),
-
-                            Text(
-                              'upload_store_cover'.tr,
-                              style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7), fontSize: Dimensions.fontSizeExtraSmall), textAlign: TextAlign.center,
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                            child: Text(
+                              'upload_jpg_png_gif_maximum_2_mb'.tr,
+                              style: robotoRegular.copyWith(color: Theme.of(context).disabledColor.withOpacity(0.6), fontSize: Dimensions.fontSizeOverSmall),
+                              textAlign: TextAlign.center,
                             ),
+                          ),
 
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                              child: Text(
-                                'upload_jpg_png_gif_maximum_2_mb'.tr,
-                                style: robotoRegular.copyWith(color: Theme.of(context).disabledColor.withOpacity(0.6), fontSize: Dimensions.fontSizeOverSmall),
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-
-                          ]),
-                        ),
+                        ]),
                       ),
                     ),
+                  ),
 
-                    Positioned(
-                      bottom: 0, right: 0, top: 0, left: 0,
-                      child: InkWell(
-                        onTap: () => storeRegController.pickImage(false, false),
-                        child: DottedBorder(
-                          color: Theme.of(context).primaryColor,
-                          strokeWidth: 1,
-                          strokeCap: StrokeCap.butt,
-                          dashPattern: const [5, 5],
-                          padding: const EdgeInsets.all(0),
-                          borderType: BorderType.RRect,
-                          radius: const Radius.circular(Dimensions.radiusDefault),
-                          child: Center(
-                            child: Visibility(
-                              visible: storeRegController.pickedCover != null,
-                              child: Container(
-                                padding: const EdgeInsets.all(25),
-                                decoration: BoxDecoration(
-                                  border: Border.all(width: 3, color: Colors.white),
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Icon(CupertinoIcons.photo_camera_solid, color: Colors.white, size: 50),
+                  Positioned(
+                    bottom: 0, right: 0, top: 0, left: 0,
+                    child: InkWell(
+                      onTap: () => storeRegController.pickImage(false, false),
+                      child: DottedBorder(
+                        color: Theme.of(context).primaryColor,
+                        strokeWidth: 1,
+                        strokeCap: StrokeCap.butt,
+                        dashPattern: const [5, 5],
+                        padding: const EdgeInsets.all(0),
+                        borderType: BorderType.RRect,
+                        radius: const Radius.circular(Dimensions.radiusDefault),
+                        child: Center(
+                          child: Visibility(
+                            visible: storeRegController.pickedCover != null,
+                            child: Container(
+                              padding: const EdgeInsets.all(25),
+                              decoration: BoxDecoration(
+                                border: Border.all(width: 3, color: Colors.white),
+                                shape: BoxShape.circle,
                               ),
+                              child: const Icon(CupertinoIcons.photo_camera_solid, color: Colors.white, size: 50),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ]),
-
+                  ),
                 ]),
               ),
 

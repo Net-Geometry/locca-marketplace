@@ -139,30 +139,6 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
 
   Widget webView(StoreRegistrationController storeRegController, List<DropdownItem<int>> zoneList) {
     return Row(children: [
-      // (widget.fromView && widget.zoneModuleView) ?  Expanded(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      //
-      //   Expanded(
-      //     child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [
-      //         Text('module'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-      //         const SizedBox(height: Dimensions.paddingSizeDefault),
-      //
-      //         storeRegController.moduleList != null ? const ModuleViewWidget() : const SizedBox(),
-      //         SizedBox(height: storeRegController.moduleList != null ? Dimensions.paddingSizeLarge : 0),
-      //       ],
-      //     ),
-      //   ),
-      //
-      //   (widget.fromView && widget.zoneModuleView) ? const SizedBox(width: Dimensions.paddingSizeLarge)  : const SizedBox(),
-      //   Expanded(
-      //     child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [
-      //         Text('zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-      //         const SizedBox(height: Dimensions.paddingSizeDefault),
-      //         //zoneSection(storeRegController, zoneList),
-      //       ],
-      //     ),
-      //   ),
-      //
-      // ])) :  const SizedBox(),
 
       (widget.fromView && widget.zoneModuleView) ?  const SizedBox() : const SizedBox(width: Dimensions.paddingSizeLarge),
 
@@ -234,7 +210,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
                 Factory<VerticalDragGestureRecognizer>(() => VerticalDragGestureRecognizer()),
               },
             ),
-            const Center(child: CustomAssetImageWidget(Images.pickStoreMarker, height: 50, width: 50)),
+            const Center(child: CustomAssetImageWidget(Images.markerStore, height: 40, width: 40)),
 
              Positioned(
                top: widget.fromView ? 10 : 20, left: widget.fromView ? 10 : 20, right: widget.fromView ? null : 20,
