@@ -25,7 +25,7 @@ class NetworkInfo {
           backgroundColor: isNotConnected ? Colors.red : Colors.green,
           duration: Duration(seconds: isNotConnected ? 6000 : 3),
           content: Text(
-            isNotConnected ? 'no_connection' : 'connected',
+            isNotConnected ? 'no_connection'.tr : 'connected'.tr,
             textAlign: TextAlign.center,
           ),
         ));

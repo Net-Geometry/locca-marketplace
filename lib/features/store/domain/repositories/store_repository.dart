@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/domain/models/cart_suggested_item_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
@@ -73,7 +74,7 @@ class StoreRepository implements StoreRepositoryInterface {
   Future<Response> _getFeaturedStoreList() async {
     return await apiClient.getData(
       '${AppConstants.storeUri}/all?featured=1&offset=1&limit=50',
-      headers: HeaderHelper.featuredHeader(),
+      headers: Get.find<SplashController>().module == null && Get.find<SplashController>().configModel!.module == null ? HeaderHelper.featuredHeader() : null,
     );
   }
 

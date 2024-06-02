@@ -1,5 +1,4 @@
 import 'package:sixam_mart/common/widgets/custom_button.dart';
-import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -14,7 +13,6 @@ class StoreRegistrationSuccessBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isStoreRegistration = Get.find<HomeController>().getIsStoreRegistrationSharedPref();
     return Container(
       width: ResponsiveHelper.isDesktop(context) ? 500 : context.width,
       decoration: BoxDecoration(
