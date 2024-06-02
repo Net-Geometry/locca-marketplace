@@ -139,30 +139,30 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
 
   Widget webView(StoreRegistrationController storeRegController, List<DropdownItem<int>> zoneList) {
     return Row(children: [
-      (widget.fromView && widget.zoneModuleView) ?  Expanded(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-        Expanded(
-          child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('module'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-              const SizedBox(height: Dimensions.paddingSizeDefault),
-
-              storeRegController.moduleList != null ? const ModuleViewWidget() : const SizedBox(),
-              SizedBox(height: storeRegController.moduleList != null ? Dimensions.paddingSizeLarge : 0),
-            ],
-          ),
-        ),
-
-        (widget.fromView && widget.zoneModuleView) ? const SizedBox(width: Dimensions.paddingSizeLarge)  : const SizedBox(),
-        Expanded(
-          child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-              const SizedBox(height: Dimensions.paddingSizeDefault),
-              //zoneSection(storeRegController, zoneList),
-            ],
-          ),
-        ),
-
-      ])) :  const SizedBox(),
+      // (widget.fromView && widget.zoneModuleView) ?  Expanded(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      //
+      //   Expanded(
+      //     child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [
+      //         Text('module'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+      //         const SizedBox(height: Dimensions.paddingSizeDefault),
+      //
+      //         storeRegController.moduleList != null ? const ModuleViewWidget() : const SizedBox(),
+      //         SizedBox(height: storeRegController.moduleList != null ? Dimensions.paddingSizeLarge : 0),
+      //       ],
+      //     ),
+      //   ),
+      //
+      //   (widget.fromView && widget.zoneModuleView) ? const SizedBox(width: Dimensions.paddingSizeLarge)  : const SizedBox(),
+      //   Expanded(
+      //     child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [
+      //         Text('zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+      //         const SizedBox(height: Dimensions.paddingSizeDefault),
+      //         //zoneSection(storeRegController, zoneList),
+      //       ],
+      //     ),
+      //   ),
+      //
+      // ])) :  const SizedBox(),
 
       (widget.fromView && widget.zoneModuleView) ?  const SizedBox() : const SizedBox(width: Dimensions.paddingSizeLarge),
 
@@ -170,68 +170,23 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
 
-          Row(children: [
-
-            Expanded(
-              child: ZoneSelectionWidget(storeRegController: storeRegController, zoneList: zoneList, callBack: (){
-                _setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
-              }),
-            ),
-            const SizedBox(width: Dimensions.paddingSizeLarge),
-
-            const Expanded(
-              child: ModuleViewWidget(),
-            ),
-
-          ]),
+          ZoneSelectionWidget(storeRegController: storeRegController, zoneList: zoneList, callBack: (){
+            _setPolygon(storeRegController.zoneList![storeRegController.selectedZoneIndex!]);
+          }),
 
           const SizedBox(height: Dimensions.paddingSizeLarge),
           mapView(storeRegController),
 
         ],
-
       )) : const SizedBox(),
 
     ]);
   }
 
-  /*Widget zoneSection(StoreRegistrationController storeRegController, List<DropdownItem<int>> zoneList) {
-    return storeRegController.zoneIds != null ?  Container(
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          color: Theme.of(context).cardColor,
-          border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
-      ),
-      child: CustomDropdown<int>(
-        onChange: (int? value, int index) {
-          storeRegController.setZoneIndex(value);
-        },
-        dropdownButtonStyle: DropdownButtonStyle(
-          height: 45,
-          padding: const EdgeInsets.symmetric(
-            vertical: Dimensions.paddingSizeExtraSmall,
-            horizontal: Dimensions.paddingSizeExtraSmall,
-          ),
-          primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
-        ),
-        dropdownStyle: DropdownStyle(
-          elevation: 10,
-          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-        ),
-        items: zoneList,
-        child: Padding(
-          padding: const EdgeInsets.only(left: 8),
-          child: Text(storeRegController.selectedZoneIndex == -1 ? 'select_zone'.tr : storeRegController.zoneList![storeRegController.selectedZoneIndex!].name.toString()),
-        ),
-      ),
-    ) : Center(child: Text('service_not_available_in_this_area'.tr));
-  }*/
-
   Widget mapView(StoreRegistrationController storeRegController) {
     return storeRegController.zoneList!.isNotEmpty ? Center(
       child: Container(
-        height: ResponsiveHelper.isDesktop(context) ? widget.fromView ? 180 : MediaQuery.of(context).size.height * 0.8
+        height: ResponsiveHelper.isDesktop(context) ? widget.fromView ? 190 : MediaQuery.of(context).size.height * 0.8
             : widget.fromView ? 150 : (context.height * 0.87),
         width: widget.inDialog ? MediaQuery.of(context).size.width * 0.7 : MediaQuery.of(context).size.width,
         decoration: widget.fromView ? BoxDecoration(
@@ -321,15 +276,19 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
               bottom: 50, right: 0,
               child: InkWell(
                 onTap: () {
-                  if(ResponsiveHelper.isDesktop(context)) {
-                    showGeneralDialog(context: context, pageBuilder: (_,__,___) {
-                      return Center(child: SelectLocationViewWidget(fromView: false, mapController: _mapController, inDialog: true));
-                    });
+                  if(storeRegController.selectedZoneIndex == -1) {
+                    showCustomSnackBar('please_select_zone'.tr);
                   } else {
-                    Get.to(Scaffold(
-                      appBar: CustomAppBar(title: 'set_your_store_location'.tr),
-                      body: SelectLocationViewWidget(fromView: false, mapController: _mapController),
-                    ));
+                    if(ResponsiveHelper.isDesktop(context)) {
+                      showGeneralDialog(context: context, pageBuilder: (_,__,___) {
+                        return Center(child: SelectLocationViewWidget(fromView: false, mapController: _mapController, inDialog: true));
+                      });
+                    } else {
+                      Get.to(Scaffold(
+                        appBar: CustomAppBar(title: 'set_your_store_location'.tr),
+                        body: SelectLocationViewWidget(fromView: false, mapController: _mapController),
+                      ));
+                    }
                   }
                 },
                 child: Container(

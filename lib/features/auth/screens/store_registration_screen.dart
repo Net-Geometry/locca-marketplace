@@ -8,8 +8,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
+import 'package:sixam_mart/common/widgets/custom_dropdown.dart';
 import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
+import 'package:sixam_mart/features/auth/widgets/module_view_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/web_registration_stepper_widget.dart';
+import 'package:sixam_mart/features/auth/widgets/zone_selection_widget.dart';
 import 'package:sixam_mart/features/dashboard/screens/dashboard_screen.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -702,6 +705,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 ),
                 const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
 
+                const ModuleViewWidget(),
+                const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
+
                 CustomTextField(
                   titleText: 'write_store_address'.tr,
                   labelText: 'address'.tr,
@@ -978,11 +984,14 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
       ),
       const SizedBox(height: Dimensions.paddingSizeDefault),
 
-      Row(children: [
-        const Icon(Icons.person),
-        const SizedBox(width: Dimensions.paddingSizeSmall),
-        Text('owner_information'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault))
-      ]),
+      Form(
+        key: _formKeySecond,
+        child: Row(children: [
+          const Icon(Icons.person),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
+          Text('owner_information'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault))
+        ]),
+      ),
       const SizedBox(height: Dimensions.paddingSizeSmall),
 
       Container(
@@ -993,66 +1002,63 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
         ),
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
         margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-        child: Form(
-          key: _formKeySecond,
-          child: Column(children: [
+        child: Column(children: [
 
-            Row(children: [
+          Row(children: [
 
-              Expanded(child: CustomTextField(
-                titleText: 'write_first_name'.tr,
-                controller: _fNameController,
-                focusNode: _fNameFocus,
-                nextFocus: _lNameFocus,
-                inputType: TextInputType.name,
-                capitalization: TextCapitalization.words,
-                prefixIcon: CupertinoIcons.person_crop_circle_fill,
-                iconSize: 25,
+            Expanded(child: CustomTextField(
+              titleText: 'write_first_name'.tr,
+              controller: _fNameController,
+              focusNode: _fNameFocus,
+              nextFocus: _lNameFocus,
+              inputType: TextInputType.name,
+              capitalization: TextCapitalization.words,
+              prefixIcon: CupertinoIcons.person_crop_circle_fill,
+              iconSize: 25,
+              required: true,
+              labelText: 'first_name'.tr,
+              validator: (value) => ValidateCheck.validateEmptyText(value, "first_name_field_is_required".tr),
+            )),
+            const SizedBox(width: Dimensions.paddingSizeLarge),
+
+            Expanded(child: CustomTextField(
+              titleText: 'write_last_name'.tr,
+              controller: _lNameController,
+              focusNode: _lNameFocus,
+              nextFocus: _phoneFocus,
+              prefixIcon: CupertinoIcons.person_crop_circle_fill,
+              iconSize: 25,
+              inputType: TextInputType.name,
+              capitalization: TextCapitalization.words,
+              required: true,
+              labelText: 'last_name'.tr,
+              validator: (value) => ValidateCheck.validateEmptyText(value, "last_name_field_is_required".tr),
+            )),
+            const SizedBox(width: Dimensions.paddingSizeLarge),
+
+            Expanded(
+              child: CustomTextField(
+                titleText: 'enter_phone_number'.tr,
+                controller: _phoneController,
+                focusNode: _phoneFocus,
+                nextFocus: _emailFocus,
+                inputType: TextInputType.phone,
+                isPhone: true,
+                onCountryChanged: (CountryCode countryCode) {
+                  _countryDialCode = countryCode.dialCode;
+                },
+                countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                    : Get.find<LocalizationController>().locale.countryCode,
                 required: true,
-                labelText: 'first_name'.tr,
-                validator: (value) => ValidateCheck.validateEmptyText(value, "first_name_field_is_required".tr),
-              )),
-              const SizedBox(width: Dimensions.paddingSizeLarge),
-
-              Expanded(child: CustomTextField(
-                titleText: 'write_last_name'.tr,
-                controller: _lNameController,
-                focusNode: _lNameFocus,
-                nextFocus: _phoneFocus,
-                prefixIcon: CupertinoIcons.person_crop_circle_fill,
-                iconSize: 25,
-                inputType: TextInputType.name,
-                capitalization: TextCapitalization.words,
-                required: true,
-                labelText: 'last_name'.tr,
-                validator: (value) => ValidateCheck.validateEmptyText(value, "last_name_field_is_required".tr),
-              )),
-              const SizedBox(width: Dimensions.paddingSizeLarge),
-
-              Expanded(
-                child: CustomTextField(
-                  titleText: 'enter_phone_number'.tr,
-                  controller: _phoneController,
-                  focusNode: _phoneFocus,
-                  nextFocus: _emailFocus,
-                  inputType: TextInputType.phone,
-                  isPhone: true,
-                  onCountryChanged: (CountryCode countryCode) {
-                    _countryDialCode = countryCode.dialCode;
-                  },
-                  countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
-                      : Get.find<LocalizationController>().locale.countryCode,
-                  required: true,
-                  labelText: 'phone'.tr,
-                  validator: (value) => ValidateCheck.validateEmptyText(value, null),
-                ),
+                labelText: 'phone'.tr,
+                validator: (value) => ValidateCheck.validateEmptyText(value, null),
               ),
-
-            ]),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
+            ),
 
           ]),
-        ),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
+
+        ]),
       ),
       const SizedBox(height: Dimensions.paddingSizeDefault),
 
@@ -1271,6 +1277,10 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   showCustomSnackBar('enter_store_name'.tr);
                 }else if(storeRegController.restaurantLocation == null) {
                   showCustomSnackBar('set_store_location'.tr);
+                }else if(storeRegController.selectedZoneIndex == -1) {
+                  showCustomSnackBar('please_select_zone'.tr);
+                }else if(storeRegController.selectedModuleIndex == -1) {
+                  showCustomSnackBar('please_select_module_first'.tr);
                 }else if(vat.isEmpty) {
                   showCustomSnackBar('enter_vat_amount'.tr);
                 }else if(minTime.isEmpty) {
