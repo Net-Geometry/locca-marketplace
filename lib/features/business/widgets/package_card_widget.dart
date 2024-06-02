@@ -50,7 +50,10 @@ class PackageCardWidget extends StatelessWidget {
           top: 30, left: 0, right: 0,
           child: Column(children: [
 
-            Text('${packages.packageName}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: canSelect ? Theme.of(context).cardColor : Colors.cyan.shade700)),
+            Text(
+              '${packages.packageName}', textAlign: TextAlign.center,
+              style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: canSelect ? Theme.of(context).cardColor : Colors.cyan.shade700),
+            ),
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Text(
