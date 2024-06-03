@@ -105,7 +105,7 @@ class _DeliveryInstructionBottomSheetWidgetState extends State<DeliveryInstructi
               CustomButton(
                 onPressed: (parcelController.instructionselectedIndex != -1 || parcelController.customNoteController.text.isNotEmpty) ? () {
 
-                  parcelController.setselectedIndex(null);
+                  parcelController.setSelectedIndex(null);
                   parcelController.setCustomNote(null);
                   Get.back();
 

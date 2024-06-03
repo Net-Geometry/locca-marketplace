@@ -68,7 +68,7 @@ class DashboardScreenState extends State<DashboardScreen> {
         Future.delayed(const Duration(seconds: 1), () => showAnimatedDialog(context, const CongratulationDialogue()));
       }
       suggestAddressBottomSheet();
-      Get.find<OrderController>().getRunningOrders(1);
+      Get.find<OrderController>().getRunningOrders(1, fromDashboard: true);
     }
 
     _pageIndex = widget.pageIndex;

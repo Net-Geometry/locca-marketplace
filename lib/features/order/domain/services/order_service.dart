@@ -17,8 +17,8 @@ class OrderService implements OrderServiceInterface {
 
 
   @override
-  Future<PaginatedOrderModel?> getRunningOrderList(int offset) async {
-    return await orderRepositoryInterface.getList(isRunningOrder: true, offset: offset);
+  Future<PaginatedOrderModel?> getRunningOrderList(int offset, bool fromDashboard) async {
+    return await orderRepositoryInterface.getList(isRunningOrder: true, offset: offset, fromDashboard: fromDashboard);
   }
 
   @override

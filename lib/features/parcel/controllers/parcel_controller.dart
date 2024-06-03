@@ -334,7 +334,7 @@ class ParcelController extends GetxController implements GetxService {
     }
   }
 
-  void setselectedIndex(int? index) {
+  void setSelectedIndex(int? index) {
     if(index != null) {
       _selectedIndexNote = index;
     }else{

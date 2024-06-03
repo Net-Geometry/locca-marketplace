@@ -116,14 +116,14 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getRunningOrders(int offset, {bool isUpdate = false}) async {
+  Future<void> getRunningOrders(int offset, {bool isUpdate = false, bool fromDashboard = false}) async {
     if(offset == 1) {
       _runningOrderModel = null;
       if(isUpdate) {
         update();
       }
     }
-    PaginatedOrderModel? orderModel = await orderServiceInterface.getRunningOrderList(offset);
+    PaginatedOrderModel? orderModel = await orderServiceInterface.getRunningOrderList(offset, fromDashboard);
     if (orderModel != null) {
       if (offset == 1) {
         _runningOrderModel = orderModel;

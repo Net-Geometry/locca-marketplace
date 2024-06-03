@@ -32,6 +32,7 @@ class MapScreenState extends State<MapScreen> {
     super.initState();
 
     _latLng = LatLng(double.parse(widget.address.latitude!), double.parse(widget.address.longitude!));
+    print('====xxxxx====> $_latLng');
     _setMarker();
   }
 
@@ -121,15 +122,19 @@ class MapScreenState extends State<MapScreen> {
     Uint8List destinationImageData = await convertAssetToUnit8List(
       widget.fromStore ? widget.isFood ? Images.restaurantMarker : Images.markerStore : Images.locationMarker, width: widget.isFood ? 120 : 178,
     );
+    print('====s=: $destinationImageData');
 
     _markers = <Marker>{};
     _markers.add(Marker(
-      markerId: const MarkerId('marker'),
+      markerId: const MarkerId('marker1'),
       position: _latLng,
       icon: BitmapDescriptor.bytes(destinationImageData),
     ));
 
     setState(() {});
+    Future.delayed(Duration(seconds: 2), () => setState(() {
+      print('set state call');
+    }));
   }
 
   Future<Uint8List> convertAssetToUnit8List(String imagePath, {int width = 50}) async {

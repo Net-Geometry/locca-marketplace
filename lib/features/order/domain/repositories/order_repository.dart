@@ -77,9 +77,9 @@ class OrderRepository implements OrderRepositoryInterface {
   }
 
   @override
-  Future getList({int? offset, bool isRunningOrder = false, bool isHistoryOrder = false, bool isCancelReasons = false, bool isRefundReasons = false}) async {
+  Future getList({int? offset, bool isRunningOrder = false, bool isHistoryOrder = false, bool isCancelReasons = false, bool isRefundReasons = false, bool fromDashboard = false}) async {
     if(isRunningOrder) {
-      return await _getRunningOrderList(offset!);
+      return await _getRunningOrderList(offset!, fromDashboard);
     } else if(isHistoryOrder) {
       return await _getHistoryOrderList(offset!);
     } else if(isCancelReasons) {
@@ -89,9 +89,9 @@ class OrderRepository implements OrderRepositoryInterface {
     }
   }
 
-  Future<PaginatedOrderModel?> _getRunningOrderList(int offset) async {
+  Future<PaginatedOrderModel?> _getRunningOrderList(int offset, bool fromDashboard) async {
     PaginatedOrderModel? runningOrderModel;
-    Response response = await apiClient.getData('${AppConstants.runningOrderListUri}?offset=$offset&limit=${50}');
+    Response response = await apiClient.getData('${AppConstants.runningOrderListUri}?offset=$offset&limit=${fromDashboard ? 50 : 10}');
     if (response.statusCode == 200) {
       runningOrderModel = PaginatedOrderModel.fromJson(response.body);
     }

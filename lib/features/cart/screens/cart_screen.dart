@@ -66,6 +66,7 @@ class _CartScreenState extends State<CartScreen> {
       if(Get.find<CartController>().needExtraPackage){
         Get.find<CartController>().toggleExtraPackage(willUpdate: false);
       }
+      print('==========call from heere 1');
       Get.find<CartController>().setAvailableIndex(-1, willUpdate: false);
       Get.find<StoreController>().getCartStoreSuggestedItemList(Get.find<CartController>().cartList[0].item!.storeId);
       Get.find<StoreController>().getStoreDetails(Store(id: Get.find<CartController>().cartList[0].item!.storeId, name: null), false, fromCart: true);
@@ -311,13 +312,29 @@ class _CartScreenState extends State<CartScreen> {
                 children: [
                   InkWell(
                     onTap: (){
-                      if(ResponsiveHelper.isDesktop(context)){
-                        Get.dialog(const Dialog(child: NotAvailableBottomSheetWidget()));
-                      }else{
+                      if(ResponsiveHelper.isDesktop(context)) {
+                        Get.dialog(const Dialog(child: NotAvailableBottomSheetWidget())).then((value) {
+                          if(value != null) {
+                            cartController.setAvailableIndex(value, willUpdate: false);
+                          } else if(cartController.notAvailableIndex == -1) {
+                            cartController.setAvailableIndex(-1);
+                          } else {
+                            cartController.setAvailableIndex(cartController.notAvailableIndex);
+                          }
+                        });
+                      } else {
                         showModalBottomSheet(
                           context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
                           builder: (con) => const NotAvailableBottomSheetWidget(),
-                        );
+                        ).then((value) {
+                          if(value != null) {
+                            cartController.setAvailableIndex(value, willUpdate: false);
+                          } else if(cartController.notAvailableIndex == -1) {
+                            cartController.setAvailableIndex(-1);
+                          } else {
+                            cartController.setAvailableIndex(cartController.notAvailableIndex);
+                          }
+                        });
                       }
                     },
                     child: Row(children: [

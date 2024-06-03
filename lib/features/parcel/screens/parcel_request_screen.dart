@@ -86,7 +86,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
     Get.find<ParcelController>().setInstructionselectedIndex(-1, notify: false);
     Get.find<ParcelController>().setCustomNoteController('', notify: false);
-    Get.find<ParcelController>().setselectedIndex(-1);
+    Get.find<ParcelController>().setSelectedIndex(-1);
     Get.find<ParcelController>().setCustomNote('');
   }
 
@@ -242,7 +242,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                                   onTap: () {
                                     parcelController.setInstructionselectedIndex(-1, notify: false);
                                     parcelController.setCustomNoteController('');
-                                    Get.find<ParcelController>().setselectedIndex(-1);
+                                    Get.find<ParcelController>().setSelectedIndex(-1);
                                     Get.find<ParcelController>().setCustomNote('');
                                   },
                                   child: Icon(Icons.clear, color: Theme.of(context).disabledColor, size: 20),

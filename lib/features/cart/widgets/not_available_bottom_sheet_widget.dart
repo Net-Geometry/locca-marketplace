@@ -30,7 +30,7 @@ class NotAvailableBottomSheetWidget extends StatelessWidget {
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('if_any_product_is_not_available'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
             IconButton(
-              onPressed: ()=> Get.back(),
+              onPressed: () => Get.back(),
               icon: Icon(Icons.clear, color: Theme.of(context).disabledColor),
             )
           ]),
@@ -67,7 +67,7 @@ class NotAvailableBottomSheetWidget extends StatelessWidget {
               return CustomButton(
                 buttonText: 'apply'.tr,
                 onPressed: cartController.notAvailableIndex == -1 ? null : (){
-                 Get.back();
+                 Get.back(result: cartController.notAvailableIndex);
                 },
               );
             }

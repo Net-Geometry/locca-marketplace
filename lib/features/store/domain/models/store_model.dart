@@ -384,7 +384,7 @@ class Refund {
     orderId = json['order_id'];
     if (json['image_full_url'] != null) {
       imageFullUrl = [];
-      jsonDecode(json['image_full_url']).forEach((v) => imageFullUrl!.add(v));
+      json['image_full_url'].forEach((v) => imageFullUrl!.add(v));
     }
     customerReason = json['customer_reason'];
     customerNote = json['customer_note'];
