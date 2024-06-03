@@ -122,19 +122,20 @@ class MapScreenState extends State<MapScreen> {
     Uint8List destinationImageData = await convertAssetToUnit8List(
       widget.fromStore ? widget.isFood ? Images.restaurantMarker : Images.markerStore : Images.locationMarker, width: widget.isFood ? 120 : 178,
     );
+
+    final BitmapDescriptor selectedProvider = await convertAssetToBitmapDescriptor(widget.fromStore ? widget.isFood ? Images.restaurantMarker : Images.markerStore : Images.locationMarker, width: 50, height: 50);
+
     print('====s=: $destinationImageData');
 
     _markers = <Marker>{};
     _markers.add(Marker(
       markerId: const MarkerId('marker1'),
       position: _latLng,
-      icon: BitmapDescriptor.bytes(destinationImageData),
+      icon: selectedProvider,
+      // icon: BitmapDescriptor.bytes(destinationImageData),
     ));
 
     setState(() {});
-    Future.delayed(Duration(seconds: 2), () => setState(() {
-      print('set state call');
-    }));
   }
 
   Future<Uint8List> convertAssetToUnit8List(String imagePath, {int width = 50}) async {
@@ -142,6 +143,10 @@ class MapScreenState extends State<MapScreen> {
     Codec codec = await instantiateImageCodec(data.buffer.asUint8List(), targetWidth: width);
     FrameInfo fi = await codec.getNextFrame();
     return (await fi.image.toByteData(format: ImageByteFormat.png))!.buffer.asUint8List();
+  }
+
+  Future<BitmapDescriptor> convertAssetToBitmapDescriptor(String imagePath, {double height = 50 ,double width = 50}) async {
+    return BitmapDescriptor.fromAssetImage(ImageConfiguration(size: Size(width, height)), imagePath);
   }
 
 }
