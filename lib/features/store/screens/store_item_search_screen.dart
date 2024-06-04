@@ -43,7 +43,7 @@ class _StoreItemSearchScreenState extends State<StoreItemSearchScreen> {
               color: Theme.of(context).cardColor,
               alignment: Alignment.center,
               child: SizedBox(width: Dimensions.webMaxWidth, child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
                 child: Row(children: [
 
                   IconButton(
@@ -81,6 +81,8 @@ class _StoreItemSearchScreenState extends State<StoreItemSearchScreen> {
                       _searchController.text.trim(), widget.storeID, 1, Get.find<StoreController>().searchType,
                     ),
                   )),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
+
 
                   VegFilterWidget(
                     type: storeController.searchText.isNotEmpty ? storeController.searchType : null,
