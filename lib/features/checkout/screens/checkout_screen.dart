@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
@@ -217,11 +216,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           );
 
           bool isPrescriptionRequired = _checkPrescriptionRequired();
-
-
-          if (kDebugMode) {
-            print('=====referralDiscount===?> $referralDiscount');
-          }
 
           total = total - referralDiscount;
 
@@ -931,9 +925,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   double _calculateReferralDiscount(double subTotal, double discount, double couponDiscount) {
-    if (kDebugMode) {
-      print('=====>>>ss>>>> $subTotal, $discount, $couponDiscount');
-    }
     double referralDiscount = 0;
     if(Get.find<ProfileController>().userInfoModel != null &&  Get.find<ProfileController>().userInfoModel!.isValidForDiscount!) {
       if (Get.find<ProfileController>().userInfoModel!.discountAmountType! == "percentage") {

@@ -67,6 +67,7 @@ class _CartScreenState extends State<CartScreen> {
       if(Get.find<CartController>().needExtraPackage){
         Get.find<CartController>().toggleExtraPackage(willUpdate: false);
       }
+      print('====here ====1 calling====');
       Get.find<CartController>().setAvailableIndex(-1, willUpdate: false);
       Get.find<StoreController>().getCartStoreSuggestedItemList(Get.find<CartController>().cartList[0].item!.storeId);
       Get.find<StoreController>().getStoreDetails(Store(id: Get.find<CartController>().cartList[0].item!.storeId, name: null), false, fromCart: true);
@@ -85,7 +86,7 @@ class _CartScreenState extends State<CartScreen> {
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<StoreController>(builder: (storeController) {
         return GetBuilder<CartController>(builder: (cartController) {
-
+          print('====hhhhh===> ${cartController.notAvailableIndex}');
           return cartController.cartList.isNotEmpty ? Column(children: [
 
             Expanded(
@@ -107,12 +108,15 @@ class _CartScreenState extends State<CartScreen> {
                     }
                   },
                   child: Container(
-                    constraints: const BoxConstraints.expand(height: 30),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).disabledColor.withOpacity(0.5),
-                      borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
+                    color: Theme.of(context).cardColor,
+                    child: Container(
+                      constraints: const BoxConstraints.expand(height: 30),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).disabledColor.withOpacity(0.5),
+                        borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
+                      ),
+                      child: Icon(Icons.drag_handle, color: Theme.of(context).hintColor, size: 25),
                     ),
-                    child:  Icon(Icons.drag_handle, color: Theme.of(context).disabledColor, size: 25),
                   ),
                 ),
 
@@ -328,28 +332,12 @@ class _CartScreenState extends State<CartScreen> {
                   InkWell(
                     onTap: (){
                       if(ResponsiveHelper.isDesktop(context)) {
-                        Get.dialog(const Dialog(child: NotAvailableBottomSheetWidget())).then((value) {
-                          if(value != null) {
-                            cartController.setAvailableIndex(value, willUpdate: false);
-                          } else if(cartController.notAvailableIndex == -1) {
-                            cartController.setAvailableIndex(-1);
-                          } else {
-                            cartController.setAvailableIndex(cartController.notAvailableIndex);
-                          }
-                        });
+                        Get.dialog(const Dialog(child: NotAvailableBottomSheetWidget()));
                       } else {
                         showModalBottomSheet(
                           context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
                           builder: (con) => const NotAvailableBottomSheetWidget(),
-                        ).then((value) {
-                          if(value != null) {
-                            cartController.setAvailableIndex(value, willUpdate: false);
-                          } else if(cartController.notAvailableIndex == -1) {
-                            cartController.setAvailableIndex(-1);
-                          } else {
-                            cartController.setAvailableIndex(cartController.notAvailableIndex);
-                          }
-                        });
+                        );
                       }
                     },
                     child: Row(children: [
@@ -596,14 +584,10 @@ class CheckoutButton extends StatelessWidget {
                   children: [
                     InkWell(
                       onTap: (){
-                        if(ResponsiveHelper.isDesktop(context)){
-                          Get.dialog(const Dialog(child: NotAvailableBottomSheetWidget()));
-                        }else{
                           showModalBottomSheet(
                             context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
                             builder: (con) => const NotAvailableBottomSheetWidget(),
                           );
-                        }
                       },
                       child: Row(children: [
                         Expanded(child: Text('if_any_product_is_not_available'.tr, style: robotoMedium, maxLines: 2, overflow: TextOverflow.ellipsis)),
@@ -631,6 +615,7 @@ class CheckoutButton extends StatelessWidget {
                   isBold:  ResponsiveHelper.isDesktop(context) ? false : true,
                   radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
                   onPressed: () {
+                    print('====fff===> ${cartController.notAvailableIndex}');
                   if(!cartController.cartList.first.item!.scheduleOrder! && availableList.contains(false)) {
                     showCustomSnackBar('one_or_more_product_unavailable'.tr);
                   } /*else if(AuthHelper.isGuestLoggedIn() && !Get.find<SplashController>().configModel!.guestCheckoutStatus!) {
