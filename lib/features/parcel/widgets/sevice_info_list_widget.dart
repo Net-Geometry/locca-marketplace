@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -45,9 +47,11 @@ class ServiceInfoListWidget extends StatelessWidget {
 
           Container(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: 22.5),
-            margin: const EdgeInsets.only(left: 7),
+            margin: EdgeInsets.only(left: Get.find<LocalizationController>().isLtr ? 7 : 0, right: Get.find<LocalizationController>().isLtr ? 0 : 7),
             decoration: BoxDecoration(
-              border: index == title.length - 1 ? null : Border(left: BorderSide(width: 1, color: Theme.of(context).disabledColor))),
+              border: index == title.length - 1 ? null : Border(left: Get.find<LocalizationController>().isLtr ? BorderSide(width: 1, color: Theme.of(context).disabledColor)
+                  : BorderSide.none, right: Get.find<LocalizationController>().isLtr ? BorderSide.none : BorderSide(width: 1, color: Theme.of(context).disabledColor)),
+            ),
             child: Text(
               subTitle![index],
               style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
