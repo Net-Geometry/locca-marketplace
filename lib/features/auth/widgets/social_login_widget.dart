@@ -51,7 +51,7 @@ class SocialLoginWidget extends StatelessWidget {
 
         Get.find<SplashController>().configModel!.socialLogin![1].status! ? InkWell(
           onTap: () async{
-            LoginResult result = await FacebookAuth.instance.login();
+            LoginResult result = await FacebookAuth.instance.login(loginBehavior: LoginBehavior.webOnly);
             if (result.status == LoginStatus.success) {
               Map userData = await FacebookAuth.instance.getUserData();
               Get.find<AuthController>().loginWithSocialMedia(SocialLogInBody(
