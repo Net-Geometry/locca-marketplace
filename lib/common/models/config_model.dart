@@ -72,7 +72,6 @@ class ConfigModel {
   bool? offlinePaymentStatus;
   bool? guestCheckoutStatus;
 
-  BusinessPlan? businessPlan;
   double? adminCommission;
   int? subscriptionFreeTrialDays;
   bool? subscriptionFreeTrialStatus;
@@ -252,7 +251,6 @@ class ConfigModel {
     addFundStatus = json['add_fund_status'] == 1;
     offlinePaymentStatus = json['offline_payment_status'] == 1;
     guestCheckoutStatus = json['guest_checkout_status'] == 1;
-    businessPlan = json['business_plan'] != null ? BusinessPlan.fromJson(json['business_plan']) : BusinessPlan(commission: 1, subscription: 1);
     adminCommission = json['admin_commission']?.toDouble();
     subscriptionFreeTrialDays = json['subscription_free_trial_days'];
     subscriptionFreeTrialStatus = json['subscription_free_trial_status'] == 1 ? true : false;
@@ -350,9 +348,6 @@ class ConfigModel {
     data['add_fund_status'] = addFundStatus;
     data['offline_payment_status'] = offlinePaymentStatus;
     data['guest_checkout_status'] = guestCheckoutStatus;
-    if (businessPlan != null) {
-      data['business_plan'] = businessPlan!.toJson();
-    }
     data['admin_commission'] = adminCommission;
     data['subscription_free_trial_days'] = subscriptionFreeTrialDays;
     data['subscription_free_trial_status'] = subscriptionFreeTrialStatus;

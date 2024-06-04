@@ -42,7 +42,6 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Get.find<BusinessController>().getPackageList(isUpdate: false);
     bool isDesktop = ResponsiveHelper.isDesktop(context);
 
     return GetBuilder<BusinessController>(builder: (businessController) {
