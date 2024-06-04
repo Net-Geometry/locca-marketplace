@@ -17,7 +17,8 @@ class TrackDetailsViewWidget extends StatelessWidget {
   final String? status;
   final OrderModel track;
   final Function? callback;
-  const TrackDetailsViewWidget({super.key, required this.track, required this.status, this.callback});
+  final bool showChatPermission;
+  const TrackDetailsViewWidget({super.key, required this.track, required this.status, this.callback, required this.showChatPermission});
 
   @override
   Widget build(BuildContext context) {
@@ -144,7 +145,7 @@ class TrackDetailsViewWidget extends StatelessWidget {
           ),
           const SizedBox(width: Dimensions.paddingSizeSmall),
 
-          InkWell(
+          showChatPermission ? InkWell(
             onTap: callback as void Function()?,
             child: Container(
               padding: EdgeInsets.symmetric(vertical: Get.context!.width >= 1300 ? 7 : Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
@@ -154,7 +155,7 @@ class TrackDetailsViewWidget extends StatelessWidget {
               ),
               child: Icon(Icons.chat, size: 12, color: Theme.of(context).cardColor),
             ),
-          ),
+          ) : const SizedBox(),
         ]),
 
       ]),

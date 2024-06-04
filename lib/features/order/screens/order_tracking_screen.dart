@@ -37,6 +37,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
   bool _isLoading = true;
   Set<Marker> _markers = HashSet<Marker>();
   Timer? _timer;
+  bool showChatPermission = true;
 
   void _loadData() async {
     await Get.find<OrderController>().trackOrder(widget.orderID, null, true, contactNumber: widget.contactNumber);
@@ -77,18 +78,13 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
         if(orderController.trackModel != null) {
           track = orderController.trackModel;
 
-
-          /*if(_controller != null && GetPlatform.isWeb) {
-            if(_track.deliveryAddress != null) {
-              _controller.showMarkerInfoWindow(MarkerId('destination'));
-            }
-            if(_track.store != null) {
-              _controller.showMarkerInfoWindow(MarkerId('store'));
-            }
-            if(_track.deliveryMan != null) {
-              _controller.showMarkerInfoWindow(MarkerId('delivery_boy'));
-            }
-          }*/
+          if (track!.store!.storeBusinessModel == 'commission') {
+            showChatPermission = true;
+          } else if (track.store!.storeSubscription != null && track.store!.storeBusinessModel == 'subscription') {
+            showChatPermission = track.store!.storeSubscription!.chat == 1;
+          } else {
+            showChatPermission = false;
+          }
         }
 
         return track != null ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(children: [
@@ -124,7 +120,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
           Positioned(
             bottom: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
-            child: TrackDetailsViewWidget(status: track.orderStatus, track: track, callback: () async{
+            child: TrackDetailsViewWidget(status: track.orderStatus, track: track, showChatPermission: showChatPermission, callback: () async{
               _timer?.cancel();
               await Get.toNamed(RouteHelper.getChatRoute(
                 notificationBody: NotificationBodyModel(deliverymanId: track!.deliveryMan!.id, orderId: int.parse(widget.orderID!)),
