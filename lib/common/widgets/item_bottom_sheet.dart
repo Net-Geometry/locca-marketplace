@@ -485,7 +485,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                               if(success) {
                                                 await Get.find<CartController>().addToCartOnline(onlineCart);
                                                 Get.back();
-                                                showCartSnackBar();
+                                                //showCartSnackBar();
                                               }
                                             });
 
@@ -506,7 +506,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                           });
                                         }
 
-                                        showCartSnackBar();
+                                        //showCartSnackBar();
                                       }
                                     }
                                   }

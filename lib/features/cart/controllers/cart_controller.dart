@@ -58,6 +58,9 @@ class CartController extends GetxController implements GetxService {
   bool _needExtraPackage = true;
   bool get needExtraPackage => _needExtraPackage;
 
+  bool _isExpanded = true;
+  bool get isExpanded => _isExpanded;
+
   void toggleExtraPackage({bool willUpdate = true}) {
     _needExtraPackage = !_needExtraPackage;
     if(willUpdate) {
@@ -296,5 +299,9 @@ class CartController extends GetxController implements GetxService {
     return cartServiceInterface.cartVariant(itemId, _cartList);
   }
 
+  void setExpanded(bool setExpand) {
+    _isExpanded = setExpand;
+    update();
+  }
 
 }

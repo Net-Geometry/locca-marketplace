@@ -44,6 +44,7 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   final ScrollController scrollController = ScrollController();
+  GlobalKey<ExpandableBottomSheetState> key = GlobalKey();
   @override
   void initState() {
     super.initState();
@@ -66,7 +67,6 @@ class _CartScreenState extends State<CartScreen> {
       if(Get.find<CartController>().needExtraPackage){
         Get.find<CartController>().toggleExtraPackage(willUpdate: false);
       }
-      print('==========call from heere 1');
       Get.find<CartController>().setAvailableIndex(-1, willUpdate: false);
       Get.find<StoreController>().getCartStoreSuggestedItemList(Get.find<CartController>().cartList[0].item!.storeId);
       Get.find<StoreController>().getStoreDetails(Store(id: Get.find<CartController>().cartList[0].item!.storeId, name: null), false, fromCart: true);
@@ -90,6 +90,32 @@ class _CartScreenState extends State<CartScreen> {
 
             Expanded(
               child: ExpandableBottomSheet(
+                key: key,
+                persistentHeader: InkWell(
+                  onTap: (){
+                    if(cartController.isExpanded){
+                      cartController.setExpanded(false);
+                      setState(() {
+                        key.currentState!.contract();
+                      });
+
+                    } else {
+                      cartController.setExpanded(true);
+                      setState(() {
+                        key.currentState!.expand();
+                      });
+                    }
+                  },
+                  child: Container(
+                    constraints: const BoxConstraints.expand(height: 30),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).disabledColor.withOpacity(0.5),
+                      borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
+                    ),
+                    child:  Icon(Icons.drag_handle, color: Theme.of(context).disabledColor, size: 25),
+                  ),
+                ),
+
                 background: Column(children: [
 
                   WebScreenTitleWidget(title: 'cart_list'.tr),
@@ -169,7 +195,6 @@ class _CartScreenState extends State<CartScreen> {
 
                 ]),
 
-                persistentContentHeight: isDesktop ? 0 : 25,
                 expandableContent: isDesktop ? const SizedBox() : Container(
                   width: context.width,
                   decoration: BoxDecoration(
@@ -177,16 +202,6 @@ class _CartScreenState extends State<CartScreen> {
                     borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
                   ),
                   child: Column(children: [
-
-                    Container(
-                      width: context.width,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).disabledColor.withOpacity(0.5),
-                        borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
-                      ),
-                      child: Icon(Icons.drag_handle, color: Theme.of(context).disabledColor, size: 25),
-                    ),
-
                     Container(
                       padding: const EdgeInsets.only(
                         left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall,
