@@ -29,6 +29,8 @@ class ReferAndEarnScreen extends StatefulWidget {
 
 class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
 
+  GlobalKey<ExpandableBottomSheetState> key = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -179,8 +181,53 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
           _initCall();
           setState(() {});
         }),
+        key: key,
+        persistentHeader: ResponsiveHelper.isDesktop(context) ? null : InkWell(
+          onTap: (){
+            if(key.currentState?.expansionStatus == ExpansionStatus.expanded){
+              setState(() {
+                key.currentState!.contract();
+              });
 
-        persistentContentHeight: ResponsiveHelper.isDesktop(context) ? 0 : 60,
+            } else {
+              setState(() {
+                key.currentState!.expand();
+              });
+            }
+          },
+          child: Container(
+            constraints: const BoxConstraints.expand(height: 60),
+            decoration: BoxDecoration(
+              borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.paddingSizeExtraLarge), topRight: Radius.circular(Dimensions.paddingSizeExtraLarge)),
+              color: Theme.of(context).primaryColor.withOpacity(0.1),
+              border: Border(
+                top: BorderSide(color: Theme.of(context).primaryColor, width: 0.3),
+              ),
+            ),
+            child: Column(children: [
+              Center(
+                child: Container(
+                  margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+                  height: 3, width: 40,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).primaryColor,
+                    borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
+                  ),
+                ),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeDefault),
+                child: Row(children: [
+                  const Icon(Icons.error_outline, size: 16),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                  Text('how_it_works'.tr , style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textAlign: TextAlign.center),
+                ]),
+              ),
+            ]),
+          ),
+        ),
+
         expandableContent: ResponsiveHelper.isDesktop(context) || !isLoggedIn ? const SizedBox() : const BottomSheetViewWidget(),
 
       ),

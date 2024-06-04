@@ -32,7 +32,7 @@ class _LoyaltyBottomSheetWidgetState extends State<LoyaltyBottomSheetWidget> {
   void initState() {
     super.initState();
 
-    _amountController.text = exchangePointRate!.toString();
+    _amountController.text = minimumExchangePoint!.toString();
   }
 
   @override
