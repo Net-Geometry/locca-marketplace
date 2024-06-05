@@ -86,7 +86,6 @@ class _CartScreenState extends State<CartScreen> {
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<StoreController>(builder: (storeController) {
         return GetBuilder<CartController>(builder: (cartController) {
-          print('====hhhhh===> ${cartController.notAvailableIndex}');
           return cartController.cartList.isNotEmpty ? Column(children: [
 
             Expanded(
