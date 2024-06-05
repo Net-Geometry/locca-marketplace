@@ -73,9 +73,9 @@ class HomeScreen extends StatefulWidget {
       Get.find<StoreController>().getRecommendedStoreList();
     }
     if(AuthHelper.isLoggedIn()) {
+      Get.find<StoreController>().getVisitAgainStoreList(fromModule: fromModule);
       await Get.find<ProfileController>().getUserInfo();
       Get.find<NotificationController>().getNotificationList(reload);
-      Get.find<StoreController>().getVisitAgainStoreList(fromModule: fromModule);
       Get.find<CouponController>().getCouponList();
     }
     Get.find<SplashController>().getModules();

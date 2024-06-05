@@ -139,6 +139,8 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                                   controller: paymentController.informationControllerList[i],
                                   focusNode: paymentController.informationFocusList[i],
                                   nextFocus: i != paymentController.informationControllerList.length-1 ? paymentController.informationFocusList[i+1] : _customerNoteNode,
+                                  labelText: methodInformation[i].customerPlaceholder!,
+                                  required: methodInformation[i].isRequired!,
                                 ),
                               );
                             },
@@ -146,6 +148,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
 
                           CustomTextField(
                             titleText: 'write_your_note'.tr,
+                            labelText: 'note'.tr,
                             controller: _customerNoteController,
                             focusNode: _customerNoteNode,
                             inputAction: TextInputAction.done,
