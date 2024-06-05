@@ -6,6 +6,7 @@ import 'package:sixam_mart/common/widgets/card_design/visit_again_card.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/features/home/widgets/components/custom_triangle_shape.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.dart';
@@ -24,7 +25,12 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<StoreController>(builder: (storeController) {
-      List<Store>? stores = storeController.visitAgainStoreList;
+      List<Store>? stores;
+      if(storeController.visitAgainStoreList != null && storeController.visitAgainStoreList!.length > 3) {
+        stores = storeController.visitAgainStoreList;
+      } else {
+        stores = storeController.latestStoreList;
+      }
       return stores != null ? stores.isNotEmpty ? Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
         child: Stack(clipBehavior: Clip.none, children: [
@@ -41,11 +47,18 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
             padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
             child: Column(children: [
 
-              Text("visit_again".tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor)),
+              Text(
+                storeController.visitAgainStoreList != null && storeController.visitAgainStoreList!.length > 3
+                    ? "visit_again".tr : '${"whats_new_on".tr} ${AppConstants.appName}',
+                style: robotoBold.copyWith(color: Theme.of(context).cardColor),
+              ),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Text('get_your_recent_purchase_from_the_shop_you_recently_visited'.tr, style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
+              storeController.visitAgainStoreList != null && storeController.visitAgainStoreList!.length > 3 ? Text(
+                  'get_your_recent_purchase_from_the_shop_you_recently_visited'.tr,
+                  style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
+              ) : const SizedBox(),
+              SizedBox(height: storeController.visitAgainStoreList != null && storeController.visitAgainStoreList!.length > 3 ? Dimensions.paddingSizeSmall : 0),
 
               CarouselSlider.builder(
                 carouselController: carouselController,
@@ -59,7 +72,7 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
                   onPageChanged: (index, reason) {},
                 ),
                 itemBuilder: (BuildContext context, int index, int realIndex) {
-                  return VisitAgainCard(store: stores[index], fromFood: widget.fromFood);
+                  return VisitAgainCard(store: stores![index], fromFood: widget.fromFood);
                 },
               ),
             ]),

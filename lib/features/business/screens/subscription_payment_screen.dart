@@ -112,7 +112,8 @@ class _SubscriptionPaymentScreenState extends State<SubscriptionPaymentScreen> {
                           child: Column(children: [
 
                             Get.find<SplashController>().configModel!.subscriptionFreeTrialStatus ?? false ? PaymentCartWidget(
-                              title: '${'continue_with'.tr} ${Get.find<SplashController>().configModel!.subscriptionFreeTrialDays} ${'days_free_trial'.tr}',
+                              title: '${'continue_with'.tr} ${Get.find<SplashController>().configModel!.subscriptionFreeTrialDays} '
+                                  '${Get.find<SplashController>().configModel!.subscriptionFreeTrialType} ${'days_free_trial'.tr}',
                               index: 0,
                               onTap: () {
                                 businessController.setPaymentIndex(0);

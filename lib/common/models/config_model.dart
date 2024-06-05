@@ -77,6 +77,7 @@ class ConfigModel {
   bool? subscriptionFreeTrialStatus;
   int? subscriptionBusinessModel;
   int? commissionBusinessModel;
+  String? subscriptionFreeTrialType;
 
   ConfigModel({
     this.businessName,
@@ -153,6 +154,7 @@ class ConfigModel {
     this.subscriptionFreeTrialStatus,
     this.subscriptionBusinessModel,
     this.commissionBusinessModel,
+    this.subscriptionFreeTrialType,
   });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -256,6 +258,7 @@ class ConfigModel {
     subscriptionFreeTrialStatus = json['subscription_free_trial_status'] == 1 ? true : false;
     subscriptionBusinessModel = json['subscription_business_model'];
     commissionBusinessModel = json['commission_business_model'];
+    subscriptionFreeTrialType = json['subscription_free_trial_type'];
   }
 
   Map<String, dynamic> toJson() {
@@ -353,6 +356,7 @@ class ConfigModel {
     data['subscription_free_trial_status'] = subscriptionFreeTrialStatus;
     data['subscription_business_model'] = subscriptionBusinessModel;
     data['commission_business_model'] = commissionBusinessModel;
+    data['subscription_free_trial_type'] = subscriptionFreeTrialType;
     return data;
   }
 }
