@@ -180,11 +180,9 @@ class _BusinessPlanScreenState extends State<BusinessPlanScreen> {
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
               child: CustomButton(
                 buttonText: businessController.businessIndex == 0 ? 'complete'.tr : 'next'.tr,
-                onPressed: () {
+                onPressed: (businessController.businessIndex == 1 && businessController.packageModel == null && businessController.packageModel!.packages!.isEmpty) ? null : () {
                   if(businessController.businessIndex == 0) {
                     businessController.submitBusinessPlan(storeId: widget.storeId!, packageId: null);
-
-                    // Get.toNamed(RouteHelper.getSubscriptionSuccessRoute(fromSubscription: false, status: 'success'));
                   } else {
                     Get.toNamed(RouteHelper.getSubscriptionPaymentRoute(
                       storeId: widget.storeId,

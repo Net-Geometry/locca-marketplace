@@ -91,32 +91,13 @@ class WebBusinessPlanWidget extends StatelessWidget {
         const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
         Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-
-          // Container(
-          //   decoration: BoxDecoration(
-          //     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-          //     border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.3)),
-          //   ),
-          //   width: 120,
-          //   child: CustomButton(
-          //     transparent: true,
-          //     textColor: Theme.of(context).disabledColor,
-          //     radius: Dimensions.radiusSmall,
-          //     onPressed: () {
-          //
-          //     },
-          //     buttonText: 'back'.tr,
-          //     isBold: false,
-          //     fontSize: Dimensions.fontSizeSmall,
-          //   ),
-          // ),
           const SizedBox(width: Dimensions.paddingSizeLarge),
 
           CustomButton(
             textColor: Theme.of(context).cardColor,
             radius: Dimensions.radiusSmall,
             width: 140,
-            onPressed: () {
+            onPressed: (businessController.businessIndex == 1 && businessController.packageModel == null && businessController.packageModel!.packages!.isEmpty) ? null : () {
               if(businessController.businessIndex == 0) {
                 Get.toNamed(RouteHelper.getSubscriptionSuccessRoute(fromSubscription: false, status: 'success'));
               } else {
