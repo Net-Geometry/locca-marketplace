@@ -91,7 +91,7 @@ class _CartScreenState extends State<CartScreen> {
             Expanded(
               child: ExpandableBottomSheet(
                 key: key,
-                persistentHeader: InkWell(
+                persistentHeader: isDesktop ? const SizedBox() : InkWell(
                   onTap: (){
                     if(cartController.isExpanded){
                       cartController.setExpanded(false);
