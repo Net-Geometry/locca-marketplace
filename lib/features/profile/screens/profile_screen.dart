@@ -134,6 +134,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             onTap: () async {
                               if(!ResponsiveHelper.isDesktop(context)) {
                                 await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
+                                if(AuthHelper.isLoggedIn()) {
+                                  profileController.getUserInfo();
+                                }
                               }else{
                                 Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
                               }
