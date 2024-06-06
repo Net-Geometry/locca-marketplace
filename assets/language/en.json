@@ -1229,7 +1229,7 @@
   "run_store_by_purchasing_subscription_packages" : "Run restaurant by puchasing subsciption  packages. You will have access the features of in restaurant panel , app and interaction with user according to the subscription packages.",
   "no_package_available" : "No package available",
   "continue_with" : "Continue with",
-  "days_free_trial" : "days free trial",
+  "days_free_trial" : "free trial",
   "pay_online" : "Pay Online",
   "are_you_sure_to_go_back" : "Are you sure to go back?",
   "your_registration_has_been_completed_successfully" : "Your registration has been completed successfully",
@@ -1252,5 +1252,6 @@
   "cancel_payment" : "Cancel Payment",
   "max_order" : "Max Order",
   "max_product" : "Max Product",
-  "your_registration_not_setup_yet" : "Your registration not setup yet"
+  "your_registration_not_setup_yet" : "Your registration not setup yet",
+  "whats_new_on" : "What's New on"
 }

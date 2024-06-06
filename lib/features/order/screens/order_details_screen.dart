@@ -118,7 +118,6 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
           bool taxIncluded = false;
           bool ongoing = false;
           bool showChatPermission = true;
-          bool showReviewPermission = true;
           if(orderController.orderDetails != null  && order != null) {
             parcel = order.orderType == 'parcel';
             prescriptionOrder = order.prescriptionOrder!;
@@ -160,13 +159,10 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
             if (order.store != null) {
               if (order.store!.storeBusinessModel == 'commission') {
                 showChatPermission = true;
-                showReviewPermission = true;
               } else if (order.store!.storeSubscription != null && order.store!.storeBusinessModel == 'subscription') {
                 showChatPermission = order.store!.storeSubscription!.chat == 1;
-                showReviewPermission = order.store!.storeSubscription!.review == 1;
               } else {
                 showChatPermission = false;
-                showReviewPermission = false;
               }
             }
 
@@ -209,7 +205,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         prescriptionOrder: prescriptionOrder, deliveryCharge: deliveryCharge, itemsPrice: itemsPrice,
                         discount: discount, couponDiscount: couponDiscount, tax: tax, addOns: addOns, dmTips: dmTips,
                         taxIncluded: taxIncluded, subTotal: subTotal, total: total,
-                        bottomView: _bottomView(orderController, order, parcel, total, showReviewPermission), extraPackagingAmount: extraPackagingCharge,
+                        bottomView: _bottomView(orderController, order, parcel, total), extraPackagingAmount: extraPackagingCharge,
                         referrerBonusAmount: referrerBonusAmount,
                       ),
                     ),
@@ -225,14 +221,14 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       orderController: orderController, order: order, ongoing: ongoing, parcel: parcel,
                       prescriptionOrder: prescriptionOrder, deliveryCharge: deliveryCharge, itemsPrice: itemsPrice,
                       discount: discount, couponDiscount: couponDiscount, tax: tax, addOns: addOns, dmTips: dmTips, taxIncluded: taxIncluded, subTotal: subTotal, total: total,
-                      bottomView: _bottomView(orderController, order, parcel, total, showReviewPermission), extraPackagingAmount: extraPackagingCharge, referrerBonusAmount: referrerBonusAmount,
+                      bottomView: _bottomView(orderController, order, parcel, total), extraPackagingAmount: extraPackagingCharge, referrerBonusAmount: referrerBonusAmount,
                   ),
 
                 ],
               ))),
             )),
 
-            ResponsiveHelper.isDesktop(context) ? const SizedBox() : _bottomView(orderController, order, parcel, total, showReviewPermission),
+            ResponsiveHelper.isDesktop(context) ? const SizedBox() : _bottomView(orderController, order, parcel, total),
 
           ]) : const Center(child: CircularProgressIndicator());
         })),
@@ -267,7 +263,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
     },
   );
 
-  Widget _bottomView(OrderController orderController, OrderModel order, bool parcel, double totalPrice, bool showReviewPermission) {
+  Widget _bottomView(OrderController orderController, OrderModel order, bool parcel, double totalPrice) {
     return Column(children: [
       !orderController.showCancelled ? Center(
         child: SizedBox(
@@ -344,7 +340,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
         ),
       ),
 
-      showReviewPermission && !AuthHelper.isGuestLoggedIn() && (order.orderStatus == 'delivered' && (parcel ? order.deliveryMan != null : (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemCampaignId == null))) ? Center(
+      !AuthHelper.isGuestLoggedIn() && (order.orderStatus == 'delivered' && (parcel ? order.deliveryMan != null : (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemCampaignId == null))) ? Center(
         child: Container(
           width: Dimensions.webMaxWidth,
           padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),

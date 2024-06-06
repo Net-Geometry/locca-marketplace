@@ -72,7 +72,7 @@ class VisitAgainCard extends StatelessWidget {
               ]),
             ),
 
-            Container(
+            store.items != null ? Container(
               alignment: Alignment.center,
               height: 25, width: 200,
               child: ListView.builder(
@@ -110,7 +110,7 @@ class VisitAgainCard extends StatelessWidget {
                   );
                 },
               ),
-            ),
+            ) : const SizedBox(),
           ]),
         ),
       ),

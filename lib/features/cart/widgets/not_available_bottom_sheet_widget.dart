@@ -43,7 +43,10 @@ class NotAvailableBottomSheetWidget extends StatelessWidget {
                 itemCount: cartController.notAvailableList.length,
                   itemBuilder: (context, index){
                 return InkWell(
-                  onTap: () => cartController.setAvailableIndex(index),
+                  onTap: () {
+                    cartController.setAvailableIndex(index);
+                    Get.back();
+                  },
                   child: Container(
                     decoration: BoxDecoration(
                       color: cartController.notAvailableIndex == index ? Theme.of(context).primaryColor.withOpacity(0.1) : Theme.of(context).cardColor,
@@ -59,17 +62,6 @@ class NotAvailableBottomSheetWidget extends StatelessWidget {
                   ),
                 );
               });
-            }
-          ),
-
-          GetBuilder<CartController>(
-            builder: (cartController) {
-              return CustomButton(
-                buttonText: 'apply'.tr,
-                onPressed: cartController.notAvailableIndex == -1 ? null : (){
-                 Get.back(result: cartController.notAvailableIndex);
-                },
-              );
             }
           ),
 

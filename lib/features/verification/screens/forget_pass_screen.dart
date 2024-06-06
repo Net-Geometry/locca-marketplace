@@ -8,6 +8,7 @@ import 'package:sixam_mart/features/verification/controllers/verification_contro
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/helper/validate_check.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -32,6 +33,7 @@ class ForgetPassScreen extends StatefulWidget {
 class _ForgetPassScreenState extends State<ForgetPassScreen> {
   final TextEditingController _numberController = TextEditingController();
   String? _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
+  GlobalKey<FormState>? _formKeyPhone = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -57,19 +59,24 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
               child: Text('please_enter_mobile'.tr, style: robotoRegular, textAlign: TextAlign.center),
             ),
 
-            CustomTextField(
-              titleText: 'phone'.tr,
-              controller: _numberController,
-              inputType: TextInputType.phone,
-              inputAction: TextInputAction.done,
-              isPhone: true,
-              showTitle: ResponsiveHelper.isDesktop(context),
-              onCountryChanged: (CountryCode countryCode) {
-                _countryDialCode = countryCode.dialCode;
-              },
-              countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
-                  : Get.find<LocalizationController>().locale.countryCode,
-              onSubmit: (text) => GetPlatform.isWeb ? _forgetPass(_countryDialCode!) : null,
+            Form(
+              key: _formKeyPhone,
+              child: CustomTextField(
+                titleText: 'enter_phone_number'.tr,
+                controller: _numberController,
+                inputType: TextInputType.phone,
+                inputAction: TextInputAction.done,
+                isPhone: true,
+                showTitle: ResponsiveHelper.isDesktop(context),
+                onCountryChanged: (CountryCode countryCode) {
+                  _countryDialCode = countryCode.dialCode;
+                },
+                labelText: 'phone'.tr,
+                validator: (value) => ValidateCheck.validatePhone(value, null),
+                countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                    : Get.find<LocalizationController>().locale.countryCode,
+                onSubmit: (text) => GetPlatform.isWeb ? _forgetPass(_countryDialCode!) : null,
+              ),
             ),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -107,23 +114,26 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 
-    if (phone.isEmpty) {
-      showCustomSnackBar('enter_phone_number'.tr);
-    }else if (!phoneValid.isValid) {
-      showCustomSnackBar('invalid_phone_number'.tr);
-    }else {
-      if(widget.fromSocialLogin) {
-        widget.socialLogInBody!.phone = numberWithCountryCode;
-        Get.find<AuthController>().registerWithSocialMedia(widget.socialLogInBody!);
+    if(_formKeyPhone!.currentState!.validate()) {
+      if (phone.isEmpty) {
+        showCustomSnackBar('enter_phone_number'.tr);
+      }else if (!phoneValid.isValid) {
+        showCustomSnackBar('invalid_phone_number'.tr);
       }else {
-        Get.find<VerificationController>().forgetPassword(numberWithCountryCode).then((status) async {
-          if (status.isSuccess) {
-            Get.toNamed(RouteHelper.getVerificationRoute(numberWithCountryCode, '', RouteHelper.forgotPassword, ''));
-          }else {
-            showCustomSnackBar(status.message);
-          }
-        });
+        if(widget.fromSocialLogin) {
+          widget.socialLogInBody!.phone = numberWithCountryCode;
+          Get.find<AuthController>().registerWithSocialMedia(widget.socialLogInBody!);
+        }else {
+          Get.find<VerificationController>().forgetPassword(numberWithCountryCode).then((status) async {
+            if (status.isSuccess) {
+              Get.toNamed(RouteHelper.getVerificationRoute(numberWithCountryCode, '', RouteHelper.forgotPassword, ''));
+            }else {
+              showCustomSnackBar(status.message);
+            }
+          });
+        }
       }
     }
-  }
+    }
+
 }

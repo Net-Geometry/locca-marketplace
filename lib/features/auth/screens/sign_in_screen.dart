@@ -151,7 +151,7 @@ class SignInScreenState extends State<SignInScreen> {
                                 countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
                                 required: true,
                                 labelText: 'phone'.tr,
-                                validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                                validator: (value) => ValidateCheck.validatePhone(value, null),
                               ),
                               const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 

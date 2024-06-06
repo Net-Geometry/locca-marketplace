@@ -72,12 +72,12 @@ class ConfigModel {
   bool? offlinePaymentStatus;
   bool? guestCheckoutStatus;
 
-  BusinessPlan? businessPlan;
   double? adminCommission;
   int? subscriptionFreeTrialDays;
   bool? subscriptionFreeTrialStatus;
   int? subscriptionBusinessModel;
   int? commissionBusinessModel;
+  String? subscriptionFreeTrialType;
 
   ConfigModel({
     this.businessName,
@@ -154,6 +154,7 @@ class ConfigModel {
     this.subscriptionFreeTrialStatus,
     this.subscriptionBusinessModel,
     this.commissionBusinessModel,
+    this.subscriptionFreeTrialType,
   });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -252,12 +253,12 @@ class ConfigModel {
     addFundStatus = json['add_fund_status'] == 1;
     offlinePaymentStatus = json['offline_payment_status'] == 1;
     guestCheckoutStatus = json['guest_checkout_status'] == 1;
-    businessPlan = json['business_plan'] != null ? BusinessPlan.fromJson(json['business_plan']) : BusinessPlan(commission: 1, subscription: 1);
     adminCommission = json['admin_commission']?.toDouble();
     subscriptionFreeTrialDays = json['subscription_free_trial_days'];
     subscriptionFreeTrialStatus = json['subscription_free_trial_status'] == 1 ? true : false;
     subscriptionBusinessModel = json['subscription_business_model'];
     commissionBusinessModel = json['commission_business_model'];
+    subscriptionFreeTrialType = json['subscription_free_trial_type'];
   }
 
   Map<String, dynamic> toJson() {
@@ -350,14 +351,12 @@ class ConfigModel {
     data['add_fund_status'] = addFundStatus;
     data['offline_payment_status'] = offlinePaymentStatus;
     data['guest_checkout_status'] = guestCheckoutStatus;
-    if (businessPlan != null) {
-      data['business_plan'] = businessPlan!.toJson();
-    }
     data['admin_commission'] = adminCommission;
     data['subscription_free_trial_days'] = subscriptionFreeTrialDays;
     data['subscription_free_trial_status'] = subscriptionFreeTrialStatus;
     data['subscription_business_model'] = subscriptionBusinessModel;
     data['commission_business_model'] = commissionBusinessModel;
+    data['subscription_free_trial_type'] = subscriptionFreeTrialType;
     return data;
   }
 }

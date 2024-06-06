@@ -37,7 +37,7 @@ class BusinessController extends GetxController implements GetxService {
   // }
 
   void resetBusiness(){
-    _businessIndex = Get.find<SplashController>().configModel!.businessPlan!.commission == 0 ? 1 : 0;
+    _businessIndex = Get.find<SplashController>().configModel!.commissionBusinessModel == 0 ? 1 : 0;
     _activeSubscriptionIndex = 0;
     _businessPlanStatus = 'business';
     // _isFirstTime = true;
