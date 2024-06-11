@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -31,15 +32,18 @@ class ParcelBottomSheetWidget extends StatelessWidget {
                 padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
                 child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                  Align(alignment: Alignment.topLeft, child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('select_and_deliver'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                  Align(
+                    alignment: Get.find<LocalizationController>().isLtr ? Alignment.topLeft : Alignment.topRight,
+                    child: Padding(
+                      padding: EdgeInsets.only(right: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('select_and_deliver'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                      Text('what_are_you_wish_to_send'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-                    ],
-                  )),
+                        Text('what_are_you_wish_to_send'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                      ]),
+                    ),
+                  ),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
 
@@ -83,7 +87,7 @@ class ParcelBottomSheetWidget extends StatelessWidget {
           ]),
 
           Positioned(
-            top: 5, right: 10,
+            top: 5, right: Get.find<LocalizationController>().isLtr ? 10 : null, left: Get.find<LocalizationController>().isLtr ? null : 10,
             child: InkWell(
               onTap: () => Get.back(),
               child: Container(
