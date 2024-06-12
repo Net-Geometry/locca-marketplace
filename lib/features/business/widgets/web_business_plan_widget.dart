@@ -96,10 +96,11 @@ class WebBusinessPlanWidget extends StatelessWidget {
           CustomButton(
             textColor: Theme.of(context).cardColor,
             radius: Dimensions.radiusSmall,
+            isLoading: businessController.isLoading,
             width: 140,
             onPressed: (businessController.businessIndex == 1 && businessController.packageModel == null && businessController.packageModel!.packages!.isEmpty) ? null : () {
               if(businessController.businessIndex == 0) {
-                Get.toNamed(RouteHelper.getSubscriptionSuccessRoute(fromSubscription: false, status: 'success'));
+                businessController.submitBusinessPlan(storeId: storeId!, packageId: null);
               } else {
                 Get.toNamed(RouteHelper.getSubscriptionPaymentRoute(
                   storeId: storeId,
