@@ -78,12 +78,14 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
         if(orderController.trackModel != null) {
           track = orderController.trackModel;
 
-          if (track!.store!.storeBusinessModel == 'commission') {
-            showChatPermission = true;
-          } else if (track.store!.storeSubscription != null && track.store!.storeBusinessModel == 'subscription') {
-            showChatPermission = track.store!.storeSubscription!.chat == 1;
-          } else {
-            showChatPermission = false;
+          if(track!.orderType != 'parcel') {
+            if (track.store!.storeBusinessModel == 'commission') {
+              showChatPermission = true;
+            } else if (track.store!.storeSubscription != null && track.store!.storeBusinessModel == 'subscription') {
+              showChatPermission = track.store!.storeSubscription!.chat == 1;
+            } else {
+              showChatPermission = false;
+            }
           }
         }
 
