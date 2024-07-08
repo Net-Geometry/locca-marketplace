@@ -68,7 +68,7 @@ class _WebHighlightWidgetState extends State<WebHighlightWidget> {
                 itemCount: advertisementController.advertisementList!.length,
                 options: CarouselOptions(
                   enableInfiniteScroll: advertisementController.advertisementList!.length > 2,
-                  autoPlay: advertisementController.autoPlay,
+                  autoPlay: advertisementController.advertisementList!.length > 2 ? advertisementController.autoPlay : false,
                   enlargeCenterPage: false,
                   height: 280,
                   viewportFraction: 1/3,
