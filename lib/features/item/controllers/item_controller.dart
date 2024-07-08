@@ -310,7 +310,6 @@ class ItemController extends GetxController implements GetxService {
       _quantity = 1;
       _addOnActiveList.addAll(itemServiceInterface.initializeAddonActiveList(item.addOns));
       _addOnQtyList.addAll(itemServiceInterface.initializeAddonQtyList(item.addOns));
-      print('====here ====== 1 ');
 
       setExistInCart(item, _selectedVariations, notify: false);
     }

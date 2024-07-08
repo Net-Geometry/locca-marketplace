@@ -138,6 +138,7 @@ class AppConstants {
   static const String getCashBackAmountUri = '/api/v1/cashback/getCashback';
   static const String brandListUri = '/api/v1/brand';
   static const String brandItemUri = '/api/v1/brand/items';
+  static const String advertisementListUri = '/api/v1/advertisement/list';
 
   ///Subscription
   static const String businessPlanUri = '/api/v1/vendor/business_plan';

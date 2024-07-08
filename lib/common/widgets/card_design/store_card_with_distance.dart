@@ -93,7 +93,7 @@ class StoreCardWithDistance extends StatelessWidget {
                           onTap: () {
                             if(AuthHelper.isLoggedIn()) {
                               isWished ? favouriteController.removeFromFavouriteList(store.id, true)
-                                  : favouriteController.addToFavouriteList(null, store, true);
+                                  : favouriteController.addToFavouriteList(null, store.id, true);
                             }else {
                               showCustomSnackBar('you_are_not_logged_in'.tr);
                             }

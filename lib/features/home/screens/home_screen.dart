@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/rendering.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/brands/controllers/brands_controller.dart';
+import 'package:sixam_mart/features/home/controllers/advertisement_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/home/widgets/cashback_logo_widget.dart';
 import 'package:sixam_mart/features/home/widgets/cashback_dialog_widget.dart';
@@ -71,6 +72,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<ItemController>().getRecommendedItemList(reload, 'all', false);
       Get.find<StoreController>().getStoreList(1, reload);
       Get.find<StoreController>().getRecommendedStoreList();
+      Get.find<AdvertisementController>().getAdvertisementList();
     }
     if(AuthHelper.isLoggedIn()) {
       Get.find<StoreController>().getVisitAgainStoreList(fromModule: fromModule);
@@ -206,6 +208,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   await Get.find<StoreController>().getLatestStoreList(true, 'all', false);
                   await Get.find<ItemController>().getReviewedItemList(true, 'all', false);
                   await Get.find<StoreController>().getStoreList(1, true);
+                  Get.find<AdvertisementController>().getAdvertisementList();
                   if (AuthHelper.isLoggedIn()) {
                     await Get.find<ProfileController>().getUserInfo();
                     await Get.find<NotificationController>().getNotificationList(true);

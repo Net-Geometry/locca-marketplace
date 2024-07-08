@@ -213,7 +213,7 @@ class ItemWidget extends StatelessWidget {
                         onTap: !favouriteController.isRemoving ? () {
                           if(AuthHelper.isLoggedIn()) {
                             isWished ? favouriteController.removeFromFavouriteList(isStore ? store!.id : item!.id, isStore)
-                                : favouriteController.addToFavouriteList(item, store, isStore);
+                                : favouriteController.addToFavouriteList(item, store?.id, isStore);
                           }else {
                             showCustomSnackBar('you_are_not_logged_in'.tr);
                           }
