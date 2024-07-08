@@ -82,6 +82,7 @@ class Store {
   int? reviewsCommentsCount;
   StoreSubscription? storeSubscription;
   String? storeBusinessModel;
+  double? distance;
 
   Store({
     this.id,
@@ -133,6 +134,7 @@ class Store {
     this.reviewsCommentsCount,
     this.storeSubscription,
     this.storeBusinessModel,
+    this.distance,
   });
 
   Store.fromJson(Map<String, dynamic> json) {
@@ -201,6 +203,7 @@ class Store {
     reviewsCommentsCount = json['reviews_comments_count'];
     storeSubscription = json['store_sub'] != null ? StoreSubscription.fromJson(json['store_sub']) : null;
     storeBusinessModel = json['store_business_model'];
+    distance = json['distance']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -262,6 +265,7 @@ class Store {
       data['store_sub'] = storeSubscription!.toJson();
     }
     data['store_business_model'] = storeBusinessModel;
+    data['distance'] = distance;
     return data;
   }
 }

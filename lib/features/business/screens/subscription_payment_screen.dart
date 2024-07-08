@@ -121,70 +121,73 @@ class _SubscriptionPaymentScreenState extends State<SubscriptionPaymentScreen> {
                             ) : const SizedBox(),
                             SizedBox(height: Get.find<SplashController>().configModel!.subscriptionFreeTrialStatus??false ? Dimensions.paddingSizeExtremeLarge : 0),
 
-                            Row(children: [
-                              Text('${'pay_via_online'.tr} ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                              Text(
-                                'faster_and_secure_way_to_pay_bill'.tr,
-                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
-                              ),
-                            ]),
-                            SizedBox(height: isDesktop ? Dimensions.paddingSizeLarge : 0),
+                            Get.find<SplashController>().configModel!.digitalPayment! ? Column(children: [
+                              Row(children: [
+                                Text('${'pay_via_online'.tr} ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                                Text(
+                                  'faster_and_secure_way_to_pay_bill'.tr,
+                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+                                ),
+                              ]),
 
-                            GridView.builder(
-                              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: isDesktop ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                              crossAxisSpacing: Dimensions.paddingSizeLarge,
-                              mainAxisSpacing: Dimensions.paddingSizeLarge,
-                              mainAxisExtent: 55,
-                            ),
-                              physics: const NeverScrollableScrollPhysics(),
-                              shrinkWrap: true,
-                              itemCount: Get.find<SplashController>().configModel!.activePaymentMethodList!.length,
-                              itemBuilder: (context, index) {
-                                bool isSelected = businessController.paymentIndex == 1 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == businessController.digitalPaymentName;
+                              SizedBox(height: isDesktop ? Dimensions.paddingSizeLarge : 0),
 
-                                return InkWell(
-                                  onTap: (){
-                                    businessController.setPaymentIndex(1);
-                                    businessController.changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!);
-                                  },
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: isSelected ? Theme.of(context).primaryColor.withOpacity(0.05) : Theme.of(context).cardColor,
-                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                      border: isSelected ? Border.all(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor, width: 0.3) : null,
-                                      boxShadow: isSelected ? null : [const BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
-                                    ),
-                                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeDefault),
-                                    child: Row(children: [
-                                      Container(
-                                        height: 20, width: 20,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle, color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
-                                          border: Border.all(color: Theme.of(context).disabledColor),
+                              GridView.builder(
+                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: isDesktop ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
+                                  crossAxisSpacing: Dimensions.paddingSizeLarge,
+                                  mainAxisSpacing: Dimensions.paddingSizeLarge,
+                                  mainAxisExtent: 55,
+                                ),
+                                physics: const NeverScrollableScrollPhysics(),
+                                shrinkWrap: true,
+                                itemCount: Get.find<SplashController>().configModel!.activePaymentMethodList!.length,
+                                itemBuilder: (context, index) {
+                                  bool isSelected = businessController.paymentIndex == 1 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == businessController.digitalPaymentName;
+
+                                  return InkWell(
+                                    onTap: (){
+                                      businessController.setPaymentIndex(1);
+                                      businessController.changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!);
+                                    },
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: isSelected ? Theme.of(context).primaryColor.withOpacity(0.05) : Theme.of(context).cardColor,
+                                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                        border: isSelected ? Border.all(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor, width: 0.3) : null,
+                                        boxShadow: isSelected ? null : [const BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
+                                      ),
+                                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeDefault),
+                                      child: Row(children: [
+                                        Container(
+                                          height: 20, width: 20,
+                                          decoration: BoxDecoration(
+                                            shape: BoxShape.circle, color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                                            border: Border.all(color: Theme.of(context).disabledColor),
+                                          ),
+                                          child: Icon(Icons.check, color: Theme.of(context).cardColor, size: 16),
                                         ),
-                                        child: Icon(Icons.check, color: Theme.of(context).cardColor, size: 16),
-                                      ),
-                                      const SizedBox(width: Dimensions.paddingSizeDefault),
+                                        const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                                      Text(
-                                        Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayTitle!,
-                                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
-                                      ),
-                                      const Spacer(),
+                                        Text(
+                                          Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayTitle!,
+                                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
+                                        ),
+                                        const Spacer(),
 
-                                      CustomImage(
-                                        height: 20, fit: BoxFit.contain,
-                                        image: '${Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImageFullUrl}',
-                                      ),
-                                      const SizedBox(width: Dimensions.paddingSizeDefault),
+                                        CustomImage(
+                                          height: 20, fit: BoxFit.contain,
+                                          image: '${Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImageFullUrl}',
+                                        ),
+                                        const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                                    ]),
-                                  ),
-                                );
-                              },
-                            ),
-                            SizedBox(height: !isDesktop ? Dimensions.paddingSizeLarge : 0),
+                                      ]),
+                                    ),
+                                  );
+                                },
+                              ),
+                              SizedBox(height: !isDesktop ? Dimensions.paddingSizeLarge : 0),
+                            ]) : const SizedBox(),
 
                           ]),
                         ),

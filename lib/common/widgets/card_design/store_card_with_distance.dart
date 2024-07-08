@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:intl/intl.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -31,9 +31,9 @@ class StoreCardWithDistance extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool isPharmacy = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy;
-    double distance = Get.find<StoreController>().getRestaurantDistance(
-      LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
-    );
+    double distance = (store.distance!/1000);
+    var formatter = NumberFormat('#.##');
+    String formattedDistance = formatter.format(distance);
     return Stack(
       children: [
         Container(
@@ -156,7 +156,7 @@ class StoreCardWithDistance extends StatelessWidget {
                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                             Text(
-                              '${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}',
+                              '$formattedDistance ${'km'.tr}',
                               style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall),
                             ),
                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
