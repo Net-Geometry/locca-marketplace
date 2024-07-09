@@ -68,14 +68,19 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   final TextEditingController guestContactPersonNameController = TextEditingController();
   final TextEditingController guestContactPersonNumberController = TextEditingController();
   final TextEditingController guestEmailController = TextEditingController();
+  final TextEditingController guestPasswordController = TextEditingController();
+  final TextEditingController guestConfirmPasswordController = TextEditingController();
   final FocusNode guestNumberNode = FocusNode();
   final FocusNode guestEmailNode = FocusNode();
+  final FocusNode guestPasswordNode = FocusNode();
+  final FocusNode guestConfirmPasswordNode = FocusNode();
 
   @override
   void initState() {
     super.initState();
 
     initCall();
+    Get.find<CheckoutController>().isCreateAccount == false;
     // Future.delayed(const Duration(seconds: 3), () {
     //   _showCashBackMessage = true;
     // });
@@ -196,6 +201,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           double tax = _calculateTax(
             taxIncluded: taxIncluded, orderAmount: orderAmount, taxPercent: _taxPercent,
           );
+
           double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus!
               ? Get.find<SplashController>().configModel!.additionCharge! : 0;
           double originalCharge = _calculateOriginalDeliveryCharge(
@@ -257,6 +263,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         guestNumberTextEditingController: guestContactPersonNumberController, guestNumberNode: guestNumberNode,
                         guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
                         tooltipController1: tooltipController1, tooltipController2: tooltipController2, dmTipsTooltipController: tooltipController3,
+                        guestPasswordController: guestPasswordController, guestConfirmPasswordController: guestConfirmPasswordController,
+                        guestPasswordNode: guestPasswordNode, guestConfirmPasswordNode: guestConfirmPasswordNode, variationPrice: variations,
                       )),
                       const SizedBox(width: Dimensions.paddingSizeLarge),
 
@@ -269,7 +277,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         isPrescriptionRequired: isPrescriptionRequired, checkoutButton: _orderPlaceButton(
                           checkoutController, todayClosed, tomorrowClosed, orderAmount,
                           deliveryCharge, tax, discount, total, maxCodOrderAmount, isPrescriptionRequired,
-                        ), referralDiscount: referralDiscount,
+                        ), referralDiscount: referralDiscount, variationPrice: variations,
                       )),
                     ]),
                   ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -284,6 +292,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       guestNumberTextEditingController: guestContactPersonNumberController, guestNumberNode: guestNumberNode,
                       guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
                       tooltipController1: tooltipController1, tooltipController2: tooltipController2, dmTipsTooltipController: tooltipController3,
+                      guestPasswordController: guestPasswordController, guestConfirmPasswordController: guestConfirmPasswordController,
+                      guestPasswordNode: guestPasswordNode, guestConfirmPasswordNode: guestConfirmPasswordNode, variationPrice: variations,
                     ),
 
                     BottomSection(
@@ -295,7 +305,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       isPrescriptionRequired: isPrescriptionRequired, checkoutButton: _orderPlaceButton(
                         checkoutController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge,
                         tax, discount, total, maxCodOrderAmount, isPrescriptionRequired,
-                      ), referralDiscount: referralDiscount,
+                      ), referralDiscount: referralDiscount, variationPrice: variations,
                     )
                   ]),
                 )),
@@ -387,6 +397,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             showCustomSnackBar('please_enter_contact_person_number'.tr);
           }else if(isGuestLogIn && checkoutController.orderType == 'take_away' && guestEmailController.text.isEmpty) {
             showCustomSnackBar('please_enter_contact_person_email'.tr);
+          }else if(isGuestLogIn && checkoutController.isCreateAccount && guestPasswordController.text.isEmpty) {
+            showCustomSnackBar('enter_password'.tr);
+          }else if(isGuestLogIn && checkoutController.isCreateAccount && guestConfirmPasswordController.text.isEmpty) {
+            showCustomSnackBar('enter_confirm_password'.tr);
+          }else if(isGuestLogIn && checkoutController.isCreateAccount && (guestPasswordController.text != guestConfirmPasswordController.text)) {
+            showCustomSnackBar('confirm_password_does_not_matched'.tr);
           }else if(isPrescriptionRequired && checkoutController.pickedPrescriptions.isEmpty) {
             showCustomSnackBar('you_must_upload_prescription_for_this_order'.tr);
           } else if(!_isCashOnDeliveryActive! && !_isDigitalPaymentActive! && !_isWalletActive) {
@@ -511,6 +527,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 partialPayment: checkoutController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(AuthHelper.getGuestId()) : 0,
                 isBuyNow: widget.fromCart ? 0 : 1, guestEmail: isGuestLogIn ? finalAddress.email : null,
                 extraPackagingAmount: Get.find<CartController>().needExtraPackage ? checkoutController.store!.extraPackagingAmount : 0,
+                createNewUser: checkoutController.isCreateAccount ? 1 : 0, password: guestPasswordController.text,
               );
 
               if(checkoutController.paymentMethodIndex == 3){

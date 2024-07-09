@@ -1257,5 +1257,6 @@
 
   "highlights_for_you" : "Highlights for You",
   "see_our_most_popular_store_and_item" : "See our most popular store and items",
-  "create_account_with_existing_info" : "Create account with existing info"
+  "create_account_with_existing_info" : "Create account with existing info",
+  "enter_confirm_password" : "Enter confirm password"
 }

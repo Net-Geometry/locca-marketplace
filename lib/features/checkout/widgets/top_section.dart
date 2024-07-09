@@ -3,6 +3,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:get/get.dart';
 import 'package:image_compression_flutter/image_compression_flutter.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:sixam_mart/features/checkout/widgets/guest_create_account.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
@@ -53,6 +54,11 @@ class TopSection extends StatelessWidget {
   final JustTheController tooltipController1;
   final JustTheController tooltipController2;
   final JustTheController dmTipsTooltipController;
+  final TextEditingController guestPasswordController;
+  final TextEditingController guestConfirmPasswordController;
+  final FocusNode guestPasswordNode;
+  final FocusNode guestConfirmPasswordNode;
+  final double variationPrice;
 
   const TopSection({
     super.key, required this.deliveryCharge, required  this.charge, required this.tomorrowClosed,
@@ -63,7 +69,8 @@ class TopSection extends StatelessWidget {
     required this.total, required this.isOfflinePaymentActive, required this.guestNameTextEditingController,
     required this.guestNumberTextEditingController, required this.guestNumberNode,
     required this.guestEmailController, required this.guestEmailNode, required this.tooltipController1,
-    required this.tooltipController2, required this.dmTipsTooltipController,
+    required this.tooltipController2, required this.dmTipsTooltipController, required this.guestPasswordController, required this.guestConfirmPasswordController,
+    required this.guestPasswordNode, required this.guestConfirmPasswordNode, required this.variationPrice,
   });
 
   @override
@@ -247,8 +254,15 @@ class TopSection extends StatelessWidget {
 
         ///delivery instruction
         !takeAway ? isDesktop ? const WebDeliveryInstructionView() : const DeliveryInstructionView() : const SizedBox(),
-
         SizedBox(height: !takeAway ? Dimensions.paddingSizeSmall : 0),
+
+        ///Create Account with existing info
+
+        isGuestLoggedIn ? GuestCreateAccount(
+          guestPasswordController: guestPasswordController, guestConfirmPasswordController: guestConfirmPasswordController,
+          guestPasswordNode: guestPasswordNode, guestConfirmPasswordNode: guestConfirmPasswordNode,
+        ) : const SizedBox(),
+        SizedBox(height: isGuestLoggedIn ? Dimensions.paddingSizeSmall : 0),
 
         /// Time Slot
         TimeSlotSection(
@@ -259,7 +273,7 @@ class TopSection extends StatelessWidget {
         /// Coupon..
         !isDesktop && !isGuestLoggedIn ? CouponSection(
           storeId: storeId, checkoutController: checkoutController, total: total, price: price,
-          discount: discount, addOns: addOns, deliveryCharge: deliveryCharge,
+          discount: discount, addOns: addOns, deliveryCharge: deliveryCharge, variationPrice: variationPrice,
         ) : const SizedBox(),
 
         ///DmTips..

@@ -590,6 +590,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             cutlery: 0, unavailableItemNote: '',
             deliveryInstruction: (isInstructionSelected ? '${parcelController.parcelInstructionList![parcelController.selectedIndexNote!].instruction}' : '') + (isInstructionSelected ? (isCustomNote ? " (${parcelController.customNote})" : '') : (isCustomNote ? parcelController.customNote ?? '' : '')),
             partialPayment: 0, guestId: AuthHelper.isGuestLoggedIn() ? int.parse(AuthHelper.getGuestId()) : 0, isBuyNow: 0, guestEmail: null, extraPackagingAmount: null,
+            createNewUser: 0, password: null,
           );
 
           if(parcelController.paymentIndex == 3) {

@@ -20,7 +20,9 @@ class CouponSection extends StatelessWidget {
   final double discount;
   final double addOns;
   final double deliveryCharge;
-  const CouponSection({super.key, this.storeId, required this.checkoutController, required this.total, required this.price, required this.discount, required this.addOns, required this.deliveryCharge, });
+  final double variationPrice;
+  const CouponSection({super.key, this.storeId, required this.checkoutController, required this.total, required this.price, required this.discount,
+    required this.addOns, required this.deliveryCharge, required this.variationPrice});
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +60,7 @@ class CouponSection extends StatelessWidget {
                         if(checkoutController.couponController.text.isNotEmpty){
                           if(Get.find<CouponController>().discount! < 1 && !Get.find<CouponController>().freeDelivery) {
                             if(checkoutController.couponController.text.isNotEmpty && !Get.find<CouponController>().isLoading) {
-                              Get.find<CouponController>().applyCoupon(checkoutController.couponController.text, (price-discount)+addOns, deliveryCharge,
+                              Get.find<CouponController>().applyCoupon(checkoutController.couponController.text, (price-discount)+addOns + variationPrice, deliveryCharge,
                                   Get.find<StoreController>().store!.id).then((discount) {
                                 checkoutController.couponController.text = 'coupon_applied'.tr;
                                 if (discount! > 0) {
@@ -138,7 +140,7 @@ class CouponSection extends StatelessWidget {
                     if(checkoutController.couponController.text.isNotEmpty){
                       if(Get.find<CouponController>().discount! < 1 && !Get.find<CouponController>().freeDelivery) {
                         if(checkoutController.couponController.text.isNotEmpty && !Get.find<CouponController>().isLoading) {
-                          Get.find<CouponController>().applyCoupon(checkoutController.couponController.text, (price-discount)+addOns, deliveryCharge,
+                          Get.find<CouponController>().applyCoupon(checkoutController.couponController.text, (price-discount)+addOns + variationPrice, deliveryCharge,
                               Get.find<StoreController>().store!.id).then((discount) {
                             checkoutController.couponController.text = 'coupon_applied'.tr;
                             if (discount! > 0) {
