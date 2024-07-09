@@ -29,5 +29,5 @@ abstract class AuthServiceInterface{
   Future<bool> saveEarningPoint(String point);
   String getEarningPint();
   void setNotificationActive(bool isActive);
-
+  Future<String?> saveDeviceToken();
 }

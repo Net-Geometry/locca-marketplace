@@ -340,9 +340,12 @@ class SignUpScreenState extends State<SignUpScreen> {
       }else if (password != confirmPassword) {
         showCustomSnackBar('confirm_password_does_not_matched'.tr);
       }else {
+
+        String? deviceToken = await authController.saveDeviceToken();
+
         SignUpBodyModel signUpBody = SignUpBodyModel(
           fName: firstName, lName: lastName, email: email, phone: numberWithCountryCode,
-          password: password, refCode: referCode,
+          password: password, refCode: referCode, deviceToken: deviceToken,
         );
         authController.registration(signUpBody).then((status) async {
           if (status.isSuccess) {

@@ -4,6 +4,7 @@ enum NotificationType{
   general,
   // ignore: constant_identifier_names
   referral_code,
+  otp,
 }
 
 class NotificationBodyModel {
@@ -73,6 +74,8 @@ class NotificationBodyModel {
       return NotificationType.message;
     } else if(enumString == NotificationType.referral_code.toString()) {
       return NotificationType.referral_code;
+    }else if(enumString == NotificationType.otp.toString()) {
+      return NotificationType.otp;
     }
     return NotificationType.general;
   }

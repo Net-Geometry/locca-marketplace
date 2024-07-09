@@ -122,6 +122,8 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
       }else {
         if(widget.fromSocialLogin) {
           widget.socialLogInBody!.phone = numberWithCountryCode;
+          String? deviceToken = await Get.find<AuthController>().saveDeviceToken();
+          widget.socialLogInBody!.deviceToken = deviceToken;
           Get.find<AuthController>().registerWithSocialMedia(widget.socialLogInBody!);
         }else {
           Get.find<VerificationController>().forgetPassword(numberWithCountryCode).then((status) async {

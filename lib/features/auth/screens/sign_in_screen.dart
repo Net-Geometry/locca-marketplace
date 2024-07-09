@@ -290,7 +290,9 @@ class SignInScreenState extends State<SignInScreen> {
       }else {
         authController.login(numberWithCountryCode, password).then((status) async {
           if (status.isSuccess) {
-            Get.find<CartController>().getCartDataOnline();
+            if(!Get.find<SplashController>().configModel!.customerVerification! && int.parse(status.message![0]) != 0) {
+              Get.find<CartController>().getCartDataOnline();
+            }
             if (authController.isActiveRememberMe) {
               authController.saveUserNumberAndPasswordSharedPref(phone, password, countryDialCode);
             } else {

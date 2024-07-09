@@ -199,4 +199,10 @@ class AuthService implements AuthServiceInterface{
   void setNotificationActive(bool isActive) {
     authRepositoryInterface.setNotificationActive(isActive);
   }
+
+  @override
+  Future<String?> saveDeviceToken() async {
+    return await authRepositoryInterface.saveDeviceToken();
+  }
+
 }

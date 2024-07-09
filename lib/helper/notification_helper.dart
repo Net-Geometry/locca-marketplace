@@ -40,6 +40,7 @@ class NotificationHelper {
             }
           } else if(payload.notificationType == NotificationType.general) {
             Get.offAllNamed(RouteHelper.getNotificationRoute(fromNotification: true));
+          } else if(payload.notificationType == NotificationType.otp) {
           } else{
             Get.offAllNamed(RouteHelper.getChatRoute(notificationBody: payload, conversationID: payload.conversationId, fromNotification: true));
           }
@@ -117,6 +118,7 @@ class NotificationHelper {
             Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(message.data['order_id']), fromNotification: true));
           } else if(notificationBody.notificationType == NotificationType.general) {
             Get.offAllNamed(RouteHelper.getNotificationRoute(fromNotification: true));
+          } else if(notificationBody.notificationType == NotificationType.otp) {
           } else{
             Get.offAllNamed(RouteHelper.getChatRoute(notificationBody: notificationBody, conversationID: notificationBody.conversationId, fromNotification: true));
           }
@@ -204,6 +206,8 @@ class NotificationHelper {
   static NotificationBodyModel convertNotification(Map<String, dynamic> data){
     if(data['type'] == 'general' || data['type'] == 'referral_code') {
       return NotificationBodyModel(notificationType: NotificationType.general);
+    }else if(data['type'] == 'otp') {
+      return NotificationBodyModel(notificationType: NotificationType.otp);
     }else if(data['type'] == 'order_status') {
       return NotificationBodyModel(notificationType: NotificationType.order, orderId: int.parse(data['order_id']));
     }else {

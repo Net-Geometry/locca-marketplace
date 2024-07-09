@@ -186,4 +186,8 @@ class AuthController extends GetxController implements GetxService {
     return _notification;
   }
 
+  Future<String?> saveDeviceToken() async {
+    return await authServiceInterface.saveDeviceToken();
+  }
+
 }

@@ -541,4 +541,12 @@ class CheckoutController extends GetxController implements GetxService {
     }
   }
 
+  bool _isCreateAccount = false;
+  bool get isCreateAccount => _isCreateAccount;
+
+  void toggleCreateAccount(){
+    _isCreateAccount = !_isCreateAccount;
+    update();
+  }
+
 }
