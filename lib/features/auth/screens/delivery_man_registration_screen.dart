@@ -439,7 +439,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                             ),
                             items: vehicleList,
-                            child: Text('${deliverymanRegistrationController.vehicles != null ? deliverymanRegistrationController.vehicles![0].type : ''}'),
+                            child: Text('${(deliverymanRegistrationController.vehicles != null && deliverymanRegistrationController.vehicles!.isNotEmpty) ? deliverymanRegistrationController.vehicles![0].type : ''}'),
                           ),
                         ) : const CircularProgressIndicator(),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
@@ -886,7 +886,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                                 items: vehicleList,
                                 child: Padding(
                                   padding: const EdgeInsets.only(left: 8),
-                                  child: Text(deliverymanRegistrationController.vehicles![deliverymanRegistrationController.vehicleIndex!].type!),
+                                  child: Text('${(deliverymanRegistrationController.vehicles != null && deliverymanRegistrationController.vehicles!.isNotEmpty) ? deliverymanRegistrationController.vehicles![0].type : ''}'),
                                 ),
                               ),
                             ) : const Center(child: CircularProgressIndicator()),
