@@ -320,12 +320,11 @@ class ItemController extends GetxController implements GetxService {
     _cartIndex = -1;
   }
 
-  int setExistInCart(Item? item, List<List<bool?>>? selectedVariations, {bool notify = false}) {
-    String variationType = itemServiceInterface.prepareVariationType(item!.choiceOptions, _variationIndex);
+  Future<int> setExistInCart(Item? item, List<List<bool?>>? selectedVariations, {bool notify = false}) async {
+    String variationType = await itemServiceInterface.prepareVariationType(item!.choiceOptions, _variationIndex);
 
     if(ModuleHelper.getModuleConfig(ModuleHelper.getModule() != null ? ModuleHelper.getModule()!.moduleType : ModuleHelper.getCacheModule()!.moduleType).newVariation!) {
-      _cartIndex = itemServiceInterface.isExistInCartForBottomSheet(Get.find<CartController>().cartList, item.id, null, selectedVariations);
-      // _cartIndex = -1;
+      _cartIndex = await itemServiceInterface.isExistInCartForBottomSheet(Get.find<CartController>().cartList, item.id, null, selectedVariations);
     } else {
       _cartIndex = Get.find<CartController>().isExistInCart(item.id, variationType, false, null);
     }

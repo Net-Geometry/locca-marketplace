@@ -159,11 +159,11 @@ class CartController extends GetxController implements GetxService {
     _isLoading = true;
     update();
 
-    _cartList[cartIndex].quantity = cartServiceInterface.decideItemQuantity(isIncrement, _cartList, cartIndex, stock, quantityLimit, Get.find<SplashController>().configModel!.moduleConfig!.module!.stock!);
+    _cartList[cartIndex].quantity = await cartServiceInterface.decideItemQuantity(isIncrement, _cartList, cartIndex, stock, quantityLimit, Get.find<SplashController>().configModel!.moduleConfig!.module!.stock!);
 
-    double discountedPrice = cartServiceInterface.calculateDiscountedPrice(_cartList[cartIndex], _cartList[cartIndex].quantity!, ModuleHelper.getModuleConfig(_cartList[cartIndex].item!.moduleType).newVariation!);
+    double discountedPrice = await cartServiceInterface.calculateDiscountedPrice(_cartList[cartIndex], _cartList[cartIndex].quantity!, ModuleHelper.getModuleConfig(_cartList[cartIndex].item!.moduleType).newVariation!);
     if(ModuleHelper.getModuleConfig(_cartList[cartIndex].item!.moduleType).newVariation!) {
-      Get.find<ItemController>().setExistInCart(_cartList[cartIndex].item, null, notify: true);
+     await Get.find<ItemController>().setExistInCart(_cartList[cartIndex].item, null, notify: true);
     }
 
     await updateCartQuantityOnline(_cartList[cartIndex].id!, discountedPrice, _cartList[cartIndex].quantity!);
@@ -243,8 +243,9 @@ class CartController extends GetxController implements GetxService {
     update();
     bool success = await cartServiceInterface.updateCartQuantityOnline(cartId, price, quantity);
     if(success) {
-      getCartDataOnline();
+      await getCartDataOnline();
       calculationCart();
+      await Future.delayed(const Duration(milliseconds: 200));
     }
     _isLoading = false;
     update();
