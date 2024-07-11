@@ -114,6 +114,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                               capitalization: TextCapitalization.words,
                               prefixIcon: Icons.person,
                               required: true,
+                              labelTextSize: Dimensions.fontSizeDefault,
                               validator: (value) => ValidateCheck.validateEmptyText(value, null),
                             ),
                           ),
@@ -130,6 +131,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                               capitalization: TextCapitalization.words,
                               prefixIcon: Icons.person,
                               required: true,
+                              labelTextSize: Dimensions.fontSizeDefault,
                               validator: (value) => ValidateCheck.validateEmptyText(value, null),
                             ),
                           )
