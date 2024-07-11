@@ -28,6 +28,6 @@ abstract class AuthServiceInterface{
   String getDmTipIndex();
   Future<bool> saveEarningPoint(String point);
   String getEarningPint();
-  void setNotificationActive(bool isActive);
+  Future<void> setNotificationActive(bool isActive);
   Future<String?> saveDeviceToken();
 }

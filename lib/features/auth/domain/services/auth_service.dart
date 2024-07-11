@@ -196,8 +196,8 @@ class AuthService implements AuthServiceInterface{
   }
 
   @override
-  void setNotificationActive(bool isActive) {
-    authRepositoryInterface.setNotificationActive(isActive);
+  Future<void> setNotificationActive(bool isActive) async {
+   await authRepositoryInterface.setNotificationActive(isActive);
   }
 
   @override

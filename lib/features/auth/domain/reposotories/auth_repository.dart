@@ -254,12 +254,12 @@ class AuthRepository implements AuthRepositoryInterface{
   }
 
   @override
-  void setNotificationActive(bool isActive) {
+  Future<void> setNotificationActive(bool isActive) async {
     if(isActive) {
-      updateToken();
+      await updateToken();
     }else {
       if(!GetPlatform.isWeb) {
-        updateToken(notificationDeviceToken: '@');
+        await updateToken(notificationDeviceToken: '@');
         FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.topic);
         if(isLoggedIn()) {
           FirebaseMessaging.instance.unsubscribeFromTopic('zone_${AddressHelper.getUserAddressFromSharedPref()!.zoneId}_customer');

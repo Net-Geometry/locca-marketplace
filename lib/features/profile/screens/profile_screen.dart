@@ -1,3 +1,4 @@
+import 'package:sixam_mart/features/profile/widgets/notification_status_change_bottom_sheet.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
@@ -203,7 +204,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               return ProfileButtonWidget(
                                 icon: Icons.notifications, title: 'notification'.tr,
                                 isButtonActive: authController.notification, onTap: () {
-                                authController.setNotificationActive(!authController.notification);
+                                Get.bottomSheet(const NotificationStatusChangeBottomSheet());
+                                // authController.setNotificationActive(!authController.notification);
                               },
                               );
                             }) : const SizedBox(),
