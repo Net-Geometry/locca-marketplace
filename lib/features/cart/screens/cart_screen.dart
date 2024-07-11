@@ -45,6 +45,10 @@ class CartScreen extends StatefulWidget {
 class _CartScreenState extends State<CartScreen> {
   final ScrollController scrollController = ScrollController();
   GlobalKey<ExpandableBottomSheetState> key = GlobalKey();
+
+  final GlobalKey _widgetKey = GlobalKey();
+  double _height = 0;
+
   @override
   void initState() {
     super.initState();
@@ -54,6 +58,7 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   Future<void> initCall() async {
+    _initialBottomSheetShowHide();
     if(Get.find<CartController>().cartList.isEmpty) {
       await Get.find<CartController>().getCartDataOnline();
     }
@@ -73,6 +78,27 @@ class _CartScreenState extends State<CartScreen> {
       Get.find<CartController>().calculationCart();
       showReferAndEarnSnackBar();
     }
+  }
+
+  void _initialBottomSheetShowHide() {
+    Future.delayed(const Duration(milliseconds: 600), () {
+      key.currentState!.expand();
+      Future.delayed(const Duration(seconds: 3), () {
+        setState(() {
+          key.currentState!.contract();
+        });
+      });
+
+    });
+  }
+
+  void _getExpandedBottomSheetHeight() {
+    final RenderBox renderBox = _widgetKey.currentContext?.findRenderObject() as RenderBox;
+    final size = renderBox.size;
+
+    setState(() {
+      _height = size.height;
+    });
   }
 
   @override
@@ -189,16 +215,37 @@ class _CartScreenState extends State<CartScreen> {
                             ),
 
                             ResponsiveHelper.isDesktop(context) ? WebSuggestedItemViewWidget(cartList: cartController.cartList) : const SizedBox(),
+                            const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
+
                           ]),
                         ),
                       ),
                     ),
                   ),
 
+                  SizedBox(height: _height),
+
                 ]),
+
+                onIsExtendedCallback: () {
+                  ///Don't remove this print.
+                  print('======= expandableContent open');
+                  _getExpandedBottomSheetHeight();
+                  // setState(() {
+                  //   _height = 100;
+                  // });
+                },
+                onIsContractedCallback: () {
+                  ///Don't remove this print.
+                  print('======= expandableContent close');
+                  setState(() {
+                    _height = 0;
+                  });
+                },
 
                 expandableContent: isDesktop ? const SizedBox() : Container(
                   width: context.width,
+                  key: _widgetKey,
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
                     borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
