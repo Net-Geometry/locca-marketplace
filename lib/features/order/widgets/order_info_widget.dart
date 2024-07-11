@@ -199,8 +199,7 @@ class OrderInfoWidget extends StatelessWidget {
                       text: '${'delivery_instruction'.tr}: ',
                       style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
                       children: <TextSpan>[
-                        TextSpan(text: order.deliveryInstruction!,
-                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)
+                        TextSpan(text: order.deliveryInstruction!, style: robotoRegular
                         )
                       ]
                   ),

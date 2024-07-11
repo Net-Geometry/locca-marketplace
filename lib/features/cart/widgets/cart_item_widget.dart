@@ -74,7 +74,7 @@ class CartItemWidget extends StatelessWidget {
               ));
             },
             radius: Dimensions.radiusDefault,
-            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
+            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeExtraSmall),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
