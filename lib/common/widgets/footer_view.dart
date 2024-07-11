@@ -29,7 +29,7 @@ class _FooterViewState extends State<FooterView> {
   Widget build(BuildContext context) {
     return Column( mainAxisAlignment: MainAxisAlignment.start, children: [
       ConstrainedBox(
-        constraints: BoxConstraints(minHeight: (widget.visibility && ResponsiveHelper.isDesktop(context)) ? MediaQuery.of(context).size.height * widget.minHeight : MediaQuery.of(context).size.height *0.7) ,
+        constraints: BoxConstraints(minHeight: (widget.visibility && ResponsiveHelper.isDesktop(context)) ? MediaQuery.of(context).size.height * widget.minHeight : MediaQuery.of(context).size.height * widget.minHeight) ,
         child: widget.child,
       ),
 

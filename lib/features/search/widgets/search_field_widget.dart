@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
@@ -23,6 +24,9 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
     return TextField(
       controller: widget.controller,
       textInputAction: TextInputAction.search,
+      inputFormatters: [
+        FilteringTextInputFormatter.deny(RegExp(r'[!@#$%^&*(),.?":{}|<>_+-/~`•√π÷×§∆£¢€¥°=©®™✓;]')),
+      ],
       decoration: InputDecoration(
         hintText: widget.hint,
         hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
