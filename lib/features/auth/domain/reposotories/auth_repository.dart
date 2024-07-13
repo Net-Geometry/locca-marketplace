@@ -165,7 +165,7 @@ class AuthRepository implements AuthRepositoryInterface{
   }
 
   @override
-  bool clearSharedData() {
+  Future<bool> clearSharedData() async {
     if(!GetPlatform.isWeb) {
       FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.topic);
       apiClient.postData(AppConstants.tokenUri, {"_method": "put", "cm_firebase_token": '@'}, handleError: false);
@@ -173,9 +173,17 @@ class AuthRepository implements AuthRepositoryInterface{
     sharedPreferences.remove(AppConstants.token);
     sharedPreferences.remove(AppConstants.guestId);
     sharedPreferences.setStringList(AppConstants.cartList, []);
-    sharedPreferences.remove(AppConstants.userAddress);
+    // sharedPreferences.remove(AppConstants.userAddress);
     apiClient.token = null;
-    apiClient.updateHeader(null, null, null, null, null, null, null);
+    // apiClient.updateHeader(null, null, null, null, null, null, null);
+    await guestLogin();
+    if(sharedPreferences.getString(AppConstants.userAddress) != null){
+      AddressModel? addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
+      apiClient.updateHeader(
+        null, addressModel.zoneIds, null, sharedPreferences.getString(AppConstants.languageCode), null,
+        addressModel.latitude, addressModel.longitude,
+      );
+    }
     return true;
   }
 

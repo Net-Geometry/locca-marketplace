@@ -114,9 +114,9 @@ class AuthController extends GetxController implements GetxService {
     return authServiceInterface.getSharedPrefGuestId();
   }
 
-  bool clearSharedData() {
+  Future<bool> clearSharedData() async {
     Get.find<SplashController>().setModule(null);
-    return authServiceInterface.clearSharedData();
+    return await authServiceInterface.clearSharedData();
   }
 
   Future<void> socialLogout() async {

@@ -1,5 +1,8 @@
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/onboard/controllers/onboard_controller.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -89,8 +92,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                       child: CustomButton(
                         transparent: true,
                         onPressed: () {
-                          Get.find<SplashController>().disableIntro();
-                          Get.offNamed(RouteHelper.getSignInRoute(RouteHelper.onBoarding));
+                          _configureToRouteInitialPage();
                         },
                         buttonText: 'skip'.tr,
                       ),
@@ -102,8 +104,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           if(onBoardingController.selectedIndex != 2) {
                             _pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.ease);
                           } else {
-                            Get.find<SplashController>().disableIntro();
-                            Get.offNamed(RouteHelper.getSignInRoute(RouteHelper.onBoarding));
+                            _configureToRouteInitialPage();
                           }
                         },
                       ),
@@ -135,5 +136,15 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       );
     }
     return indicators;
+  }
+
+  void _configureToRouteInitialPage() async {
+    Get.find<SplashController>().disableIntro();
+    await Get.find<AuthController>().guestLogin();
+    if (AddressHelper.getUserAddressFromSharedPref() != null) {
+      Get.offNamed(RouteHelper.getInitialRoute(fromSplash: true));
+    } else {
+      Get.find<LocationController>().navigateToLocationScreen('splash', offNamed: true);
+    }
   }
 }

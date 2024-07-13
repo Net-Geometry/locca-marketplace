@@ -9,7 +9,6 @@ import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_up_screen.dart';
 import 'package:sixam_mart/features/auth/widgets/condition_check_box_widget.dart';
-import 'package:sixam_mart/features/auth/widgets/guest_button_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/social_login_widget.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -236,7 +235,7 @@ class SignInScreenState extends State<SignInScreen> {
 
                               const SocialLoginWidget(),
 
-                              ResponsiveHelper.isDesktop(context) ? const SizedBox() : const GuestButtonWidget(),
+                              // ResponsiveHelper.isDesktop(context) ? const SizedBox() : const GuestButtonWidget(),
 
                               ResponsiveHelper.isDesktop(context) ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                                 Text('do_not_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),

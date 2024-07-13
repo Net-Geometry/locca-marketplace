@@ -120,8 +120,8 @@ class AuthService implements AuthServiceInterface{
   }
 
   @override
-  bool clearSharedData() {
-    return authRepositoryInterface.clearSharedData();
+  Future<bool> clearSharedData() async {
+    return await authRepositoryInterface.clearSharedData();
   }
 
   @override

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
@@ -247,22 +248,20 @@ class _MenuScreenState extends State<MenuScreen> {
                 InkWell(
                   onTap: () async {
                     if(AuthHelper.isLoggedIn()) {
-                      Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
+                      Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () async {
                         Get.find<ProfileController>().clearUserInfo();
-                        Get.find<AuthController>().clearSharedData();
                         Get.find<AuthController>().socialLogout();
+                        Get.find<CartController>().clearCartList();
                         Get.find<FavouriteController>().removeFavourite();
+                        await Get.find<AuthController>().clearSharedData();
                         Get.find<HomeController>().forcefullyNullCashBackOffers();
-                        if(ResponsiveHelper.isDesktop(context)){
-                          Get.offAllNamed(RouteHelper.getInitialRoute());
-                        }else{
-                          Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
-                        }
+                        Get.offAllNamed(RouteHelper.getInitialRoute());
                       }), useSafeArea: false);
                     }else {
                       Get.find<FavouriteController>().removeFavourite();
                       await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
                       if(AuthHelper.isLoggedIn()) {
+                        await Get.find<FavouriteController>().getFavouriteList();
                         profileController.getUserInfo();
                       }
                     }
