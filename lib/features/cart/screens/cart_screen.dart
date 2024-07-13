@@ -655,7 +655,7 @@ class CheckoutButton extends StatelessWidget {
 
               SafeArea(
                 child: CustomButton(
-                  buttonText: 'proceed_to_checkout'.tr,
+                  buttonText: 'confirm_delivery_details'.tr,
                   fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeLarge,
                   isBold:  ResponsiveHelper.isDesktop(context) ? false : true,
                   radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,

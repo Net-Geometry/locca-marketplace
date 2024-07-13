@@ -359,7 +359,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       child: SafeArea(
         child: CustomButton(
           isLoading: checkoutController.isLoading,
-          buttonText: checkoutController.isPartialPay ? 'place_order'.tr : 'confirm_order'.tr,
+          buttonText: 'place_order'.tr,
           onPressed: checkoutController.acceptTerms ? () {
           bool isAvailable = true;
           DateTime scheduleStartDate = DateTime.now();
