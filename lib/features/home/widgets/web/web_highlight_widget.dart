@@ -29,12 +29,9 @@ class _WebHighlightWidgetState extends State<WebHighlightWidget> {
 
             SizedBox(
               height: 400,
-              child: Opacity(
-                opacity: Get.isDarkMode ? 0.5 : 0.2,
-                child: CustomAssetImageWidget(
-                  Get.isDarkMode ? Images.highlightDarkBg : Images.highlightBg, width: context.width,
-                  fit: BoxFit.cover, height: 280,
-                ),
+              child: CustomAssetImageWidget(
+                Get.isDarkMode ? Images.highlightDarkBg : Images.highlightBg, width: context.width,
+                fit: BoxFit.cover, height: 280,
               ),
             ),
 
