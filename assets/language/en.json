@@ -1260,5 +1260,7 @@
   "create_account_with_existing_info" : "Create account with existing info",
   "enter_confirm_password" : "Enter confirm password",
   "you_want_to_disable_notification" : "You want to disable notification",
-  "you_want_to_enable_notification" : "You want to enable notification"
+  "you_want_to_enable_notification" : "You want to enable notification",
+  "referral_code" : "Referral Code",
+  "download_app_from_this_link" : "Download app from this link"
 }
