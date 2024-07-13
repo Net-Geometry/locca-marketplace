@@ -103,7 +103,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
                         myLocationButtonEnabled: false,
                         onMapCreated: (GoogleMapController mapController) {
                           _mapController = mapController;
-                          if(!widget.fromAddAddress) {
+                          if(!widget.fromAddAddress && widget.route != 'splash') {
                             Get.find<LocationController>().getCurrentLocation(false, mapController: mapController);
                           }
                         },

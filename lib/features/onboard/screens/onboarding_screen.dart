@@ -73,8 +73,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   onPageChanged: (index) {
                     onBoardingController.changeSelectIndex(index);
                     if(onBoardingController.selectedIndex == 3) {
-                      Get.find<SplashController>().disableIntro();
-                      Get.offNamed(RouteHelper.getSignInRoute(RouteHelper.onBoarding));
+                      _configureToRouteInitialPage();
                     }
                   },
                 )),

@@ -32,22 +32,25 @@ class ServiceInfoListWidget extends StatelessWidget {
       itemBuilder: (context, index) {
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-          Row(children: [
-            Container(
-              height: 14, width: 14,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Theme.of(context).primaryColor,
+          Padding(
+            padding: const EdgeInsets.only(left: 8.0),
+            child: Row(children: [
+              Container(
+                height: 14, width: 14,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Theme.of(context).primaryColor,
+                ),
               ),
-            ),
-            const SizedBox(width: Dimensions.paddingSizeDefault),
+              const SizedBox(width: Dimensions.paddingSizeDefault),
 
-            Flexible(child: Text(title![index], style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis)),
-          ]),
+              Flexible(child: Text(title![index], style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis)),
+            ]),
+          ),
 
           Container(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: 22.5),
-            margin: EdgeInsets.only(left: Get.find<LocalizationController>().isLtr ? 7 : 0, right: Get.find<LocalizationController>().isLtr ? 0 : 7),
+            margin: EdgeInsets.only(left: Get.find<LocalizationController>().isLtr ? 15 : 0, right: Get.find<LocalizationController>().isLtr ? 0 : 7),
             decoration: BoxDecoration(
               border: index == title.length - 1 ? null : Border(left: Get.find<LocalizationController>().isLtr ? BorderSide(width: 1, color: Theme.of(context).disabledColor)
                   : BorderSide.none, right: Get.find<LocalizationController>().isLtr ? BorderSide.none : BorderSide(width: 1, color: Theme.of(context).disabledColor)),
