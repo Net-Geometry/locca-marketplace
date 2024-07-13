@@ -109,7 +109,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                             AppConstants.languages[index].languageCode!,
                             AppConstants.languages[index].countryCode,
                           ));
-                          localizationController.setSelectIndex(index);
+                          localizationController.setSelectLanguageIndex(index);
                         },
                         dropdownButtonStyle: DropdownButtonStyle(
                           height: 50,
@@ -128,12 +128,12 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                         items: languageList,
                         child: Row(
                           children: [
-                            SizedBox(height: 15, width: 15, child: Image.asset(AppConstants.languages[localizationController.selectedIndex].imageUrl!)),
+                            SizedBox(height: 15, width: 15, child: Image.asset(AppConstants.languages[localizationController.selectedLanguageIndex].imageUrl!)),
 
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 8.0),
                               child: Text(
-                                AppConstants.languages[localizationController.selectedIndex].languageName!,
+                                AppConstants.languages[localizationController.selectedLanguageIndex].languageName!,
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                               ),
                             ),

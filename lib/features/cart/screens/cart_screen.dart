@@ -629,10 +629,14 @@ class CheckoutButton extends StatelessWidget {
                   children: [
                     InkWell(
                       onTap: (){
+                        if(ResponsiveHelper.isDesktop(context)) {
+                          Get.dialog(const Dialog(child: NotAvailableBottomSheetWidget()));
+                        } else {
                           showModalBottomSheet(
                             context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
                             builder: (con) => const NotAvailableBottomSheetWidget(),
                           );
+                        }
                       },
                       child: Row(children: [
                         Expanded(child: Text('if_any_product_is_not_available'.tr, style: robotoMedium, maxLines: 2, overflow: TextOverflow.ellipsis)),
@@ -655,7 +659,7 @@ class CheckoutButton extends StatelessWidget {
 
               SafeArea(
                 child: CustomButton(
-                  buttonText: 'proceed_to_checkout'.tr,
+                  buttonText: 'confirm_delivery_details'.tr,
                   fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeLarge,
                   isBold:  ResponsiveHelper.isDesktop(context) ? false : true,
                   radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
