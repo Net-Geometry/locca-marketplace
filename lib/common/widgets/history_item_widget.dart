@@ -11,7 +11,8 @@ class HistoryItemWidget extends StatelessWidget {
   final int index;
   final bool fromWallet;
   final List<Transaction>? data;
-  const HistoryItemWidget({super.key, required this.index, required this.fromWallet, required this.data});
+  final bool hideDivider;
+  const HistoryItemWidget({super.key, required this.index, required this.fromWallet, required this.data, this.hideDivider = false});
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +76,7 @@ class HistoryItemWidget extends StatelessWidget {
 
         ]),
 
-      Padding(
+      hideDivider ? const SizedBox() : Padding(
         padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
         child: Divider(color: Theme.of(context).disabledColor),
       ),

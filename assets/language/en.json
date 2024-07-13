@@ -1260,5 +1260,6 @@
   "create_account_with_existing_info" : "Create account with existing info",
   "enter_confirm_password" : "Enter confirm password",
   "you_want_to_disable_notification" : "You want to disable notification",
-  "you_want_to_enable_notification" : "You want to enable notification"
+  "you_want_to_enable_notification" : "You want to enable notification",
+  "convertible_points" : "Convertible Points"
 }

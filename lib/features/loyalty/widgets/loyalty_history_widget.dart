@@ -43,7 +43,7 @@ class LoyaltyHistoryWidget extends StatelessWidget {
             itemCount: loyaltyController.transactionList!.length ,
             padding: EdgeInsets.only(top: ResponsiveHelper.isDesktop(context) ? 28 : 25),
             itemBuilder: (context, index) {
-              return HistoryItemWidget(index: index, fromWallet: false, data: loyaltyController.transactionList);
+              return HistoryItemWidget(index: index, fromWallet: false, data: loyaltyController.transactionList, hideDivider: index == loyaltyController.transactionList!.length -1);
             },
           ) : NoDataScreen(text: 'no_data_found'.tr) : WalletShimmer(loyaltyController: loyaltyController),
 
@@ -52,7 +52,7 @@ class LoyaltyHistoryWidget extends StatelessWidget {
             child: CircularProgressIndicator(),
           )) : const SizedBox(),
 
-
+          const SizedBox(height: 50),
         ]);
       }
     );
