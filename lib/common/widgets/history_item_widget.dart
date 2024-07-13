@@ -75,10 +75,11 @@ class HistoryItemWidget extends StatelessWidget {
 
         ]),
 
-      Padding(
+      index == data!.length-1 ? const SizedBox() : Padding(
         padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
         child: Divider(color: Theme.of(context).disabledColor),
       ),
+
     ]);
   }
 }
