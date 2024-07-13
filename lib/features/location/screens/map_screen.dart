@@ -79,7 +79,7 @@ class MapScreenState extends State<MapScreen> {
                       }),
                       child: Container(
                         padding: const EdgeInsets.all( Dimensions.paddingSizeSmall),
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(50), color: Colors.white),
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(50), color: Theme.of(context).cardColor),
                         child: Icon(Icons.my_location_outlined, color: Theme.of(context).primaryColor, size: 25),
                       ),
                     ),
@@ -97,7 +97,7 @@ class MapScreenState extends State<MapScreen> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         color: Theme.of(context).cardColor,
-                        boxShadow: [BoxShadow(color: Colors.grey[300]!, spreadRadius: 3, blurRadius: 10)],
+                        // boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.3), spreadRadius: 3, blurRadius: 10)],
                       ),
                       child: widget.fromStore ? Row(children: [
                         Expanded(
@@ -176,8 +176,8 @@ class MapScreenState extends State<MapScreen> {
     );
 
     BitmapDescriptor myLocationMarkerIcon = await MarkerHelper.convertAssetToBitmapDescriptor(
-      width: 120,
-      imagePath: Images.myLocationMarker,
+      width: 100,
+      imagePath: Images.userMarker,
     );
 
     _markers = <Marker>{};

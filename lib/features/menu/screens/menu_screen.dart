@@ -253,7 +253,7 @@ class _MenuScreenState extends State<MenuScreen> {
                       Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () async {
                         Get.find<ProfileController>().clearUserInfo();
                         Get.find<AuthController>().socialLogout();
-                        Get.find<CartController>().clearCartList();
+                        Get.find<CartController>().clearCartList(canRemoveOnline: false);
                         Get.find<FavouriteController>().removeFavourite();
                         await Get.find<AuthController>().clearSharedData();
                         Get.find<HomeController>().forcefullyNullCashBackOffers();

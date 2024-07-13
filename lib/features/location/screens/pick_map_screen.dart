@@ -1,3 +1,4 @@
+import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
@@ -118,6 +119,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
                         onCameraIdle: () {
                           Get.find<LocationController>().updatePosition(_cameraPosition, false);
                         },
+                        style: Get.isDarkMode ? Get.find<ThemeController>().darkMap : Get.find<ThemeController>().lightMap,
                       ),
                     ),
 
@@ -232,6 +234,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
               onCameraIdle: () {
                 Get.find<LocationController>().updatePosition(_cameraPosition, false);
               },
+              style: Get.isDarkMode ? Get.find<ThemeController>().darkMap : Get.find<ThemeController>().lightMap,
             ),
 
             Center(child: !locationController.loading ? Image.asset(Images.pickMarker, height: 50, width: 50)

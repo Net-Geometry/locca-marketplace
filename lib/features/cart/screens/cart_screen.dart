@@ -58,7 +58,6 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   Future<void> initCall() async {
-    _initialBottomSheetShowHide();
     if(Get.find<CartController>().cartList.isEmpty) {
       await Get.find<CartController>().getCartDataOnline();
     }
@@ -66,6 +65,7 @@ class _CartScreenState extends State<CartScreen> {
       if (kDebugMode) {
         print('----cart item : ${Get.find<CartController>().cartList[0].toJson()}');
       }
+      _initialBottomSheetShowHide();
       if(Get.find<CartController>().addCutlery){
         Get.find<CartController>().updateCutlery(willUpdate: false);
       }
