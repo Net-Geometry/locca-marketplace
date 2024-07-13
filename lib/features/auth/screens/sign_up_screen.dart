@@ -22,7 +22,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SignUpScreen extends StatefulWidget {
-  const SignUpScreen({super.key});
+  final bool exitFromApp;
+  const SignUpScreen({super.key, this.exitFromApp = false});
 
   @override
   SignUpScreenState createState() => SignUpScreenState();
@@ -58,6 +59,12 @@ class SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: (ResponsiveHelper.isDesktop(context) ? null : !widget.exitFromApp ? AppBar(leading: IconButton(
+        onPressed: () => Get.back(),
+        icon: Icon(Icons.arrow_back_ios_rounded, color: Theme.of(context).textTheme.bodyLarge!.color),
+      ), elevation: 0, backgroundColor: Colors.transparent,
+        actions: const [SizedBox()],
+      ) : null),
       backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).cardColor,
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       body: SafeArea(child: Center(

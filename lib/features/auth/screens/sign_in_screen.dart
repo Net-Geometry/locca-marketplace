@@ -221,7 +221,7 @@ class SignInScreenState extends State<SignInScreen> {
                                   onTap: () {
                                     if(ResponsiveHelper.isDesktop(context)){
                                       Get.back();
-                                      Get.dialog(const SignUpScreen());
+                                      Get.dialog(const SignUpScreen(exitFromApp: false));
                                     }else{
                                       Get.toNamed(RouteHelper.getSignUpRoute());
                                     }
