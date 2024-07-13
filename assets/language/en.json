@@ -1263,6 +1263,9 @@
   "you_want_to_enable_notification" : "You want to enable notification",
   "referral_code" : "Referral Code",
   "download_app_from_this_link" : "Download app from this link",
-  "confirm_delivery_details" : "Confirm Delivery Details"
+  "confirm_delivery_details" : "Confirm Delivery Details",
+  "choose_your_language" : "Choose Your Language",
+  "choose_your_language_to_proceed" : "Choose your language to proceed",
+  "language_updated_successfully" : "Language updated successfully"
 
 }
