@@ -105,7 +105,11 @@ class _PickMapScreenState extends State<PickMapScreen> {
                         onMapCreated: (GoogleMapController mapController) {
                           _mapController = mapController;
                           if(!widget.fromAddAddress && widget.route != 'splash') {
-                            Get.find<LocationController>().getCurrentLocation(false, mapController: mapController);
+                            Get.find<LocationController>().getCurrentLocation(false, mapController: mapController).then((value) {
+                              if(widget.fromLandingPage) {
+                                _onPickAddressButtonPressed(locationController);
+                              }
+                            });
                           }
                         },
                         scrollGesturesEnabled: !Get.isDialogOpen!,
@@ -147,68 +151,13 @@ class _PickMapScreenState extends State<PickMapScreen> {
                       : 'service_not_available_in_this_area'.tr,
                   isLoading: locationController.isLoading,
                   onPressed: locationController.isLoading ? (){} : (locationController.buttonDisabled || locationController.loading) ? null : () {
-                    if(locationController.pickPosition.latitude != 0 && locationController.pickAddress!.isNotEmpty) {
-                      if(widget.onPicked != null) {
-                        AddressModel address = AddressModel(
-                          latitude: locationController.pickPosition.latitude.toString(),
-                          longitude: locationController.pickPosition.longitude.toString(),
-                          addressType: 'others', address: locationController.pickAddress,
-                          contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
-                          contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
-                        );
-                        widget.onPicked!(address);
-                        Get.back();
-                      }else if(widget.fromAddAddress) {
-                        if(widget.googleMapController != null) {
-                          widget.googleMapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(target: LatLng(
-                            locationController.pickPosition.latitude, locationController.pickPosition.longitude,
-                          ), zoom: 16)));
-                          locationController.setAddAddressData();
-                        }
-                        Get.back();
-                      }else {
-                        AddressModel address = AddressModel(
-                          latitude: locationController.pickPosition.latitude.toString(),
-                          longitude: locationController.pickPosition.longitude.toString(),
-                          addressType: 'others', address: locationController.pickAddress,
-                        );
-
-                        if(widget.fromLandingPage) {
-                          if(!AuthHelper.isGuestLoggedIn() && !AuthHelper.isLoggedIn()) {
-                            Get.find<AuthController>().guestLogin().then((response) {
-                              if(response.isSuccess) {
-                                Get.find<ProfileController>().setForceFullyUserEmpty();
-                                Get.back();
-                                locationController.saveAddressAndNavigate(
-                                  address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
-                                );
-                              }
-                            });
-                          } else {
-                            // if(Get.isDialogOpen!) {
-                            //   Get.back();
-                            // }
-                            Get.back();
-                            locationController.saveAddressAndNavigate(
-                              address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
-                            );
-                          }
-                        }else {
-                          locationController.saveAddressAndNavigate(
-                            address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
-                          );
-                        }
-                      }
-                    }else {
-                      showCustomSnackBar('pick_an_address'.tr);
-                    }
+                    _onPickAddressButtonPressed(locationController);
                   },
                 ),
 
               ],
             ),
-          ):
-          Stack(children: [
+          ) : Stack(children: [
             GoogleMap(
               initialCameraPosition: CameraPosition(
                 target: widget.fromAddAddress ? LatLng(locationController.position.latitude, locationController.position.longitude)
@@ -263,7 +212,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
                     : 'service_not_available_in_this_area'.tr,
                 isLoading: locationController.isLoading,
                 onPressed: locationController.isLoading ? (){} : (locationController.buttonDisabled || locationController.loading) ? null : () {
-                  if(locationController.pickPosition.latitude != 0 && locationController.pickAddress!.isNotEmpty) {
+                  /*if(locationController.pickPosition.latitude != 0 && locationController.pickAddress!.isNotEmpty) {
                     if(widget.onPicked != null) {
                       AddressModel address = AddressModel(
                         latitude: locationController.pickPosition.latitude.toString(),
@@ -294,7 +243,8 @@ class _PickMapScreenState extends State<PickMapScreen> {
                     }
                   }else {
                     showCustomSnackBar('pick_an_address'.tr);
-                  }
+                  }*/
+                  _onPickAddressButtonPressed(locationController);
                 },
               ),
             ),
@@ -304,4 +254,60 @@ class _PickMapScreenState extends State<PickMapScreen> {
       ))),
     );
   }
+
+  void _onPickAddressButtonPressed(LocationController locationController) {
+    if(locationController.pickPosition.latitude != 0 && locationController.pickAddress!.isNotEmpty) {
+      if(widget.onPicked != null) {
+        AddressModel address = AddressModel(
+          latitude: locationController.pickPosition.latitude.toString(),
+          longitude: locationController.pickPosition.longitude.toString(),
+          addressType: 'others', address: locationController.pickAddress,
+          contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
+          contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
+        );
+        widget.onPicked!(address);
+        Get.back();
+      }else if(widget.fromAddAddress) {
+        if(widget.googleMapController != null) {
+          widget.googleMapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(target: LatLng(
+            locationController.pickPosition.latitude, locationController.pickPosition.longitude,
+          ), zoom: 16)));
+          locationController.setAddAddressData();
+        }
+        Get.back();
+      }else {
+        AddressModel address = AddressModel(
+          latitude: locationController.pickPosition.latitude.toString(),
+          longitude: locationController.pickPosition.longitude.toString(),
+          addressType: 'others', address: locationController.pickAddress,
+        );
+
+        if(widget.fromLandingPage) {
+          if(!AuthHelper.isGuestLoggedIn() && !AuthHelper.isLoggedIn()) {
+            Get.find<AuthController>().guestLogin().then((response) {
+              if(response.isSuccess) {
+                Get.find<ProfileController>().setForceFullyUserEmpty();
+                Get.back();
+                locationController.saveAddressAndNavigate(
+                  address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
+                );
+              }
+            });
+          } else {
+            Get.back();
+            locationController.saveAddressAndNavigate(
+              address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
+            );
+          }
+        }else {
+          locationController.saveAddressAndNavigate(
+            address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
+          );
+        }
+      }
+    }else {
+      showCustomSnackBar('pick_an_address'.tr);
+    }
+  }
+
 }
