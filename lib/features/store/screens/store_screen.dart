@@ -366,6 +366,7 @@ class _StoreScreenState extends State<StoreScreen> {
               ): const SliverToBoxAdapter(child: SizedBox()),
               const SliverToBoxAdapter(child: SizedBox(height: Dimensions.paddingSizeSmall)),
 
+              ///web view..
               ResponsiveHelper.isDesktop(context) ? SliverToBoxAdapter(
                 child: FooterView(
                   child: SizedBox(
@@ -580,6 +581,8 @@ class _StoreScreenState extends State<StoreScreen> {
                 ),
               ) : const SliverToBoxAdapter(child:SizedBox()),
 
+
+              ///mobile view..
               ResponsiveHelper.isDesktop(context) ? const SliverToBoxAdapter(child:SizedBox()) :
               SliverToBoxAdapter(child: Center(child: Container(
                 width: Dimensions.webMaxWidth,
