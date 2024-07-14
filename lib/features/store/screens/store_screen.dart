@@ -286,10 +286,9 @@ class _StoreScreenState extends State<StoreScreen> {
                                     }),
                                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                                    InkWell(
-                                      onTap: (){
-                                        String shareUrl = '${AppConstants.webHostedUrl}${Get.find<StoreController>().filteringUrl(store!.slug ?? '')}';
-                                        Share.share(shareUrl);
+                                    AppConstants.webHostedUrl.isNotEmpty ? InkWell(
+                                      onTap: () {
+                                        storeController.shareStore();
                                       },
                                       child: Container(
                                         decoration: BoxDecoration(
@@ -301,7 +300,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                           Icons.share, size: 24  - (scrollingRate * 4),
                                         ),
                                       ),
-                                    ),
+                                    ) : const SizedBox(),
                                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
                                   ]),

@@ -11,6 +11,7 @@ class AppConstants {
   static const bool payInWevView = false;
   static const int balanceInputLen = 10;
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
+  static const bool useReactWebsite = true;
 
   static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
   //static const String baseUrl = 'http://192.168.50.227/Backend-6amMart';
