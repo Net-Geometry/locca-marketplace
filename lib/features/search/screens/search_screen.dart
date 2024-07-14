@@ -83,7 +83,9 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
         body: SafeArea(child: Padding(
           padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
           child: GetBuilder<search.SearchController>(builder: (searchController) {
-            _searchController.text = searchController.searchText!;
+            if(!ResponsiveHelper.isDesktop(context)) {
+              _searchController.text = searchController.searchText!;
+            }
             return Column(children: [
               ResponsiveHelper.isDesktop(context) ? Container(
                 width : double.infinity,
@@ -97,17 +99,22 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                       const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<search.SearchController>(builder: (searchController) {
-                        _searchController.text = searchController.searchHomeText!;
                         return SearchFieldWidget(
                           controller: _searchController,
+                          radius: 50,
                           hint: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
                               ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr,
-                          suffixIcon: searchController.searchHomeText!.isNotEmpty ? Icons.cancel : Icons.search,
+                          suffixIcon: searchController.searchHomeText!.isNotEmpty ? Icons.cancel : CupertinoIcons.search,
                           iconColor: Theme.of(context).disabledColor,
                           filledColor: Theme.of(context).colorScheme.surface,
+                          onChanged: (text) {
+                            _searchSuggestions(text);
+                            searchController.setSearchText(text);
+                          },
                           iconPressed: () {
                             if(searchController.searchHomeText!.isNotEmpty) {
                               _searchController.text = '';
+                              _showSuggestion = false;
                               searchController.setSearchMode(true);
                               searchController.clearSearchHomeText();
                             }else {
@@ -127,9 +134,10 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Container(
-                                width: 160,
+                                width: 200,
                                 color: Colors.transparent,
                                 child: TabBar(
+                                  tabAlignment: TabAlignment.start,
                                   controller: _tabController,
                                   indicatorColor: Theme.of(context).primaryColor,
                                   indicatorWeight: 3,
@@ -253,10 +261,16 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                               ),
                               child: InkWell(
-                                onTap: () => searchController.searchData(searchController.historyList[index], false),
+                                onTap: () {
+                                  _searchController.text = searchController.historyList[index];
+                                  // searchController.setSearchText(searchController.historyList[index]);
+                                  searchController.searchData(searchController.historyList[index], false);
+                                },
                                 child: Row(
                                   children: [
                                     Text(searchController.historyList[index], style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                    const SizedBox(width: Dimensions.paddingSizeSmall),
+
                                     InkWell(
                                       onTap: () => searchController.removeHistory(index),
                                       child: Padding(
@@ -303,7 +317,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                     const SizedBox(height: Dimensions.paddingSizeSmall),
                     (_isLoggedIn && searchController.suggestedItemList != null) ? searchController.suggestedItemList!.isNotEmpty ?  GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: ResponsiveHelper.isMobile(context) ? 2 : 1, childAspectRatio:  ResponsiveHelper.isMobile(context) ? (1/ 0.4) : (1.8/ 0.1),
+                        crossAxisCount: ResponsiveHelper.isMobile(context) ? 2 : 3, childAspectRatio:  ResponsiveHelper.isMobile(context) ? (1/ 0.4) : (1.8/ 0.3),
                         mainAxisSpacing: Dimensions.paddingSizeSmall, crossAxisSpacing: Dimensions.paddingSizeSmall,
                       ),
                       physics: const NeverScrollableScrollPhysics(),
@@ -314,6 +328,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
                             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), blurRadius: 10)]
                           ),
                           child: CustomInkWell(
                             onTap: () {

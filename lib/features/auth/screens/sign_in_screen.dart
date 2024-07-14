@@ -210,7 +210,7 @@ class SignInScreenState extends State<SignInScreen> {
                                   isLoading: authController.isLoading,
                                   radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
                                   isBold: !ResponsiveHelper.isDesktop(context),
-                                  fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeExtraSmall : null,
+                                  fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeDefault : null,
                                 ),
                                 const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
