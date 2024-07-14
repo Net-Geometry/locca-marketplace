@@ -238,7 +238,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                     SizedBox(
                       height: ResponsiveHelper.isDesktop(context) ? 36 : null,
                       child: ListView.builder(
-                        itemCount: searchController.historyList.length,
+                        itemCount: searchController.historyList.length > 10 ? 10 : searchController.historyList.length,
                         physics: const NeverScrollableScrollPhysics(),
                         scrollDirection: ResponsiveHelper.isDesktop(context) ? Axis.horizontal : Axis.vertical,
                         shrinkWrap: true,
