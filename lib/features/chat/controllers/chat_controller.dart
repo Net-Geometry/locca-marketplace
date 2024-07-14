@@ -124,7 +124,7 @@ class ChatController extends GetxController implements GetxService {
     );
     update();
 
-    if(name.contains('admin') || name.contains('Admin')) {
+    if(name.contains('admin') || name.contains('Admin') || name.contains('a') || name.contains('A')) {
       _searchConversationModel!.conversations = [];
       _searchConversationModel!.conversations!.add(Conversation(
         id: 0, senderId: 0, senderType: UserType.admin.name, receiverId: 0, receiverType: UserType.admin.name,
