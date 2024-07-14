@@ -1,3 +1,4 @@
+import 'package:sixam_mart/features/search/domain/models/search_suggestion_model.dart';
 import 'package:sixam_mart/interfaces/repository_interface.dart';
 
 abstract class SearchRepositoryInterface extends RepositoryInterface {
@@ -6,4 +7,5 @@ abstract class SearchRepositoryInterface extends RepositoryInterface {
   Future<bool> clearSearchHistory();
   @override
   Future getList({int? offset, String? query, bool? isStore, bool isSuggestedItems = false});
+  Future<SearchSuggestionModel?> getSearchSuggestions(String searchText);
 }

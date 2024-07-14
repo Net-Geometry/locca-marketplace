@@ -1,3 +1,6 @@
+import 'package:flutter/cupertino.dart';
+import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/search/controllers/search_controller.dart' as search;
@@ -7,7 +10,6 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/footer_view.dart';
@@ -34,6 +36,9 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
   final TextEditingController _searchController = TextEditingController();
   late bool _isLoggedIn;
 
+  List<String> _itemsAndStors = <String>[];
+  bool _showSuggestion = false;
+
   @override
   void initState() {
     super.initState();
@@ -47,6 +52,18 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
     if(widget.queryText!.isNotEmpty) {
       _actionSearch(true, widget.queryText, true);
     }
+  }
+
+  Future<void> _searchSuggestions(String query) async {
+    _itemsAndStors = [];
+    if (query == '') {
+      _showSuggestion = false;
+      _itemsAndStors = [];
+    } else {
+      _showSuggestion = true;
+      _itemsAndStors = await Get.find<search.SearchController>().getSearchSuggestions(query);
+    }
+    setState(() {});
   }
 
   @override
@@ -144,18 +161,17 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                 ),
               ) : const SizedBox(),
 
-              widget.queryText!.isNotEmpty ? const SizedBox() : Center(child: ResponsiveHelper.isDesktop(context) ? const SizedBox() : SizedBox(width: Dimensions.webMaxWidth, child: Row(children: [
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-                Expanded(child: SearchFieldWidget(
-                  controller: _searchController,
-                  hint: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                      ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr,
-                  suffixIcon: !searchController.isSearchMode ? Icons.filter_list : Icons.search,
-                  iconPressed: () => _actionSearch(false, _searchController.text.trim(), false),
-                  onSubmit: (text) => _actionSearch(true, _searchController.text.trim(), false),
-                )),
-                CustomButton(
-                  onPressed: () {
+              widget.queryText!.isNotEmpty ? const SizedBox() : Center(child: ResponsiveHelper.isDesktop(context) ? const SizedBox() : Container(
+                width: Dimensions.webMaxWidth,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor,
+                  boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 3, offset: const Offset(0, 5))]
+                ),
+              padding: const EdgeInsets.only(bottom: 5),
+              child: Row(children: [
+
+                IconButton(
+                  onPressed: (){
                     if(searchController.isSearchMode) {
                       Get.back();
                     } else {
@@ -163,30 +179,62 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                       searchController.setStore(false);
                     }
                   },
-                  buttonText: 'cancel'.tr,
-                  transparent: true,
-                  width: 80,
+                  icon: const Icon(Icons.arrow_back_ios_new),
                 ),
+
+                Expanded(child: Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Theme.of(context).disabledColor),
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                  child: SearchFieldWidget(
+                    controller: _searchController,
+                    radius: 50,
+                    filledColor: Theme.of(context).disabledColor.withOpacity(0.1),
+                    hint: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+                        ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr,
+                    suffixIcon: _searchController.text.isNotEmpty ? Icons.clear : null,
+                    prefixIcon: CupertinoIcons.search,
+                    iconPressed: () {
+                      _showSuggestion = false;
+                      searchController.setSearchMode(true);
+                      searchController.setStore(false);
+                    },
+                    onChanged: (text) {
+                      searchController.setSearchText(text);
+                      _searchSuggestions(text);
+                      // _searchController.text = searchController.searchText!;
+                    },
+                    onSubmit: (text) => _actionSearch(true, _searchController.text.trim(), false),
+                  ),
+                )),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
               ]))),
 
-              Expanded(child: searchController.isSearchMode ? SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
+              Expanded(child: searchController.isSearchMode ? _showSuggestion ? showSuggestions(
+                context, searchController, _itemsAndStors,
+              ) : SingleChildScrollView(
                 padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                 child: FooterView(
                   child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                    searchController.historyList.isNotEmpty ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text(ResponsiveHelper.isDesktop(context) ? 'recent_searches'.tr : 'history'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                      InkWell(
-                        onTap: () => searchController.clearSearchHistory(),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: 4),
-                          child: Text('clear_all'.tr, style: robotoRegular.copyWith(
-                            fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
-                          )),
+                    searchController.historyList.isNotEmpty ? Padding(
+                      padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+                      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                        Text(ResponsiveHelper.isDesktop(context) ? 'recent_searches'.tr : 'your_last_search'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                        InkWell(
+                          onTap: () => searchController.clearSearchHistory(),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: 4),
+                            child: Text('clear_all'.tr, style: robotoRegular.copyWith(
+                              fontSize: Dimensions.fontSizeDefault, color: Colors.red,
+                            )),
+                          ),
                         ),
-                      ),
-                    ]) : const SizedBox(),
+                      ]),
+                    ) : const SizedBox(),
+
                     SizedBox(
                       height: ResponsiveHelper.isDesktop(context) ? 36 : null,
                       child: ListView.builder(
@@ -219,18 +267,19 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                                   ],
                                 ),
                               ),
-                            ): Column(children: [
-                            Row(children: [
+                            ) : InkWell(
+                            onTap: () => searchController.searchData(searchController.historyList[index], false),
+                            child: Row(children: [
+
+                              Icon(CupertinoIcons.search, size: 18, color: Theme.of(context).disabledColor),
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
+
                               Expanded(
-                                child: InkWell(
-                                  onTap: () => searchController.searchData(searchController.historyList[index], false),
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
-                                    child: Text(
-                                      searchController.historyList[index],
-                                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
-                                      maxLines: 1, overflow: TextOverflow.ellipsis,
-                                    ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                                  child: Text(
+                                    searchController.historyList[index],
+                                    style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
                               ),
@@ -242,8 +291,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                                 ),
                               )
                             ]),
-                            index != searchController.historyList.length-1 ? const Divider() : const SizedBox(),
-                          ]);
+                          );
                         },
                       ),
                     ),
@@ -262,15 +310,16 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                       shrinkWrap: true,
                       itemCount: searchController.suggestedItemList!.length,
                       itemBuilder: (context, index) {
-                        return InkWell(
-                          onTap: () {
-                            Get.find<ItemController>().navigateToItemPage(searchController.suggestedItemList![index], context);
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
+                        return Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          ),
+                          child: CustomInkWell(
+                            onTap: () {
+                              Get.find<ItemController>().navigateToItemPage(searchController.suggestedItemList![index], context);
+                            },
+                            radius: Dimensions.radiusDefault,
                             child: Row(children: [
                               const SizedBox(width: Dimensions.paddingSizeSmall),
                               ClipRRect(
@@ -334,4 +383,40 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
       Get.dialog(FilterWidget(maxValue: maxValue, isStore: Get.find<search.SearchController>().isStore));
     }
   }
+
+
+  Widget showSuggestions(BuildContext context, search.SearchController searchController, List<String> foodsAndRestaurants) {
+    return SingleChildScrollView(
+      child: FooterView(
+        child: SizedBox(
+          width: Dimensions.webMaxWidth,
+          child: foodsAndRestaurants.isNotEmpty ? ListView.builder(
+            itemCount: foodsAndRestaurants.length,
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            itemBuilder: (context, index) {
+              return ListTile(
+                title: Text(foodsAndRestaurants[index]),
+                leading: Icon(CupertinoIcons.search, color: Theme.of(context).disabledColor),
+                trailing: Icon(Icons.north_west, color: Theme.of(context).disabledColor),
+                onTap: () async {
+                  _searchController.text = foodsAndRestaurants[index];
+                  _actionSearch(true, _searchController.text.trim(), false);
+                },
+              );
+            },
+          ) : Padding(
+            padding: EdgeInsets.only(top: context.height * 0.2),
+            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              const CustomAssetImageWidget(Images.emptyBox, height: 100, width: 100),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+
+              Text('no_suggestions_found'.tr, style: robotoMedium.copyWith(color: Theme.of(context).hintColor)),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
 }
