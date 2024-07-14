@@ -60,10 +60,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   bool _isOfflinePaymentActive = false;
   List<CartModel?>? _cartList;
   bool _isWalletActive = false;
+  String _deliveryChargeForView = '';
 
   List<AddressModel> address = [];
   bool canCheckSmall = false;
   double? _payableAmount = 0;
+  double badWeatherChargeForToolTip = 0;
+  double extraChargeForToolTip = 0;
 
   final TextEditingController guestContactPersonNameController = TextEditingController();
   final TextEditingController guestContactPersonNumberController = TextEditingController();
@@ -213,6 +216,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             extraCharge: checkoutController.extraCharge, orderType: checkoutController.orderType!, orderAmount: orderAmount,
           );
 
+          if(checkoutController.orderType != 'take_away' && checkoutController.store != null) {
+            _deliveryChargeForView = (checkoutController.orderType == 'delivery' ? checkoutController.store!.freeDelivery! : true) ? 'free'.tr
+                : deliveryCharge != -1 ? PriceConverter.convertPrice(deliveryCharge) : 'calculating'.tr;
+          }
+
           double extraPackagingCharge = _calculateExtraPackagingCharge(checkoutController);
 
           double total = _calculateTotal(
@@ -265,6 +273,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         tooltipController1: tooltipController1, tooltipController2: tooltipController2, dmTipsTooltipController: tooltipController3,
                         guestPasswordController: guestPasswordController, guestConfirmPasswordController: guestConfirmPasswordController,
                         guestPasswordNode: guestPasswordNode, guestConfirmPasswordNode: guestConfirmPasswordNode, variationPrice: variations,
+                        deliveryChargeForView: _deliveryChargeForView, badWeatherCharge: badWeatherChargeForToolTip, extraChargeForToolTip: extraChargeForToolTip,
                       )),
                       const SizedBox(width: Dimensions.paddingSizeLarge),
 
@@ -294,6 +303,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       tooltipController1: tooltipController1, tooltipController2: tooltipController2, dmTipsTooltipController: tooltipController3,
                       guestPasswordController: guestPasswordController, guestConfirmPasswordController: guestConfirmPasswordController,
                       guestPasswordNode: guestPasswordNode, guestConfirmPasswordNode: guestConfirmPasswordNode, variationPrice: variations,
+                      deliveryChargeForView: _deliveryChargeForView, badWeatherCharge: badWeatherChargeForToolTip, extraChargeForToolTip: extraChargeForToolTip,
                     ),
 
                     BottomSection(
@@ -874,10 +884,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     }
 
     if(store != null && store.selfDeliverySystem == 0 && extraCharge != null) {
+      extraChargeForToolTip = extraCharge;
       deliveryCharge = deliveryCharge + extraCharge;
     }
 
     if(store != null && store.selfDeliverySystem == 0 && zoneData!.increaseDeliveryFeeStatus == 1) {
+      badWeatherChargeForToolTip = (deliveryCharge * (zoneData.increaseDeliveryFee!/100));
       deliveryCharge = deliveryCharge + (deliveryCharge * (zoneData.increaseDeliveryFee!/100));
     }
 

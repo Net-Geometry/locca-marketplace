@@ -10,7 +10,6 @@ import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/common/models/config_model.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -59,6 +58,9 @@ class TopSection extends StatelessWidget {
   final FocusNode guestPasswordNode;
   final FocusNode guestConfirmPasswordNode;
   final double variationPrice;
+  final String deliveryChargeForView;
+  final double badWeatherCharge;
+  final double extraChargeForToolTip;
 
   const TopSection({
     super.key, required this.deliveryCharge, required  this.charge, required this.tomorrowClosed,
@@ -70,7 +72,8 @@ class TopSection extends StatelessWidget {
     required this.guestNumberTextEditingController, required this.guestNumberNode,
     required this.guestEmailController, required this.guestEmailNode, required this.tooltipController1,
     required this.tooltipController2, required this.dmTipsTooltipController, required this.guestPasswordController, required this.guestConfirmPasswordController,
-    required this.guestPasswordNode, required this.guestConfirmPasswordNode, required this.variationPrice,
+    required this.guestPasswordNode, required this.guestConfirmPasswordNode, required this.variationPrice, required this.deliveryChargeForView,
+    required this.badWeatherCharge, required this.extraChargeForToolTip,
   });
 
   @override
@@ -216,24 +219,27 @@ class TopSection extends StatelessWidget {
               storeId != null ? DeliveryOptionButtonWidget(
                 value: 'delivery', title: 'home_delivery'.tr, charge: charge,
                 isFree: checkoutController.store!.freeDelivery, fromWeb: true, total: total,
+                deliveryChargeForView: deliveryChargeForView, badWeatherCharge: badWeatherCharge, extraChargeForToolTip: extraChargeForToolTip,
               ) : SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
                 Get.find<SplashController>().configModel!.homeDeliveryStatus == 1 && checkoutController.store!.delivery! ? DeliveryOptionButtonWidget(
                   value: 'delivery', title: 'home_delivery'.tr, charge: charge,
                   isFree: checkoutController.store!.freeDelivery,  fromWeb: true, total: total,
+                  deliveryChargeForView: deliveryChargeForView, badWeatherCharge: badWeatherCharge, extraChargeForToolTip: extraChargeForToolTip,
                 ) : const SizedBox(),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
                 Get.find<SplashController>().configModel!.takeawayStatus == 1 && checkoutController.store!.takeAway! ? DeliveryOptionButtonWidget(
                   value: 'take_away', title: 'take_away'.tr, charge: deliveryCharge, isFree: true,  fromWeb: true, total: total,
+                  deliveryChargeForView: deliveryChargeForView, badWeatherCharge: badWeatherCharge, extraChargeForToolTip: extraChargeForToolTip,
                 ) : const SizedBox(),
               ]),
               ),
             ],
           ),
         ),
-        const SizedBox(height: Dimensions.paddingSizeDefault),
+        const SizedBox(height: Dimensions.paddingSizeLarge),
 
-        ///Delivery_fee
+        /*///Delivery_fee
         !takeAway && !isGuestLoggedIn ? Center(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           Text('${'delivery_charge'.tr}: '),
           Text(
@@ -242,7 +248,7 @@ class TopSection extends StatelessWidget {
             textDirection: TextDirection.ltr,
           ),
         ])) : const SizedBox(),
-        SizedBox(height: !takeAway && !isGuestLoggedIn ? Dimensions.paddingSizeLarge : 0),
+        SizedBox(height: !takeAway && !isGuestLoggedIn ? Dimensions.paddingSizeLarge : 0),*/
 
         ///delivery section
         DeliverySection(checkoutController: checkoutController, address: address, addressList: addressList,
