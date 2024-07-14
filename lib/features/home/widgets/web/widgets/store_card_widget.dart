@@ -74,7 +74,7 @@ class StoreCardWidget extends StatelessWidget {
                   DiscountTag(
                     discount: discount, discountType: discountType,
                   ),
-                  isAvailable ? const SizedBox() : NotAvailableWidget(isStore: true, fontSize: Dimensions.fontSizeExtraSmall, isAllSideRound: false),
+                  isAvailable ? const SizedBox() : NotAvailableWidget(isStore: true, store: store, fontSize: Dimensions.fontSizeExtraSmall, isAllSideRound: false),
                   Positioned(
                     top: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
                     child: GetBuilder<FavouriteController>(builder: (favouriteController) {
