@@ -183,6 +183,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                     if(searchController.isSearchMode) {
                       Get.back();
                     } else {
+                      _showSuggestion = false;
                       searchController.setSearchMode(true);
                       searchController.setStore(false);
                     }
@@ -415,6 +416,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                 leading: Icon(CupertinoIcons.search, color: Theme.of(context).disabledColor),
                 trailing: Icon(Icons.north_west, color: Theme.of(context).disabledColor),
                 onTap: () async {
+                  FocusScope.of(context).unfocus();
                   _searchController.text = foodsAndRestaurants[index];
                   _actionSearch(true, _searchController.text.trim(), false);
                 },

@@ -29,6 +29,7 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
     return TextField(
       controller: widget.controller,
       textInputAction: TextInputAction.search,
+      autofocus: true,
       inputFormatters: [
         FilteringTextInputFormatter.deny(RegExp(r'[!@#$%^&*(),.?":{}|<>_+-/~`•√π÷×§∆£¢€¥°=©®™✓;]')),
       ],
