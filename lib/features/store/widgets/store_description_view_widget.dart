@@ -8,6 +8,7 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -118,14 +119,9 @@ class StoreDescriptionViewWidget extends StatelessWidget {
               ),
             ),
 
-            InkWell(
+            AppConstants.webHostedUrl.isNotEmpty ? InkWell(
               onTap: () {
-                String? hostname = html.window.location.hostname;
-                String protocol = html.window.location.protocol;
-                String shareUrl = '$protocol//$hostname${Get.find<StoreController>().filteringUrl(store!.slug ?? '')}';
-
-                Clipboard.setData(ClipboardData(text: shareUrl));
-                showCustomSnackBar('store_url_copied'.tr, isError: false);
+                Get.find<StoreController>().shareStore();
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -135,7 +131,7 @@ class StoreDescriptionViewWidget extends StatelessWidget {
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                 child: const Icon(Icons.share, size: 24, color: Colors.white),
               ),
-            ),
+            ) : const SizedBox(),
           ]),
           SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
 

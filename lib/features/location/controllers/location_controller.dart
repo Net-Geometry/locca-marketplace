@@ -253,7 +253,8 @@ class LocationController extends GetxController implements GetxService {
   }
 
   void autoNavigate(AddressModel? address, bool fromSignUp, String? route, bool canRoute, bool isDesktop) async {
-    if (isDesktop && Get.find<SplashController>().configModel!.module == null) {
+    print('=====ss===> $isDesktop && ${Get.find<SplashController>().configModel!.module}');
+    if (isDesktop && Get.find<SplashController>().module == null/* && Get.find<SplashController>().configModel!.module == null*/) {
       List<int>? zoneIds = address!.zoneIds;
       Map<String, String> header = locationServiceInterface.prepareHeader(zoneIds);
       await Get.find<SplashController>().getModules(headers: header);

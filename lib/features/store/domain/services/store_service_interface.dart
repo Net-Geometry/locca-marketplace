@@ -21,4 +21,5 @@ abstract class StoreServiceInterface {
   Future<List<StoreBannerModel>?> getStoreBannerList(int? storeId);
   Future<List<Store>?> getRecommendedStoreList();
   List<Modules> moduleList();
+  String filterRestaurantLinkUrl(String slug, Store store);
 }

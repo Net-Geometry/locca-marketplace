@@ -46,6 +46,7 @@ class VisitAgainCard extends StatelessWidget {
 
             Flexible(child: Text(store.name ?? '', style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis)),
 
+            if(store.ratingCount! > 0)
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
               const SizedBox(width: Dimensions.paddingSizeExtraSmall),

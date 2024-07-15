@@ -63,6 +63,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
   final FocusNode _confirmPasswordFocus = FocusNode();
   final List<Language>? _languageList = Get.find<SplashController>().configModel!.language;
   final ScrollController _scrollController = ScrollController();
+  final GlobalKey _storeInfoScrollKey = GlobalKey();
+  final GlobalKey _storePrefScrollKey = GlobalKey();
+  final GlobalKey _locationInfoScrollKey = GlobalKey();
 
   String? _countryDialCode;
   bool firstTime = true;
@@ -226,6 +229,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                               ),
 
                               CustomTextField(
+                                key: _storeInfoScrollKey,
                                 titleText: 'write_store_name'.tr,
                                 labelText: 'store_name'.tr,
                                 controller: _nameController[_tabController!.index],
@@ -395,6 +399,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                           const SizedBox(height: Dimensions.paddingSizeDefault),
 
                           storeRegController.zoneList != null ? SelectLocationViewWidget(
+                            key: _locationInfoScrollKey,
                             fromView: true, addressController: _addressController[0], addressFocus: _addressFocus[0],
                           ) : const Center(child: CircularProgressIndicator()),
 
@@ -414,6 +419,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                             child: Column(children: [
 
                               CustomTextField(
+                                key: _storePrefScrollKey,
                                 titleText: 'write_vat_tax_amount'.tr,
                                 labelText: 'vat_tax'.tr,
                                 controller: _vatController,
@@ -1220,19 +1226,30 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             }
 
             if(storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context)){
+              if(defaultDataNull) {
+                _scrollToKey(_storeInfoScrollKey);
+              }
+              if(vat.isEmpty){
+                _scrollToKey(_storePrefScrollKey);
+              }
               if(_formKeyFirst!.currentState!.validate()){
                 if(defaultDataNull) {
                   showCustomSnackBar('enter_store_name'.tr);
                 }else if(storeRegController.pickedLogo == null) {
+                  _scrollToKey(_storeInfoScrollKey);
                   showCustomSnackBar('select_store_logo'.tr);
                 }else if(storeRegController.pickedCover == null) {
+                  _scrollToKey(_storeInfoScrollKey);
                   showCustomSnackBar('select_store_cover_photo'.tr);
                 }else if(storeRegController.selectedZoneIndex == -1) {
+                  _scrollToKey(_locationInfoScrollKey);
                   showCustomSnackBar('please_select_zone'.tr);
                 }else if(storeRegController.selectedModuleIndex == -1) {
+                  _scrollToKey(_locationInfoScrollKey);
                   showCustomSnackBar('please_select_module_first'.tr);
                 }else if(storeRegController.restaurantLocation == null) {
                   showCustomSnackBar('set_store_location'.tr);
+                  _scrollToKey(_locationInfoScrollKey);
                 }else if(vat.isEmpty) {
                   showCustomSnackBar('enter_vat_amount'.tr);
                 }else if(minTime.isEmpty) {
@@ -1240,6 +1257,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 }else if(maxTime.isEmpty) {
                   showCustomSnackBar('enter_maximum_delivery_time'.tr);
                 }else if(!valid) {
+                  _scrollToKey(_storePrefScrollKey);
                   showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
                 }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
                   showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
@@ -1325,4 +1343,16 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
       );
     });
   }
+
+  void _scrollToKey(GlobalKey scrollKey) {
+    final context = scrollKey.currentContext;
+    if (context != null) {
+      Scrollable.ensureVisible(
+        context,
+        duration: const Duration(seconds: 1),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
 }
