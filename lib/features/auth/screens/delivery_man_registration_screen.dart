@@ -809,7 +809,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                                 ),
                                 items: typeList,
-                                child: Text('${deliverymanRegistrationController.dmTypeList[0]}'),
+                                child: Text('select_delivery_type'.tr),
                               ),
                             ),
                           ],
@@ -1121,6 +1121,35 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
     String identityNumber = _identityNumberController.text.trim();
     String numberWithCountryCode = _countryDialCode!+phone;
 
+    if(!ResponsiveHelper.isDesktop(context)) {
+      if (_formKeyStep2!.currentState!.validate()) {
+        if (identityNumber.isEmpty) {
+          showCustomSnackBar('enter_delivery_man_identity_number'.tr);
+        } else if (deliverymanRegiController.pickedImage == null) {
+          showCustomSnackBar('upload_delivery_man_image'.tr);
+        } else if (deliverymanRegiController.vehicleIndex! == -1) {
+          showCustomSnackBar('please_select_vehicle_for_the_deliveryman'.tr);
+        } else if (deliverymanRegiController.pickedIdentities.isEmpty) {
+          showCustomSnackBar('please_upload_identity_image'.tr);
+        } else if (deliverymanRegiController.dmTypeIndex == 0) {
+          showCustomSnackBar('please_select_deliveryman_type'.tr);
+        } else {
+          deliverymanRegiController.registerDeliveryMan(DeliveryManBody(
+            fName: fName,
+            lName: lName,
+            password: password,
+            phone: numberWithCountryCode,
+            email: email,
+            identityNumber: identityNumber,
+            identityType: deliverymanRegiController.identityTypeList[deliverymanRegiController.identityTypeIndex],
+            earning: deliverymanRegiController.dmTypeIndex == 1 ? '1' : '0',
+            zoneId: deliverymanRegiController.zoneList![deliverymanRegiController.selectedZoneIndex!].id.toString(),
+            vehicleId: deliverymanRegiController.vehicles![deliverymanRegiController.vehicleIndex!].id.toString(),
+          ));
+        }
+      }
+    }
+
     if(ResponsiveHelper.isDesktop(context)) {
       PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
       numberWithCountryCode = phoneValid.phone;
@@ -1152,20 +1181,21 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
       }else if(!deliverymanRegiController.spatialCheck || !deliverymanRegiController.lowercaseCheck || !deliverymanRegiController.uppercaseCheck || !deliverymanRegiController.numberCheck || !deliverymanRegiController.lengthCheck) {
         showCustomSnackBar('provide_valid_password'.tr);
         return;
-      }
-    }
-
-    if(_formKeyStep2!.currentState!.validate()) {
-      if(identityNumber.isEmpty) {
+      }else if(identityNumber.isEmpty) {
         showCustomSnackBar('enter_delivery_man_identity_number'.tr);
+        return;
       }else if(deliverymanRegiController.pickedImage == null) {
         showCustomSnackBar('upload_delivery_man_image'.tr);
+        return;
       }else if(deliverymanRegiController.vehicleIndex! == -1) {
         showCustomSnackBar('please_select_vehicle_for_the_deliveryman'.tr);
+        return;
       }else if(deliverymanRegiController.pickedIdentities.isEmpty) {
         showCustomSnackBar('please_upload_identity_image'.tr);
+        return;
       }else if(deliverymanRegiController.dmTypeIndex == 0) {
         showCustomSnackBar('please_select_deliveryman_type'.tr);
+        return;
       }else {
         deliverymanRegiController.registerDeliveryMan(DeliveryManBody(
           fName: fName, lName: lName, password: password, phone: numberWithCountryCode, email: email,
