@@ -311,7 +311,7 @@ class ItemController extends GetxController implements GetxService {
       _addOnActiveList.addAll(itemServiceInterface.initializeAddonActiveList(item.addOns));
       _addOnQtyList.addAll(itemServiceInterface.initializeAddonQtyList(item.addOns));
 
-      setExistInCart(item, _selectedVariations, notify: false);
+      setExistInCart(item, _selectedVariations, notify: true);
     }
 
   }
