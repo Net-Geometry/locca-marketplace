@@ -34,6 +34,27 @@ class FilterView extends StatelessWidget {
               ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
             )),
           ),
+          PopupMenuItem(
+            value: 'latest',
+            child: Text('latest'.tr, style: robotoMedium.copyWith(
+              color: storeController.storeType == 'latest'
+              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
+            )),
+          ),
+          PopupMenuItem(
+            value: 'top_rated',
+            child: Text('top_rated'.tr, style: robotoMedium.copyWith(
+              color: storeController.storeType == 'top_rated'
+              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
+            )),
+          ),
+          PopupMenuItem(
+            value: 'popular',
+            child: Text('popular'.tr, style: robotoMedium.copyWith(
+              color: storeController.storeType == 'popular'
+              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
+            )),
+          ),
         ];
       },
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),

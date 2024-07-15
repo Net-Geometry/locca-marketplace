@@ -4,6 +4,7 @@ import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/brands/controllers/brands_controller.dart';
 import 'package:sixam_mart/features/home/controllers/advertisement_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
+import 'package:sixam_mart/features/home/widgets/all_store_filter_widget.dart';
 import 'package:sixam_mart/features/home/widgets/cashback_logo_widget.dart';
 import 'package:sixam_mart/features/home/widgets/cashback_dialog_widget.dart';
 import 'package:sixam_mart/features/home/widgets/refer_bottom_sheet_widget.dart';
@@ -107,6 +108,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final ScrollController _scrollController = ScrollController();
+  final GlobalKey _headerKey = GlobalKey();
+  bool searchBgShow = false;
 
   @override
   void initState() {
@@ -312,7 +315,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     pinned: true,
                     delegate: SliverDelegate(child: Center(child: Container(
                       height: 50, width: Dimensions.webMaxWidth,
-                      // color: Theme.of(context).colorScheme.background,
+                      // color: searchBgShow ? Theme.of(context).cardColor : null,
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                       child: InkWell(
                         onTap: () => Get.toNamed(RouteHelper.getSearchRoute()),
@@ -397,6 +400,38 @@ class _HomeScreenState extends State<HomeScreen> {
                       ]) : ModuleView(splashController: splashController),
                     )),
                   ),
+
+                  // !showMobileModule ? SliverPersistentHeader(
+                  //   key: _headerKey,
+                  //   pinned: true,
+                  //   delegate: SliverDelegate(
+                  //     height: 85,
+                  //     callback: (val) {
+                  //       searchBgShow = val;
+                  //     },
+                  //     child: const AllStoreFilterWidget(),
+                  //   ),
+                  // ) : const SliverToBoxAdapter(),
+                  //
+                  // SliverToBoxAdapter(child: !showMobileModule ? Center(child: GetBuilder<StoreController>(builder: (storeController) {
+                  //   return PaginatedListView(
+                  //     scrollController: _scrollController,
+                  //     totalSize: storeController.storeModel?.totalSize,
+                  //     offset: storeController.storeModel?.offset,
+                  //     onPaginate: (int? offset) async => await storeController.getStoreList(offset!, false),
+                  //     itemView: ItemsView(
+                  //       isStore: true,
+                  //       items: null,
+                  //       isFoodOrGrocery: (isFood || isGrocery),
+                  //       stores: storeController.storeModel?.stores,
+                  //       padding: EdgeInsets.symmetric(
+                  //         horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
+                  //         vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeDefault,
+                  //       ),
+                  //     ),
+                  //   );
+                  // }),) : const SizedBox()),
+
                 ],
               ),
             ),
@@ -419,22 +454,29 @@ class _HomeScreenState extends State<HomeScreen> {
 
 class SliverDelegate extends SliverPersistentHeaderDelegate {
   Widget child;
+  double height;
+  // Function(bool isPinned)? callback;
+  // bool isPinned = false;
 
-  SliverDelegate({required this.child});
+  SliverDelegate({required this.child, this.height = 50/*, this.callback*/});
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+  //   isPinned = shrinkOffset == maxExtent;
+  //   isPinned ? print("Is Pinned") : null;
+  //
+  //   callback!(isPinned);
     return child;
   }
 
   @override
-  double get maxExtent => 50;
+  double get maxExtent => height;
 
   @override
-  double get minExtent => 50;
+  double get minExtent => height;
 
   @override
   bool shouldRebuild(SliverDelegate oldDelegate) {
-    return oldDelegate.maxExtent != 50 || oldDelegate.minExtent != 50 || child != oldDelegate.child;
+    return oldDelegate.maxExtent != height || oldDelegate.minExtent != height || child != oldDelegate.child;
   }
 }
