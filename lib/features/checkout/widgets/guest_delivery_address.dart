@@ -127,13 +127,13 @@ class GuestDeliveryAddress extends StatelessWidget {
           const SizedBox(height: Dimensions.paddingSizeSmall),
 
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Expanded(child: Column(children: [
+            Expanded(flex: 6, child: Column(children: [
               addressInfo('address_type'.tr, checkoutController.guestAddress!.addressType!),
               addressInfo('name'.tr, checkoutController.guestAddress!.contactPersonName!),
               addressInfo('phone'.tr, checkoutController.guestAddress!.contactPersonNumber!),
               addressInfo('email'.tr, checkoutController.guestAddress!.email!),
             ])),
-            Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
+            Expanded(flex: 4, child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
               addressInfo('street'.tr, checkoutController.guestAddress!.streetNumber!),
               addressInfo('house'.tr, checkoutController.guestAddress!.house!),
               addressInfo('floor'.tr, checkoutController.guestAddress!.floor!),

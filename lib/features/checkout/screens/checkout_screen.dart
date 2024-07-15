@@ -83,7 +83,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     super.initState();
 
     initCall();
-    Get.find<CheckoutController>().isCreateAccount == false;
+    Get.find<CheckoutController>().setCreateAccount(false);
     // Future.delayed(const Duration(seconds: 3), () {
     //   _showCashBackMessage = true;
     // });
