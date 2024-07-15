@@ -266,7 +266,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                       ),
                     ]),
 
-                  persistentContentHeight: (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? 0 : 100 ,
+                  persistentContentHeight: (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? 0 : GetPlatform.isIOS ? 110 : 100,
 
                   onIsContractedCallback: () {
                     if(!orderController.showOneOrder) {
