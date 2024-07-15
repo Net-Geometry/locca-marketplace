@@ -70,6 +70,20 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   void initState() {
     super.initState();
     initCall();
+
+    if(widget.address != null) {
+      splitPhoneNumber(widget.address!.contactPersonNumber!);
+      _contactPersonNameController.text = widget.address!.contactPersonName ?? '';
+      _emailController.text = widget.address!.email ?? '';
+      _streetNumberController.text = widget.address!.streetNumber ?? '';
+      _houseController.text = widget.address!.house ?? '';
+      _floorController.text = widget.address!.floor ?? '';
+
+    }else if(Get.find<ProfileController>().userInfoModel != null && _contactPersonNameController.text.isEmpty) {
+      _contactPersonNameController.text = '${Get.find<ProfileController>().userInfoModel!.fName} ${Get.find<ProfileController>().userInfoModel!.lName}';
+      splitPhoneNumber(Get.find<ProfileController>().userInfoModel!.phone!);
+    }
+
   }
 
   void initCall(){
@@ -119,19 +133,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       appBar: CustomAppBar(title: widget.forGuest ? 'set_address'.tr : widget.address == null ? 'add_new_address'.tr : 'update_address'.tr),
       body: SafeArea(
         child: GetBuilder<ProfileController>(builder: (profileController) {
-          if(widget.address != null) {
-            splitPhoneNumber(widget.address!.contactPersonNumber!);
-              _contactPersonNameController.text = widget.address!.contactPersonName ?? '';
-              _emailController.text = widget.address!.email ?? '';
-              _streetNumberController.text = widget.address!.streetNumber ?? '';
-              _houseController.text = widget.address!.house ?? '';
-              _floorController.text = widget.address!.floor ?? '';
-
-          }else if(profileController.userInfoModel != null && _contactPersonNameController.text.isEmpty) {
-            _contactPersonNameController.text = '${profileController.userInfoModel!.fName} ${profileController.userInfoModel!.lName}';
-            splitPhoneNumber(profileController.userInfoModel!.phone!);
-          }
-
           return GetBuilder<LocationController>(builder: (locationController) {
             _addressController.text = locationController.address!;
 

@@ -549,4 +549,8 @@ class CheckoutController extends GetxController implements GetxService {
     update();
   }
 
+  void setCreateAccount(bool status){
+    _isCreateAccount = status;
+  }
+
 }

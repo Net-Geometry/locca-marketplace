@@ -46,10 +46,10 @@ class _WebHighlightWidgetState extends State<WebHighlightWidget> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('highlights_for_you'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.black)),
+                      Text('highlights_for_you'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Get.isDarkMode ? Colors.white : Colors.black)),
                       const SizedBox(width: 5),
 
-                      Text('see_our_most_popular_store_and_item'.tr, style: robotoRegular.copyWith(color: Get.isDarkMode ? Colors.white70 : Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+                      Text('see_our_most_popular_store_and_item'.tr, style: robotoRegular.copyWith(color: Get.isDarkMode ? Colors.white70 : Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall)),
                     ],
                   ),
 

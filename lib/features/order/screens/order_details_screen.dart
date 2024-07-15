@@ -58,8 +58,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
   void _startApiCall(){
     _timer?.cancel();
-    _timer = Timer.periodic(const Duration(seconds: 10), (timer) {
-      Get.find<OrderController>().timerTrackOrder(widget.orderId.toString(), contactNumber: widget.contactNumber);
+    _timer = Timer.periodic(const Duration(seconds: 10), (timer) async {
+      await Get.find<OrderController>().timerTrackOrder(widget.orderId.toString(), contactNumber: widget.contactNumber);
     });
   }
 
@@ -74,9 +74,9 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
   @override
   void dispose() {
-    super.dispose();
-
     _timer?.cancel();
+
+    super.dispose();
   }
 
   @override
@@ -276,8 +276,9 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 onPressed: () async{
                   _timer?.cancel();
-                  await Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id, widget.contactNumber));
-                  _startApiCall();
+                  await Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id, widget.contactNumber))?.whenComplete(() {
+                    _startApiCall();
+                  });
                 },
               ),
             ) : const SizedBox(),

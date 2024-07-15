@@ -32,6 +32,8 @@ class BestStoreNearbyView extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isPharmacy = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy;
     bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
+    final bool ltr = Get.find<LocalizationController>().isLtr;
+
 
     return GetBuilder<StoreController>(builder: (storeController) {
       List<Store>? storeList = isPharmacy ? storeController.featuredStoreList : storeController.popularStoreList;
@@ -49,7 +51,8 @@ class BestStoreNearbyView extends StatelessWidget {
                 onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute(isPharmacy ? 'featured' : 'popular', isNearbyStore: true)),
               ),
             ) : Padding(
-              padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeDefault),
+              padding: EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: ltr ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeDefault,
+                  right: ltr ? Dimensions.paddingSizeDefault : Dimensions.paddingSizeLarge),
               child: FittedBox(
                 child: Row(children: [
 
@@ -63,7 +66,7 @@ class BestStoreNearbyView extends StatelessWidget {
                   InkWell(
                     onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular', isNearbyStore: true)),
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(10, 5, 0, 5),
+                      padding: EdgeInsets.fromLTRB(ltr ? 10 : 0, 5, ltr ? 0 : 10, 5),
                       child: Text(
                         'see_all'.tr,
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor, decoration: TextDecoration.underline),
