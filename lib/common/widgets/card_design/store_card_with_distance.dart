@@ -216,7 +216,7 @@ class StoreCardWithDistance extends StatelessWidget {
                 ),
               ),
 
-              Positioned(
+              store.avgRating! > 0 ? Positioned(
                 bottom: -5, right: 5, left: 5,
                 child: Container(
                   decoration: BoxDecoration(
@@ -231,7 +231,7 @@ class StoreCardWithDistance extends StatelessWidget {
                     Icon(Icons.star, color: Theme.of(context).primaryColor, size: 15),
                   ]),
                 ),
-              ),
+              ) : const SizedBox(),
             ],
           ),
         ),

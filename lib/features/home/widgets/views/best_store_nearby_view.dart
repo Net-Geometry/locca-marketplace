@@ -181,7 +181,7 @@ class BestStoreNearbyView extends StatelessWidget {
                                           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                                            Column(children: [
+                                            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                                               Text('start_from'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
                                               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
@@ -191,7 +191,7 @@ class BestStoreNearbyView extends StatelessWidget {
                                             ]),
                                             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                                            Row(children: [
+                                            storeList[index].ratingCount! > 0 ? Row(mainAxisAlignment: MainAxisAlignment.start, children: [
 
                                               Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
                                               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
@@ -201,7 +201,7 @@ class BestStoreNearbyView extends StatelessWidget {
 
                                               Text("(${storeList[index].ratingCount.toString()})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
 
-                                            ]),
+                                            ]) : const SizedBox(),
                                           ]),
 
                                         ]),

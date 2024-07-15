@@ -96,7 +96,7 @@ class StoreCardWidget extends StatelessWidget {
                     }),
                   ),
 
-                  Positioned(
+                  store!.ratingCount! > 0 ? Positioned(
                     bottom: -15,
                     left: Get.find<LocalizationController>().isLtr ? null : 10,
                     right: Get.find<LocalizationController>().isLtr ? 10 : null,
@@ -123,7 +123,7 @@ class StoreCardWidget extends StatelessWidget {
                         ),
                       ]),
                     ),
-                  ),
+                  ) : const SizedBox(),
                 ]),
 
                 Expanded(
