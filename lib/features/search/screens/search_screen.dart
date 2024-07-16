@@ -45,6 +45,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
     _isLoggedIn = AuthHelper.isLoggedIn();
     Get.find<search.SearchController>().setSearchMode(true, canUpdate: false);
+    Get.find<search.SearchController>().getPopularCategories();
     if(_isLoggedIn) {
       Get.find<search.SearchController>().getSuggestedItems();
     }
@@ -356,6 +357,42 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                         );
                       },
                     ) : Padding(padding: const EdgeInsets.only(top: 10), child: Text('no_suggestions_available'.tr)) : const SizedBox(),
+
+                    SizedBox(height: (_isLoggedIn && searchController.suggestedItemList != null) ? Dimensions.paddingSizeLarge : 0),
+
+                    (searchController.popularCategoryList != null && searchController.popularCategoryList!.isNotEmpty) ? Text(
+                      'popular_categories'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                    ) : const SizedBox(),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    searchController.popularCategoryList != null ? searchController.popularCategoryList!.isNotEmpty ? Wrap(
+                      children: searchController.popularCategoryList!.map((category) {
+                        return Padding(
+                          padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: Dimensions.paddingSizeSmall),
+                          child: CustomInkWell(
+                            onTap: () {
+                              _searchController.text = category.name??'';
+                              searchController.searchData(category.name??'', false);
+                            },
+                            radius: 50,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(50),
+                                border: Border.all(color: Theme.of(context).disabledColor, width: 0.1),
+                              ),
+                              child: Text(
+                                category!.name??'',
+                                style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color!),
+                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ) : Padding(padding: const EdgeInsets.only(top: 10), child: Text('no_category_available'.tr)) : const SizedBox(),
+
                   ])),
                 ),
                 ) : SearchResultWidget(searchText: _searchController.text.trim(), tabController: ResponsiveHelper.isDesktop(context) ? _tabController : null)),

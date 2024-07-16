@@ -1,4 +1,5 @@
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
+import 'package:sixam_mart/features/search/domain/models/popular_categories_model.dart';
 import 'package:sixam_mart/features/search/domain/models/search_suggestion_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:get/get.dart';
@@ -89,6 +90,9 @@ class SearchController extends GetxController implements GetxService {
 
   SearchSuggestionModel? _searchSuggestionModel;
   SearchSuggestionModel? get searchSuggestionModel => _searchSuggestionModel;
+
+  List<PopularCategoryModel?>? _popularCategoryList;
+  List<PopularCategoryModel?>? get popularCategoryList => _popularCategoryList;
 
   void toggleVeg() {
     _veg = !_veg;
@@ -327,8 +331,13 @@ class SearchController extends GetxController implements GetxService {
         items.add(store.name!);
       }
     }
-    print('====controller sugg : $items');
     return items;
+  }
+
+  Future<void> getPopularCategories() async {
+    _popularCategoryList = null;
+    _popularCategoryList = await searchServiceInterface.getPopularCategories();
+    update();
   }
   
 }
