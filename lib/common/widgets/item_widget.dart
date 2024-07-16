@@ -129,11 +129,13 @@ class ItemWidget extends StatelessWidget {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
 
-                      Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
-                        Text(
-                          isStore ? store!.name! : item!.name!,
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                      Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                        Flexible(
+                          child: Text(
+                            isStore ? store!.name! : item!.name!,
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
@@ -141,13 +143,18 @@ class ItemWidget extends StatelessWidget {
                             ? Image.asset(item != null && item!.veg == 0 ? Images.nonVegImage : Images.vegImage,
                             height: 10, width: 10, fit: BoxFit.contain) : const SizedBox(),
 
+                        (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item != null && item!.unitType != null) ? Text(
+                          '(${ item!.unitType ?? ''})',
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
+                        ) : const SizedBox(),
+
                         SizedBox(width: item!.isStoreHalalActive! && item!.isHalalItem! ? Dimensions.paddingSizeExtraSmall : 0),
 
                         !isStore && item!.isStoreHalalActive! && item!.isHalalItem! ? const CustomAssetImageWidget(
                             Images.halalTag, height: 13, width: 13) : const SizedBox(),
 
                       ]),
-                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                      const SizedBox(height: 3),
 
                       (isStore ? store!.address != null : item!.storeName != null) ? Text(
                         isStore ? store!.address ?? '' : item!.storeName ?? '',
@@ -157,7 +164,7 @@ class ItemWidget extends StatelessWidget {
                         ),
                         maxLines: 1, overflow: TextOverflow.ellipsis,
                       ) : const SizedBox(),
-                      SizedBox(height: ((desktop || isStore) && (isStore ? store!.address != null : item!.storeName != null)) ? 5 : 5),
+                      SizedBox(height: ((desktop || isStore) && (isStore ? store!.address != null : item!.storeName != null)) ? 3 : 3),
 
                       !isStore && (item!.ratingCount! > 0) ? Row(children: [
 
@@ -166,7 +173,7 @@ class ItemWidget extends StatelessWidget {
 
                         Text(
                           item!.avgRating!.toStringAsFixed(1),
-                          style: robotoMedium,
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                         ),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
@@ -181,12 +188,12 @@ class ItemWidget extends StatelessWidget {
                         rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,
                         ratingCount: isStore ? store!.ratingCount : item!.ratingCount,
                       ) : const SizedBox(),*/
-                      SizedBox(height: (!isStore && desktop) || (!isStore && (item!.ratingCount! > 0)) ? Dimensions.paddingSizeExtraSmall : 0),
+                      SizedBox(height: (!isStore && desktop) || (!isStore && (item!.ratingCount! > 0)) ? 3 : 0),
 
-                      (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item != null && item!.unitType != null) ? Text(
+                      /*(Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item != null && item!.unitType != null) ? Text(
                         '(${ item!.unitType ?? ''})',
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
-                      ) : const SizedBox(),
+                      ) : const SizedBox(),*/
 
                       isStore && (store != null && store!.ratingCount! > 0) ? Row(children: [
 
@@ -204,12 +211,7 @@ class ItemWidget extends StatelessWidget {
                           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
                         ),
 
-                      ]) : /*const SizedBox(),
-
-                      isStore ? RatingBar(
-                        rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,
-                        ratingCount: isStore ? store!.ratingCount : item!.ratingCount,
-                      ) : */Row(children: [
+                      ]) : Row(children: [
                         Text(
                           PriceConverter.convertPrice(item!.price, discount: discount, discountType: discountType),
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
