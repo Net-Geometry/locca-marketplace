@@ -89,7 +89,7 @@ class _GuestTrackOrderScreenState extends State<GuestTrackOrderScreen> {
                         ),
 
                         GuestCustomStepperWidget(
-                          title: 'order_accepted'.tr,
+                          title: 'order_confirmed'.tr,
                           isComplete: status == AppConstants.confirmed
                               || status == AppConstants.processing
                               || status == AppConstants.pickedUp
