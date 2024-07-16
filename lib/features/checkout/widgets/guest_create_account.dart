@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/validate_check.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -16,6 +17,9 @@ class GuestCreateAccount extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    bool isDesktop = ResponsiveHelper.isDesktop(context);
+
     return GetBuilder<CheckoutController>(builder: (checkoutController) {
       return Container(
         decoration: BoxDecoration(
@@ -44,7 +48,40 @@ class GuestCreateAccount extends StatelessWidget {
 
           Visibility(
             visible: checkoutController.isCreateAccount,
-            child: Column(children: [
+            child: isDesktop ? Row(children: [
+
+              Expanded(
+                child: CustomTextField(
+                  labelText: 'password'.tr,
+                  titleText: '8_character'.tr,
+                  controller: guestPasswordController,
+                  focusNode: guestPasswordNode,
+                  nextFocus: guestConfirmPasswordNode,
+                  inputType: TextInputType.visiblePassword,
+                  prefixIcon: Icons.lock,
+                  isPassword: true,
+                  required: true,
+                  validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                ),
+              ),
+              const SizedBox(width: Dimensions.paddingSizeDefault),
+
+              Expanded(
+                child: CustomTextField(
+                  labelText: 'confirm_password'.tr,
+                  titleText: '8_character'.tr,
+                  controller: guestConfirmPasswordController,
+                  focusNode: guestConfirmPasswordNode,
+                  inputAction: TextInputAction.done,
+                  inputType: TextInputType.visiblePassword,
+                  prefixIcon: Icons.lock,
+                  isPassword: true,
+                  required: true,
+                  validator: (value) => ValidateCheck.validateEmptyText(value, null),
+                ),
+              ),
+
+            ]) : Column(children: [
 
               CustomTextField(
                 labelText: 'password'.tr,

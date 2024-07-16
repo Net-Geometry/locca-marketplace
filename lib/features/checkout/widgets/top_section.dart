@@ -260,7 +260,7 @@ class TopSection extends StatelessWidget {
 
         ///delivery instruction
         !takeAway ? isDesktop ? const WebDeliveryInstructionView() : const DeliveryInstructionView() : const SizedBox(),
-        SizedBox(height: !takeAway ? Dimensions.paddingSizeSmall : 0),
+        SizedBox(height: !takeAway ? isDesktop ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall : 0),
 
         ///Create Account with existing info
 
