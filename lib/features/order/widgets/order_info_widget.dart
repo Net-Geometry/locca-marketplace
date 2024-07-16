@@ -509,7 +509,7 @@ class OrderInfoWidget extends StatelessWidget {
               DeliveryDetailsWidget(from: true, address: order.store!.address),
 
               const SizedBox(height: Dimensions.paddingSizeSmall),
-              DeliveryDetailsWidget(from: false, address: order.deliveryAddress!.address),
+              DeliveryDetailsWidget(from: false, address: order.deliveryAddress?.address),
             ]),
           ) : const SizedBox(),
           SizedBox(height: !parcel ? Dimensions.paddingSizeSmall : 0),
