@@ -67,6 +67,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   double? _payableAmount = 0;
   double badWeatherChargeForToolTip = 0;
   double extraChargeForToolTip = 0;
+  bool isPassedVariationPrice = false;
 
   final TextEditingController guestContactPersonNameController = TextEditingController();
   final TextEditingController guestContactPersonNumberController = TextEditingController();
@@ -272,7 +273,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
                         tooltipController1: tooltipController1, tooltipController2: tooltipController2, dmTipsTooltipController: tooltipController3,
                         guestPasswordController: guestPasswordController, guestConfirmPasswordController: guestConfirmPasswordController,
-                        guestPasswordNode: guestPasswordNode, guestConfirmPasswordNode: guestConfirmPasswordNode, variationPrice: variations,
+                        guestPasswordNode: guestPasswordNode, guestConfirmPasswordNode: guestConfirmPasswordNode, variationPrice: isPassedVariationPrice ? variations : 0,
                         deliveryChargeForView: _deliveryChargeForView, badWeatherCharge: badWeatherChargeForToolTip, extraChargeForToolTip: extraChargeForToolTip,
                       )),
                       const SizedBox(width: Dimensions.paddingSizeLarge),
@@ -286,7 +287,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         isPrescriptionRequired: isPrescriptionRequired, checkoutButton: _orderPlaceButton(
                           checkoutController, todayClosed, tomorrowClosed, orderAmount,
                           deliveryCharge, tax, discount, total, maxCodOrderAmount, isPrescriptionRequired,
-                        ), referralDiscount: referralDiscount, variationPrice: variations,
+                        ), referralDiscount: referralDiscount, variationPrice: isPassedVariationPrice ? variations : 0,
                       )),
                     ]),
                   ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -302,7 +303,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
                       tooltipController1: tooltipController1, tooltipController2: tooltipController2, dmTipsTooltipController: tooltipController3,
                       guestPasswordController: guestPasswordController, guestConfirmPasswordController: guestConfirmPasswordController,
-                      guestPasswordNode: guestPasswordNode, guestConfirmPasswordNode: guestConfirmPasswordNode, variationPrice: variations,
+                      guestPasswordNode: guestPasswordNode, guestConfirmPasswordNode: guestConfirmPasswordNode, variationPrice: isPassedVariationPrice ? variations : 0,
                       deliveryChargeForView: _deliveryChargeForView, badWeatherCharge: badWeatherChargeForToolTip, extraChargeForToolTip: extraChargeForToolTip,
                     ),
 
@@ -315,7 +316,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       isPrescriptionRequired: isPrescriptionRequired, checkoutButton: _orderPlaceButton(
                         checkoutController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge,
                         tax, discount, total, maxCodOrderAmount, isPrescriptionRequired,
-                      ), referralDiscount: referralDiscount, variationPrice: variations,
+                      ), referralDiscount: referralDiscount, variationPrice: isPassedVariationPrice ? variations : 0,
                     )
                   ]),
                 )),
@@ -690,6 +691,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         String? discountType = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discountType : 'percent';
 
         if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
+          isPassedVariationPrice = true;
           for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
             for(int i=0; i<cartModel.item!.foodVariations![index].variationValues!.length; i++) {
               if(cartModel.foodVariations![index][i]!) {
