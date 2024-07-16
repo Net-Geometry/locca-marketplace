@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
+import 'package:sixam_mart/features/search/domain/models/popular_categories_model.dart';
 import 'package:sixam_mart/features/search/domain/models/search_suggestion_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/features/search/domain/repositories/search_repository_interface.dart';
@@ -107,6 +108,11 @@ class SearchService implements SearchServiceInterface {
   @override
   Future<SearchSuggestionModel?> getSearchSuggestions(String searchText) async {
     return await searchRepositoryInterface.getSearchSuggestions(searchText);
+  }
+
+  @override
+  Future<List<PopularCategoryModel?>?> getPopularCategories() async {
+    return await searchRepositoryInterface.getPopularCategories();
   }
 
 }

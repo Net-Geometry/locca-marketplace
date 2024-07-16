@@ -121,7 +121,7 @@ class RouteHelper {
   static const String checkout = '/checkout';
   static const String orderTracking = '/track-order';
   static const String basicCampaign = '/basic-campaign';
-  static const String html = '/html';
+  static const String html = '/html-page';
   static const String categories = '/categories';
   static const String categoryItem = '/category-item';
   static const String popularItems = '/popular-items';
