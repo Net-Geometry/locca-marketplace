@@ -590,6 +590,8 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
               child: SizedBox(
                 width: Dimensions.webMaxWidth,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
+
                   Container(
                     decoration: BoxDecoration(
                       color: Theme.of(context).cardColor,
@@ -661,6 +663,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       Row(children: [
                         Expanded(child: CustomTextField(
                           titleText: 'first_name'.tr,
+                          showLabelText: false,
                           controller: _fNameController,
                           capitalization: TextCapitalization.words,
                           inputType: TextInputType.name,
@@ -673,6 +676,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
                         Expanded(child: CustomTextField(
                           titleText: 'last_name'.tr,
+                          showLabelText: false,
                           controller: _lNameController,
                           capitalization: TextCapitalization.words,
                           inputType: TextInputType.name,
@@ -686,6 +690,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         Expanded(
                           child: CustomTextField(
                             titleText: 'phone'.tr,
+                            showLabelText: false,
                             controller: _phoneController,
                             focusNode: _phoneNode,
                             nextFocus: _emailNode,
@@ -705,6 +710,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Expanded(child:CustomTextField(
                           titleText: 'email'.tr,
+                          showLabelText: false,
                           controller: _emailController,
                           focusNode: _emailNode,
                           nextFocus: _passwordNode,
@@ -718,6 +724,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                           children: [
                             CustomTextField(
                               titleText: 'password'.tr,
+                              showLabelText: false,
                               controller: _passwordController,
                               focusNode: _passwordNode,
                               nextFocus: _identityNumberNode,
@@ -749,6 +756,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         Expanded(child: CustomTextField(
                           titleText: 'confirm_password'.tr,
                           hintText: '8_character'.tr,
+                          showLabelText: false,
                           controller: _confirmPasswordController,
                           focusNode: _confirmPasswordNode,
                           inputAction: TextInputAction.done,
@@ -940,6 +948,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         Expanded(child: CustomTextField(
                           titleText: deliverymanRegistrationController.identityTypeIndex == 0 ? 'identity_number'.tr
                               : deliverymanRegistrationController.identityTypeIndex == 1 ? 'driving_license_number'.tr : 'nid_number'.tr,
+                          showLabelText: false,
                           controller: _identityNumberController,
                           focusNode: _identityNumberNode,
                           inputAction: TextInputAction.done,
