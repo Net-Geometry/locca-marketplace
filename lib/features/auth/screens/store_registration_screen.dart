@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:card_swiper/card_swiper.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/cupertino.dart';
@@ -9,8 +10,11 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
+import 'package:sixam_mart/features/auth/widgets/business/base_card_widget.dart';
+import 'package:sixam_mart/features/auth/widgets/business/web_business_plan_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/module_view_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/web_registration_stepper_widget.dart';
+import 'package:sixam_mart/features/business/widgets/package_card_widget.dart';
 import 'package:sixam_mart/features/dashboard/screens/dashboard_screen.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -22,6 +26,7 @@ import 'package:sixam_mart/features/auth/widgets/custom_time_picker_widget.dart'
 import 'package:sixam_mart/features/auth/widgets/pass_view_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/select_location_view_widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/helper/validate_check.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -95,6 +100,8 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
     if(Get.find<StoreRegistrationController>().showPassView){
       Get.find<StoreRegistrationController>().showHidePass(isUpdate: false);
     }
+    Get.find<StoreRegistrationController>().resetBusiness();
+    Get.find<StoreRegistrationController>().getPackageList(isUpdate: false);
 
     for (var language in _languageList) {
       _tabs.add(Tab(text: language.value));
@@ -125,9 +132,12 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
     return PopScope(
       canPop: false,
       onPopInvoked: (didPop) async {
-        if(Get.find<StoreRegistrationController>().storeStatus != 0.1 && firstTime){
+        if(Get.find<StoreRegistrationController>().storeStatus == 0.6 && firstTime){
           Get.find<StoreRegistrationController>().storeStatusChange(0.1);
           firstTime = false;
+        }else if(Get.find<StoreRegistrationController>().storeStatus == 0.9){
+          Get.find<StoreRegistrationController>().storeStatusChange(0.6);
+          // firstTime = false;
         }else{
           await _showBackPressedDialogue('your_registration_not_setup_yet'.tr);
         }
@@ -162,7 +172,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical:  Dimensions.paddingSizeSmall),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(
-                  storeRegController.storeStatus == 0.1 ? 'provide_store_information_to_proceed_next'.tr : 'provide_owner_information_to_confirm'.tr,
+                  storeRegController.storeStatus == 0.1 ? 'provide_store_information_to_proceed_next'.tr : storeRegController.storeStatus == 0.6 ? 'provide_owner_information_to_confirm'.tr : 'you_are_one_step_away_choose_your_business_plan'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
                 ),
 
@@ -483,7 +493,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                     ),
 
                     Visibility(
-                      visible: storeRegController.storeStatus != 0.1,
+                      visible: storeRegController.storeStatus == 0.6,
                       child: Form(
                         key: _formKeySecond,
                         child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
@@ -625,6 +635,81 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
 
                         ]),
                       ),
+                    ),
+
+                    Visibility(
+                      visible: storeRegController.storeStatus == 0.9,
+                      child: ResponsiveHelper.isDesktop(context) ? const WebBusinessPlanWidget() : Column(children: [
+
+                        Padding(
+                          padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge, bottom: Dimensions.paddingSizeExtremeLarge),
+                          child: Center(child: Text('choose_your_business_plan'.tr, style: robotoBold)),
+                        ),
+
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                          child: Row(children: [
+
+                            Get.find<SplashController>().configModel!.commissionBusinessModel != 0 ? Expanded(
+                              child: BaseCardWidget(storeRegistrationController: storeRegController, title: 'commission_base'.tr,
+                                index: 0, onTap: ()=> storeRegController.setBusiness(0),
+                              ),
+                            ) : const SizedBox(),
+                            SizedBox(width: Get.find<SplashController>().configModel!.commissionBusinessModel != 0 ? Dimensions.paddingSizeDefault : 0),
+
+                            Get.find<SplashController>().configModel!.subscriptionBusinessModel != 0 ? Expanded(
+                              child: BaseCardWidget(storeRegistrationController: storeRegController, title: 'subscription_base'.tr,
+                                index: 1, onTap: ()=> storeRegController.setBusiness(1),
+                              ),
+                            ) : const SizedBox(),
+
+                          ]),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                        storeRegController.businessIndex == 0 ? Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                          child: Text(
+                            "${'store_will_pay'.tr} ${Get.find<SplashController>().configModel!.adminCommission}% ${'commission_to'.tr} ${Get.find<SplashController>().configModel!.businessName} ${'from_each_order_You_will_get_access_of_all'.tr}",
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7)), textAlign: TextAlign.justify, textScaler: const TextScaler.linear(1.1),
+                          ),
+                        ) : Column(children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                            child: Text(
+                              'run_store_by_purchasing_subscription_packages'.tr,
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color?.withOpacity(0.7)), textAlign: TextAlign.justify, textScaler: const TextScaler.linear(1.1),
+                            ),
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                          storeRegController.packageModel != null ? SizedBox(
+                            height: 420,
+                            child: storeRegController.packageModel!.packages!.isNotEmpty ? Swiper(
+                              itemCount: storeRegController.packageModel!.packages!.length,
+                              viewportFraction: 0.60,
+                              itemBuilder: (context, index) {
+                                return PackageCardWidget(
+                                  canSelect: storeRegController.activeSubscriptionIndex == index,
+                                  packages: storeRegController.packageModel!.packages![index],
+                                );
+                              },
+                              onIndexChanged: (index) {
+                                storeRegController.selectSubscriptionCard(index);
+                              },
+
+                            ) : Center(child: Column(mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(Images.emptyBox, height: 150),
+                                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                                  Text('no_package_available'.tr, style: robotoMedium),
+                                ]),
+                            ),
+                          ) : const CircularProgressIndicator(),
+
+                        ]),
+
+                      ]),
                     ),
 
                     const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -1225,123 +1310,211 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
               valid = false;
             }
 
-            if(storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context)){
-              if(defaultDataNull) {
-                _scrollToKey(_storeInfoScrollKey);
-              }
-              if(vat.isEmpty){
-                _scrollToKey(_storePrefScrollKey);
-              }
-              if(_formKeyFirst!.currentState!.validate()){
+            if(storeRegController.storeStatus == 0.1 || storeRegController.storeStatus == 0.6) {
+              if(storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context)){
                 if(defaultDataNull) {
-                  showCustomSnackBar('enter_store_name'.tr);
-                }else if(storeRegController.pickedLogo == null) {
                   _scrollToKey(_storeInfoScrollKey);
-                  showCustomSnackBar('select_store_logo'.tr);
-                }else if(storeRegController.pickedCover == null) {
-                  _scrollToKey(_storeInfoScrollKey);
-                  showCustomSnackBar('select_store_cover_photo'.tr);
-                }else if(storeRegController.selectedZoneIndex == -1) {
-                  _scrollToKey(_locationInfoScrollKey);
-                  showCustomSnackBar('please_select_zone'.tr);
-                }else if(storeRegController.selectedModuleIndex == -1) {
-                  _scrollToKey(_locationInfoScrollKey);
-                  showCustomSnackBar('please_select_module_first'.tr);
-                }else if(storeRegController.restaurantLocation == null) {
-                  showCustomSnackBar('set_store_location'.tr);
-                  _scrollToKey(_locationInfoScrollKey);
-                }else if(vat.isEmpty) {
-                  showCustomSnackBar('enter_vat_amount'.tr);
-                }else if(minTime.isEmpty) {
-                  showCustomSnackBar('enter_minimum_delivery_time'.tr);
-                }else if(maxTime.isEmpty) {
-                  showCustomSnackBar('enter_maximum_delivery_time'.tr);
-                }else if(!valid) {
+                }
+                if(vat.isEmpty){
                   _scrollToKey(_storePrefScrollKey);
-                  showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
-                }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
-                  showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
-                }else{
-                  _scrollController.jumpTo(_scrollController.position.minScrollExtent);
-                  storeRegController.storeStatusChange(0.6);
-                  firstTime = true;
                 }
-              }
-            }else{
-              if(ResponsiveHelper.isDesktop(context)){
-                if(defaultDataNull) {
-                  showCustomSnackBar('enter_store_name'.tr);
-                }else if(storeRegController.restaurantLocation == null) {
-                  showCustomSnackBar('set_store_location'.tr);
-                }else if(storeRegController.selectedZoneIndex == -1) {
-                  showCustomSnackBar('please_select_zone'.tr);
-                }else if(storeRegController.selectedModuleIndex == -1) {
-                  showCustomSnackBar('please_select_module_first'.tr);
-                }else if(vat.isEmpty) {
-                  showCustomSnackBar('enter_vat_amount'.tr);
-                }else if(minTime.isEmpty) {
-                  showCustomSnackBar('enter_minimum_delivery_time'.tr);
-                }else if(maxTime.isEmpty) {
-                  showCustomSnackBar('enter_maximum_delivery_time'.tr);
-                }else if(!valid) {
-                  showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
-                }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
-                  showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
-                }else if(storeRegController.pickedLogo == null) {
-                  showCustomSnackBar('select_store_logo'.tr);
-                }else if(storeRegController.pickedCover == null) {
-                  showCustomSnackBar('select_store_cover_photo'.tr);
-                }
-              }
-              if(_formKeySecond!.currentState!.validate() || ResponsiveHelper.isDesktop(context)){
-                if(fName.isEmpty) {
-                  showCustomSnackBar('enter_your_first_name'.tr);
-                }else if(lName.isEmpty) {
-                  showCustomSnackBar('enter_your_last_name'.tr);
-                }else if(phone.isEmpty) {
-                  showCustomSnackBar('enter_phone_number'.tr);
-                }else if(email.isEmpty) {
-                  showCustomSnackBar('enter_email_address'.tr);
-                }else if(!GetUtils.isEmail(email)) {
-                  showCustomSnackBar('enter_a_valid_email_address'.tr);
-                }else if(password.isEmpty) {
-                  showCustomSnackBar('enter_password'.tr);
-                }else if(password.length < 8) {
-                  showCustomSnackBar('password_should_be'.tr);
-                }else if(password != confirmPassword) {
-                  showCustomSnackBar('confirm_password_does_not_matched'.tr);
-                }else if(!storeRegController.spatialCheck || !storeRegController.lowercaseCheck || !storeRegController.uppercaseCheck || !storeRegController.numberCheck || !storeRegController.lengthCheck) {
-                  showCustomSnackBar('provide_valid_password'.tr);
-                }else {
-                  List<Translation> translation = [];
-                  for(int index=0; index<_languageList.length; index++) {
-                    translation.add(Translation(
-                      locale: _languageList[index].key, key: 'name',
-                      value: _nameController[index].text.trim().isNotEmpty ? _nameController[index].text.trim()
-                          : _nameController[0].text.trim(),
-                    ));
-                    translation.add(Translation(
-                      locale: _languageList[index].key, key: 'address',
-                      value: _addressController[index].text.trim().isNotEmpty ? _addressController[index].text.trim()
-                          : _addressController[0].text.trim(),
-                    ));
+                if(_formKeyFirst!.currentState!.validate()){
+                  if(defaultDataNull) {
+                    showCustomSnackBar('enter_store_name'.tr);
+                  }else if(storeRegController.pickedLogo == null) {
+                    _scrollToKey(_storeInfoScrollKey);
+                    showCustomSnackBar('select_store_logo'.tr);
+                  }else if(storeRegController.pickedCover == null) {
+                    _scrollToKey(_storeInfoScrollKey);
+                    showCustomSnackBar('select_store_cover_photo'.tr);
+                  }else if(storeRegController.selectedZoneIndex == -1) {
+                    _scrollToKey(_locationInfoScrollKey);
+                    showCustomSnackBar('please_select_zone'.tr);
+                  }else if(storeRegController.selectedModuleIndex == -1) {
+                    _scrollToKey(_locationInfoScrollKey);
+                    showCustomSnackBar('please_select_module_first'.tr);
+                  }else if(storeRegController.restaurantLocation == null) {
+                    showCustomSnackBar('set_store_location'.tr);
+                    _scrollToKey(_locationInfoScrollKey);
+                  }else if(vat.isEmpty) {
+                    showCustomSnackBar('enter_vat_amount'.tr);
+                  }else if(minTime.isEmpty) {
+                    showCustomSnackBar('enter_minimum_delivery_time'.tr);
+                  }else if(maxTime.isEmpty) {
+                    showCustomSnackBar('enter_maximum_delivery_time'.tr);
+                  }else if(!valid) {
+                    _scrollToKey(_storePrefScrollKey);
+                    showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
+                  }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
+                    showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
+                  }else{
+                    _scrollController.jumpTo(_scrollController.position.minScrollExtent);
+                    storeRegController.storeStatusChange(0.6);
+                    firstTime = true;
                   }
+                }
+              }else{
+                if(ResponsiveHelper.isDesktop(context)){
+                  if(defaultDataNull) {
+                    showCustomSnackBar('enter_store_name'.tr);
+                  }else if(storeRegController.restaurantLocation == null) {
+                    showCustomSnackBar('set_store_location'.tr);
+                  }else if(storeRegController.selectedZoneIndex == -1) {
+                    showCustomSnackBar('please_select_zone'.tr);
+                  }else if(storeRegController.selectedModuleIndex == -1) {
+                    showCustomSnackBar('please_select_module_first'.tr);
+                  }else if(vat.isEmpty) {
+                    showCustomSnackBar('enter_vat_amount'.tr);
+                  }else if(minTime.isEmpty) {
+                    showCustomSnackBar('enter_minimum_delivery_time'.tr);
+                  }else if(maxTime.isEmpty) {
+                    showCustomSnackBar('enter_maximum_delivery_time'.tr);
+                  }else if(!valid) {
+                    showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
+                  }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
+                    showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
+                  }else if(storeRegController.pickedLogo == null) {
+                    showCustomSnackBar('select_store_logo'.tr);
+                  }else if(storeRegController.pickedCover == null) {
+                    showCustomSnackBar('select_store_cover_photo'.tr);
+                  }
+                }
+                if((storeRegController.storeStatus == 0.6 && _formKeySecond!.currentState!.validate()) || ResponsiveHelper.isDesktop(context)){
+                  if(fName.isEmpty) {
+                    showCustomSnackBar('enter_your_first_name'.tr);
+                  }else if(lName.isEmpty) {
+                    showCustomSnackBar('enter_your_last_name'.tr);
+                  }else if(phone.isEmpty) {
+                    showCustomSnackBar('enter_phone_number'.tr);
+                  }else if(email.isEmpty) {
+                    showCustomSnackBar('enter_email_address'.tr);
+                  }else if(!GetUtils.isEmail(email)) {
+                    showCustomSnackBar('enter_a_valid_email_address'.tr);
+                  }else if(password.isEmpty) {
+                    showCustomSnackBar('enter_password'.tr);
+                  }else if(password.length < 8) {
+                    showCustomSnackBar('password_should_be'.tr);
+                  }else if(password != confirmPassword) {
+                    showCustomSnackBar('confirm_password_does_not_matched'.tr);
+                  }else if(!storeRegController.spatialCheck || !storeRegController.lowercaseCheck || !storeRegController.uppercaseCheck || !storeRegController.numberCheck || !storeRegController.lengthCheck) {
+                    showCustomSnackBar('provide_valid_password'.tr);
+                  }else {
+                    print('=s=s=s==s=s');
+                    storeRegController.storeStatusChange(0.9);
+                    // List<Translation> translation = [];
+                    // for(int index=0; index<_languageList.length; index++) {
+                    //   translation.add(Translation(
+                    //     locale: _languageList[index].key, key: 'name',
+                    //     value: _nameController[index].text.trim().isNotEmpty ? _nameController[index].text.trim()
+                    //         : _nameController[0].text.trim(),
+                    //   ));
+                    //   translation.add(Translation(
+                    //     locale: _languageList[index].key, key: 'address',
+                    //     value: _addressController[index].text.trim().isNotEmpty ? _addressController[index].text.trim()
+                    //         : _addressController[0].text.trim(),
+                    //   ));
+                    // }
 
-                  storeRegController.registerStore(StoreBodyModel(
-                    translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
-                    maxDeliveryTime: maxTime, lat: storeRegController.restaurantLocation!.latitude.toString(), email: email,
-                    lng: storeRegController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
-                    password: password, zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id.toString(),
-                    moduleId: storeRegController.moduleList![storeRegController.selectedModuleIndex!].id.toString(),
-                    deliveryTimeType: storeRegController.storeTimeUnit,
-                  ));
+
+                    // StoreBodyModel storeBodyModel = StoreBodyModel(
+                    //   translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
+                    //   maxDeliveryTime: maxTime, lat: storeRegController.restaurantLocation!.latitude.toString(), email: email,
+                    //   lng: storeRegController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
+                    //   password: password, zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id.toString(),
+                    //   moduleId: storeRegController.moduleList![storeRegController.selectedModuleIndex!].id.toString(),
+                    //   deliveryTimeType: storeRegController.storeTimeUnit,
+                    // );
+                    // Get.toNamed(RouteHelper.getBusinessPlanRoute(storeBodyModel));
+
+                    // storeRegController.registerStore(StoreBodyModel(
+                    //   translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
+                    //   maxDeliveryTime: maxTime, lat: storeRegController.restaurantLocation!.latitude.toString(), email: email,
+                    //   lng: storeRegController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
+                    //   password: password, zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id.toString(),
+                    //   moduleId: storeRegController.moduleList![storeRegController.selectedModuleIndex!].id.toString(),
+                    //   deliveryTimeType: storeRegController.storeTimeUnit,
+                    // ));
+                  }
                 }
               }
+            } else {
+              print('=======payment process ready======');
+
+              List<Translation> translation = [];
+              for(int index=0; index<_languageList.length; index++) {
+                translation.add(Translation(
+                  locale: _languageList[index].key, key: 'name',
+                  value: _nameController[index].text.trim().isNotEmpty ? _nameController[index].text.trim()
+                      : _nameController[0].text.trim(),
+                ));
+                translation.add(Translation(
+                  locale: _languageList[index].key, key: 'address',
+                  value: _addressController[index].text.trim().isNotEmpty ? _addressController[index].text.trim()
+                      : _addressController[0].text.trim(),
+                ));
+              }
+
+              storeRegController.registerStore(StoreBodyModel(
+                translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
+                maxDeliveryTime: maxTime, lat: storeRegController.restaurantLocation!.latitude.toString(), email: email,
+                lng: storeRegController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
+                password: password, zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id.toString(),
+                moduleId: storeRegController.moduleList![storeRegController.selectedModuleIndex!].id.toString(),
+                deliveryTimeType: storeRegController.storeTimeUnit,
+                businessPlan: storeRegController.businessIndex == 0 ? 'commission' : 'subscription',
+                packageId: storeRegController.packageModel!.packages![storeRegController.activeSubscriptionIndex].id!.toString(),
+              ));
+
+
             }
           },
         ),
       );
     });
+  }
+
+  void stepOne(bool defaultDataNull, String vat, String minTime, String maxTime, bool valid, StoreRegistrationController storeRegController) {
+    if(defaultDataNull) {
+      _scrollToKey(_storeInfoScrollKey);
+    }
+    if(vat.isEmpty){
+      _scrollToKey(_storePrefScrollKey);
+    }
+    if(_formKeyFirst!.currentState!.validate()){
+      if(defaultDataNull) {
+        showCustomSnackBar('enter_store_name'.tr);
+      }else if(storeRegController.pickedLogo == null) {
+        _scrollToKey(_storeInfoScrollKey);
+        showCustomSnackBar('select_store_logo'.tr);
+      }else if(storeRegController.pickedCover == null) {
+        _scrollToKey(_storeInfoScrollKey);
+        showCustomSnackBar('select_store_cover_photo'.tr);
+      }else if(storeRegController.selectedZoneIndex == -1) {
+        _scrollToKey(_locationInfoScrollKey);
+        showCustomSnackBar('please_select_zone'.tr);
+      }else if(storeRegController.selectedModuleIndex == -1) {
+        _scrollToKey(_locationInfoScrollKey);
+        showCustomSnackBar('please_select_module_first'.tr);
+      }else if(storeRegController.restaurantLocation == null) {
+        showCustomSnackBar('set_store_location'.tr);
+        _scrollToKey(_locationInfoScrollKey);
+      }else if(vat.isEmpty) {
+        showCustomSnackBar('enter_vat_amount'.tr);
+      }else if(minTime.isEmpty) {
+        showCustomSnackBar('enter_minimum_delivery_time'.tr);
+      }else if(maxTime.isEmpty) {
+        showCustomSnackBar('enter_maximum_delivery_time'.tr);
+      }else if(!valid) {
+        _scrollToKey(_storePrefScrollKey);
+        showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
+      }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
+        showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
+      }else{
+        _scrollController.jumpTo(_scrollController.position.minScrollExtent);
+        storeRegController.storeStatusChange(0.6);
+        firstTime = true;
+      }
+    }
   }
 
   void _scrollToKey(GlobalKey scrollKey) {
