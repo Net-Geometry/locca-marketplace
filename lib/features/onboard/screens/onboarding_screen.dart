@@ -50,7 +50,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                       showIndicatorAndButton ? Padding(
                         padding: EdgeInsets.all(context.height*0.05),
                         child: Image.asset(onBoardingController.onBoardingList[index].imageUrl, height: context.height*0.4),
-                      ) : const CircularProgressIndicator(),
+                      ) : const SizedBox(),
 
                       Text(
                         onBoardingController.onBoardingList[index].title,
