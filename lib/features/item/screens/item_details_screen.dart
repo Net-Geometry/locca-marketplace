@@ -27,7 +27,8 @@ import 'package:sixam_mart/features/item/widgets/item_title_view_widget.dart';
 class ItemDetailsScreen extends StatefulWidget {
   final Item? item;
   final bool inStorePage;
-  const ItemDetailsScreen({super.key, required this.item, required this.inStorePage});
+  final bool? isCampaign;
+  const ItemDetailsScreen({super.key, required this.item, required this.inStorePage, this.isCampaign});
 
   @override
   State<ItemDetailsScreen> createState() => _ItemDetailsScreenState();
@@ -134,7 +135,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                     child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ItemImageViewWidget(item: itemController.item),
+                        ItemImageViewWidget(item: itemController.item, isCampaign: widget.isCampaign ?? false),
                         const SizedBox(height: 20),
 
                         Builder(

@@ -96,7 +96,7 @@ class _FooterViewState extends State<FooterView> {
                           }
                         },
                         child: Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 2,vertical: 2),
+                          //margin: const EdgeInsets.symmetric(horizontal: 2,vertical: 0),
                           decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                           child: !splashController.isLoading ? Text('subscribe'.tr, style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeExtraSmall))
@@ -106,6 +106,7 @@ class _FooterViewState extends State<FooterView> {
                     }),
                   ]),
                 ),
+                SizedBox(height: Dimensions.paddingSizeSmall),
 
                 GetBuilder<SplashController>(
                   builder: (splashController) {
