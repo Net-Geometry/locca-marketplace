@@ -1,3 +1,4 @@
+import 'package:geolocator/geolocator.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -39,6 +40,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
   GoogleMapController? _mapController;
   CameraPosition? _cameraPosition;
   late LatLng _initialPosition;
+  bool locationAlreadyAllow = false;
 
   @override
   void initState() {
@@ -51,6 +53,14 @@ class _PickMapScreenState extends State<PickMapScreen> {
       double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lat ?? '0'),
       double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
     );
+    _checkAlreadyLocationEnable();
+  }
+
+  _checkAlreadyLocationEnable() async {
+    LocationPermission permission = await Geolocator.checkPermission();
+    if(permission == LocationPermission.whileInUse) {
+      locationAlreadyAllow = true;
+    }
   }
 
   @override
@@ -61,7 +71,6 @@ class _PickMapScreenState extends State<PickMapScreen> {
       body: SafeArea(child: Center(child: Container(
         height:  ResponsiveHelper.isDesktop(context) ? 600 : null,
         width: ResponsiveHelper.isDesktop(context) ? 700 : Dimensions.webMaxWidth,
-        // width: Dimensions.webMaxWidth,
         decoration: context.width > 700 ? BoxDecoration(
           color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
         ) : null,
@@ -102,11 +111,11 @@ class _PickMapScreenState extends State<PickMapScreen> {
                         ),
                         minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
                         myLocationButtonEnabled: false,
-                        onMapCreated: (GoogleMapController mapController) {
+                        onMapCreated: (GoogleMapController mapController) async {
                           _mapController = mapController;
                           if(!widget.fromAddAddress && widget.route != 'splash') {
-                            Get.find<LocationController>().getCurrentLocation(false, mapController: mapController).then((value) {
-                              if(widget.fromLandingPage) {
+                            Get.find<LocationController>().getCurrentLocation(false, mapController: mapController).then((value) async {
+                              if(widget.fromLandingPage && !locationAlreadyAllow && await _locationCheck()) {
                                 _onPickAddressButtonPressed(locationController);
                               }
                             });
@@ -308,6 +317,20 @@ class _PickMapScreenState extends State<PickMapScreen> {
     }else {
       showCustomSnackBar('pick_an_address'.tr);
     }
+  }
+
+  Future<bool> _locationCheck() async {
+    bool locationServiceEnabled = true;
+    LocationPermission permission = await Geolocator.checkPermission();
+
+    if(permission == LocationPermission.denied) {
+      locationServiceEnabled = false;
+      permission = await Geolocator.requestPermission();
+    }
+    if(permission == LocationPermission.deniedForever) {
+      locationServiceEnabled = false;
+    }
+    return locationServiceEnabled;
   }
 
 }
