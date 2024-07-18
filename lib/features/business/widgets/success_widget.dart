@@ -19,7 +19,7 @@ class SuccessWidget extends StatelessWidget {
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
 
-            businessController.businessIndex == 1 ? RegistrationStepperWidget(status: businessController.businessPlanStatus) : const SizedBox(height: Dimensions.paddingSizeLarge),
+           /* businessController.businessIndex == 1 ? RegistrationStepperWidget(status: businessController.businessPlanStatus) :*/ const SizedBox(height: Dimensions.paddingSizeLarge),
             SizedBox(height: context.height * 0.2),
 
             Image.asset(Images.checked, height: 90,width: 90),

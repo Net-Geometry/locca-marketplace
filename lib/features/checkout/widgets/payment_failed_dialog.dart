@@ -1,6 +1,7 @@
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -60,7 +61,9 @@ class PaymentFailedDialog extends StatelessWidget {
                     orderController.switchToCOD(orderID).then((success){
                       if(success){
                         double total = ((orderAmount! / 100) * Get.find<SplashController>().configModel!.loyaltyPointItemPurchasePoint!);
-                        Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
+                        if(AuthHelper.isLoggedIn()) {
+                          Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
+                        }
                       }
                     });
                   }else{

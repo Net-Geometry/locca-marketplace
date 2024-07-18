@@ -21,7 +21,12 @@ class NotAvailableWidget extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(borderRadius: isAllSideRound ? BorderRadius.circular(radius!) :  BorderRadius.vertical(top: Radius.circular(radius!)), color: Colors.black.withOpacity(0.6)),
         child: Text(
-          isStore ? '${'closed_now'.tr} ${store?.active??true ? '' : '(${'open_at'.tr} need to take from backend)'} ' : 'not_available_now_break'.tr, textAlign: TextAlign.center,
+          isStore
+              ? store != null
+              ? store!.storeOpeningTime == 'closed' ? 'closed_now'.tr : '${'closed_now'.tr} ${!store!.active! ? '' : '(${'open_at'.tr} ${DateConverter.convertRestaurantOpenTime(store!.storeOpeningTime!)})'}'
+              : 'closed_now'.tr
+              : 'not_available_now_break'.tr,
+          textAlign: TextAlign.center,
           style: robotoMedium.copyWith(color: Colors.white, fontSize: fontSize),
         ),
       ),

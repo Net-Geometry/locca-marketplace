@@ -141,7 +141,9 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                   child: CustomButton(
                   width: ResponsiveHelper.isDesktop(context) ? 300 : double.infinity,
                   buttonText: 'back_to_home'.tr, onPressed: () {
-                    Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
+                    if(AuthHelper.isLoggedIn()) {
+                      Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
+                    }
                     Get.offAllNamed(RouteHelper.getInitialRoute());
                   }),
                 ),

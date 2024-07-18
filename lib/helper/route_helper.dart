@@ -166,7 +166,7 @@ class RouteHelper {
   static const String brandsItemScreen = '/brands-item-screen';
 
   static const String subscriptionSuccess = '/subscription-success';
-  static const String businessPlan = '/business-plan';
+  // static const String businessPlan = '/business-plan';
   static const String subscriptionPayment = '/subscription-payment';
 
 
@@ -344,7 +344,7 @@ class RouteHelper {
 
   static String getSubscriptionSuccessRoute({String? status, required bool fromSubscription, int? storeId}) => '$subscriptionSuccess?flag=$status&from_subscription=$fromSubscription&store_id=$storeId';
   //static String getBusinessPlanRoute(int? storeId) => '$businessPlan?id=$storeId';
-  static String getBusinessPlanRoute(int? storeId) => '$businessPlan?id=$storeId';
+  // static String getBusinessPlanRoute(int? storeId, int? packageId) => '$businessPlan?id=$storeId&packageId=$packageId';
   static String getSubscriptionPaymentRoute({required int? storeId, required int? packageId}) => '$subscriptionPayment?store-id=$storeId&package-id=$packageId';
 
   static List<GetPage> routes = [
@@ -600,9 +600,9 @@ class RouteHelper {
       brandId: int.parse(Get.parameters['brandId']!), brandName: Get.parameters['brandName']!,
     )),
 
-    GetPage(name: subscriptionSuccess, page: () => getRoute(SubscriptionSuccessOrFailedScreen(success: Get.parameters['flag'] == 'success', fromSubscription: Get.parameters['from_subscription'] == 'true', storeId: (Get.parameters['store_id'] != null && Get.parameters['store_id'] != 'null') ? int.parse(Get.parameters['store_id']!) : null))),
+    GetPage(name: subscriptionSuccess, page: () => SubscriptionSuccessOrFailedScreen(success: Get.parameters['flag'] == 'success', fromSubscription: Get.parameters['from_subscription'] == 'true', storeId: (Get.parameters['store_id'] != null && Get.parameters['store_id'] != 'null') ? int.parse(Get.parameters['store_id']!) : null)),
     //GetPage(name: businessPlan, page: () => BusinessPlanScreen(storeId: int.parse(Get.parameters['id']!))),
-    GetPage(name: businessPlan, page: () => BusinessPlanScreen(storeId: int.parse(Get.parameters['id']!))),
+    // GetPage(name: businessPlan, page: () => BusinessPlanScreen(storeId: int.parse(Get.parameters['id']!), packageId: Get.parameters['id'] != 'null' ? int.parse(Get.parameters['id']!) : null)),
     GetPage(name: subscriptionPayment, page: () => SubscriptionPaymentScreen(storeId: int.parse(Get.parameters['store-id']!), packageId: int.parse(Get.parameters['package-id']!))),
   ];
 

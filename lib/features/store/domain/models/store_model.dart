@@ -81,6 +81,7 @@ class Store {
   StoreSubscription? storeSubscription;
   String? storeBusinessModel;
   double? distance;
+  String? storeOpeningTime;
 
   Store({
     this.id,
@@ -133,6 +134,7 @@ class Store {
     this.storeSubscription,
     this.storeBusinessModel,
     this.distance,
+    this.storeOpeningTime,
   });
 
   Store.fromJson(Map<String, dynamic> json) {
@@ -202,6 +204,7 @@ class Store {
     storeSubscription = json['store_sub'] != null ? StoreSubscription.fromJson(json['store_sub']) : null;
     storeBusinessModel = json['store_business_model'];
     distance = json['distance']?.toDouble();
+    storeOpeningTime = json['current_opening_time'];
   }
 
   Map<String, dynamic> toJson() {

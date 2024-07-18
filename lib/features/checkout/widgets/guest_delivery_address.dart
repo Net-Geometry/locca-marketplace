@@ -64,9 +64,8 @@ class GuestDeliveryAddress extends StatelessWidget {
         takeAway ? Column(children: [
           const SizedBox(height: Dimensions.paddingSizeLarge),
           CustomTextField(
-            showTitle: ResponsiveHelper.isDesktop(context),
-            titleText: 'contact_person_name'.tr,
-            hintText: ' ',
+            labelText: 'contact_person_name'.tr,
+            titleText: 'write_name'.tr,
             inputType: TextInputType.name,
             controller: guestNameTextEditingController,
             nextFocus: guestNumberNode,
@@ -75,9 +74,8 @@ class GuestDeliveryAddress extends StatelessWidget {
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
           CustomTextField(
-            showTitle: ResponsiveHelper.isDesktop(context),
-            titleText: 'contact_person_number'.tr,
-            hintText: ' ',
+            labelText: 'contact_person_number'.tr,
+            titleText: 'write_number'.tr,
             controller: guestNumberTextEditingController,
             focusNode: guestNumberNode,
             nextFocus: guestEmailNode,
@@ -91,8 +89,8 @@ class GuestDeliveryAddress extends StatelessWidget {
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
           CustomTextField(
-            titleText: 'email'.tr,
-            hintText: 'enter_email'.tr,
+            titleText: 'enter_email'.tr,
+            labelText: 'email'.tr,
             controller: guestEmailController,
             focusNode: guestEmailNode,
             inputAction: TextInputAction.done,
