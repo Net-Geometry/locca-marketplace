@@ -63,6 +63,9 @@ class StoreController extends GetxController implements GetxService {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
+  String _filterType = 'all';
+  String get filterType => _filterType;
+
   String _storeType = 'all';
   String get storeType => _storeType;
 
@@ -181,7 +184,7 @@ class StoreController extends GetxController implements GetxService {
       _storeModel = null;
       update();
     }
-    StoreModel? storeModel = await storeServiceInterface.getStoreList(offset, _storeType);
+    StoreModel? storeModel = await storeServiceInterface.getStoreList(offset, _filterType, _storeType);
     if (storeModel != null) {
       if (offset == 1) {
         _storeModel = storeModel;
@@ -194,9 +197,19 @@ class StoreController extends GetxController implements GetxService {
     }
   }
 
+  void setFilterType(String type) {
+    _filterType = type;
+    getStoreList(1, true);
+  }
+
   void setStoreType(String type) {
     _storeType = type;
     getStoreList(1, true);
+  }
+
+  void resetStoreData() {
+    _filterType = 'all';
+    _storeType = 'all';
   }
 
   Future<void> getPopularStoreList(bool reload, String type, bool notify) async {

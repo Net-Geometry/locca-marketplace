@@ -1273,5 +1273,10 @@
   "this_charge_include_extra_vehicle_charge" : "This charge include extra vehicle charge",
   "and_bad_weather_charge" : "and bad weather charge",
   "popular_categories" : "Popular Categories",
-  "no_category_available" : "No Categories Available"
+  "no_category_available" : "No Categories Available",
+  "restaurants_near_you" : "restaurants near you",
+  "stores_near_you" : "stores near you",
+  "open_at" : "Open at",
+  "newly_joined" : "Newly joined",
+  "popular" : "Popular"
 }
