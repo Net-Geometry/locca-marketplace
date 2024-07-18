@@ -266,6 +266,7 @@ class StoreRegistrationController extends GetxController implements GetxService 
       Get.find<HomeController>().saveRegistrationSuccessfulSharedPref(true);
       int? storeId = response.body['store_id'];
       int? packageId = response.body['package_id'];
+      print('=====sss=======> $storeId // $packageId');
       if(packageId == null) {
         Get.find<BusinessController>().submitBusinessPlan(storeId: storeId!, packageId: null);
       } else {
