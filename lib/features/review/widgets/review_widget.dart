@@ -55,7 +55,7 @@ class ReviewWidget extends StatelessWidget {
 
         isDesktop ? InkWell(
           onTap: () {
-            //Get.find<ItemController>().navigateToItemPage(review.item, context);
+            Get.find<ItemController>().navigateToItemPage(review.item, context);
           },
           child: Column(children: [
 
@@ -82,7 +82,7 @@ class ReviewWidget extends StatelessWidget {
           ]),
         ) : InkWell(
           onTap: () {
-            //Get.find<ItemController>().navigateToItemPage(review.item, context);
+            Get.find<ItemController>().navigateToItemPage(review.item, context);
           },
           child: Container(
             padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
