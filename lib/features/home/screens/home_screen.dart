@@ -468,9 +468,7 @@ class SliverDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-    isPinned = shrinkOffset == maxExtent;
-    isPinned ? print("Is Pinned") : null;
-
+    isPinned = shrinkOffset == maxExtent /*|| shrinkOffset < maxExtent*/;
     callback!(isPinned);
     return child;
   }

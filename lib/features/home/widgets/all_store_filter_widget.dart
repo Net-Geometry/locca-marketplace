@@ -18,21 +18,31 @@ class AllStoreFilterWidget extends StatelessWidget {
       builder: (storeController) {
         return Center(
           child: Container(
+            width: Dimensions.webMaxWidth,
             transform: Matrix4.translationValues(0, -2, 0),
             color: Theme.of(context).colorScheme.surface,
             padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall),
-            // child: Row(children: [
-            //   Expanded(child: Padding(
-            //     padding: EdgeInsets.only(right: Get.find<LocalizationController>().isLtr ? 0 : 10),
-            //     child: Text(
-            //       '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
-            //       style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-            //     ),
-            //   )),
-            //
-            //   FilterView(storeController: storeController),
-            // ]),
-            child: Column(children: [
+            child: ResponsiveHelper.isDesktop(context) ? Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(
+                    Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr,
+                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
+                  ),
+
+                  Text(
+                    '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants_near_you'.tr : 'stores_near_you'.tr}',
+                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                  ),
+
+                ]),
+              ),
+
+              const SizedBox(width: Dimensions.paddingSizeSmall),
+
+              filter(context, storeController),
+            ]) : Column(children: [
 
               Padding(
                 padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
