@@ -4,6 +4,7 @@ import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/brands/controllers/brands_controller.dart';
 import 'package:sixam_mart/features/home/controllers/advertisement_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
+import 'package:sixam_mart/features/home/widgets/all_store_filter_widget.dart';
 import 'package:sixam_mart/features/home/widgets/cashback_logo_widget.dart';
 import 'package:sixam_mart/features/home/widgets/cashback_dialog_widget.dart';
 import 'package:sixam_mart/features/home/widgets/refer_bottom_sheet_widget.dart';
@@ -108,6 +109,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final ScrollController _scrollController = ScrollController();
   bool searchBgShow = false;
+  final GlobalKey _headerKey = GlobalKey();
 
   @override
   void initState() {
@@ -252,7 +254,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       width: Dimensions.webMaxWidth, height: Get.find<LocalizationController>().isLtr ? 60 : 70, color: Theme.of(context).colorScheme.surface,
                       child: Row(children: [
                         (splashController.module != null && splashController.configModel!.module == null) ? InkWell(
-                          onTap: () => splashController.removeModule(),
+                          onTap: () {
+                            splashController.removeModule();
+                            Get.find<StoreController>().resetStoreData();
+                          },
                           child: Image.asset(Images.moduleIcon, height: 25, width: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
                         ) : const SizedBox(),
                         SizedBox(width: (splashController.module != null && splashController.configModel!.module == null) ? Dimensions.paddingSizeSmall : 0),
@@ -311,9 +316,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   /// Search Button
                   !showMobileModule ? SliverPersistentHeader(
                     pinned: true,
-                    delegate: SliverDelegate(child: Center(child: Container(
+                    delegate: SliverDelegate(callback: (val){}, child: Center(child: Container(
                       height: 50, width: Dimensions.webMaxWidth,
-                      // color: searchBgShow ? Theme.of(context).cardColor : null,
+                      color: searchBgShow ? Theme.of(context).cardColor : null,
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                       child: InkWell(
                         onTap: () => Get.toNamed(RouteHelper.getSearchRoute()),
@@ -355,80 +360,83 @@ class _HomeScreenState extends State<HomeScreen> {
                             : isShop ? const ShopHomeScreen()
                             : const SizedBox(),
 
-                        Padding(
-                          padding: EdgeInsets.fromLTRB(Get.find<LocalizationController>().isLtr ? 10 : 0, 15, 0, 5),
-                          child: GetBuilder<StoreController>(
-                              builder: (storeController) {
-                                return Row(children: [
-                                  Expanded(child: Padding(
-                                    padding: EdgeInsets.only(right: Get.find<LocalizationController>().isLtr ? 0 : 10),
-                                    child: Text(
-                                      '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
-                                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                                    ),
-                                  )),
+                        // Padding(
+                        //   padding: EdgeInsets.fromLTRB(Get.find<LocalizationController>().isLtr ? 10 : 0, 15, 0, 5),
+                        //   child: GetBuilder<StoreController>(
+                        //       builder: (storeController) {
+                        //         return Row(children: [
+                        //           Expanded(child: Padding(
+                        //             padding: EdgeInsets.only(right: Get.find<LocalizationController>().isLtr ? 0 : 10),
+                        //             child: Text(
+                        //               '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
+                        //               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                        //             ),
+                        //           )),
+                        //
+                        //           FilterView(storeController: storeController),
+                        //         ]);
+                        //       }
+                        //   ),
+                        // ),
+                        //
+                        // GetBuilder<StoreController>(builder: (storeController) {
+                        //   return PaginatedListView(
+                        //     scrollController: _scrollController,
+                        //     totalSize: storeController.storeModel?.totalSize,
+                        //     offset: storeController.storeModel?.offset,
+                        //     onPaginate: (int? offset) async => await storeController.getStoreList(offset!, false),
+                        //     itemView: ItemsView(
+                        //       isStore: true,
+                        //       items: null,
+                        //       isFoodOrGrocery: (isFood || isGrocery),
+                        //       stores: storeController.storeModel?.stores,
+                        //       padding: EdgeInsets.symmetric(
+                        //         horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
+                        //         vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeDefault,
+                        //       ),
+                        //     ),
+                        //   );
+                        // }),
 
-                                  FilterView(storeController: storeController),
-                                ]);
-                              }
-                          ),
-                        ),
-
-                        GetBuilder<StoreController>(builder: (storeController) {
-                          return PaginatedListView(
-                            scrollController: _scrollController,
-                            totalSize: storeController.storeModel?.totalSize,
-                            offset: storeController.storeModel?.offset,
-                            onPaginate: (int? offset) async => await storeController.getStoreList(offset!, false),
-                            itemView: ItemsView(
-                              isStore: true,
-                              items: null,
-                              isFoodOrGrocery: (isFood || isGrocery),
-                              stores: storeController.storeModel?.stores,
-                              padding: EdgeInsets.symmetric(
-                                horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
-                                vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeDefault,
-                              ),
-                            ),
-                          );
-                        }),
-
-                        SizedBox(height: ResponsiveHelper.isDesktop(context) ? 0 : 100),
+                        // SizedBox(height: ResponsiveHelper.isDesktop(context) ? 0 : 100),
 
                       ]) : ModuleView(splashController: splashController),
                     )),
                   ),
 
-                  // !showMobileModule ? SliverPersistentHeader(
-                  //   key: _headerKey,
-                  //   pinned: true,
-                  //   delegate: SliverDelegate(
-                  //     height: 85,
-                  //     callback: (val) {
-                  //       searchBgShow = val;
-                  //     },
-                  //     child: const AllStoreFilterWidget(),
-                  //   ),
-                  // ) : const SliverToBoxAdapter(),
-                  //
-                  // SliverToBoxAdapter(child: !showMobileModule ? Center(child: GetBuilder<StoreController>(builder: (storeController) {
-                  //   return PaginatedListView(
-                  //     scrollController: _scrollController,
-                  //     totalSize: storeController.storeModel?.totalSize,
-                  //     offset: storeController.storeModel?.offset,
-                  //     onPaginate: (int? offset) async => await storeController.getStoreList(offset!, false),
-                  //     itemView: ItemsView(
-                  //       isStore: true,
-                  //       items: null,
-                  //       isFoodOrGrocery: (isFood || isGrocery),
-                  //       stores: storeController.storeModel?.stores,
-                  //       padding: EdgeInsets.symmetric(
-                  //         horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
-                  //         vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeDefault,
-                  //       ),
-                  //     ),
-                  //   );
-                  // }),) : const SizedBox()),
+                  !showMobileModule ? SliverPersistentHeader(
+                    key: _headerKey,
+                    pinned: true,
+                    delegate: SliverDelegate(
+                      height: 85,
+                      callback: (val) {
+                        searchBgShow = val;
+                      },
+                      child: const AllStoreFilterWidget(),
+                    ),
+                  ) : const SliverToBoxAdapter(),
+
+                  SliverToBoxAdapter(child: !showMobileModule ? Center(child: GetBuilder<StoreController>(builder: (storeController) {
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: ResponsiveHelper.isDesktop(context) ? 0 : 100),
+                      child: PaginatedListView(
+                        scrollController: _scrollController,
+                        totalSize: storeController.storeModel?.totalSize,
+                        offset: storeController.storeModel?.offset,
+                        onPaginate: (int? offset) async => await storeController.getStoreList(offset!, false),
+                        itemView: ItemsView(
+                          isStore: true,
+                          items: null,
+                          isFoodOrGrocery: (isFood || isGrocery),
+                          stores: storeController.storeModel?.stores,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
+                            vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeDefault,
+                          ),
+                        ),
+                      ),
+                    );
+                  }),) : const SizedBox()),
 
                 ],
               ),
@@ -453,17 +461,15 @@ class _HomeScreenState extends State<HomeScreen> {
 class SliverDelegate extends SliverPersistentHeaderDelegate {
   Widget child;
   double height;
-  // Function(bool isPinned)? callback;
-  // bool isPinned = false;
+  Function(bool isPinned)? callback;
+  bool isPinned = false;
 
-  SliverDelegate({required this.child, this.height = 50/*, this.callback*/});
+  SliverDelegate({required this.child, this.height = 50, this.callback});
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
-  //   isPinned = shrinkOffset == maxExtent;
-  //   isPinned ? print("Is Pinned") : null;
-  //
-  //   callback!(isPinned);
+    isPinned = shrinkOffset == maxExtent /*|| shrinkOffset < maxExtent*/;
+    callback!(isPinned);
     return child;
   }
 
