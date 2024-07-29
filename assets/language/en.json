@@ -1279,5 +1279,7 @@
   "open_at" : "Open at",
   "newly_joined" : "Newly joined",
   "popular" : "Popular",
-  "and_create_account_successfully" : "And Create Account Successfully"
+  "and_create_account_successfully" : "And Create Account Successfully",
+  "guest_email" : "Guest Email",
+  "please_enter_your_email" : "Please enter your email"
 }

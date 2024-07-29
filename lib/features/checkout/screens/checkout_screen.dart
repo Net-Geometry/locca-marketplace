@@ -88,7 +88,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   Future<void> initCall() async {
       bool isLoggedIn = AuthHelper.isLoggedIn();
-      Get.find<CheckoutController>().setGuestAddress(null, isUpdate: false);
+      // Get.find<CheckoutController>().setGuestAddress(null, isUpdate: false);
       Get.find<CheckoutController>().streetNumberController.text = AddressHelper.getUserAddressFromSharedPref()!.streetNumber ?? '';
       Get.find<CheckoutController>().houseController.text = AddressHelper.getUserAddressFromSharedPref()!.house ?? '';
       Get.find<CheckoutController>().floorController.text = AddressHelper.getUserAddressFromSharedPref()!.floor ?? '';
