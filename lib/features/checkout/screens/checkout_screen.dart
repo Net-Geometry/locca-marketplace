@@ -84,10 +84,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     super.initState();
 
     initCall();
-    Get.find<CheckoutController>().setCreateAccount(false);
-    // Future.delayed(const Duration(seconds: 3), () {
-    //   _showCashBackMessage = true;
-    // });
   }
 
   Future<void> initCall() async {
@@ -102,6 +98,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       Get.find<CheckoutController>().setPreferenceTimeForView('', isUpdate: false);
 
       Get.find<CheckoutController>().getOfflineMethodList();
+
+      if(Get.find<CheckoutController>().isCreateAccount) {
+        Get.find<CheckoutController>().toggleCreateAccount(willUpdate: false);
+      }
 
       if(Get.find<CheckoutController>().isPartialPay){
         Get.find<CheckoutController>().changePartialPayment(isUpdate: false);

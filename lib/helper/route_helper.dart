@@ -4,7 +4,6 @@ import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/brands/screens/brands_product_screen.dart';
 import 'package:sixam_mart/features/brands/screens/brands_screen.dart';
-import 'package:sixam_mart/features/business/screens/business_plan_screen.dart';
 import 'package:sixam_mart/features/business/screens/subscription_payment_screen.dart';
 import 'package:sixam_mart/features/business/screens/subscription_success_or_failed_screen.dart';
 import 'package:sixam_mart/features/loyalty/screens/loyalty_screen.dart';
@@ -223,11 +222,11 @@ class RouteHelper {
     return '$map?address=$data&page=$page&module=$isFood';
   }
   static String getAddressRoute() => address;
-  static String getOrderSuccessRoute(String orderID, String? contactNumber) {
-    return '$orderSuccess?id=$orderID&contact_number=$contactNumber';
+  static String getOrderSuccessRoute(String orderID, String? contactNumber, {bool? createAccount}) {
+    return '$orderSuccess?id=$orderID&contact_number=$contactNumber&create_account=$createAccount';
   }
-  static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {required String guestId, String? contactNumber, String? addFundUrl, String? subscriptionUrl, int? storeId}
-      ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod&guest-id=$guestId&number=$contactNumber&subscription-url=$subscriptionUrl&store_id=$storeId';
+  static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {required String guestId, String? contactNumber, String? addFundUrl, String? subscriptionUrl, int? storeId, bool? createAccount}
+      ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod&guest-id=$guestId&number=$contactNumber&subscription-url=$subscriptionUrl&store_id=$storeId&create_account=$createAccount';
   static String getCheckoutRoute(String page,{int? storeId}) => '$checkout?page=$page&store-id=$storeId';
   static String getOrderTrackingRoute(int? id, String? contactNumber) => '$orderTracking?id=$id&number=$contactNumber';
   static String getBasicCampaignRoute(BasicCampaignModel basicCampaignModel) {
@@ -429,6 +428,7 @@ class RouteHelper {
       contactPersonNumber: Get.parameters['contact_number'] != null && Get.parameters['contact_number'] != 'null'
           ? Get.parameters['contact_number']
           : AuthHelper.isGuestLoggedIn() ? Get.find<AuthController>().getGuestNumber() : null,
+      createAccount: Get.parameters['create_account'] == 'true',
     ),
     )),
     GetPage(name: payment, page: () {
@@ -449,12 +449,13 @@ class RouteHelper {
       String guestId = Get.parameters['guest-id']!;
       String number = Get.parameters['number']!;
       int? storeId = (Get.parameters['store_id'] != null && Get.parameters['store_id'] != 'null') ? int.parse(Get.parameters['store_id']!) : null;
+      bool createAccount = Get.parameters['create_account'] == 'true';
       return getRoute(AppConstants.payInWevView ? PaymentWebViewScreen(
         orderModel: order, isCashOnDelivery: isCodActive, addFundUrl: addFundUrl, paymentMethod: paymentMethod, guestId: guestId,
-        contactNumber: number, subscriptionUrl: subscriptionUrl, storeId: storeId,
+        contactNumber: number, subscriptionUrl: subscriptionUrl, storeId: storeId, createAccount: createAccount,
       ) : PaymentScreen(
         orderModel: order, isCashOnDelivery: isCodActive, addFundUrl: addFundUrl, paymentMethod: paymentMethod, guestId: guestId,
-        contactNumber: number, subscriptionUrl: subscriptionUrl, storeId: storeId,
+        contactNumber: number, subscriptionUrl: subscriptionUrl, storeId: storeId, createAccount: createAccount,
       ));
     }),
     GetPage(name: checkout, page: () {

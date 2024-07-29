@@ -484,7 +484,7 @@ class CheckoutController extends GetxController implements GetxService {
           Get.offNamed(RouteHelper.getInitialRoute());
           Future.delayed(const Duration(seconds: 2) , () => Get.dialog(Center(child: SizedBox(height: 350, width : 500, child: OrderSuccessfulDialog( orderID: orderID)))));
         } else {
-          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber, createAccount: _isCreateAccount));
         }
       }
       clearPrevData();
@@ -544,13 +544,11 @@ class CheckoutController extends GetxController implements GetxService {
   bool _isCreateAccount = false;
   bool get isCreateAccount => _isCreateAccount;
 
-  void toggleCreateAccount(){
+  void toggleCreateAccount({bool willUpdate = true}){
     _isCreateAccount = !_isCreateAccount;
-    update();
-  }
-
-  void setCreateAccount(bool status){
-    _isCreateAccount = status;
+    if(willUpdate) {
+      update();
+    }
   }
 
 }
