@@ -42,14 +42,17 @@ class GuestDeliveryAddress extends StatelessWidget {
 
           takeAway ? const SizedBox() : InkWell(
             onTap: () async {
+              String? previousGuestAddress = checkoutController.guestAddress?.address;
               var address = await Get.toNamed(RouteHelper.getEditAddressRoute(checkoutController.guestAddress, fromGuest: true));
 
               if(address != null) {
                 checkoutController.setGuestAddress(address);
-                checkoutController.getDistanceInKM(
-                  LatLng(double.parse(address.latitude), double.parse(address.longitude)),
-                  LatLng(double.parse(checkoutController.store!.latitude!), double.parse(checkoutController.store!.longitude!)),
-                );
+                if(previousGuestAddress != address.address) {
+                  checkoutController.getDistanceInKM(
+                    LatLng(double.parse(address.latitude), double.parse(address.longitude)),
+                    LatLng(double.parse(checkoutController.store!.latitude!), double.parse(checkoutController.store!.longitude!)),
+                  );
+                }
               }
             },
             child: Image.asset(Images.editDelivery, height: 20, width: 20, color: Theme.of(context).primaryColor),
