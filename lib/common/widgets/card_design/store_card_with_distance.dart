@@ -32,8 +32,7 @@ class StoreCardWithDistance extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isPharmacy = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy;
     double distance = (store.distance!/1000);
-    var formatter = NumberFormat('#.##');
-    String formattedDistance = formatter.format(distance);
+    String formattedDistance = NumberFormat.compact().format(distance);
     return Stack(
       children: [
         Container(
