@@ -12,7 +12,7 @@ enum NotificationType{
   //ignore: constant_identifier_names
   referral_earn,
   //ignore: constant_identifier_names
-  CashBack,
+  cashback,
 }
 
 class NotificationBodyModel {
@@ -92,8 +92,8 @@ class NotificationBodyModel {
       return NotificationType.unblock;
     }else if(enumString == NotificationType.referral_earn.toString()) {
       return NotificationType.referral_earn;
-    }else if(enumString == NotificationType.CashBack.toString()) {
-      return NotificationType.CashBack;
+    }else if(enumString == NotificationType.cashback.toString()) {
+      return NotificationType.cashback;
     }
     return NotificationType.general;
   }

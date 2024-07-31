@@ -208,7 +208,7 @@ class NotificationHelper {
   }
 
   static NotificationBodyModel convertNotification(Map<String, dynamic> data){
-    if(data['type'] == 'general' || data['type'] == 'referral_code' || data['type'] == 'referral_earn' || data['type'] == 'CashBack') {
+    if(data['type'] == 'general' || data['type'] == 'referral_code' || data['type'] == 'referral_earn' || data['type'] == 'cashback') {
       return NotificationBodyModel(notificationType: NotificationType.general);
     }else if(data['type'] == 'otp') {
       return NotificationBodyModel(notificationType: NotificationType.otp);
