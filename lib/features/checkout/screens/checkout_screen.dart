@@ -172,7 +172,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         Pivot? moduleData = _getModuleData(store: checkoutController.store);
         _isCashOnDeliveryActive = _checkCODActive(store: checkoutController.store);
         _isDigitalPaymentActive = _checkDigitalPaymentActive(store: checkoutController.store);
-        _isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus! && _checkZoneOfflinePaymentOnOff(addressModel: AddressHelper.getUserAddressFromSharedPref());
+        _isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus! && _checkZoneOfflinePaymentOnOff(addressModel: AddressHelper.getUserAddressFromSharedPref(), checkoutController: checkoutController);
         if(checkoutController.store != null) {
           todayClosed = checkoutController.isStoreClosed(true, checkoutController.store!.active!, checkoutController.store!.schedules);
           tomorrowClosed = checkoutController.isStoreClosed(false, checkoutController.store!.active!, checkoutController.store!.schedules);
@@ -924,11 +924,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  bool _checkZoneOfflinePaymentOnOff({required AddressModel? addressModel}) {
+  bool _checkZoneOfflinePaymentOnOff({required AddressModel? addressModel, required CheckoutController checkoutController}) {
     bool? status = false;
     ZoneData? zoneData;
     for (var data in addressModel!.zoneData!) {
-      if(data.id == addressModel.zoneId){
+      if(data.id == checkoutController.store?.zoneId) {
         zoneData = data;
         break;
       }

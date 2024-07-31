@@ -40,8 +40,10 @@ class NotificationHelper {
             }
           } else if(payload.notificationType == NotificationType.general) {
             Get.offAllNamed(RouteHelper.getNotificationRoute(fromNotification: true));
-          } else if(payload.notificationType == NotificationType.otp) {
-          } else{
+          }else if(payload.notificationType == NotificationType.otp || payload.notificationType == NotificationType.block || payload.notificationType == NotificationType.unblock) {
+          }else if(payload.notificationType == NotificationType.add_fund){
+            Get.offAllNamed(RouteHelper.getWalletRoute());
+          }else{
             Get.offAllNamed(RouteHelper.getChatRoute(notificationBody: payload, conversationID: payload.conversationId, fromNotification: true));
           }
         }
@@ -118,8 +120,10 @@ class NotificationHelper {
             Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(message.data['order_id']), fromNotification: true));
           } else if(notificationBody.notificationType == NotificationType.general) {
             Get.offAllNamed(RouteHelper.getNotificationRoute(fromNotification: true));
-          } else if(notificationBody.notificationType == NotificationType.otp) {
-          } else{
+          } else if(notificationBody.notificationType == NotificationType.otp || notificationBody.notificationType == NotificationType.block || notificationBody.notificationType == NotificationType.unblock) {
+          }else if(notificationBody.notificationType == NotificationType.add_fund){
+            Get.offAllNamed(RouteHelper.getWalletRoute());
+          }else{
             Get.offAllNamed(RouteHelper.getChatRoute(notificationBody: notificationBody, conversationID: notificationBody.conversationId, fromNotification: true));
           }
         }
@@ -204,10 +208,16 @@ class NotificationHelper {
   }
 
   static NotificationBodyModel convertNotification(Map<String, dynamic> data){
-    if(data['type'] == 'general' || data['type'] == 'referral_code') {
+    if(data['type'] == 'general' || data['type'] == 'referral_code' || data['type'] == 'referral_earn' || data['type'] == 'CashBack') {
       return NotificationBodyModel(notificationType: NotificationType.general);
     }else if(data['type'] == 'otp') {
       return NotificationBodyModel(notificationType: NotificationType.otp);
+    }else if(data['type'] == 'add_fund') {
+      return NotificationBodyModel(notificationType: NotificationType.add_fund);
+    }else if(data['type'] == 'block'){
+      return NotificationBodyModel(notificationType: NotificationType.block);
+    }else if(data['type'] == 'unblock'){
+      return NotificationBodyModel(notificationType: NotificationType.unblock);
     }else if(data['type'] == 'order_status') {
       return NotificationBodyModel(notificationType: NotificationType.order, orderId: int.parse(data['order_id']));
     }else {
