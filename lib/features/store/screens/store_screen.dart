@@ -248,9 +248,11 @@ class _StoreScreenState extends State<StoreScreen> {
                                       ),
                                       SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0),
                                       Row(children: [
-                                        Text('minimum_order'.tr, style: robotoRegular.copyWith(
-                                          fontSize: Dimensions.fontSizeExtraSmall - (scrollingRate * 2), color: Theme.of(context).disabledColor,
-                                        )),
+                                        Flexible(
+                                          child: Text('minimum_order'.tr, style: robotoRegular.copyWith(
+                                            fontSize: Dimensions.fontSizeExtraSmall - (scrollingRate * 2), color: Theme.of(context).disabledColor,
+                                          ), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                        ),
                                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                         Text(
                                           PriceConverter.convertPrice(store.minimumOrder), textDirection: TextDirection.ltr,
