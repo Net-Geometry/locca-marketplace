@@ -61,6 +61,13 @@ class CartController extends GetxController implements GetxService {
   bool _isExpanded = true;
   bool get isExpanded => _isExpanded;
 
+  int? _directAddCartItemIndex = -1;
+  int? get directAddCartItemIndex => _directAddCartItemIndex;
+
+  void setDirectlyAddToCartIndex(int? index) {
+    _directAddCartItemIndex = index;
+  }
+
   void toggleExtraPackage({bool willUpdate = true}) {
     _needExtraPackage = !_needExtraPackage;
     if(willUpdate) {

@@ -23,7 +23,8 @@ class ItemCard extends StatelessWidget {
   final bool isFood;
   final bool isShop;
   final bool isPopularItemCart;
-  const ItemCard({super.key, required this.item, this.isPopularItem = false, required this.isFood, required this.isShop, this.isPopularItemCart = false});
+  final int? index;
+  const ItemCard({super.key, required this.item, this.isPopularItem = false, required this.isFood, required this.isShop, this.isPopularItemCart = false, this.index});
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +104,7 @@ class ItemCard extends StatelessWidget {
                     bottom: 10, right: 20,
                     child: CartCountView(
                       item: item,
+                      index: index,
                     ),
                   ),
 
@@ -180,6 +182,7 @@ class ItemCard extends StatelessWidget {
                       bottom: 0, right: 0,
                       child: CartCountView(
                         item: item,
+                        index: index,
                         child: Container(
                           height: 35, width: 38,
                           decoration: BoxDecoration(

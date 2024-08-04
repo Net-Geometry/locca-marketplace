@@ -116,12 +116,12 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                         if(ResponsiveHelper.isDesktop(context)){
                           Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: false));
                         }else{
-                          Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
+                          Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
                         }
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                        child: Text('sign_up'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                        child: Text('sign_in'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
                       ),
                     ),
                   ]),
