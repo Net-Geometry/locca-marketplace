@@ -1,15 +1,10 @@
 import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/features/auth/controllers/store_registration_controller.dart';
-import 'package:sixam_mart/features/auth/domain/models/store_body_model.dart';
 import 'package:sixam_mart/features/auth/widgets/business/base_card_widget.dart';
-import 'package:sixam_mart/features/business/controllers/business_controller.dart';
-import 'package:sixam_mart/features/business/widgets/base_card_widget.dart';
 import 'package:sixam_mart/features/business/widgets/package_card_widget.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -91,31 +86,6 @@ class WebBusinessPlanWidget extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
-
-        // Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-        //   const SizedBox(width: Dimensions.paddingSizeLarge),
-        //
-        //   CustomButton(
-        //     textColor: Theme.of(context).cardColor,
-        //     radius: Dimensions.radiusSmall,
-        //     isLoading: storeRegController.isLoading,
-        //     width: 140,
-        //     onPressed: (storeRegController.businessIndex == 1 && storeRegController.packageModel == null && storeRegController.packageModel!.packages!.isEmpty) ? null : () {
-        //       if(storeRegController.businessIndex == 0) {
-        //         storeRegController.submitBusinessPlan(storeId: storeId!, packageId: null);
-        //       } else {
-        //         // Get.toNamed(RouteHelper.getSubscriptionPaymentRoute(
-        //         //   storeId: storeId,
-        //         //   packageId: businessController.packageModel!.packages![businessController.activeSubscriptionIndex].id,
-        //         // ));
-        //       }
-        //     },
-        //     buttonText: storeRegController.businessIndex == 0 ? 'complete'.tr : 'next'.tr,
-        //     isBold: false,
-        //     fontSize: Dimensions.fontSizeSmall,
-        //   ),
-        //
-        // ]),
 
       ]);
     });

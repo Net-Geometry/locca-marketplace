@@ -38,7 +38,7 @@ class _TimeSlotBottomSheetState extends State<TimeSlotBottomSheet> {
     return GetBuilder<CheckoutController>(builder: (checkoutController) {
       return GetBuilder<StoreController>(builder: (storeController) {
         return Container(
-          width: context.width,
+          width: ResponsiveHelper.isDesktop(context) ? 550 : context.width,
           constraints: BoxConstraints(maxHeight: context.height * 0.8, minHeight: 0),
           margin: EdgeInsets.only(top: GetPlatform.isWeb ? 0 : 30),
           decoration: BoxDecoration(

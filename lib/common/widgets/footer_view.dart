@@ -106,7 +106,7 @@ class _FooterViewState extends State<FooterView> {
                     }),
                   ]),
                 ),
-                SizedBox(height: Dimensions.paddingSizeSmall),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 GetBuilder<SplashController>(
                   builder: (splashController) {

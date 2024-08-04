@@ -320,7 +320,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                       height: 90, width: 680,
                                       child: CustomTextField(
                                         titleText: '${'level_name'.tr}(${'optional'.tr})',
-                                        hintText: '',
+                                        hintText: 'write_level_name'.tr,
                                         showTitle: true,
                                         inputType: TextInputType.text,
                                         controller: _levelController,
@@ -336,6 +336,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                         suffixIcon: Icons.my_location,
                                         showTitle: true,
                                         titleText: 'delivery_address'.tr,
+                                        hintText: 'write_delivery_address'.tr,
                                         inputType: TextInputType.streetAddress,
                                         controller: _addressController,
                                         focusNode: _addressNode,
@@ -363,7 +364,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                         CustomTextField(
                                           showTitle: true,
                                           titleText: 'contact_person_name'.tr,
-                                          hintText: ' ',
+                                          hintText: 'write_name'.tr,
+                                          showLabelText: false,
                                           inputType: TextInputType.name,
                                           controller: _contactPersonNameController,
                                           focusNode: _nameNode,
@@ -375,7 +377,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                         CustomTextField(
                                           showTitle: true,
                                           titleText: 'contact_person_number'.tr,
-                                          hintText: ' ',
+                                          hintText: 'write_number'.tr,
+                                          showLabelText: false,
                                           controller: _contactPersonNumberController,
                                           focusNode: _numberNode,
                                           nextFocus: widget.forGuest ? _emailFocus :_streetNode,
@@ -391,7 +394,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                         widget.forGuest ? CustomTextField(
                                           showTitle: true,
                                           titleText: 'email'.tr,
-                                          hintText: ' ',
+                                          hintText: 'email'.tr,
+                                          showLabelText: false,
                                           controller: _emailController,
                                           focusNode: _emailFocus,
                                           nextFocus: _streetNode,
@@ -401,8 +405,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
                                         CustomTextField(
                                           showTitle: true,
-                                          hintText: ' ',
+                                          hintText: 'write_street_number'.tr,
                                           titleText: '${'street_number'.tr} (${'optional'.tr})',
+                                          showLabelText: false,
                                           inputType: TextInputType.streetAddress,
                                           focusNode: _streetNode,
                                           nextFocus: _houseNode,
@@ -414,8 +419,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                           Expanded(
                                             child: CustomTextField(
                                               showTitle: true,
-                                              hintText: ' ',
+                                              hintText: 'write_house_number'.tr,
                                               titleText: '${'house'.tr} (${'optional'.tr})',
+                                              showLabelText: false,
                                               inputType: TextInputType.text,
                                               focusNode: _houseNode,
                                               nextFocus: _floorNode,
@@ -426,7 +432,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
                                           Expanded(
                                             child: CustomTextField(
-                                              hintText: ' ',
+                                              hintText: 'write_floor_number'.tr,
+                                              showLabelText: false,
                                               showTitle: true,
                                               titleText: "${'floor'.tr} (${'optional'.tr})",
                                               inputType: TextInputType.text,

@@ -1,5 +1,4 @@
 import 'package:flutter/rendering.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';

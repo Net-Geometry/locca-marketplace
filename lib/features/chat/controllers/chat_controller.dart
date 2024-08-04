@@ -85,8 +85,6 @@ class ChatController extends GetxController implements GetxService {
     _searchConversationModel = null;
     ConversationsModel? conversationModel = await chatServiceInterface.getConversationList(offset, type);
 
-    print('conversationModel: ${conversationModel?.conversations?.length}');
-
     if(conversationModel != null) {
       if(offset == 1) {
         _conversationModel = conversationModel;

@@ -26,7 +26,6 @@ import 'package:sixam_mart/features/auth/widgets/custom_time_picker_widget.dart'
 import 'package:sixam_mart/features/auth/widgets/pass_view_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/select_location_view_widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/helper/validate_check.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -1403,46 +1402,11 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   }else if(!storeRegController.spatialCheck || !storeRegController.lowercaseCheck || !storeRegController.uppercaseCheck || !storeRegController.numberCheck || !storeRegController.lengthCheck) {
                     showCustomSnackBar('provide_valid_password'.tr);
                   }else {
-                    print('=s=s=s==s=s');
                     storeRegController.storeStatusChange(0.9);
-                    // List<Translation> translation = [];
-                    // for(int index=0; index<_languageList.length; index++) {
-                    //   translation.add(Translation(
-                    //     locale: _languageList[index].key, key: 'name',
-                    //     value: _nameController[index].text.trim().isNotEmpty ? _nameController[index].text.trim()
-                    //         : _nameController[0].text.trim(),
-                    //   ));
-                    //   translation.add(Translation(
-                    //     locale: _languageList[index].key, key: 'address',
-                    //     value: _addressController[index].text.trim().isNotEmpty ? _addressController[index].text.trim()
-                    //         : _addressController[0].text.trim(),
-                    //   ));
-                    // }
-
-
-                    // StoreBodyModel storeBodyModel = StoreBodyModel(
-                    //   translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
-                    //   maxDeliveryTime: maxTime, lat: storeRegController.restaurantLocation!.latitude.toString(), email: email,
-                    //   lng: storeRegController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
-                    //   password: password, zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id.toString(),
-                    //   moduleId: storeRegController.moduleList![storeRegController.selectedModuleIndex!].id.toString(),
-                    //   deliveryTimeType: storeRegController.storeTimeUnit,
-                    // );
-                    // Get.toNamed(RouteHelper.getBusinessPlanRoute(storeBodyModel));
-
-                    // storeRegController.registerStore(StoreBodyModel(
-                    //   translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
-                    //   maxDeliveryTime: maxTime, lat: storeRegController.restaurantLocation!.latitude.toString(), email: email,
-                    //   lng: storeRegController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
-                    //   password: password, zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id.toString(),
-                    //   moduleId: storeRegController.moduleList![storeRegController.selectedModuleIndex!].id.toString(),
-                    //   deliveryTimeType: storeRegController.storeTimeUnit,
-                    // ));
                   }
                 }
               }
             } else {
-              print('=======payment process ready======');
 
               List<Translation> translation = [];
               for(int index=0; index<_languageList.length; index++) {

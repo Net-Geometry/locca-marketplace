@@ -253,7 +253,6 @@ class LocationController extends GetxController implements GetxService {
   }
 
   void autoNavigate(AddressModel? address, bool fromSignUp, String? route, bool canRoute, bool isDesktop) async {
-    print('=====ss===> $isDesktop && ${Get.find<SplashController>().configModel!.module}');
     if (isDesktop && Get.find<SplashController>().module == null/* && Get.find<SplashController>().configModel!.module == null*/) {
       List<int>? zoneIds = address!.zoneIds;
       Map<String, String> header = locationServiceInterface.prepareHeader(zoneIds);
@@ -409,11 +408,9 @@ class LocationController extends GetxController implements GetxService {
     if(permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
       Get.toNamed(RouteHelper.getPickMapRoute(page, false));
     } else {
-      print('====here====1 : $page');
       if(page == 'home'){
         Get.toNamed(RouteHelper.getPickMapRoute(page, false));
       } else if(await _locationCheck()) {
-        print('====here====2');
         Get.dialog(const CustomLoaderWidget(), barrierDismissible: false);
         await Get.find<LocationController>().getCurrentLocation(false).then((value) {
           if (value.latitude != null) {
@@ -421,7 +418,6 @@ class LocationController extends GetxController implements GetxService {
           }
         });
       } else {
-        print('====here====3');
         Get.toNamed(RouteHelper.getPickMapRoute(page, false));
       }
     }

@@ -30,12 +30,10 @@ import 'package:sixam_mart/features/home/widgets/web/web_promotional_banner_view
 import 'package:sixam_mart/features/home/widgets/web/web_recomanded_store_view_widget.dart';
 import 'package:sixam_mart/features/home/widgets/web/web_special_offer_view_widget.dart';
 import 'package:sixam_mart/features/home/widgets/web/web_visit_again_view_widget.dart';
-import 'package:sixam_mart/features/home/widgets/web/widgets/store_sorting_button.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/footer_view.dart';
 import 'package:sixam_mart/common/widgets/item_view.dart';
 import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
