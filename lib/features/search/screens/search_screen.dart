@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
@@ -173,8 +174,8 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
               widget.queryText!.isNotEmpty ? const SizedBox() : Center(child: ResponsiveHelper.isDesktop(context) ? const SizedBox() : Container(
                 width: Dimensions.webMaxWidth,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 3, offset: const Offset(0, 5))]
+                  color: Get.find<ThemeController>().darkTheme ? Colors.black12 : Theme.of(context).cardColor,
+                  boxShadow: Get.find<ThemeController>().darkTheme ? null : [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 3, offset: const Offset(0, 5))]
                 ),
               padding: const EdgeInsets.only(bottom: 5),
               child: Row(children: [

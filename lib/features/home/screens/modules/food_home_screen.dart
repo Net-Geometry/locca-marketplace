@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/home/widgets/highlight_widget.dart';
 import 'package:sixam_mart/features/home/widgets/views/category_view.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -24,7 +26,7 @@ class FoodHomeScreen extends StatelessWidget {
 
       Container(
         width: MediaQuery.of(context).size.width,
-        decoration: const BoxDecoration(
+        decoration: Get.find<ThemeController>().darkTheme ? null : const BoxDecoration(
           image: DecorationImage(
             image: AssetImage(Images.foodModuleBannerBg),
             fit: BoxFit.cover,
