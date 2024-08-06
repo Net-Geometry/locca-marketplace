@@ -248,6 +248,9 @@ class LocationController extends GetxController implements GetxService {
       } else {
         Get.back();
         showCustomSnackBar(response.message);
+        if(route == 'splash') {
+          Get.toNamed(RouteHelper.getPickMapRoute(route, false));
+        }
       }
     });
   }
