@@ -168,9 +168,11 @@ class CheckoutController extends GetxController implements GetxService {
     }
   }
 
-  void changeDigitalPaymentName(String name){
+  void changeDigitalPaymentName(String name, {bool willUpdate = true}){
     _digitalPaymentName = name;
-    update();
+    if(willUpdate) {
+      update();
+    }
   }
 
   void setOrderType(String? type, {bool notify = true}) {

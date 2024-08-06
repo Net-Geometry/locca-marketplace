@@ -79,6 +79,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   final FocusNode guestPasswordNode = FocusNode();
   final FocusNode guestConfirmPasswordNode = FocusNode();
 
+  bool _firstTimeCheckPayment = false;
+
   @override
   void initState() {
     super.initState();
@@ -141,6 +143,16 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       );
       Get.find<CheckoutController>().tipController.text = Get.find<CheckoutController>().selectedTips != -1 ? AppConstants.tips[Get.find<CheckoutController>().selectedTips] : '';
 
+  }
+
+  void _setSinglePaymentActive() {
+    if(!_firstTimeCheckPayment && !_isCashOnDeliveryActive! && _isDigitalPaymentActive! && Get.find<SplashController>().configModel!.activePaymentMethodList!.length == 1 && !_isWalletActive) {
+      Future.delayed(const Duration(milliseconds: 600), (){
+        Get.find<CheckoutController>().setPaymentMethod(2, isUpdate: false);
+        Get.find<CheckoutController>().changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![0].getWay!, willUpdate: false);
+        _firstTimeCheckPayment = true;
+      });
+    }
   }
 
   @override
@@ -244,6 +256,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             showCashBackSnackBar();
           }
 
+          _setSinglePaymentActive();
 
           return (checkoutController.distance != null && checkoutController.store != null) ? Column(
             children: [

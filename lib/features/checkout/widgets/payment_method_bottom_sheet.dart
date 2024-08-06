@@ -126,33 +126,39 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
 
                         Row(children: [
                           widget.isCashOnDeliveryActive && notHideCod ? Expanded(
-                            child: PaymentButtonNew(
-                              icon: Images.codIcon,
-                              title: 'cash_on_delivery'.tr,
-                              isSelected: checkoutController.paymentMethodIndex == 0,
-                              onTap: () {
-                                checkoutController.setPaymentMethod(0);
-                              },
+                            child: Padding(
+                              padding: EdgeInsets.only(right: widget.storeId == null && widget.isWalletActive && notHideWallet && isLoggedIn ? Dimensions.paddingSizeSmall : 0),
+                              child: PaymentButtonNew(
+                                icon: Images.codIcon,
+                                title: 'cash_on_delivery'.tr,
+                                isSelected: checkoutController.paymentMethodIndex == 0,
+                                onTap: () {
+                                  checkoutController.setPaymentMethod(0);
+                                },
+                              ),
                             ),
                           ) : const SizedBox(),
-                          SizedBox(width: widget.storeId == null && widget.isWalletActive && notHideWallet && isLoggedIn ? Dimensions.paddingSizeLarge : 0),
+                          // SizedBox(width: widget.storeId == null && widget.isWalletActive && notHideWallet && isLoggedIn ? 0 : Dimensions.paddingSizeLarge),
 
                           widget.storeId == null && widget.isWalletActive && notHideWallet && isLoggedIn ? Expanded(
-                            child: PaymentButtonNew(
-                              icon: Images.partialWallet,
-                              title: 'pay_via_wallet'.tr,
-                              isSelected: checkoutController.paymentMethodIndex == 1,
-                              onTap: () {
-                                if(canSelectWallet) {
-                                  checkoutController.setPaymentMethod(1);
-                                } else if(checkoutController.isPartialPay){
-                                  showCustomSnackBar('you_can_not_user_wallet_in_partial_payment'.tr);
-                                  Get.back();
-                                } else{
-                                  showCustomSnackBar('your_wallet_have_not_sufficient_balance'.tr);
-                                  Get.back();
-                                }
-                              },
+                            child: Padding(
+                              padding: EdgeInsets.only(left: widget.isCashOnDeliveryActive && notHideCod ? Dimensions.paddingSizeSmall : 0),
+                              child: PaymentButtonNew(
+                                icon: Images.partialWallet,
+                                title: 'pay_via_wallet'.tr,
+                                isSelected: checkoutController.paymentMethodIndex == 1,
+                                onTap: () {
+                                  if(canSelectWallet) {
+                                    checkoutController.setPaymentMethod(1);
+                                  } else if(checkoutController.isPartialPay){
+                                    showCustomSnackBar('you_can_not_user_wallet_in_partial_payment'.tr);
+                                    Get.back();
+                                  } else{
+                                    showCustomSnackBar('your_wallet_have_not_sufficient_balance'.tr);
+                                    Get.back();
+                                  }
+                                },
+                              ),
                             ),
                           ) : const SizedBox(),
 
