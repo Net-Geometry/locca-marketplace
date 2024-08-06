@@ -22,7 +22,8 @@ class MapScreen extends StatefulWidget {
   final AddressModel address;
   final bool fromStore;
   final bool isFood;
-  const MapScreen({super.key, required this.address, this.fromStore = false, this.isFood = false});
+  final String storeName;
+  const MapScreen({super.key, required this.address, this.fromStore = false, this.isFood = false, required this.storeName});
 
   @override
   MapScreenState createState() => MapScreenState();
@@ -44,7 +45,7 @@ class MapScreenState extends State<MapScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'location'.tr),
+      appBar: CustomAppBar(title: widget.storeName.isNotEmpty ? widget.storeName : 'location'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: Center(
         child: SizedBox(
