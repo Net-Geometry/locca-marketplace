@@ -26,6 +26,10 @@ class _AddFundDialogueWidgetState extends State<AddFundDialogueWidget> {
     Get.find<WalletController>().isTextFieldEmpty('', isUpdate: false);
     Get.find<WalletController>().changeDigitalPaymentName('', isUpdate: false);
 
+    if(Get.find<SplashController>().configModel!.activePaymentMethodList!.length == 1){
+      Get.find<WalletController>().changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList!.first.getWay!, isUpdate: false);
+    }
+
   }
 
   @override
