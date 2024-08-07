@@ -418,7 +418,7 @@ class RouteHelper {
       contactPersonNumber: Get.parameters['contact_number'] != null && Get.parameters['contact_number'] != 'null'
           ? Get.parameters['contact_number']
           : AuthHelper.isGuestLoggedIn() ? Get.find<AuthController>().getGuestNumber() : null,
-      createAccount: Get.parameters['create_account'] == 'true', guestId: Get.parameters['guest_id']!,
+      createAccount: Get.parameters['create_account'] == 'true', guestId: Get.parameters['guest_id'] ?? '',
     ),
     )),
     GetPage(name: payment, page: () {
