@@ -143,7 +143,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     if (AddressHelper.getUserAddressFromSharedPref() != null) {
       Get.offNamed(RouteHelper.getInitialRoute(fromSplash: true));
     } else {
-      Get.find<LocationController>().navigateToLocationScreen('splash', offNamed: true);
+      Get.find<LocationController>().navigateToLocationScreen(RouteHelper.onBoarding, offNamed: true).then((v) {
+        _pageController.jumpToPage(0);
+      });
     }
   }
 }

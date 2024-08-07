@@ -8,6 +8,7 @@ import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -177,7 +178,8 @@ class _PickMapScreenState extends State<PickMapScreen> {
               myLocationButtonEnabled: false,
               onMapCreated: (GoogleMapController mapController) {
                 _mapController = mapController;
-                if(!widget.fromAddAddress) {
+
+                if(!widget.fromAddAddress && widget.route != RouteHelper.onBoarding) {
                   Get.find<LocationController>().getCurrentLocation(false, mapController: mapController);
                 }
               },
@@ -221,38 +223,6 @@ class _PickMapScreenState extends State<PickMapScreen> {
                     : 'service_not_available_in_this_area'.tr,
                 isLoading: locationController.isLoading,
                 onPressed: locationController.isLoading ? (){} : (locationController.buttonDisabled || locationController.loading) ? null : () {
-                  /*if(locationController.pickPosition.latitude != 0 && locationController.pickAddress!.isNotEmpty) {
-                    if(widget.onPicked != null) {
-                      AddressModel address = AddressModel(
-                        latitude: locationController.pickPosition.latitude.toString(),
-                        longitude: locationController.pickPosition.longitude.toString(),
-                        addressType: 'others', address: locationController.pickAddress,
-                        contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
-                        contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
-                      );
-                      widget.onPicked!(address);
-                      Get.back();
-                    }else if(widget.fromAddAddress) {
-                      if(widget.googleMapController != null) {
-                        widget.googleMapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(target: LatLng(
-                          locationController.pickPosition.latitude, locationController.pickPosition.longitude,
-                        ), zoom: 16)));
-                        locationController.setAddAddressData();
-                      }
-                      Get.back();
-                    }else {
-                      AddressModel address = AddressModel(
-                        latitude: locationController.pickPosition.latitude.toString(),
-                        longitude: locationController.pickPosition.longitude.toString(),
-                        addressType: 'others', address: locationController.pickAddress,
-                      );
-                      locationController.saveAddressAndNavigate(
-                        address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
-                      );
-                    }
-                  }else {
-                    showCustomSnackBar('pick_an_address'.tr);
-                  }*/
                   _onPickAddressButtonPressed(locationController);
                 },
               ),
