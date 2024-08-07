@@ -40,7 +40,6 @@ class _DeliveryOptionButtonWidgetState extends State<DeliveryOptionButtonWidget>
       builder: (checkoutController) {
         bool select = checkoutController.orderType == widget.value;
 
-        print('========${widget.deliveryChargeForView == PriceConverter.convertPrice(0)}');
         return InkWell(
           onTap: () {
             checkoutController.setOrderType(widget.value);

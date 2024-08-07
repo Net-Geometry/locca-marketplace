@@ -1269,5 +1269,6 @@
   "no_suggestions_found": "কোন পরামর্শ পাওয়া যায়নি",
   "this_charge_include_extra_vehicle_charge": "এই চার্জে অতিরিক্ত যানবাহনের চার্জ অন্তর্ভুক্ত",
   "and_bad_weather_charge": "এবং খারাপ আবহাওয়ার চার্জ",
-  "please_select_address_first" : "অনুগ্রহ করে প্রথমে ঠিকানা নির্বাচন করুন"
+  "please_select_address_first" : "অনুগ্রহ করে প্রথমে ঠিকানা নির্বাচন করুন",
+  "your_location": "আপনার লোকেশন"
 }
