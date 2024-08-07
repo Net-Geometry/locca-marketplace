@@ -1281,5 +1281,6 @@
   "popular" : "Popular",
   "and_create_account_successfully" : "And Create Account Successfully",
   "guest_email" : "Guest Email",
-  "please_enter_your_email" : "Please enter your email"
+  "please_enter_your_email" : "Please enter your email",
+  "please_select_address_first" : "Please select address first"
 }

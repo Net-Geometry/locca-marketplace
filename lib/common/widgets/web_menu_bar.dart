@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/hover/text_hover.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
@@ -223,23 +224,70 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
 
             Row(
               children: [
-                MenuButton(title: 'home'.tr, onTap: () => Get.toNamed(RouteHelper.getInitialRoute())),
+                MenuButton(title: 'home'.tr, onTap: () {
+                  if(AddressHelper.getUserAddressFromSharedPref() != null) {
+                    Get.toNamed(RouteHelper.getInitialRoute());
+                  } else {
+                    showCustomSnackBar('please_select_address_first'.tr,);
+                  }
+                }),
                 const SizedBox(width: 20),
-                MenuButton(title: 'categories'.tr, onTap: () => Get.toNamed(RouteHelper.getCategoryRoute())),
+
+                MenuButton(title: 'categories'.tr, onTap: () {
+                  if(AddressHelper.getUserAddressFromSharedPref() != null) {
+                    Get.toNamed(RouteHelper.getCategoryRoute());
+                  } else {
+                    showCustomSnackBar('please_select_address_first'.tr,);
+                  }
+                }),
                 const SizedBox(width: 20),
-                MenuButton(title: 'favourite'.tr, onTap: () => Get.toNamed(RouteHelper.getFavouriteScreen())),
+
+                MenuButton(title: 'favourite'.tr, onTap: () {
+                  if(AddressHelper.getUserAddressFromSharedPref() != null) {
+                    Get.toNamed(RouteHelper.getFavouriteScreen());
+                  } else {
+                    showCustomSnackBar('please_select_address_first'.tr,);
+                  }
+                }),
                 const SizedBox(width: 20),
-                MenuButton(title: 'stores'.tr, onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular'))),
+
+                MenuButton(title: 'stores'.tr, onTap: () {
+                  if(AddressHelper.getUserAddressFromSharedPref() != null) {
+                    Get.toNamed(RouteHelper.getAllStoreRoute('popular'));
+                  } else {
+                    showCustomSnackBar('please_select_address_first'.tr,);
+                  }
+                }),
                 const SizedBox(width: 20),
               ]
             ),
             const Expanded(child: SizedBox()),
 
-            MenuIconButton(icon: CupertinoIcons.search, onTap: () => Get.toNamed(RouteHelper.getSearchRoute())),
+            MenuIconButton(icon: CupertinoIcons.search, onTap: () {
+              if(AddressHelper.getUserAddressFromSharedPref() != null) {
+                Get.toNamed(RouteHelper.getSearchRoute());
+              } else {
+                showCustomSnackBar('please_select_address_first'.tr,);
+              }
+            }),
             const SizedBox(width: 20),
-            MenuIconButton(icon: CupertinoIcons.bell_fill, onTap: () => Get.toNamed(RouteHelper.getNotificationRoute())),
+
+            MenuIconButton(icon: CupertinoIcons.bell_fill, onTap: () {
+              if(AddressHelper.getUserAddressFromSharedPref() != null) {
+                Get.toNamed(RouteHelper.getNotificationRoute());
+              } else {
+                showCustomSnackBar('please_select_address_first'.tr,);
+              }
+            }),
             const SizedBox(width: 20),
-            MenuIconButton(icon: Icons.shopping_cart, isCart: true, onTap: () => Get.toNamed(RouteHelper.getCartRoute())),
+
+            MenuIconButton(icon: Icons.shopping_cart, isCart: true, onTap: () {
+              if(AddressHelper.getUserAddressFromSharedPref() != null) {
+                Get.toNamed(RouteHelper.getCartRoute());
+              } else {
+                showCustomSnackBar('please_select_address_first'.tr,);
+              }
+            }),
             const SizedBox(width: 20),
 
             GetBuilder<AuthController>(builder: (authController) {
@@ -277,7 +325,6 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  // TODO: implement preferredSize
   Size get preferredSize => const Size(Dimensions.webMaxWidth, 100);
 
 }

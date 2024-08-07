@@ -1268,5 +1268,6 @@
   "your_last_search": "بحثك الأخير",
   "no_suggestions_found": "لم يتم العثور على اقتراحات",
   "this_charge_include_extra_vehicle_charge": "تشمل هذه الرسوم رسوم المركبة الإضافية",
-  "and_bad_weather_charge": "ورسوم الطقس السيئ"
+  "and_bad_weather_charge": "ورسوم الطقس السيئ",
+  "please_select_address_first" : "يرجى اختيار العنوان أولاً"
 }
