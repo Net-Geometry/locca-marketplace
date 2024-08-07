@@ -1,4 +1,4 @@
-import 'package:carousel_slider/carousel_slider.dart';
+import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -24,7 +24,7 @@ class WebItemThatYouLoveViewWidget extends StatefulWidget {
 }
 
 class _WebItemThatYouLoveViewWidgetState extends State<WebItemThatYouLoveViewWidget> {
-  final CarouselController carouselController = CarouselController();
+  final CarouselControllerPlus carouselController = CarouselControllerPlus();
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +42,7 @@ class _WebItemThatYouLoveViewWidgetState extends State<WebItemThatYouLoveViewWid
 
             !isShop ? CarouselSlider.builder(
               itemCount: recommendItems.length,
-              carouselController: carouselController,
+              controller: carouselController,
               options: CarouselOptions(
                 height: 400,
                 enlargeCenterPage: true,

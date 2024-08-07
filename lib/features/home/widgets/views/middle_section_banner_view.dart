@@ -1,4 +1,4 @@
-import 'package:carousel_slider/carousel_slider.dart';
+import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -18,7 +18,7 @@ class MiddleSectionBannerView extends StatefulWidget {
 
 class _MiddleSectionBannerViewState extends State<MiddleSectionBannerView> {
 
-  final CarouselController carouselController = CarouselController();
+  final CarouselControllerPlus carouselController = CarouselControllerPlus();
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class _MiddleSectionBannerViewState extends State<MiddleSectionBannerView> {
         child: Column(children: [
 
             CarouselSlider.builder(
-              carouselController: carouselController,
+              controller: carouselController,
               itemCount: campaignController.basicCampaignList!.length,
               options: CarouselOptions(
                 height: isPharmacy ? 187 : 135,

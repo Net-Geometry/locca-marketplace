@@ -1,4 +1,4 @@
-import 'package:carousel_slider/carousel_slider.dart';
+import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -29,7 +29,7 @@ class HighlightWidget extends StatefulWidget {
 
 class _HighlightWidgetState extends State<HighlightWidget> {
 
-  final CarouselController _carouselController = CarouselController();
+  final CarouselControllerPlus _carouselController = CarouselControllerPlus();
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +70,7 @@ class _HighlightWidgetState extends State<HighlightWidget> {
               ),
 
               CarouselSlider.builder(
-                carouselController: _carouselController,
+                controller: _carouselController,
                 itemCount: advertisementController.advertisementList!.length,
                 options: CarouselOptions(
                   enableInfiniteScroll: advertisementController.advertisementList!.length > 1,
