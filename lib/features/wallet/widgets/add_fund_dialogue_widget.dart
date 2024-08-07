@@ -10,7 +10,8 @@ import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 
 class AddFundDialogueWidget extends StatefulWidget {
-  const AddFundDialogueWidget({super.key});
+  final ScrollController cardScrollController;
+  const AddFundDialogueWidget({super.key, required this.cardScrollController});
 
   @override
   State<AddFundDialogueWidget> createState() => _AddFundDialogueWidgetState();
@@ -19,10 +20,18 @@ class AddFundDialogueWidget extends StatefulWidget {
 class _AddFundDialogueWidgetState extends State<AddFundDialogueWidget> {
   final TextEditingController inputAmountController = TextEditingController();
   final FocusNode focusNode = FocusNode();
+  final ScrollController scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
+
+    scrollController.addListener(() {
+      if (scrollController.position.pixels == scrollController.position.maxScrollExtent) {
+        widget.cardScrollController.jumpTo(50);
+      }
+    });
+
     Get.find<WalletController>().isTextFieldEmpty('', isUpdate: false);
     Get.find<WalletController>().changeDigitalPaymentName('', isUpdate: false);
 
@@ -30,6 +39,12 @@ class _AddFundDialogueWidgetState extends State<AddFundDialogueWidget> {
       Get.find<WalletController>().changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList!.first.getWay!, isUpdate: false);
     }
 
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -111,6 +126,7 @@ class _AddFundDialogueWidgetState extends State<AddFundDialogueWidget> {
             Flexible(
               child: Scrollbar(
                 child: SingleChildScrollView(
+                  controller: scrollController,
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
 
                     const SizedBox(height: Dimensions.paddingSizeSmall),

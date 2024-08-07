@@ -24,7 +24,8 @@ class OrderSuccessfulScreen extends StatefulWidget {
   final String? orderID;
   final String? contactPersonNumber;
   final bool? createAccount;
-  const OrderSuccessfulScreen({super.key, required this.orderID, this.contactPersonNumber, this.createAccount = false});
+  final String guestId;
+  const OrderSuccessfulScreen({super.key, required this.orderID, this.contactPersonNumber, this.createAccount = false, required this.guestId});
 
   @override
   State<OrderSuccessfulScreen> createState() => _OrderSuccessfulScreenState();
@@ -85,7 +86,10 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
 
             if (!success && !Get.isDialogOpen! && orderController.trackModel!.orderStatus != 'canceled' && Get.currentRoute.startsWith(RouteHelper.orderSuccess)) {
               Future.delayed(const Duration(seconds: 1), () {
-                Get.dialog(PaymentFailedDialog(orderID: orderId, isCashOnDelivery: _isCashOnDeliveryActive, orderAmount: total, maxCodOrderAmount: maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery'), barrierDismissible: false);
+                Get.dialog(PaymentFailedDialog(
+                  orderID: orderId, isCashOnDelivery: _isCashOnDeliveryActive, orderAmount: total, maxCodOrderAmount: maximumCodOrderAmount,
+                  orderType: parcel ? 'parcel' : 'delivery', guestId: widget.guestId,
+                ), barrierDismissible: false);
               });
             }
           }

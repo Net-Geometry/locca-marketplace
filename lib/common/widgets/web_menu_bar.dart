@@ -8,6 +8,7 @@ import 'package:sixam_mart/features/location/controllers/location_controller.dar
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -41,15 +42,18 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                       child: GetBuilder<LocationController>(builder: (locationController) {
                         return Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            Icon(
+                            AuthHelper.isLoggedIn() ? Icon(
                               AddressHelper.getUserAddressFromSharedPref()!.addressType == 'home' ? Icons.home_filled
                                   : AddressHelper.getUserAddressFromSharedPref()!.addressType == 'office' ? Icons.work : Icons.location_on,
+                              size: 16, color: Theme.of(context).primaryColor,
+                            ) : Icon(
+                              Icons.location_on,
                               size: 16, color: Theme.of(context).primaryColor,
                             ),
                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                             Text(
-                              '${AddressHelper.getUserAddressFromSharedPref()!.addressType!.tr}: ',
+                              '${AuthHelper.isLoggedIn() ? AddressHelper.getUserAddressFromSharedPref()!.addressType!.tr : 'your_location'.tr}: ',
                               style: robotoMedium.copyWith(
                                 color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall,
                               ),

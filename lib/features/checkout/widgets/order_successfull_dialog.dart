@@ -32,7 +32,7 @@ class _OrderSuccessfulDialogState extends State<OrderSuccessfulDialog> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (didPop, result) async {
+      onPopInvokedWithResult: (didPop, result) async{
         await Get.offAllNamed(RouteHelper.getInitialRoute());
       },
       child: GetBuilder<OrderController>(builder: (orderController){
@@ -59,7 +59,11 @@ class _OrderSuccessfulDialogState extends State<OrderSuccessfulDialog> {
 
           if (!success && !Get.isDialogOpen! && orderController.trackModel!.orderStatus != 'canceled') {
             Future.delayed(const Duration(seconds: 1), () {
-              Get.dialog(PaymentFailedDialog(orderID: widget.orderID, isCashOnDelivery: _isCashOnDeliveryActive, orderAmount: total, maxCodOrderAmount: maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery'), barrierDismissible: false);
+              Get.dialog(PaymentFailedDialog(
+                orderID: widget.orderID, isCashOnDelivery: _isCashOnDeliveryActive, orderAmount: total,
+                maxCodOrderAmount: maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery',
+                guestId: '',
+              ), barrierDismissible: false);
             });
           }
         }

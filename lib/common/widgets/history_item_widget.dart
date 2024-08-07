@@ -53,7 +53,7 @@ class HistoryItemWidget extends StatelessWidget {
                     : data![index].transactionType == 'referrer' ? 'earned_by_referral'.tr
                     : data![index].transactionType == 'order_place' ? '${'order_place'.tr} # ${data![index].reference}'
                     : data![index].transactionType!.tr,
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,color: Theme.of(context).hintColor),
+                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall,color: Theme.of(context).hintColor),
                 maxLines: 2, overflow: TextOverflow.ellipsis,
               ),
             ]),

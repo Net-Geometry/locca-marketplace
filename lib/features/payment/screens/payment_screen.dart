@@ -77,6 +77,7 @@ class PaymentScreenState extends State<PaymentScreen> {
       isCashOnDelivery: widget.isCashOnDelivery, addFundUrl: widget.addFundUrl,
       contactNumber: widget.contactNumber, storeId: widget.storeId,
       subscriptionUrl: widget.subscriptionUrl, createAccount: widget.createAccount!,
+      guestId: widget.guestId,
     );
 
     if(!GetPlatform.isIOS) {
@@ -122,7 +123,11 @@ class PaymentScreenState extends State<PaymentScreen> {
 
   Future<bool?> _exitApp() async {
     if((widget.addFundUrl == null || widget.addFundUrl!.isEmpty) && (widget.subscriptionUrl == '' && widget.subscriptionUrl!.isEmpty)){
-      return Get.dialog(PaymentFailedDialog(orderID: widget.orderModel.id.toString(), orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount, orderType: widget.orderModel.orderType, isCashOnDelivery: widget.isCashOnDelivery));
+      return Get.dialog(PaymentFailedDialog(
+        orderID: widget.orderModel.id.toString(), orderAmount: widget.orderModel.orderAmount,
+        maxCodOrderAmount: _maximumCodOrderAmount, orderType: widget.orderModel.orderType,
+        isCashOnDelivery: widget.isCashOnDelivery, guestId: widget.guestId,
+      ));
     } else{
       return Get.dialog(FundPaymentDialogWidget(isSubscription: widget.subscriptionUrl != null && widget.subscriptionUrl!.isNotEmpty));
     }
@@ -141,12 +146,14 @@ class MyInAppBrowser extends InAppBrowser {
   final String? contactNumber;
   final int? storeId;
   final bool createAccount;
+  final String guestId;
 
   MyInAppBrowser({
     super.windowId, super.initialUserScripts,
     required this.orderID, required this.orderType, required this.orderAmount,
     required this.maxCodOrderAmount, required this.isCashOnDelivery,
-    this.addFundUrl, this.subscriptionUrl, this.contactNumber, this.storeId, required this.createAccount});
+    this.addFundUrl, this.subscriptionUrl, this.contactNumber, this.storeId,
+    required this.createAccount, required this.guestId});
 
   final bool _canRedirect = true;
 
@@ -165,7 +172,7 @@ class MyInAppBrowser extends InAppBrowser {
     Get.find<OrderController>().paymentRedirect(
       url: url.toString(), canRedirect: _canRedirect, onClose: () => close(),
       addFundUrl: addFundUrl, orderID: orderID, contactNumber: contactNumber, storeId: storeId,
-      subscriptionUrl: subscriptionUrl, createAccount: createAccount,
+      subscriptionUrl: subscriptionUrl, createAccount: createAccount, guestId: guestId,
     );
 
   }
@@ -180,7 +187,7 @@ class MyInAppBrowser extends InAppBrowser {
     Get.find<OrderController>().paymentRedirect(
       url: url.toString(), canRedirect: _canRedirect, onClose: () => close(),
       addFundUrl: addFundUrl, orderID: orderID, contactNumber: contactNumber, storeId: storeId,
-      subscriptionUrl: subscriptionUrl, createAccount: createAccount,
+      subscriptionUrl: subscriptionUrl, createAccount: createAccount, guestId: guestId,
     );
   }
 
