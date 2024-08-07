@@ -212,8 +212,8 @@ class RouteHelper {
     return '$map?address=$data&page=$page&module=$isFood&store-name=$storeName';
   }
   static String getAddressRoute() => address;
-  static String getOrderSuccessRoute(String orderID, String? contactNumber, {bool? createAccount}) {
-    return '$orderSuccess?id=$orderID&contact_number=$contactNumber&create_account=$createAccount';
+  static String getOrderSuccessRoute(String orderID, String? contactNumber, {bool? createAccount, String guestId = ''}) {
+    return '$orderSuccess?id=$orderID&contact_number=$contactNumber&create_account=$createAccount&guest_id=$guestId';
   }
   static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {required String guestId, String? contactNumber, String? addFundUrl, String? subscriptionUrl, int? storeId, bool? createAccount}
       ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod&guest-id=$guestId&number=$contactNumber&subscription-url=$subscriptionUrl&store_id=$storeId&create_account=$createAccount';
@@ -418,7 +418,7 @@ class RouteHelper {
       contactPersonNumber: Get.parameters['contact_number'] != null && Get.parameters['contact_number'] != 'null'
           ? Get.parameters['contact_number']
           : AuthHelper.isGuestLoggedIn() ? Get.find<AuthController>().getGuestNumber() : null,
-      createAccount: Get.parameters['create_account'] == 'true',
+      createAccount: Get.parameters['create_account'] == 'true', guestId: Get.parameters['guest_id']!,
     ),
     )),
     GetPage(name: payment, page: () {
