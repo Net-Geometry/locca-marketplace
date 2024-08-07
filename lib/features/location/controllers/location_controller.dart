@@ -234,7 +234,6 @@ class LocationController extends GetxController implements GetxService {
   }
 
   void _prepareZoneData(AddressModel address, bool fromSignUp, String? route, bool canRoute, bool isDesktop) {
-    print('=====here====1====> $route');
     getZone(address.latitude, address.longitude, false).then((response) async {
       if (response.isSuccess) {
         Get.find<CartController>().getCartDataOnline();
@@ -274,7 +273,6 @@ class LocationController extends GetxController implements GetxService {
 
   void _saveDataAndFirebaseConfig(AddressModel address, bool fromSignUp, String? route, bool canRoute, bool isDesktop) async {
     locationServiceInterface.configureFirebaseMessaging(address);
-    print('=====here====2====> $route');
     await AddressHelper.saveUserAddressInSharedPref(address);
     if(AuthHelper.isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {

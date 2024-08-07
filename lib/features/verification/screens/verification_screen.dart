@@ -156,16 +156,16 @@ class VerificationScreenState extends State<VerificationScreen> {
                     if(widget.fromSignUp) {
                       verificationController.verifyPhone(_number, widget.token).then((value) {
                         if(value.isSuccess) {
-                          showAnimatedDialog(context, Center(
+                          showAnimatedDialog(Get.context!, Center(
                             child: Container(
                               width: 300,
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
-                              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge)),
+                              decoration: BoxDecoration(color: Theme.of(Get.context!).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge)),
                               child: Column(mainAxisSize: MainAxisSize.min, children: [
                                 Image.asset(Images.checked, width: 100, height: 100),
                                 const SizedBox(height: Dimensions.paddingSizeLarge),
                                 Text('verified'.tr, style: robotoBold.copyWith(
-                                  fontSize: 30, color: Theme.of(context).textTheme.bodyLarge!.color,
+                                  fontSize: 30, color: Theme.of(Get.context!).textTheme.bodyLarge!.color,
                                   decoration: TextDecoration.none,
                                 )),
                               ]),

@@ -58,7 +58,7 @@ class SignInScreenState extends State<SignInScreen> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: Navigator.canPop(context),
-      onPopInvoked: (value) async {
+      onPopInvokedWithResult: (didPop, result) async{
         if(widget.exitFromApp) {
           if (_canExit) {
             if (GetPlatform.isAndroid) {
@@ -307,7 +307,7 @@ class SignInScreenState extends State<SignInScreen> {
             }else {
 
               if(widget.backFromThis) {
-                if(ResponsiveHelper.isDesktop(context)){
+                if(ResponsiveHelper.isDesktop(Get.context)){
                   Get.offAllNamed(RouteHelper.getInitialRoute(fromSplash: false));
                 } else {
                   Get.back();

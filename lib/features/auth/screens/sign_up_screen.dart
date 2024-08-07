@@ -366,7 +366,7 @@ class SignUpScreenState extends State<SignUpScreen> {
               Get.toNamed(RouteHelper.getVerificationRoute(numberWithCountryCode, status.message, RouteHelper.signUp, data));
             }else {
               Get.find<LocationController>().navigateToLocationScreen(RouteHelper.signUp);
-              if(ResponsiveHelper.isDesktop(context)){
+              if(ResponsiveHelper.isDesktop(Get.context)){
                 Get.back();
               }
             }
