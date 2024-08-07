@@ -115,14 +115,17 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                         Align(alignment: Alignment.center, child: Text('payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge))),
                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                        notHideCod ? Text('choose_payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)) : const SizedBox(),
-                        SizedBox(height: notHideCod ? Dimensions.paddingSizeExtraSmall : 0),
+                        notHideCod && (widget.isCashOnDeliveryActive && notHideCod) || (widget.storeId == null && widget.isWalletActive && notHideWallet && isLoggedIn)
+                        ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('choose_payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                        notHideCod ? Text(
-                          'click_one_of_the_option_below'.tr,
-                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
-                        ) : const SizedBox(),
-                        SizedBox(height: notHideCod ? Dimensions.paddingSizeLarge : 0),
+                          Text(
+                            'click_one_of_the_option_below'.tr,
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
+                        ]) : const SizedBox(),
 
                         Row(children: [
                           widget.isCashOnDeliveryActive && notHideCod ? Expanded(

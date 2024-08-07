@@ -146,7 +146,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   void _setSinglePaymentActive() {
-    if(!_firstTimeCheckPayment && !_isCashOnDeliveryActive! && _isDigitalPaymentActive! && Get.find<SplashController>().configModel!.activePaymentMethodList!.length == 1 && !_isWalletActive) {
+    if((!_firstTimeCheckPayment && !_isCashOnDeliveryActive! && _isDigitalPaymentActive! && Get.find<SplashController>().configModel!.activePaymentMethodList!.length == 1) && ((!_isWalletActive && AuthHelper.isLoggedIn()) || !AuthHelper.isLoggedIn()) ) {
       Future.delayed(const Duration(milliseconds: 600), (){
         Get.find<CheckoutController>().setPaymentMethod(2, isUpdate: false);
         Get.find<CheckoutController>().changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![0].getWay!, willUpdate: false);
