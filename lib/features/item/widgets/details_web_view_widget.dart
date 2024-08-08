@@ -33,7 +33,9 @@ class DetailsWebViewWidget extends StatelessWidget {
     return GetBuilder<ItemController>(builder: (itemController) {
       List<String?> imageList = [];
       imageList.add(itemController.item!.imageFullUrl);
-      imageList.addAll(itemController.item!.imagesFullUrl!);
+      if(itemController.item!.imagesFullUrl != null) {
+        imageList.addAll(itemController.item!.imagesFullUrl!);
+      }
 
       return SingleChildScrollView(child: FooterView(
         child: ConstrainedBox(
