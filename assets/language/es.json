@@ -1269,5 +1269,8 @@
   "this_charge_include_extra_vehicle_charge": "Este cargo incluye cargo adicional por vehículo",
   "and_bad_weather_charge": "y cargo por mal tiempo",
   "please_select_address_first" : "Por favor seleccione la dirección primero",
-  "your_location": "Tu ubicación"
+  "your_location": "Tu ubicación",
+  "sender_email": "Correo electrónico del remitente",
+  "receiver_email": "Correo electrónico del destinatario",
+  "please_enter_sender_email": "Por favor, introduzca el correo electrónico del remitente"
 }

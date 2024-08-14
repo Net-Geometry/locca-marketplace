@@ -1283,5 +1283,8 @@
   "guest_email" : "Guest Email",
   "please_enter_your_email" : "Please enter your email",
   "please_select_address_first" : "Please select address first",
-  "your_location": "Your Location"
+  "your_location": "Your Location",
+  "sender_email": "Sender Email",
+  "receiver_email": "Receiver Email",
+  "please_enter_sender_email": "Please enter sender email"
 }

@@ -419,7 +419,7 @@ class ParcelController extends GetxController implements GetxService {
           ));
         }
       }else {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber, createAccount: Get.find<CheckoutController>().isCreateAccount));
       }
       updateTips(0, notify: false);
     }else {
