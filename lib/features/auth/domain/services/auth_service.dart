@@ -34,6 +34,9 @@ class AuthService implements AuthServiceInterface{
     Response response = await authRepositoryInterface.login(phone: phone, password: password);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
+
+      // Get.find<AuthController>().firebaseVerifyPhoneNumber(phone!);
+      // responseModel = ResponseModel(false, 'success');
       if(isCustomerVerificationOn && response.body['is_phone_verified'] == 0) {
 
       }else {
