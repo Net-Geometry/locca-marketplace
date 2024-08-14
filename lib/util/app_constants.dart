@@ -13,7 +13,8 @@ class AppConstants {
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'https://6ammart-admin.6amtech.com';
+  static const String baseUrl = 'http://192.168.50.230/Backend-6amMart';
+  // static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
@@ -142,6 +143,7 @@ class AppConstants {
   static const String advertisementListUri = '/api/v1/advertisement/list';
   static const String searchSuggestionsUri = '/api/v1/items/item-or-store-search';
   static const String searchPopularCategoriesUri = '/api/v1/categories/popular';
+  static const String firebaseAuthVerify = '/api/v1/auth/firebase-verify-token';
 
   ///Subscription
   static const String businessPlanUri = '/api/v1/vendor/business_plan';

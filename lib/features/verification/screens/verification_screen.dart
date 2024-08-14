@@ -23,8 +23,9 @@ class VerificationScreen extends StatefulWidget {
   final bool fromSignUp;
   final String? token;
   final String password;
+  final String? firebaseSession;
   const VerificationScreen({super.key, required this.number, required this.password, required this.fromSignUp,
-    required this.token});
+    required this.token, this.firebaseSession});
 
   @override
   VerificationScreenState createState() => VerificationScreenState();
@@ -64,6 +65,8 @@ class VerificationScreenState extends State<VerificationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isFirebaseOTP = true;
+    // final bool isFirebaseOTP =  Get.find<SplashController>().customerVerification!.status! && config.customerVerification?.type ==  'firebase';
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
       appBar: CustomAppBar(title: 'otp_verification'.tr),
@@ -89,16 +92,16 @@ class VerificationScreenState extends State<VerificationScreen> {
               ]), textAlign: TextAlign.center),
 
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 39, vertical: 35),
+                padding: EdgeInsets.symmetric(horizontal: context.width > 850 ? 300 : Dimensions.paddingSizeDefault, vertical: 35),
                 child: PinCodeTextField(
-                  length: 4,
+                  length: 6,
                   appContext: context,
                   keyboardType: TextInputType.number,
                   animationType: AnimationType.slide,
                   pinTheme: PinTheme(
                     shape: PinCodeFieldShape.box,
                     fieldHeight: 60,
-                    fieldWidth: 60,
+                    fieldWidth: 50,
                     borderWidth: 1,
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     selectedColor: Theme.of(context).primaryColor.withOpacity(0.2),
@@ -123,38 +126,29 @@ class VerificationScreenState extends State<VerificationScreen> {
                 ),
                 TextButton(
                   onPressed: _seconds < 1 ? () {
-                    if(widget.fromSignUp) {
-                      Get.find<AuthController>().login(_number, widget.password).then((value) {
-                        if (value.isSuccess) {
-                          _startTimer();
-                          showCustomSnackBar('resend_code_successful'.tr, isError: false);
-                        } else {
-                          showCustomSnackBar(value.message);
-                        }
-                      });
-                    }else {
-                      verificationController.forgetPassword(_number).then((value) {
-                        if (value.isSuccess) {
-                          _startTimer();
-                          showCustomSnackBar('resend_code_successful'.tr, isError: false);
-                        } else {
-                          showCustomSnackBar(value.message);
-                        }
-                      });
+                    ///Firebase OTP
+                    if(widget.firebaseSession != null) {
+                      Get.find<AuthController>().firebaseVerifyPhoneNumber(_number!, widget.token, fromSignUp: widget.fromSignUp);
+                    } else {
+                      _resendOtp(verificationController);
                     }
                   } : null,
                   child: Text('${'resend'.tr}${_seconds > 0 ? ' ($_seconds)' : ''}'),
                 ),
               ]),
 
-              verificationController.verificationCode.length == 4 ? Padding(
+              verificationController.verificationCode.length == 6 ? Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: CustomButton(
                   buttonText: 'verify'.tr,
                   isLoading: verificationController.isLoading,
                   onPressed: () {
-                    if(widget.fromSignUp) {
-                      verificationController.verifyPhone(_number, widget.token).then((value) {
+                    if(widget.firebaseSession != null) {
+                      verificationController.verifyFirebaseOtp(
+                        phoneNumber: _number!, session: widget.firebaseSession!,
+                        otp: verificationController.verificationCode, isSignUpPage: widget.fromSignUp,
+                        token: widget.token,
+                      ).then((value) {
                         if(value.isSuccess) {
                           showAnimatedDialog(context, Center(
                             child: Container(
@@ -172,20 +166,18 @@ class VerificationScreenState extends State<VerificationScreen> {
                             ),
                           ), dismissible: false);
                           Future.delayed(const Duration(seconds: 2), () {
-                            Get.find<LocationController>().navigateToLocationScreen('verification', offAll: true);
+                            if(widget.fromSignUp) {
+                              Get.find<LocationController>().navigateToLocationScreen('verification', offAll: true);
+                            } else {
+                              Get.toNamed(RouteHelper.getResetPasswordRoute(_number, verificationController.verificationCode, 'reset-password'));
+                            }
                           });
                         }else {
                           showCustomSnackBar(value.message);
                         }
                       });
-                    }else {
-                      verificationController.verifyToken(_number).then((value) {
-                        if(value.isSuccess) {
-                          Get.toNamed(RouteHelper.getResetPasswordRoute(_number, verificationController.verificationCode, 'reset-password'));
-                        }else {
-                          showCustomSnackBar(value.message);
-                        }
-                      });
+                    } else {
+                      _verifyOtp(verificationController);
                     }
                   },
                 ),
@@ -197,4 +189,65 @@ class VerificationScreenState extends State<VerificationScreen> {
       ))),
     );
   }
+
+  void _resendOtp(VerificationController verificationController) {
+    if(widget.fromSignUp) {
+      Get.find<AuthController>().login(_number, widget.password).then((value) {
+        if (value.isSuccess) {
+          _startTimer();
+          showCustomSnackBar('resend_code_successful'.tr, isError: false);
+        } else {
+          showCustomSnackBar(value.message);
+        }
+      });
+    }else {
+      verificationController.forgetPassword(_number).then((value) {
+        if (value.isSuccess) {
+          _startTimer();
+          showCustomSnackBar('resend_code_successful'.tr, isError: false);
+        } else {
+          showCustomSnackBar(value.message);
+        }
+      });
+    }
+  }
+
+
+  void _verifyOtp(VerificationController verificationController) {
+    if(widget.fromSignUp) {
+      verificationController.verifyPhone(_number, widget.token).then((value) {
+        if(value.isSuccess) {
+          showAnimatedDialog(context, Center(
+            child: Container(
+              width: 300,
+              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
+              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge)),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Image.asset(Images.checked, width: 100, height: 100),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
+                Text('verified'.tr, style: robotoBold.copyWith(
+                  fontSize: 30, color: Theme.of(context).textTheme.bodyLarge!.color,
+                  decoration: TextDecoration.none,
+                )),
+              ]),
+            ),
+          ), dismissible: false);
+          Future.delayed(const Duration(seconds: 2), () {
+            Get.find<LocationController>().navigateToLocationScreen('verification', offAll: true);
+          });
+        }else {
+          showCustomSnackBar(value.message);
+        }
+      });
+    }else {
+      verificationController.verifyToken(_number).then((value) {
+        if(value.isSuccess) {
+          Get.toNamed(RouteHelper.getResetPasswordRoute(_number, verificationController.verificationCode, 'reset-password'));
+        }else {
+          showCustomSnackBar(value.message);
+        }
+      });
+    }
+  }
+
 }
