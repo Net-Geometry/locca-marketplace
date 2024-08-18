@@ -122,17 +122,26 @@ class VerificationScreenState extends State<VerificationScreen> {
                   'did_not_receive_the_code'.tr,
                   style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                 ),
-                TextButton(
-                  onPressed: _seconds < 1 ? () {
-                    ///Firebase OTP
-                    if(widget.firebaseSession != null) {
-                      Get.find<AuthController>().firebaseVerifyPhoneNumber(_number!, widget.token, fromSignUp: widget.fromSignUp);
-                    } else {
-                      _resendOtp(verificationController);
-                    }
-                  } : null,
-                  child: Text('${'resend'.tr}${_seconds > 0 ? ' ($_seconds)' : ''}'),
-                ),
+                GetBuilder<VerificationController>(builder: (verificationController) {
+                  return GetBuilder<AuthController>(builder: (authController) {
+                    return !authController.isLoading || !verificationController.isLoading ? TextButton(
+                      onPressed: _seconds < 1 ? () async {
+                        ///Firebase OTP
+                        if(widget.firebaseSession != null) {
+                          await authController.firebaseVerifyPhoneNumber(_number!, widget.token, fromSignUp: widget.fromSignUp, canRoute: false);
+                          _startTimer();
+                        } else {
+                          _resendOtp(verificationController);
+                        }
+                      } : null,
+                      child: Text('${'resend'.tr}${_seconds > 0 ? ' ($_seconds)' : ''}'),
+                    ) : Container(
+                      height: 20, width: 20,
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                      child: const CircularProgressIndicator(),
+                    );
+                  });
+                }),
               ]),
 
               verificationController.verificationCode.length == 6 ? Padding(
