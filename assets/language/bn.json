@@ -1273,5 +1273,6 @@
   "your_location": "আপনার লোকেশন",
   "sender_email": "প্রেরক ইমেইল",
   "receiver_email": "প্রাপক ইমেইল",
-  "please_enter_sender_email": "দয়া করে প্রেরক ইমেইল লিখুন"
+  "please_enter_sender_email": "দয়া করে প্রেরক ইমেইল লিখুন",
+  "successfully_verified": "সফলভাবে যাচাই করা হয়েছে"
 }

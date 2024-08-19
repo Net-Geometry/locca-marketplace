@@ -80,7 +80,7 @@ class VerificationScreenState extends State<VerificationScreen> {
             boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
           ) : null,
           child: GetBuilder<VerificationController>(builder: (verificationController) {
-            return Column(children: [
+            return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
               Get.find<SplashController>().configModel!.demo! ? Text(
                 'for_demo_purpose'.tr, style: robotoRegular,
@@ -90,7 +90,7 @@ class VerificationScreenState extends State<VerificationScreen> {
               ]), textAlign: TextAlign.center),
 
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: context.width > 850 ? 300 : Dimensions.paddingSizeDefault, vertical: 35),
+                padding: EdgeInsets.symmetric(horizontal: context.width > 850 ? 50 : Dimensions.paddingSizeDefault, vertical: 35),
                 child: PinCodeTextField(
                   length: 6,
                   appContext: context,
@@ -157,22 +157,8 @@ class VerificationScreenState extends State<VerificationScreen> {
                         token: widget.token,
                       ).then((value) {
                         if(value.isSuccess) {
-                          showAnimatedDialog(context, Center(
-                            child: Container(
-                              width: 300,
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
-                              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge)),
-                              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                                Image.asset(Images.checked, width: 100, height: 100),
-                                const SizedBox(height: Dimensions.paddingSizeLarge),
-                                Text('verified'.tr, style: robotoBold.copyWith(
-                                  fontSize: 30, color: Theme.of(context).textTheme.bodyLarge!.color,
-                                  decoration: TextDecoration.none,
-                                )),
-                              ]),
-                            ),
-                          ), dismissible: false);
-                          Future.delayed(const Duration(seconds: 2), () {
+                          showCustomSnackBar('successfully_verified'.tr, isError: false);
+                          Future.delayed(const Duration(seconds: 1), () {
                             if(widget.fromSignUp) {
                               Get.find<LocationController>().navigateToLocationScreen('verification', offAll: true);
                             } else {
@@ -224,22 +210,8 @@ class VerificationScreenState extends State<VerificationScreen> {
     if(widget.fromSignUp) {
       verificationController.verifyPhone(_number, widget.token).then((value) {
         if(value.isSuccess) {
-          showAnimatedDialog(context, Center(
-            child: Container(
-              width: 300,
-              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
-              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge)),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Image.asset(Images.checked, width: 100, height: 100),
-                const SizedBox(height: Dimensions.paddingSizeLarge),
-                Text('verified'.tr, style: robotoBold.copyWith(
-                  fontSize: 30, color: Theme.of(context).textTheme.bodyLarge!.color,
-                  decoration: TextDecoration.none,
-                )),
-              ]),
-            ),
-          ), dismissible: false);
-          Future.delayed(const Duration(seconds: 2), () {
+          showCustomSnackBar('successfully_verified'.tr, isError: false);
+          Future.delayed(const Duration(seconds: 1), () {
             Get.find<LocationController>().navigateToLocationScreen('verification', offAll: true);
           });
         }else {
