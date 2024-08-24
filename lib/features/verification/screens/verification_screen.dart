@@ -6,11 +6,9 @@ import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/verification/controllers/verification_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
-import 'package:sixam_mart/common/widgets/custom_dialog.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -80,7 +78,7 @@ class VerificationScreenState extends State<VerificationScreen> {
             boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
           ) : null,
           child: GetBuilder<VerificationController>(builder: (verificationController) {
-            return Column(children: [
+            return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
               Get.find<SplashController>().configModel!.demo! ? Text(
                 'for_demo_purpose'.tr, style: robotoRegular,
@@ -90,7 +88,7 @@ class VerificationScreenState extends State<VerificationScreen> {
               ]), textAlign: TextAlign.center),
 
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: context.width > 850 ? 300 : Dimensions.paddingSizeDefault, vertical: 35),
+                padding: EdgeInsets.symmetric(horizontal: context.width > 850 ? 50 : Dimensions.paddingSizeDefault, vertical: 35),
                 child: PinCodeTextField(
                   length: 6,
                   appContext: context,
@@ -122,17 +120,26 @@ class VerificationScreenState extends State<VerificationScreen> {
                   'did_not_receive_the_code'.tr,
                   style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                 ),
-                TextButton(
-                  onPressed: _seconds < 1 ? () {
-                    ///Firebase OTP
-                    if(widget.firebaseSession != null) {
-                      Get.find<AuthController>().firebaseVerifyPhoneNumber(_number!, widget.token, fromSignUp: widget.fromSignUp);
-                    } else {
-                      _resendOtp(verificationController);
-                    }
-                  } : null,
-                  child: Text('${'resend'.tr}${_seconds > 0 ? ' ($_seconds)' : ''}'),
-                ),
+                GetBuilder<VerificationController>(builder: (verificationController) {
+                  return GetBuilder<AuthController>(builder: (authController) {
+                    return !authController.isLoading || !verificationController.isLoading ? TextButton(
+                      onPressed: _seconds < 1 ? () async {
+                        ///Firebase OTP
+                        if(widget.firebaseSession != null) {
+                          await authController.firebaseVerifyPhoneNumber(_number!, widget.token, fromSignUp: widget.fromSignUp, canRoute: false);
+                          _startTimer();
+                        } else {
+                          _resendOtp(verificationController);
+                        }
+                      } : null,
+                      child: Text('${'resend'.tr}${_seconds > 0 ? ' ($_seconds)' : ''}'),
+                    ) : Container(
+                      height: 20, width: 20,
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                      child: const CircularProgressIndicator(),
+                    );
+                  });
+                }),
               ]),
 
               verificationController.verificationCode.length == 6 ? Padding(
@@ -148,22 +155,8 @@ class VerificationScreenState extends State<VerificationScreen> {
                         token: widget.token,
                       ).then((value) {
                         if(value.isSuccess) {
-                          showAnimatedDialog(context, Center(
-                            child: Container(
-                              width: 300,
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
-                              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge)),
-                              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                                Image.asset(Images.checked, width: 100, height: 100),
-                                const SizedBox(height: Dimensions.paddingSizeLarge),
-                                Text('verified'.tr, style: robotoBold.copyWith(
-                                  fontSize: 30, color: Theme.of(context).textTheme.bodyLarge!.color,
-                                  decoration: TextDecoration.none,
-                                )),
-                              ]),
-                            ),
-                          ), dismissible: false);
-                          Future.delayed(const Duration(seconds: 2), () {
+                          showCustomSnackBar('successfully_verified'.tr, isError: false);
+                          Future.delayed(const Duration(seconds: 1), () {
                             if(widget.fromSignUp) {
                               Get.find<LocationController>().navigateToLocationScreen('verification', offAll: true);
                             } else {
@@ -215,22 +208,8 @@ class VerificationScreenState extends State<VerificationScreen> {
     if(widget.fromSignUp) {
       verificationController.verifyPhone(_number, widget.token).then((value) {
         if(value.isSuccess) {
-          showAnimatedDialog(context, Center(
-            child: Container(
-              width: 300,
-              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
-              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge)),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Image.asset(Images.checked, width: 100, height: 100),
-                const SizedBox(height: Dimensions.paddingSizeLarge),
-                Text('verified'.tr, style: robotoBold.copyWith(
-                  fontSize: 30, color: Theme.of(context).textTheme.bodyLarge!.color,
-                  decoration: TextDecoration.none,
-                )),
-              ]),
-            ),
-          ), dismissible: false);
-          Future.delayed(const Duration(seconds: 2), () {
+          showCustomSnackBar('successfully_verified'.tr, isError: false);
+          Future.delayed(const Duration(seconds: 1), () {
             Get.find<LocationController>().navigateToLocationScreen('verification', offAll: true);
           });
         }else {
