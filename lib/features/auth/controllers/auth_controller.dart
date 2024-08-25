@@ -207,10 +207,11 @@ class AuthController extends GetxController implements GetxService {
       phoneNumber: phoneNumber,
       verificationCompleted: (PhoneAuthCredential credential) {},
       verificationFailed: (FirebaseAuthException e) {
+        _isLoading = false;
+        update();
 
         if(e.code == 'invalid-phone-number') {
           showCustomSnackBar('please_submit_a_valid_phone_number'.tr);
-
         }else{
           showCustomSnackBar(e.message?.replaceAll('_', ' '));
         }
