@@ -13,6 +13,7 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_dropdown.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
@@ -288,6 +289,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                           controller: widget.guestEmailController,
                           inputType: TextInputType.emailAddress,
                           focusNode: guestEmailNode,
+                          prefixImage: Images.mail,
                           inputAction: TextInputAction.done,
                         ) : const SizedBox(),
 
