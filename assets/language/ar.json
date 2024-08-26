@@ -336,7 +336,7 @@
   "connected": "متصل",
   "no_connection": "لا يوجد اتصال بالإنترنت",
   "ready_for_handover": "جاهز للتسليم",
-  "for_demo_purpose": "لغرض العرض ، يرجى استخدام 1234 كـ OTP",
+  "for_demo_purpose": "لغرض العرض ، يرجى استخدام 123456 كـ OTP",
   "more": "أكثر",
   "we_are_under_maintenance": "نحن تحت الصيانة",
   "we_will_be_right_back": "سوف نعود",
