@@ -1,4 +1,4 @@
-import 'package:carousel_slider_plus/carousel_slider_plus.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,7 +21,7 @@ class PromoCodeBannerView extends StatefulWidget {
 
 class _PromoCodeBannerViewState extends State<PromoCodeBannerView> {
 
-  final CarouselControllerPlus carouselController = CarouselControllerPlus();
+  final CarouselSliderController carouselController = CarouselSliderController();
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class _PromoCodeBannerViewState extends State<PromoCodeBannerView> {
         child: Column(children: [
 
           CarouselSlider.builder(
-            controller: carouselController,
+            carouselController: carouselController,
             itemCount: couponController.couponList!.length,
             options: CarouselOptions(
               height: 135,

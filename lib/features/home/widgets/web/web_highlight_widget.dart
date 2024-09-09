@@ -1,4 +1,4 @@
-import 'package:carousel_slider_plus/carousel_slider_plus.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
@@ -17,7 +17,7 @@ class WebHighlightWidget extends StatefulWidget {
 
 class _WebHighlightWidgetState extends State<WebHighlightWidget> {
 
-  final CarouselControllerPlus _carouselController = CarouselControllerPlus();
+  final CarouselSliderController _carouselController = CarouselSliderController();
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +61,7 @@ class _WebHighlightWidgetState extends State<WebHighlightWidget> {
               ),
 
               CarouselSlider.builder(
-                controller: _carouselController,
+                carouselController: _carouselController,
                 itemCount: advertisementController.advertisementList!.length,
                 options: CarouselOptions(
                   enableInfiniteScroll: advertisementController.advertisementList!.length > 2,

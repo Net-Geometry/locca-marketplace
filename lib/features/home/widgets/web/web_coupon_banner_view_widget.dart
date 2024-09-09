@@ -1,4 +1,4 @@
-import 'package:carousel_slider_plus/carousel_slider_plus.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -20,7 +20,7 @@ class WebCouponBannerViewWidget extends StatefulWidget {
 
 class _WebCouponBannerViewWidgetState extends State<WebCouponBannerViewWidget> {
 
-  final CarouselControllerPlus carouselController = CarouselControllerPlus();
+  final CarouselSliderController carouselController = CarouselSliderController();
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +31,7 @@ class _WebCouponBannerViewWidgetState extends State<WebCouponBannerViewWidget> {
         child: Column(children: [
 
           CarouselSlider.builder(
-            controller: carouselController,
+            carouselController: carouselController,
             itemCount: couponController.couponList!.length,
             options: CarouselOptions(
               height: 135,

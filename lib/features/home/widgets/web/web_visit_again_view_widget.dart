@@ -1,4 +1,4 @@
-import 'package:carousel_slider_plus/carousel_slider_plus.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -20,7 +20,7 @@ class WebVisitAgainView extends StatefulWidget {
 }
 
 class _WebVisitAgainViewState extends State<WebVisitAgainView> {
-  final CarouselControllerPlus carouselController = CarouselControllerPlus();
+  final CarouselSliderController carouselController = CarouselSliderController();
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +61,7 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
               SizedBox(height: storeController.visitAgainStoreList != null && storeController.visitAgainStoreList!.length > 3 ? Dimensions.paddingSizeSmall : 0),
 
               CarouselSlider.builder(
-                controller: carouselController,
+                carouselController: carouselController,
                 itemCount: stores.length,
                 options: CarouselOptions(
                   aspectRatio: 6,
