@@ -61,6 +61,9 @@ class _WebBestReviewItemViewWidgetState extends State<WebBestReviewItemViewWidge
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? reviewItemList = itemController.reviewedItemList;
 
+      if(itemController.reviewedItemList != null && itemController.reviewedItemList!.isEmpty) {
+        reviewItemList = null;
+      }
       if(reviewItemList != null && reviewItemList.length > 5 && isFirstTime){
         showForwardButton = true;
         isFirstTime = false;
@@ -96,7 +99,7 @@ class _WebBestReviewItemViewWidgetState extends State<WebBestReviewItemViewWidge
                     ),
                     child: InkWell(
                       hoverColor: Colors.transparent,
-                        onTap: () => Get.find<ItemController>().navigateToItemPage(reviewItemList[index], context),
+                        onTap: () => Get.find<ItemController>().navigateToItemPage(reviewItemList![index], context),
                         child: ReviewItemCard(
                           item: itemController.reviewedItemList![index],
                         ),

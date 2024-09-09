@@ -246,10 +246,14 @@ class LocationController extends GetxController implements GetxService {
         address.areaIds!.addAll(response.areaIds);
         autoNavigate(address, fromSignUp, route, canRoute, isDesktop);
       } else {
-        Get.back();
-        showCustomSnackBar(response.message);
-        if(route == 'splash') {
+        if (response.statusCode == 404) {
           Get.toNamed(RouteHelper.getPickMapRoute(route, false));
+        } else {
+          Get.back();
+          showCustomSnackBar(response.message);
+          if(route == 'splash') {
+            Get.toNamed(RouteHelper.getPickMapRoute(route, false));
+          }
         }
       }
     });
