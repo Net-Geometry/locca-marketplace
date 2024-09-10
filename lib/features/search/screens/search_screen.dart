@@ -72,7 +72,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvoked: (didPop) async {
+      onPopInvokedWithResult: (didPop, result) async {
         if(Get.find<search.SearchController>().isSearchMode) {
           return;
         }else {
