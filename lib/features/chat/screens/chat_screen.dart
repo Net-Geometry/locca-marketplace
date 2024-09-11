@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
+import 'package:sixam_mart/features/chat/domain/models/order_chat_model.dart';
 import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
@@ -27,7 +28,8 @@ class ChatScreen extends StatefulWidget {
   final int? conversationID;
   final int? index;
   final bool fromNotification;
-  const ChatScreen({super.key, required this.notificationBody, required this.user, this.conversationID, this.index, this.fromNotification = false});
+  final OrderChatModel? orderChatModel;
+  const ChatScreen({super.key, required this.notificationBody, required this.user, this.conversationID, this.index, this.fromNotification = false, this.orderChatModel});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -49,6 +51,14 @@ class _ChatScreenState extends State<ChatScreen> {
   void initCall(){
 
     if(AuthHelper.isLoggedIn()) {
+
+      if(widget.orderChatModel != null) {
+        Get.find<ChatController>().sendMessage(
+          message: '${widget.orderChatModel!.reason!}\n${widget.orderChatModel!.customMessage!}', notificationBody: widget.notificationBody,
+          conversationID: widget.conversationID, index: widget.index,
+        );
+      }
+
       Get.find<ChatController>().getMessages(1, widget.notificationBody, widget.user, widget.conversationID, firstLoad: true);
 
       if(Get.find<ProfileController>().userInfoModel == null || Get.find<ProfileController>().userInfoModel!.userInfo == null) {
