@@ -54,7 +54,9 @@ class _ChatScreenState extends State<ChatScreen> {
 
       if(widget.orderChatModel != null) {
         Get.find<ChatController>().sendMessage(
-          message: '${widget.orderChatModel!.reason!}\n${widget.orderChatModel!.customMessage!}', notificationBody: widget.notificationBody,
+          message: '${widget.orderChatModel!.reason!}\n${widget.orderChatModel!.customMessage!}',
+          orderId: widget.orderChatModel!.orderId,
+          notificationBody: widget.notificationBody,
           conversationID: widget.conversationID, index: widget.index,
         );
       }

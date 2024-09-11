@@ -47,6 +47,7 @@ class Message {
   String? message;
   List<String>? fileFullUrl;
   int? isSeen;
+  int? orderId;
   String? createdAt;
   String? updatedAt;
 
@@ -57,6 +58,7 @@ class Message {
     this.message,
     this.fileFullUrl,
     this.isSeen,
+    this.orderId,
     this.createdAt,
     this.updatedAt,
   });
@@ -75,6 +77,7 @@ class Message {
       });
     }
     isSeen = json['is_seen'];
+    orderId = json['order_id'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }
@@ -87,6 +90,7 @@ class Message {
     data['message'] = message;
     data['file_full_url'] = fileFullUrl;
     data['is_seen'] = isSeen;
+    data['order_id'] = orderId;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     return data;

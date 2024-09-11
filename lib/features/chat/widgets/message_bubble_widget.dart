@@ -112,6 +112,8 @@ class MessageBubbleWidget extends StatelessWidget {
             Flexible(
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
 
+                message.orderId != null ? adminOrderMessage(context) : const SizedBox(),
+
                 (message.message != null && message.message!.isNotEmpty) ? Flexible(
                   child: Container(
                     decoration: BoxDecoration(
@@ -195,6 +197,93 @@ class MessageBubbleWidget extends StatelessWidget {
 
         ]);
       }),
+    );
+  }
+
+  Widget adminOrderMessage(BuildContext context) {
+    return Container(
+      // width: context.width * 0.7,
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        border: Border.all(color: Theme.of(context).disabledColor),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(Dimensions.radiusDefault),
+          bottomRight: Radius.circular(Dimensions.radiusDefault),
+          bottomLeft: Radius.circular(Dimensions.radiusDefault),
+        ),
+      ),
+      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+      child: Column(children: [
+
+        Container(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+          decoration: BoxDecoration(
+            color: Theme.of(context).disabledColor.withOpacity(0.2),
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(Dimensions.radiusDefault),
+            ),
+          ),
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+              Row(children: [
+                Text('${'order_id'.tr} ', style: robotoMedium),
+                Text('#${1234}', style: robotoBold),
+
+                Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).disabledColor.withOpacity(0.3),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  ),
+                  padding: const EdgeInsets.all(4),
+                  margin: const EdgeInsets.only(left: 4),
+                  child: Text('Running', style: robotoMedium),
+                )
+              ]),
+
+              Text('${'total'.tr}: \$${54365}', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+
+            ]),
+
+            Column(children: [
+              Text('${'order_placed'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+              Text('23 April, 2024', style: robotoRegular),
+            ]),
+
+          ]),
+        ),
+
+        Container(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          child: Row(children: [
+
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('delivery_address'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                Text('012263478', style: robotoRegular),
+                Text('House: 1243, Road: 03, Kamal Udding road, Dhaka, Banani', style: robotoRegular),
+              ]),
+            ),
+
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                color: Theme.of(context).disabledColor.withOpacity(0.1),
+              ),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              child: Column(children: [
+                Text('items'.tr, style: robotoRegular),
+                Text('2', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeOverLarge)),
+              ]),
+            ),
+
+          ]),
+        ),
+
+      ]),
     );
   }
 }
