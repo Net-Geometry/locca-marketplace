@@ -4,6 +4,7 @@ import 'package:sixam_mart/features/profile/controllers/profile_controller.dart'
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart/features/chat/domain/models/chat_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -112,7 +113,7 @@ class MessageBubbleWidget extends StatelessWidget {
             Flexible(
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                message.orderId != null ? adminOrderMessage(context) : const SizedBox(),
+                message.order != null ? adminOrderMessage(context, message.order!) : const SizedBox(),
 
                 (message.message != null && message.message!.isNotEmpty) ? Flexible(
                   child: Container(
@@ -200,12 +201,12 @@ class MessageBubbleWidget extends StatelessWidget {
     );
   }
 
-  Widget adminOrderMessage(BuildContext context) {
+  Widget adminOrderMessage(BuildContext context, Order order) {
     return Container(
       // width: context.width * 0.7,
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        border: Border.all(color: Theme.of(context).disabledColor),
+        border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(Dimensions.radiusDefault),
           bottomRight: Radius.circular(Dimensions.radiusDefault),
@@ -229,7 +230,7 @@ class MessageBubbleWidget extends StatelessWidget {
 
               Row(children: [
                 Text('${'order_id'.tr} ', style: robotoMedium),
-                Text('#${1234}', style: robotoBold),
+                Text('#${order.id}', style: robotoBold),
 
                 Container(
                   decoration: BoxDecoration(
@@ -238,17 +239,17 @@ class MessageBubbleWidget extends StatelessWidget {
                   ),
                   padding: const EdgeInsets.all(4),
                   margin: const EdgeInsets.only(left: 4),
-                  child: Text('Running', style: robotoMedium),
+                  child: Text('${order.orderStatus}'.tr, style: robotoMedium),
                 )
               ]),
 
-              Text('${'total'.tr}: \$${54365}', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+              Text('${'total'.tr}: ${PriceConverter.convertPrice(order.orderAmount ?? 0)}', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
 
             ]),
 
             Column(children: [
               Text('${'order_placed'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-              Text('23 April, 2024', style: robotoRegular),
+              Text(DateConverter.stringToLocalDateOnly(order.createdAt!), style: robotoRegular),
             ]),
 
           ]),
@@ -263,8 +264,8 @@ class MessageBubbleWidget extends StatelessWidget {
                 Text('delivery_address'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                Text('012263478', style: robotoRegular),
-                Text('House: 1243, Road: 03, Kamal Udding road, Dhaka, Banani', style: robotoRegular),
+                Text(order.deliveryAddress?.contactPersonNumber??'', style: robotoRegular),
+                Text(order.deliveryAddress?.address??'', style: robotoRegular),
               ]),
             ),
 
@@ -276,7 +277,7 @@ class MessageBubbleWidget extends StatelessWidget {
               padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Column(children: [
                 Text('items'.tr, style: robotoRegular),
-                Text('2', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeOverLarge)),
+                Text(order.detailsCount.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeOverLarge)),
               ]),
             ),
 

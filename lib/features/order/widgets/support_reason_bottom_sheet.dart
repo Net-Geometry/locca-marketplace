@@ -11,8 +11,9 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class SupportReasonBottomSheet extends StatefulWidget {
-  final int orderId;
-  const SupportReasonBottomSheet({super.key, required this.orderId});
+  final int? orderId;
+  final bool fromChatPage;
+  const SupportReasonBottomSheet({super.key, required this.orderId, this.fromChatPage = false});
 
   @override
   State<SupportReasonBottomSheet> createState() => _SupportReasonBottomSheetState();
@@ -81,6 +82,10 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
                               setState(() {
                                 selectIndex = index;
                               });
+
+                              if(widget.fromChatPage) {
+                                Get.back(result: orderController.supportReasons![index]!);
+                              }
                             },
                             child: Container(
                               decoration: BoxDecoration(
@@ -101,6 +106,7 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
                                     ),
                                   ),
 
+                                  if(!widget.fromChatPage)
                                   Icon(isSelected ? Icons.radio_button_on : Icons.radio_button_off_outlined, color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyMedium!.color!.withOpacity(0.6)),
                                 ],
                               ),
@@ -111,15 +117,15 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
 
                     ]) : const SizedBox() : const CircularProgressIndicator(),
 
-                    Padding(
+                    !widget.fromChatPage ? Padding(
                       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
                       child: Text(
                         orderController.supportReasons != null && orderController.supportReasons!.isNotEmpty ? 'or_custom_message'.tr : 'custom_message'.tr,
                         style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
                       ),
-                    ),
+                    ) : const SizedBox(),
 
-                    CustomTextField(
+                    !widget.fromChatPage ? CustomTextField(
                       controller: massageTextController,
                       titleText: 'type_here_to_write_a_custom_message'.tr,
                       showLabelText: false,
@@ -132,14 +138,14 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
                           isTextFieldNotEmpty = massageTextController.text.isNotEmpty;
                         });
                       },
-                    ),
+                    ) : const SizedBox(),
 
                   ]),
                 ),
               ),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              SafeArea(
+              !widget.fromChatPage ? SafeArea(
                 child: CustomButton(
                   buttonText: 'send_message'.tr,
                   onPressed: (selectIndex != -1 || isTextFieldNotEmpty) ? () {
@@ -158,7 +164,7 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
                     ));
                   } : null,
                 ),
-              ),
+              ) : const SizedBox(),
               const SizedBox(height: Dimensions.paddingSizeLarge)
             ]),
           );
