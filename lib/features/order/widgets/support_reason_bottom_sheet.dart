@@ -13,7 +13,9 @@ import 'package:sixam_mart/util/styles.dart';
 class SupportReasonBottomSheet extends StatefulWidget {
   final int? orderId;
   final bool fromChatPage;
-  const SupportReasonBottomSheet({super.key, required this.orderId, this.fromChatPage = false});
+  final Function? timerCancel;
+  final Function? startApiCall;
+  const SupportReasonBottomSheet({super.key, required this.orderId, this.fromChatPage = false, this.timerCancel, this.startApiCall});
 
   @override
   State<SupportReasonBottomSheet> createState() => _SupportReasonBottomSheetState();
@@ -155,11 +157,13 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
                   !widget.fromChatPage ? SafeArea(
                     child: CustomButton(
                       buttonText: 'send_message'.tr,
-                      onPressed: (selectIndex != -1 || isTextFieldNotEmpty) ? () {
+                      onPressed: (selectIndex != -1 || isTextFieldNotEmpty) ? () async {
 
                         Get.back();
-
-                        Get.toNamed(RouteHelper.getChatRoute(
+                        if(widget.timerCancel != null) {
+                          widget.timerCancel!();
+                        }
+                        await Get.toNamed(RouteHelper.getChatRoute(
                           notificationBody: NotificationBodyModel(
                             type: 'admin', notificationType: NotificationType.message,
                             adminId: 0, restaurantId: null, deliverymanId: null,
@@ -169,6 +173,9 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
                             customMessage: massageTextController.text.trim(),
                           ),
                         ));
+                        if(widget.startApiCall != null) {
+                          widget.startApiCall!();
+                        }
                       } : null,
                     ),
                   ) : const SizedBox(),

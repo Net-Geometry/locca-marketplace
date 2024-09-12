@@ -207,7 +207,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         discount: discount, couponDiscount: couponDiscount, tax: tax, addOns: addOns, dmTips: dmTips,
                         taxIncluded: taxIncluded, subTotal: subTotal, total: total,
                         bottomView: _bottomView(orderController, order, parcel, total), extraPackagingAmount: extraPackagingCharge,
-                        referrerBonusAmount: referrerBonusAmount,
+                        referrerBonusAmount: referrerBonusAmount, timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(),
                       ),
                     ),
                   ]) : const SizedBox(),
@@ -223,6 +223,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       prescriptionOrder: prescriptionOrder, deliveryCharge: deliveryCharge, itemsPrice: itemsPrice,
                       discount: discount, couponDiscount: couponDiscount, tax: tax, addOns: addOns, dmTips: dmTips, taxIncluded: taxIncluded, subTotal: subTotal, total: total,
                       bottomView: _bottomView(orderController, order, parcel, total), extraPackagingAmount: extraPackagingCharge, referrerBonusAmount: referrerBonusAmount,
+                    timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(),
                   ),
 
                 ],
