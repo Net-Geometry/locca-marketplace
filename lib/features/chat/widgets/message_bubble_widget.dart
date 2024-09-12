@@ -203,7 +203,7 @@ class MessageBubbleWidget extends StatelessWidget {
 
   Widget adminOrderMessage(BuildContext context, Order order) {
     return Container(
-      // width: context.width * 0.7,
+      width: ResponsiveHelper.isDesktop(context) ? 400 : 300,
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
