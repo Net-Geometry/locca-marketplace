@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/features/chat/domain/models/order_chat_model.dart';
 import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
+import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/widgets/support_reason_bottom_sheet.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
@@ -66,6 +67,10 @@ class _ChatScreenState extends State<ChatScreen> {
 
       if(Get.find<ProfileController>().userInfoModel == null || Get.find<ProfileController>().userInfoModel!.userInfo == null) {
         Get.find<ProfileController>().getUserInfo();
+      }
+
+      if(widget.orderChatModel != null) {
+        Get.find<OrderController>().getSupportReasons();
       }
     }
   }
@@ -261,7 +266,8 @@ class _ChatScreenState extends State<ChatScreen> {
                             child: SizedBox(height: 25, width: 25, child: CircularProgressIndicator()),
                           ) : InkWell(
                             onTap: () async {
-                              if(widget.orderChatModel != null && _inputMessageController.text.isEmpty) {
+                              if(widget.orderChatModel != null && _inputMessageController.text.isEmpty && chatController.chatImage.isEmpty
+                                  && Get.find<OrderController>().supportReasons != null && Get.find<OrderController>().supportReasons!.isNotEmpty) {
                                 if(ResponsiveHelper.isDesktop(context)) {
                                   Get.dialog(const Dialog(child: SupportReasonBottomSheet(orderId: null, fromChatPage: true))).then((value) {
                                     if(value != null) {
@@ -297,7 +303,8 @@ class _ChatScreenState extends State<ChatScreen> {
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                               child: Image.asset(
-                               (widget.orderChatModel != null && _inputMessageController.text.isEmpty) ? Images.chatIcon : Images.send, width: 25, height: 25,
+                               (widget.orderChatModel != null && _inputMessageController.text.isEmpty&& chatController.chatImage.isEmpty
+                                   && Get.find<OrderController>().supportReasons != null && Get.find<OrderController>().supportReasons!.isNotEmpty) ? Images.chatIcon : Images.send, width: 25, height: 25,
                                 color: chatController.isSendButtonActive ? Theme.of(context).primaryColor : Theme.of(context).hintColor,
                               ),
                             ),

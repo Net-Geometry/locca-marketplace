@@ -169,7 +169,7 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
                             adminId: 0, restaurantId: null, deliverymanId: null,
                           ),
                           orderChatModel: OrderChatModel(
-                            orderId: widget.orderId.toString(), reason: orderController.supportReasons![selectIndex],
+                            orderId: widget.orderId.toString(), reason: (orderController.supportReasons != null && orderController.supportReasons!.isNotEmpty) ? orderController.supportReasons![selectIndex] : '',
                             customMessage: massageTextController.text.trim(),
                           ),
                         ));

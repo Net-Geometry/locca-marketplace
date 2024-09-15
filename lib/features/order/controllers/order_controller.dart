@@ -160,7 +160,6 @@ class OrderController extends GetxController implements GetxService {
   }
 
   Future<void> getSupportReasons() async {
-    // _supportReasons = null;
     _supportReasons = await orderServiceInterface.getSupportReasonsList();
     update();
   }
