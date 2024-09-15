@@ -1,6 +1,7 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/order/widgets/support_reason_bottom_sheet.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
@@ -30,12 +31,14 @@ class OrderCalculationWidget extends StatelessWidget {
   final Widget bottomView;
   final double extraPackagingAmount;
   final double referrerBonusAmount;
+  final Function timerCancel;
+  final Function startApiCall;
   const OrderCalculationWidget({
     super.key, required this.orderController, required this.order, required this.ongoing,
     required this.parcel, required this.prescriptionOrder, required this.deliveryCharge,
     required this.itemsPrice, required this.discount, required this.couponDiscount, required this.tax,
     required this.addOns, required this.dmTips, required this.taxIncluded, required this.subTotal,
-    required this.total, required this.bottomView, required this.extraPackagingAmount, required this.referrerBonusAmount,
+    required this.total, required this.bottomView, required this.extraPackagingAmount, required this.referrerBonusAmount, required this.timerCancel, required this.startApiCall,
   });
 
   @override
@@ -272,6 +275,36 @@ class OrderCalculationWidget extends StatelessWidget {
                   style: robotoMedium.copyWith(fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
                 ),
               ]),
+            ),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+            TextButton(
+              onPressed: () async {
+                if(ResponsiveHelper.isDesktop(context)) {
+                  await Get.dialog(Dialog(child: SupportReasonBottomSheet(orderId: order.id!, timerCancel: timerCancel, startApiCall: startApiCall,)));
+                } else {
+                  await Get.bottomSheet(SupportReasonBottomSheet(orderId: order.id!, timerCancel: timerCancel, startApiCall: startApiCall,), backgroundColor: Colors.transparent, isScrollControlled: true,);
+                }
+              },
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+
+                  const Icon(Icons.support_agent),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                  RichText(text: TextSpan(children: [
+                    TextSpan(
+                      text: '${'message_to'.tr} ',
+                      style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
+                    ),
+                    TextSpan(
+                      text: Get.find<SplashController>().configModel!.businessName,
+                      style: robotoMedium.copyWith(color: Colors.blue, fontSize: Dimensions.fontSizeDefault),
+                    ),
+                  ]), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
+                ],
+              ),
             ),
 
             SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),

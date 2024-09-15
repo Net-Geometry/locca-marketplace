@@ -26,8 +26,8 @@ class ChatService implements ChatServiceInterface {
   }
 
   @override
-  Future<Response> sendMessage(String message, List<MultipartBody> images, int? userID, String userType, int? conversationID) async {
-    return await chatRepositoryInterface.sendMessage(message, images, userID, userType, conversationID);
+  Future<Response> sendMessage(String message, String orderId, List<MultipartBody> images, int? userID, String userType, int? conversationID) async {
+    return await chatRepositoryInterface.sendMessage(message, orderId, images, userID, userType, conversationID);
   }
 
   @override

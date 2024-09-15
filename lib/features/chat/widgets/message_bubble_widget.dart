@@ -4,6 +4,7 @@ import 'package:sixam_mart/features/profile/controllers/profile_controller.dart'
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart/features/chat/domain/models/chat_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -112,6 +113,8 @@ class MessageBubbleWidget extends StatelessWidget {
             Flexible(
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
 
+                message.order != null ? adminOrderMessage(context, message.order!) : const SizedBox(),
+
                 (message.message != null && message.message!.isNotEmpty) ? Flexible(
                   child: Container(
                     decoration: BoxDecoration(
@@ -195,6 +198,93 @@ class MessageBubbleWidget extends StatelessWidget {
 
         ]);
       }),
+    );
+  }
+
+  Widget adminOrderMessage(BuildContext context, Order order) {
+    return Container(
+      width: ResponsiveHelper.isDesktop(context) ? 400 : 300,
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(Dimensions.radiusDefault),
+          bottomRight: Radius.circular(Dimensions.radiusDefault),
+          bottomLeft: Radius.circular(Dimensions.radiusDefault),
+        ),
+      ),
+      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+      child: Column(children: [
+
+        Container(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+          decoration: BoxDecoration(
+            color: Theme.of(context).disabledColor.withOpacity(0.2),
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(Dimensions.radiusDefault),
+            ),
+          ),
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+              Row(children: [
+                Text('${'order_id'.tr} ', style: robotoMedium),
+                Text('#${order.id}', style: robotoBold),
+
+                Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).disabledColor.withOpacity(0.3),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  ),
+                  padding: const EdgeInsets.all(4),
+                  margin: const EdgeInsets.only(left: 4),
+                  child: Text('${order.orderStatus}'.tr, style: robotoMedium),
+                )
+              ]),
+
+              Text('${'total'.tr}: ${PriceConverter.convertPrice(order.orderAmount ?? 0)}', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+
+            ]),
+
+            Column(children: [
+              Text('${'order_placed'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+              Text(DateConverter.stringToLocalDateOnly(order.createdAt!), style: robotoRegular),
+            ]),
+
+          ]),
+        ),
+
+        Container(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          child: Row(children: [
+
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('delivery_address'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                Text(order.deliveryAddress?.contactPersonNumber??'', style: robotoRegular),
+                Text(order.deliveryAddress?.address??'', style: robotoRegular),
+              ]),
+            ),
+
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                color: Theme.of(context).disabledColor.withOpacity(0.1),
+              ),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              child: Column(children: [
+                Text('items'.tr, style: robotoRegular),
+                Text(order.detailsCount.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeOverLarge)),
+              ]),
+            ),
+
+          ]),
+        ),
+
+      ]),
     );
   }
 }
