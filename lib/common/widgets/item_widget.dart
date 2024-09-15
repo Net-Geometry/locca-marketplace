@@ -49,7 +49,13 @@ class ItemWidget extends StatelessWidget {
     double? discount;
     String? discountType;
     bool isAvailable;
-    // bool haveItemImage = (isStore ? true : item!.image != null);
+    String genericName = '';
+
+    if(!isStore && item!.genericName != null && item!.genericName!.isNotEmpty) {
+      for (String name in item!.genericName!) {
+        genericName += name;
+      }
+    }
     if(isStore) {
       discount = store!.discount != null ? store!.discount!.discount : 0;
       discountType = store!.discount != null ? store!.discount!.discountType : 'percent';
@@ -164,6 +170,20 @@ class ItemWidget extends StatelessWidget {
                         ),
                         maxLines: 1, overflow: TextOverflow.ellipsis,
                       ) : const SizedBox(),
+
+                      (genericName.isNotEmpty) ? Flexible(
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 5.0),
+                          child: Text(
+                            genericName,
+                            style: robotoMedium.copyWith(
+                              fontSize: Dimensions.fontSizeSmall,
+                              color: Theme.of(context).disabledColor,
+                            ),
+                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ) : const SizedBox(),
                       SizedBox(height: ((desktop || isStore) && (isStore ? store!.address != null : item!.storeName != null)) ? 3 : 3),
 
                       !isStore && (item!.ratingCount! > 0) ? Row(children: [
@@ -184,16 +204,7 @@ class ItemWidget extends StatelessWidget {
 
                       ]) : const SizedBox(),
 
-                      /*!isStore ? RatingBar(
-                        rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,
-                        ratingCount: isStore ? store!.ratingCount : item!.ratingCount,
-                      ) : const SizedBox(),*/
                       SizedBox(height: (!isStore && desktop) || (!isStore && (item!.ratingCount! > 0)) ? 3 : 0),
-
-                      /*(Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item != null && item!.unitType != null) ? Text(
-                        '(${ item!.unitType ?? ''})',
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
-                      ) : const SizedBox(),*/
 
                       isStore && (store != null && store!.ratingCount! > 0) ? Row(children: [
 
