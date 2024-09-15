@@ -1295,5 +1295,6 @@
   "send_message": "Send Message",
   "custom_message": "Custom Message",
   "nutrition_details": "Nutrition Details",
-  "allergic_ingredients": "Allergic Ingredients"
+  "allergic_ingredients": "Allergic Ingredients",
+  "generic_name": "Generic Name"
 }
