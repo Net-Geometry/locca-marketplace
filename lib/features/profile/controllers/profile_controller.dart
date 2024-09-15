@@ -80,7 +80,7 @@ class ProfileController extends GetxController implements GetxService {
   void pickImage() async {
     _pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery);
     if(_pickedFile != null) {
-      _pickedFile = await NetworkInfo.compressImage(_pickedFile!);
+      // _pickedFile = await NetworkInfo.compressImage(_pickedFile!);
       _rawFile = await _pickedFile!.readAsBytes();
     }
     update();

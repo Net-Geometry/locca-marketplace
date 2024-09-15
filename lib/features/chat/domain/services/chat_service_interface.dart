@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:image_compression_flutter/image_compression_flutter.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 
@@ -11,6 +11,6 @@ abstract class ChatServiceInterface{
   int setIndex(List<Conversation?>? conversations);
   bool checkSender(List<Conversation?>? conversations);
   int findOutConversationUnreadIndex(List<Conversation?>? conversations, int? conversationID);
-  Future<XFile> compressImage(XFile file);
+  // Future<XFile> compressImage(XFile file);
   List<MultipartBody> processMultipartBody(List<XFile> chatImage);
 }

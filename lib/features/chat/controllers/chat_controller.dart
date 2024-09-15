@@ -239,9 +239,9 @@ class ChatController extends GetxController implements GetxService {
           showCustomSnackBar('can_not_add_more_than_3_image'.tr);
           break;
         }else {
-          XFile file = await chatServiceInterface.compressImage(xFile);
-          _chatImage.add(file);
-          _chatRawImage.add(await file.readAsBytes());
+          // XFile file = await chatServiceInterface.compressImage(xFile);
+          _chatImage.add(xFile);
+          _chatRawImage.add(await xFile.readAsBytes());
         }
       }
       _isSendButtonActive = true;
