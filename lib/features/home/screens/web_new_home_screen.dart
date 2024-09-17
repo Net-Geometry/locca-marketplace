@@ -106,19 +106,15 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                   ),
                   const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                  GetBuilder<StoreController>(
-                      builder: (storeController) {
-                        return GetBuilder<FlashSaleController>(
-                            builder: (flashController) {
-                              bool isFlashSaleActive = (flashController.flashSaleModel?.activeProducts != null && flashController.flashSaleModel!.activeProducts!.isNotEmpty);
-                              return Expanded(
-                                flex: 1,
-                                child: isFlashSaleActive ? const WebFlashSaleViewWidget() : const WebRecommendedStoreView(),
-                              );
-                            }
-                        );
-                      }
-                  ),
+                  GetBuilder<StoreController>(builder: (storeController) {
+                    return GetBuilder<FlashSaleController>(builder: (flashController) {
+                      bool isFlashSaleActive = (flashController.flashSaleModel?.activeProducts != null && flashController.flashSaleModel!.activeProducts!.isNotEmpty);
+                      return Expanded(
+                        flex: 1,
+                        child: isFlashSaleActive ? const WebFlashSaleViewWidget() : const WebRecommendedStoreView(),
+                      );
+                    });
+                  }),
                 ]),
 
                 const BadWeatherWidget(),
