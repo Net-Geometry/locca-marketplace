@@ -223,11 +223,11 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                     ),
                                   ),
 
-                                  !cartController.isLoading ? Text(
+                                  Text(
                                     itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantity.toString()
                                         : itemController.quantity.toString(),
                                     style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
-                                  ) : const SizedBox(height: 20, width: 20, child: CircularProgressIndicator()),
+                                  ),
 
                                   InkWell(
                                     onTap: cartController.isLoading ? null : () => itemController.cartIndex != -1
