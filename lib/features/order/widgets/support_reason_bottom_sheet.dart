@@ -56,7 +56,7 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
           return Stack(
             children: [
               Container(
-                constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
+                constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.7),
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   !ResponsiveHelper.isDesktop(context) ? Container(

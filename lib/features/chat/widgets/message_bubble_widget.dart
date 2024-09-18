@@ -203,7 +203,7 @@ class MessageBubbleWidget extends StatelessWidget {
 
   Widget adminOrderMessage(BuildContext context, Order order) {
     return Container(
-      width: ResponsiveHelper.isDesktop(context) ? 400 : 300,
+      width: ResponsiveHelper.isDesktop(context) ? 400 : 350,
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
@@ -224,7 +224,7 @@ class MessageBubbleWidget extends StatelessWidget {
               topLeft: Radius.circular(Dimensions.radiusDefault),
             ),
           ),
-          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -234,21 +234,21 @@ class MessageBubbleWidget extends StatelessWidget {
 
                 Container(
                   decoration: BoxDecoration(
-                    color: Theme.of(context).disabledColor.withOpacity(0.3),
+                    color: Colors.deepPurple.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   ),
                   padding: const EdgeInsets.all(4),
                   margin: const EdgeInsets.only(left: 4),
-                  child: Text('${order.orderStatus}'.tr, style: robotoMedium),
-                )
+                  child: Text('${order.orderStatus}'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.deepPurple)),
+                ),
               ]),
 
               Text('${'total'.tr}: ${PriceConverter.convertPrice(order.orderAmount ?? 0)}', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
 
             ]),
 
-            Column(children: [
-              Text('${'order_placed'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+            Column(mainAxisAlignment: MainAxisAlignment.start, children: [
+              Text('${'order_placed'.tr} ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
               Text(DateConverter.stringToLocalDateOnly(order.createdAt!), style: robotoRegular),
             ]),
 
@@ -261,11 +261,11 @@ class MessageBubbleWidget extends StatelessWidget {
 
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('delivery_address'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                Text('delivery_address'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                Text(order.deliveryAddress?.contactPersonNumber??'', style: robotoRegular),
-                Text(order.deliveryAddress?.address??'', style: robotoRegular),
+                Text(order.deliveryAddress?.contactPersonNumber??'', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                Text(order.deliveryAddress?.address??'', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
               ]),
             ),
 

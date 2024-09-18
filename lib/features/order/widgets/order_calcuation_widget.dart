@@ -1,6 +1,7 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/features/order/widgets/support_reason_bottom_sheet.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
@@ -8,6 +9,7 @@ import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/features/order/widgets/order_item_widget.dart';
 import 'package:sixam_mart/features/parcel/widgets/details_widget.dart';
@@ -287,22 +289,24 @@ class OrderCalculationWidget extends StatelessWidget {
                 }
               },
               child: Row(
-                mainAxisSize: MainAxisSize.min,
+                mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
 
-                  const Icon(Icons.support_agent),
+                  const CustomAssetImageWidget(Images.chatSupport, height: 20, width: 20),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                  RichText(text: TextSpan(children: [
-                    TextSpan(
-                      text: '${'message_to'.tr} ',
-                      style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
-                    ),
-                    TextSpan(
-                      text: Get.find<SplashController>().configModel!.businessName,
-                      style: robotoMedium.copyWith(color: Colors.blue, fontSize: Dimensions.fontSizeDefault),
-                    ),
-                  ]), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
+                  Flexible(
+                    child: RichText(text: TextSpan(children: [
+                      TextSpan(
+                        text: '${'message_to'.tr} ',
+                        style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
+                      ),
+                      TextSpan(
+                        text: Get.find<SplashController>().configModel!.businessName,
+                        style: robotoMedium.copyWith(color: Colors.blue, fontSize: Dimensions.fontSizeDefault, decoration: TextDecoration.underline),
+                      ),
+                    ]), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis),
+                  ),
                 ],
               ),
             ),
