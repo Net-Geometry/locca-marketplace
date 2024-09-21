@@ -359,7 +359,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
             }),
             const SizedBox(height: 40),
 
-            splashController.landingModel?.availableZoneStatus == 1 ? Row(children: [
+            (splashController.landingModel?.availableZoneStatus == 1 && splashController.landingModel!.availableZoneList!.isNotEmpty) ? Row(children: [
 
               Expanded(
                 flex: 2,
@@ -409,7 +409,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                                       const SizedBox(height: Dimensions.paddingSizeSmall),
 
                                       Text(
-                                        modulesText,
+                                        modulesText.isEmpty ? 'no_modules_are_available'.tr : '$modulesText ${'modules_are_available'.tr}',
                                         style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
                                       ),
                                     ]),
@@ -441,7 +441,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                 ),
               ),
             ]) : const SizedBox(),
-            SizedBox(height: splashController.landingModel?.availableZoneStatus == 1 ? 40 : 0),
+            SizedBox(height: (splashController.landingModel?.availableZoneStatus == 1 && splashController.landingModel!.availableZoneList!.isNotEmpty) ? 40 : 0),
 
             Row(children: _generateChooseUsList(splashController)),
             SizedBox(height: AppConstants.whyChooseUsList.isNotEmpty ? 40 : 0),
