@@ -86,6 +86,15 @@ class CustomTextField extends StatefulWidget {
 class CustomTextFieldState extends State<CustomTextField> {
   bool _obscureText = true;
 
+  void onFocusChanged(){
+    FocusScope.of(context).unfocus();
+    FocusScope.of(Get.context!).requestFocus(widget.focusNode);
+    widget.focusNode?.addListener(() {
+      setState(() {
+      });
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -96,6 +105,7 @@ class CustomTextFieldState extends State<CustomTextField> {
         SizedBox(height: widget.showTitle ? ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeDefault : Dimensions.paddingSizeExtraSmall : 0),
 
         TextFormField(
+          onTap: onFocusChanged,
           maxLines: widget.maxLines,
           controller: widget.controller,
           focusNode: widget.focusNode,
