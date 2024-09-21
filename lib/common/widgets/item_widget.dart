@@ -159,6 +159,7 @@ class ItemWidget extends StatelessWidget {
                         !isStore && item!.isStoreHalalActive! && item!.isHalalItem! ? const CustomAssetImageWidget(
                             Images.halalTag, height: 13, width: 13) : const SizedBox(),
 
+                        SizedBox(width: ResponsiveHelper.isDesktop(context) ? 20 : 0),
                       ]),
                       const SizedBox(height: 3),
 
@@ -253,29 +254,7 @@ class ItemWidget extends StatelessWidget {
                       ),
                       padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                       child: Icon(Icons.add, color: Theme.of(context).cardColor, size: 12),
-                    ) : /*GetBuilder<FavouriteController>(builder: (favouriteController) {
-                      bool isWished = isStore ? favouriteController.wishStoreIdList.contains(store!.id)
-                          : favouriteController.wishItemIdList.contains(item!.id);
-                      return InkWell(
-                        onTap: !favouriteController.isRemoving ? () {
-                          if(AuthHelper.isLoggedIn()) {
-                            isWished ? favouriteController.removeFromFavouriteList(isStore ? store!.id : item!.id, isStore)
-                                : favouriteController.addToFavouriteList(item, store?.id, isStore);
-                          }else {
-                            showCustomSnackBar('you_are_not_logged_in'.tr);
-                          }
-                        } : null,
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.paddingSizeSmall : 0),
-                          child: Icon(
-                            isWished ? Icons.favorite : Icons.favorite_border,  size: desktop ? 30 : 25,
-                            color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                          ),
-                        ),
-                      );
-                    }),*/
-
-                    GetBuilder<FavouriteController>(builder: (favouriteController) {
+                    ) : GetBuilder<FavouriteController>(builder: (favouriteController) {
                       bool isWished = isStore ? favouriteController.wishStoreIdList.contains(store!.id) : favouriteController.wishItemIdList.contains(item!.id);
                       return CustomFavouriteWidget(
                         isWished: isWished,
