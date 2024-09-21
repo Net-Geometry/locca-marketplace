@@ -117,6 +117,23 @@ class ItemTitleViewWidget extends StatelessWidget {
           ]),
           const SizedBox(height: Dimensions.paddingSizeSmall),
 
+          (itemController.item!.genericName != null && itemController.item!.genericName!.isNotEmpty) ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('generic_name'.tr, style: robotoMedium),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+              Wrap(children: List.generate(itemController.item!.genericName!.length, (index) {
+                return Text(
+                  '${itemController.item!.genericName![index]}${itemController.item!.genericName!.length-1 == index ? '.' : ', '}',
+                  style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withOpacity(0.5)),
+                );
+              })),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+            ],
+          ) : const SizedBox(),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
+
           Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             Container(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),

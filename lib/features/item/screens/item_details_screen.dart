@@ -258,18 +258,9 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                         ]),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                        (itemController.item!.description != null && itemController.item!.description!.isNotEmpty) ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text('description'.tr, style: robotoMedium),
-                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                            Text(itemController.item!.description!, style: robotoRegular),
-                            const SizedBox(height: Dimensions.paddingSizeLarge),
-                          ],
-                        ) : const SizedBox(),
-
                         itemController.item!.isPrescriptionRequired! ? Container(
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                          margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                           decoration: BoxDecoration(
                             color: Theme.of(context).colorScheme.error.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -280,10 +271,20 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                           ),
                         ) : const SizedBox(),
 
+                        (itemController.item!.description != null && itemController.item!.description!.isNotEmpty) ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('description'.tr, style: robotoMedium),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                            Text(itemController.item!.description!, style: robotoRegular),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
+                          ],
+                        ) : const SizedBox(),
+
                         (widget.item!.nutritionsName != null && widget.item!.nutritionsName!.isNotEmpty) ? Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('nutrition_details'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                            Text('nutrition_details'.tr, style: robotoMedium),
                             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                             Wrap(children: List.generate(widget.item!.nutritionsName!.length, (index) {
@@ -299,7 +300,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                         (widget.item!.allergiesName != null && widget.item!.allergiesName!.isNotEmpty) ? Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('allergic_ingredients'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                            Text('allergic_ingredients'.tr, style: robotoMedium),
                             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                             Wrap(children: List.generate(widget.item!.allergiesName!.length, (index) {
@@ -315,7 +316,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                         (widget.item!.genericName != null && widget.item!.genericName!.isNotEmpty) ? Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('generic_name'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                            Text('generic_name'.tr, style: robotoMedium),
                             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                             Wrap(children: List.generate(widget.item!.genericName!.length, (index) {

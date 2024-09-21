@@ -231,25 +231,24 @@ class MessageBubbleWidget extends StatelessWidget {
               Row(children: [
                 Text('${'order_id'.tr} ', style: robotoMedium),
                 Text('#${order.id}', style: robotoBold),
-
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.deepPurple.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  ),
-                  padding: const EdgeInsets.all(4),
-                  margin: const EdgeInsets.only(left: 4),
-                  child: Text('${order.orderStatus}'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.deepPurple)),
-                ),
               ]),
 
               Text('${'total'.tr}: ${PriceConverter.convertPrice(order.orderAmount ?? 0)}', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
 
             ]),
 
-            Column(mainAxisAlignment: MainAxisAlignment.start, children: [
-              Text('${'order_placed'.tr} ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
-              Text(DateConverter.stringToLocalDateOnly(order.createdAt!), style: robotoRegular),
+            Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.end, children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.deepPurple.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                ),
+                padding: const EdgeInsets.all(4),
+                margin: const EdgeInsets.only(bottom: 4),
+                child: Text('${order.orderStatus}'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.deepPurple)),
+              ),
+
+              Text(DateConverter.stringToLocalDateOnly(order.createdAt!), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
             ]),
 
           ]),
@@ -265,11 +264,26 @@ class MessageBubbleWidget extends StatelessWidget {
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                 Text(order.deliveryAddress?.contactPersonNumber??'', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                Text(order.deliveryAddress?.address??'', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+
+                RichText(
+                  textAlign: TextAlign.start, maxLines: 2, overflow: TextOverflow.ellipsis,
+                  text: TextSpan(
+                    style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color, fontSize: Dimensions.fontSizeSmall,),
+                    children: [
+                      if(order.deliveryAddress != null && order.deliveryAddress!.house != null && order.deliveryAddress!.house!.isNotEmpty)
+                      TextSpan(text: '${'house'.tr}:${order.deliveryAddress?.house ?? 0}, '),
+
+                      if(order.deliveryAddress != null && order.deliveryAddress!.road != null && order.deliveryAddress!.road!.isNotEmpty)
+                      TextSpan(text: '${'road'.tr}:${order.deliveryAddress?.road ?? 0}, '),
+
+                      TextSpan(text: order.deliveryAddress?.address??''),
+                    ],
+                  ),
+                ),
               ]),
             ),
 
-            Container(
+            order.detailsCount != null && order.detailsCount! > 0 ? Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 color: Theme.of(context).disabledColor.withOpacity(0.1),
@@ -279,7 +293,7 @@ class MessageBubbleWidget extends StatelessWidget {
                 Text('items'.tr, style: robotoRegular),
                 Text(order.detailsCount.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeOverLarge)),
               ]),
-            ),
+            ) : const SizedBox(),
 
           ]),
         ),
