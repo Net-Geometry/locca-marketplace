@@ -173,15 +173,15 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
     try {
 
       BitmapDescriptor restaurantImageData = await MarkerHelper.convertAssetToBitmapDescriptor(
-        width: (isRestaurant || parcel) ? 50 : 150,
+        width: (isRestaurant || parcel) ? 50 : 70,
         imagePath: parcel ? Images.userMarker : isRestaurant ? Images.restaurantMarker : Images.markerStore,
       );
 
       BitmapDescriptor deliveryBoyImageData = await MarkerHelper.convertAssetToBitmapDescriptor(
-        width: 100, imagePath: Images.deliveryManMarker,
+        width: 50, imagePath: Images.deliveryManMarker,
       );
       BitmapDescriptor destinationImageData = await MarkerHelper.convertAssetToBitmapDescriptor(
-        width: 100, imagePath: takeAway ? Images.myLocationMarker : Images.userMarker,
+        width: 50, imagePath: takeAway ? Images.myLocationMarker : Images.userMarker,
       );
 
       /// Animate to coordinate
@@ -248,7 +248,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
           markerId: const MarkerId('destination'),
           position: LatLng(double.parse(addressModel.latitude!), double.parse(addressModel.longitude!)),
           infoWindow: InfoWindow(
-            title: parcel ? 'Sender' : 'Destination',
+            title: parcel ? 'sender'.tr : 'Destination'.tr,
             snippet: addressModel.address,
           ),
           icon: destinationImageData,
@@ -260,7 +260,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
         markerId: const MarkerId('store'),
         position: LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
         infoWindow: InfoWindow(
-          title: parcel ? 'Receiver' : Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'store'.tr : 'store'.tr,
+          title: parcel ? 'receiver'.tr : Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'store'.tr : 'store'.tr,
           snippet: store.address,
         ),
         icon: restaurantImageData,

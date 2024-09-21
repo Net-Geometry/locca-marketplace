@@ -143,7 +143,13 @@ class CustomTextFieldState extends State<CustomTextField> {
 
             label: widget.showLabelText ? Text.rich(TextSpan(children: [
 
-              TextSpan(text: widget.labelText ?? '', style: robotoRegular.copyWith(fontSize: widget.labelTextSize ?? Dimensions.fontSizeLarge, color: Theme.of(context).hintColor.withOpacity(.75))),
+              TextSpan(
+                text: widget.labelText ?? '',
+                style: robotoRegular.copyWith(
+                  fontSize: widget.labelTextSize ?? Dimensions.fontSizeLarge,
+                  color: ((widget.focusNode?.hasFocus == true || widget.controller!.text.isNotEmpty ) &&  widget.isEnabled) ? Theme.of(context).textTheme.bodyLarge?.color :  Theme.of(context).hintColor.withOpacity(.75),
+                ),
+              ),
 
               if(widget.required && widget.labelText != null)
                 TextSpan(text : ' *', style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error, fontSize: Dimensions.fontSizeLarge)),
