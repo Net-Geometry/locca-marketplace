@@ -1298,5 +1298,6 @@
   "allergic_ingredients": "Allergic Ingredients",
   "generic_name": "Generic Name",
   "house_name": "House Name",
-  "floor_number": "Floor Number"
+  "floor_number": "Floor Number",
+  "road": "Road"
 }
