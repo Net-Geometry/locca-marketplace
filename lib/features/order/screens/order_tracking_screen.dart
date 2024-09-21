@@ -14,6 +14,7 @@ import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/marker_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -90,6 +91,8 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
             } else {
               showChatPermission = false;
             }
+          } else {
+            showChatPermission = AuthHelper.isLoggedIn();
           }
         }
 
@@ -126,7 +129,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
           ),
 
           Positioned(
-            right: 15, bottom: track.orderType != 'take_away' && track.deliveryMan == null ? 150 : 190,
+            right: 15, bottom: track.orderType != 'take_away' && track.deliveryMan == null ? 150 : 220,
             child: InkWell(
               onTap: () => _checkPermission(() async {
                 AddressModel address = await Get.find<LocationController>().getCurrentLocation(false, mapController: _controller);
@@ -170,7 +173,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
     try {
 
       BitmapDescriptor restaurantImageData = await MarkerHelper.convertAssetToBitmapDescriptor(
-        width: (isRestaurant || parcel) ? 100 : 150,
+        width: (isRestaurant || parcel) ? 50 : 150,
         imagePath: parcel ? Images.userMarker : isRestaurant ? Images.restaurantMarker : Images.markerStore,
       );
 

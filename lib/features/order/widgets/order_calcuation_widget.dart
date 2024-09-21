@@ -6,6 +6,7 @@ import 'package:sixam_mart/features/order/widgets/support_reason_bottom_sheet.da
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -280,7 +281,7 @@ class OrderCalculationWidget extends StatelessWidget {
             ),
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            TextButton(
+            AuthHelper.isLoggedIn() ? TextButton(
               onPressed: () async {
                 if(ResponsiveHelper.isDesktop(context)) {
                   await Get.dialog(Dialog(child: SupportReasonBottomSheet(orderId: order.id!, timerCancel: timerCancel, startApiCall: startApiCall,)));
@@ -309,7 +310,7 @@ class OrderCalculationWidget extends StatelessWidget {
                   ),
                 ],
               ),
-            ),
+            ) : const SizedBox(),
 
             SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
             ResponsiveHelper.isDesktop(context) ? Padding(

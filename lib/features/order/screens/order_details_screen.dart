@@ -165,6 +165,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
               } else {
                 showChatPermission = false;
               }
+            } else {
+              showChatPermission = AuthHelper.isLoggedIn();
             }
 
             ongoing = (order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled' && order.orderStatus != 'refund_requested'
