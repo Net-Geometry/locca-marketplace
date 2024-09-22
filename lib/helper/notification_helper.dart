@@ -39,8 +39,8 @@ class NotificationHelper {
                 Get.toNamed(RouteHelper.getOrderDetailsRoute(int.parse(payload.orderId.toString()), fromNotification: true));
               }
             },
-            NotificationType.block: () => Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
-            NotificationType.unblock: () => Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
+            NotificationType.block: () => Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
+            NotificationType.unblock: () => Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
             NotificationType.message: () => Get.toNamed(RouteHelper.getChatRoute(notificationBody: payload, conversationID: payload.conversationId, fromNotification: true)),
             NotificationType.otp: () => null,
             NotificationType.add_fund: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
@@ -118,8 +118,8 @@ class NotificationHelper {
 
           final Map<NotificationType, Function> notificationActions = {
             NotificationType.order: () => Get.toNamed(RouteHelper.getOrderDetailsRoute(int.parse(message.data['order_id']), fromNotification: true)),
-            NotificationType.block: () => Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
-            NotificationType.unblock: () => Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
+            NotificationType.block: () => Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
+            NotificationType.unblock: () => Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.notification)),
             NotificationType.message: () => Get.toNamed(RouteHelper.getChatRoute(notificationBody: notificationBody, conversationID: notificationBody.conversationId, fromNotification: true)),
             NotificationType.otp: () => null,
             NotificationType.add_fund: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
