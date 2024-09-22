@@ -57,7 +57,6 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
             children: [
               Container(
                 constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.7),
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
                   !ResponsiveHelper.isDesktop(context) ? Container(
                     height: 4, width: 35,
@@ -67,6 +66,7 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
 
                   Flexible(
                     child: SingleChildScrollView(
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
 
                         orderController.supportReasons != null ? orderController.supportReasons!.isNotEmpty ? Column(mainAxisSize: MainAxisSize.min, children: [
@@ -155,28 +155,31 @@ class _SupportReasonBottomSheetState extends State<SupportReasonBottomSheet> {
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   !widget.fromChatPage ? SafeArea(
-                    child: CustomButton(
-                      buttonText: 'send_message'.tr,
-                      onPressed: (selectIndex != -1 || isTextFieldNotEmpty) ? () async {
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                      child: CustomButton(
+                        buttonText: 'send_message'.tr,
+                        onPressed: (selectIndex != -1 || isTextFieldNotEmpty) ? () async {
 
-                        Get.back();
-                        if(widget.timerCancel != null) {
-                          widget.timerCancel!();
-                        }
-                        await Get.toNamed(RouteHelper.getChatRoute(
-                          notificationBody: NotificationBodyModel(
-                            type: 'admin', notificationType: NotificationType.message,
-                            adminId: 0, restaurantId: null, deliverymanId: null,
-                          ),
-                          orderChatModel: OrderChatModel(
-                            orderId: widget.orderId.toString(), reason: (orderController.supportReasons != null && orderController.supportReasons!.isNotEmpty) ? orderController.supportReasons![selectIndex] : '',
-                            customMessage: massageTextController.text.trim(),
-                          ),
-                        ));
-                        if(widget.startApiCall != null) {
-                          widget.startApiCall!();
-                        }
-                      } : null,
+                          Get.back();
+                          if(widget.timerCancel != null) {
+                            widget.timerCancel!();
+                          }
+                          await Get.toNamed(RouteHelper.getChatRoute(
+                            notificationBody: NotificationBodyModel(
+                              type: 'admin', notificationType: NotificationType.message,
+                              adminId: 0, restaurantId: null, deliverymanId: null,
+                            ),
+                            orderChatModel: OrderChatModel(
+                              orderId: widget.orderId.toString(), reason: (orderController.supportReasons != null && orderController.supportReasons!.isNotEmpty && selectIndex != -1) ? orderController.supportReasons![selectIndex] : '',
+                              customMessage: massageTextController.text.trim(),
+                            ),
+                          ));
+                          if(widget.startApiCall != null) {
+                            widget.startApiCall!();
+                          }
+                        } : null,
+                      ),
                     ),
                   ) : const SizedBox(),
                   const SizedBox(height: Dimensions.paddingSizeLarge)

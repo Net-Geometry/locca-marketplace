@@ -136,6 +136,39 @@ class _ChatScreenState extends State<ChatScreen> {
                 width: ResponsiveHelper.isDesktop(context) ? Dimensions.webMaxWidth : MediaQuery.of(context).size.width,
                 child: Column(children: [
 
+                  SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
+
+                  ResponsiveHelper.isDesktop(context) ? Container(
+                    color: Theme.of(context).cardColor,
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                    child: Row(children: [
+
+                      ClipOval(child: CustomImage(
+                        image:'${chatController.messageModel != null ? chatController.messageModel!.conversation!.receiver!.imageFullUrl : ''}',
+                        fit: BoxFit.cover, height: 35, width: 35,
+                      )),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                        chatController.messageModel != null ? Text(
+                          '${chatController.messageModel!.conversation!.receiver!.fName}'
+                              ' ${chatController.messageModel!.conversation!.receiver!.lName}',
+                          style: robotoRegular,
+                        ) : Container(
+                          height: 20, width: 100, color: Theme.of(context).disabledColor,
+                        ),
+
+                        (chatController.messageModel != null && chatController.messageModel!.conversation!.receiver!.phone != null) ? Text(
+                          '${chatController.messageModel!.conversation!.receiver!.phone}',
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+                        ) : const SizedBox(),
+
+                      ]),
+
+                    ]),
+                  ) : const SizedBox(),
+
                   GetBuilder<ChatController>(builder: (chatController) {
                     return Expanded(child: chatController.messageModel != null ? chatController.messageModel!.messages!.isNotEmpty ? SingleChildScrollView(
                       controller: _scrollController,
