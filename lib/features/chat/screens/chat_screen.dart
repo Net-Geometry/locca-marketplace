@@ -1,10 +1,13 @@
 import 'dart:async';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/features/chat/domain/models/order_chat_model.dart';
 import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
+import 'package:sixam_mart/features/home/widgets/cashback_dialog_widget.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/widgets/support_reason_bottom_sheet.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
@@ -302,17 +305,24 @@ class _ChatScreenState extends State<ChatScreen> {
                             child: SizedBox(height: 25, width: 25, child: CircularProgressIndicator()),
                           ) : InkWell(
                             onTap: () async {
-                              if(widget.orderChatModel != null && _inputMessageController.text.isEmpty && chatController.chatImage.isEmpty
-                                  && Get.find<OrderController>().supportReasons != null && Get.find<OrderController>().supportReasons!.isNotEmpty) {
+                              if(showMessageSuggestion) {
                                 if(ResponsiveHelper.isDesktop(context)) {
-                                  Get.dialog(const Dialog(child: SupportReasonBottomSheet(orderId: null, fromChatPage: true))).then((value) {
-                                    if(value != null) {
-                                      setState(() {
-                                        _inputMessageController.text = value;
-                                      });
-                                      chatController.toggleSendButtonActivity();
-                                    }
+                                  Get.dialog(const MessageSuggestionWidget(), barrierColor: Colors.transparent).then((value) {
+                                      if(value != null) {
+                                        setState(() {
+                                          _inputMessageController.text = value;
+                                        });
+                                        chatController.toggleSendButtonActivity();
+                                      }
                                   });
+                                  // Get.dialog(const Dialog(child: SupportReasonBottomSheet(orderId: null, fromChatPage: true))).then((value) {
+                                  //   if(value != null) {
+                                  //     setState(() {
+                                  //       _inputMessageController.text = value;
+                                  //     });
+                                  //     chatController.toggleSendButtonActivity();
+                                  //   }
+                                  // });
                                 } else {
                                   Get.bottomSheet(const SupportReasonBottomSheet(orderId: null, fromChatPage: true),
                                       backgroundColor: Colors.transparent, isScrollControlled: true).then((value) {
@@ -358,6 +368,102 @@ class _ChatScreenState extends State<ChatScreen> {
             initCall();
             setState(() {});
           }),
+        ),
+      );
+    });
+  }
+}
+
+class MessageSuggestionWidget extends StatelessWidget {
+  const MessageSuggestionWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<OrderController>(builder: (orderController) {
+      bool isDesktop = ResponsiveHelper.isDesktop(context);
+
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: 50),
+        alignment: Get.find<LocalizationController>().isLtr ? Alignment.bottomRight : Alignment.bottomLeft,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+
+            // isDesktop ? Padding(
+            //   padding: const EdgeInsets.only(bottom: 5),
+            //   child: InkWell(
+            //     onTap: () => Get.back(),
+            //     child: Icon(CupertinoIcons.clear_circled_solid, color: Theme.of(context).hintColor, size: 30),
+            //   ),
+            // ) : const SizedBox(),
+
+            orderController.supportReasons!.isNotEmpty ? Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  constraints: BoxConstraints(maxHeight: context.height*0.5, minHeight: 30),
+                  width: isDesktop ? 600 : context.width * 0.8,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      border: Border.all(color: Theme.of(context).disabledColor),
+                      boxShadow: [BoxShadow(color: Theme.of(context).disabledColor)]
+                  ),
+                  margin: EdgeInsets.only(right: isDesktop ? 100 : 0),
+                  // padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+
+                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        const SizedBox(),
+
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                          child: Text('choose_the_reason_for_support'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                        ),
+
+                        IconButton(onPressed: ()=> Get.back(), icon: const Icon(Icons.clear)),
+                      ]),
+
+                      Container(
+                        constraints: BoxConstraints(maxHeight: context.height*0.3, minHeight: 30),
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                        child: ListView.builder(
+                            itemCount: orderController.supportReasons!.length,
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              return InkWell(
+                                onTap: (){
+                                  Get.back(result: orderController.supportReasons![index]);
+                                },
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).cardColor,
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                    boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5))]
+                                  ),
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                  margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                                  child: Text(orderController.supportReasons![index]??'', style: robotoRegular),
+                                ),
+                              );
+                            }),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Transform.rotate(
+                //   angle: pi,
+                //   child: Container(
+                //     height: 50, width: 50, color: Theme.of(context).cardColor,
+                //   ),
+                // )
+              ],
+            ) : const SizedBox(),
+          ],
         ),
       );
     });
