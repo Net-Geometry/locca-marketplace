@@ -253,7 +253,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           },
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-                            child: Image.asset(Images.image, width: 25, height: 25, color: Theme.of(context).hintColor),
+                            child: Image.asset(Images.image, width: 25, height: 25, color: Theme.of(context).primaryColor),
                           ),
                         ),
 
@@ -294,6 +294,9 @@ class _ChatScreenState extends State<ChatScreen> {
                         ),
 
                         GetBuilder<ChatController>(builder: (chatController) {
+                          bool showMessageSuggestion = (widget.orderChatModel != null && _inputMessageController.text.isEmpty&& chatController.chatImage.isEmpty
+                              && Get.find<OrderController>().supportReasons != null && Get.find<OrderController>().supportReasons!.isNotEmpty);
+
                           return chatController.isLoading ? const Padding(
                             padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                             child: SizedBox(height: 25, width: 25, child: CircularProgressIndicator()),
@@ -336,9 +339,8 @@ class _ChatScreenState extends State<ChatScreen> {
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                               child: Image.asset(
-                               (widget.orderChatModel != null && _inputMessageController.text.isEmpty&& chatController.chatImage.isEmpty
-                                   && Get.find<OrderController>().supportReasons != null && Get.find<OrderController>().supportReasons!.isNotEmpty) ? Images.suggestionMessage : Images.send, width: 25, height: 25,
-                                color: chatController.isSendButtonActive ? Theme.of(context).primaryColor : Theme.of(context).hintColor,
+                               showMessageSuggestion ? Images.suggestionMessage : Images.send, width: 25, height: 25,
+                                color: chatController.isSendButtonActive || showMessageSuggestion ? Theme.of(context).primaryColor : Theme.of(context).hintColor,
                               ),
                             ),
                           );
