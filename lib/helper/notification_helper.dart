@@ -33,9 +33,9 @@ class NotificationHelper {
 
           final Map<NotificationType, Function> notificationActions = {
             NotificationType.order: () {
-              if(AuthHelper.isGuestLoggedIn()){
+              if(AuthHelper.isGuestLoggedIn()) {
                 Get.to(()=> const DashboardScreen(pageIndex: 3, fromSplash: false));
-              }else{
+              } else {
                 Get.toNamed(RouteHelper.getOrderDetailsRoute(int.parse(payload.orderId.toString()), fromNotification: true));
               }
             },

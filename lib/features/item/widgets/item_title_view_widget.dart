@@ -202,51 +202,44 @@ class ItemTitleViewWidget extends StatelessWidget {
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             Row(children: [
-              Flexible(child: Text(
-                item?.name ?? '',
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
-                maxLines: 2, overflow: TextOverflow.ellipsis,
-              )),
-              SizedBox(width: item!.isStoreHalalActive! && item!.isHalalItem! ? Dimensions.paddingSizeExtraSmall : 0),
+              Expanded(
+                child: Row(children: [
+                  Flexible(child: Text(
+                    item?.name ?? '',
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                    maxLines: 2, overflow: TextOverflow.ellipsis,
+                  )),
+                  SizedBox(width: item!.isStoreHalalActive! && item!.isHalalItem! ? Dimensions.paddingSizeExtraSmall : 0),
 
-              item!.isStoreHalalActive! && item!.isHalalItem! ? CustomToolTip(
-                message: 'this_is_a_halal_food'.tr,
-                preferredDirection: AxisDirection.up,
-                child: const CustomAssetImageWidget(Images.halalTag, height: 30, width: 30),
-              ) : const SizedBox(),
-
-              item!.availableTimeStarts != null ? const SizedBox() : GetBuilder<FavouriteController>(
-                  builder: (favouriteController) {
-                    return Row(
-                      children: [
-                        // Text(
-                        //   favouriteController.localWishes.contains(item.id) ? (item.wishlistCount+1).toString() : favouriteController.localRemovedWishes
-                        //       .contains(item.id) ? (item.wishlistCount-1).toString() : item.wishlistCount.toString(),
-                        //   style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
-                        // ),
-                        // SizedBox(width: 5),
-
-                        InkWell(
-                          onTap: () {
-                            if(isLoggedIn){
-                              if(favouriteController.wishItemIdList.contains(item!.id)) {
-                                favouriteController.removeFromFavouriteList(item!.id, false);
-                              }else {
-                                favouriteController.addToFavouriteList(item, null, false);
-                              }
-                            }else {
-                              showCustomSnackBar('you_are_not_logged_in'.tr);
-                            }
-                          },
-                          child: Icon(
-                            favouriteController.wishItemIdList.contains(item!.id) ? Icons.favorite : Icons.favorite_border, size: 25,
-                            color: favouriteController.wishItemIdList.contains(item!.id) ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                          ),
-                        ),
-                      ],
-                    );
-                  }
+                  item!.isStoreHalalActive! && item!.isHalalItem! ? CustomToolTip(
+                    message: 'this_is_a_halal_food'.tr,
+                    preferredDirection: AxisDirection.up,
+                    child: const CustomAssetImageWidget(Images.halalTag, height: 30, width: 30),
+                  ) : const SizedBox(),
+                  /*item!.availableTimeStarts != null ? const SizedBox() : */
+                ]),
               ),
+
+              GetBuilder<FavouriteController>(builder: (favouriteController) {
+                return InkWell(
+                  onTap: () {
+                    if(isLoggedIn){
+                      if(favouriteController.wishItemIdList.contains(item!.id)) {
+                        favouriteController.removeFromFavouriteList(item!.id, false);
+                      }else {
+                        favouriteController.addToFavouriteList(item, null, false);
+                      }
+                    }else {
+                      showCustomSnackBar('you_are_not_logged_in'.tr);
+                    }
+                  },
+                  child: Icon(
+                    favouriteController.wishItemIdList.contains(item!.id) ? Icons.favorite : Icons.favorite_border, size: 30,
+                    color: favouriteController.wishItemIdList.contains(item!.id) ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                  ),
+                );
+              }),
+
             ]),
             const SizedBox(height: 5),
 
