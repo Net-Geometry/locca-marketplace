@@ -109,9 +109,10 @@ class SplashScreenState extends State<SplashScreen> {
       NotificationType.add_fund: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
       NotificationType.referral_earn: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
       NotificationType.cashback: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+      NotificationType.general: () => Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
     };
 
-    notificationActions[notificationType]?.call() ?? Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true));
+    notificationActions[notificationType]?.call();
   }
 
   Future<void> _forLoggedInUserRouteProcess() async {

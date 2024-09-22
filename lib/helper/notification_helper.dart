@@ -46,9 +46,10 @@ class NotificationHelper {
             NotificationType.add_fund: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
             NotificationType.referral_earn: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
             NotificationType.cashback: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+            NotificationType.general: () => Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
           };
 
-          notificationActions[payload.notificationType]?.call() ?? Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true));
+          notificationActions[payload.notificationType]?.call();
         }
       }catch (_) {}
       return;
@@ -125,9 +126,10 @@ class NotificationHelper {
             NotificationType.add_fund: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
             NotificationType.referral_earn: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
             NotificationType.cashback: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+            NotificationType.general: () => Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
           };
 
-          notificationActions[notificationBody.notificationType]?.call() ?? Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true));
+          notificationActions[notificationBody.notificationType]?.call();
         }
       }catch (_) {}
     });
