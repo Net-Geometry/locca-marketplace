@@ -16,7 +16,7 @@ class LocationSearchDialogWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TextEditingController searchController = TextEditingController();
+    final TextEditingController controller = TextEditingController();
 
     return Container(
       width: 500,
@@ -28,8 +28,8 @@ class LocationSearchDialogWidget extends StatelessWidget {
       child: Material(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
         child: SizedBox(width: ResponsiveHelper.isDesktop(context) ? 600 : Dimensions.webMaxWidth, child: TypeAheadField(
-          builder: (context, controller, focusNode) => TextField(
-            controller: searchController,
+          textFieldConfiguration: TextFieldConfiguration(
+            controller: controller,
             textInputAction: TextInputAction.search,
             autofocus: true,
             textCapitalization: TextCapitalization.words,
@@ -65,7 +65,7 @@ class LocationSearchDialogWidget extends StatelessWidget {
               ]),
             );
           },
-          onSelected: (PredictionModel suggestion) {
+          onSuggestionSelected: (PredictionModel suggestion) {
             if(isPickedUp == null) {
               Get.find<LocationController>().setLocation(suggestion.placeId, suggestion.description, mapController);
             }else {

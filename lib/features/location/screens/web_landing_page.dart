@@ -142,7 +142,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                     padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                     child: Row(children: [
                       Expanded(child: TypeAheadField(
-                        builder: (context, controller, focusNode) => TextField(
+                        textFieldConfiguration: TextFieldConfiguration(
                           controller: _controller,
                           textInputAction: TextInputAction.search,
                           textCapitalization: TextCapitalization.words,
@@ -192,7 +192,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                             ]),
                           );
                         },
-                        onSelected: (PredictionModel suggestion) async {
+                        onSuggestionSelected: (PredictionModel suggestion) async {
                           _controller.text = suggestion.description ?? '';
                           _address = await Get.find<LocationController>().setLocation(suggestion.placeId, suggestion.description, null);
                         },
