@@ -266,14 +266,15 @@ class _CartScreenState extends State<CartScreen> {
                           Text('item_price'.tr, style: robotoRegular),
                           PriceConverter.convertAnimationPrice(cartController.itemPrice, textStyle: robotoRegular),
                         ]),
-                        SizedBox(height: cartController.variationPrice > 0 ? Dimensions.paddingSizeSmall : 0),
+                        SizedBox(height: cartController.variationPrice > 0 && ModuleHelper.getModuleConfig(cartController.cartList.first.item!.moduleType).newVariation!
+                            ? Dimensions.paddingSizeSmall : 0),
 
-                        cartController.variationPrice > 0 ? Row(
+                        cartController.variationPrice > 0 && ModuleHelper.getModuleConfig(cartController.cartList.first.item!.moduleType).newVariation! ? Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text('variations'.tr, style: robotoRegular),
                             Text(
-                              '${ModuleHelper.getModuleConfig(cartController.cartList.first.item!.moduleType).newVariation! ? '(+)' : ''} ${PriceConverter.convertPrice(cartController.variationPrice)}',
+                              '(+) ${PriceConverter.convertPrice(cartController.variationPrice)}',
                               style: robotoRegular, textDirection: TextDirection.ltr,
                             ),
                           ],
