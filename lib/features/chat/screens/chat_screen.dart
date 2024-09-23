@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -7,7 +6,6 @@ import 'package:sixam_mart/common/widgets/hover/text_hover.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/features/chat/domain/models/order_chat_model.dart';
 import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
-import 'package:sixam_mart/features/home/widgets/cashback_dialog_widget.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/widgets/support_reason_bottom_sheet.dart';
@@ -447,13 +445,6 @@ class MessageSuggestionWidget extends StatelessWidget {
                     ],
                   ),
                 ),
-
-                // Transform.rotate(
-                //   angle: pi,
-                //   child: Container(
-                //     height: 50, width: 50, color: Theme.of(context).cardColor,
-                //   ),
-                // )
               ],
             ) : const SizedBox(),
           ],
