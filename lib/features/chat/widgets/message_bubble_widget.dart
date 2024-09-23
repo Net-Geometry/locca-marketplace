@@ -226,30 +226,37 @@ class MessageBubbleWidget extends StatelessWidget {
           ),
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-              Row(children: [
-                Text('${'order_id'.tr} ', style: robotoMedium),
-                Text('#${order.id}', style: robotoBold),
+                Row(children: [
+                  Text('${'order_id'.tr} ', style: robotoMedium),
+                  Text('#${order.id}', style: robotoBold),
+                ]),
+
+                Text('${'total'.tr}: ${PriceConverter.convertPrice(order.orderAmount ?? 0)}', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+
               ]),
+            ),
 
-              Text('${'total'.tr}: ${PriceConverter.convertPrice(order.orderAmount ?? 0)}', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-
-            ]),
-
-            Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Container(
-                decoration: BoxDecoration(
-                  color: Colors.deepPurple.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            Expanded(
+              child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.end, children: [
+                Container(
+                  decoration: BoxDecoration(
+                    color: Colors.deepPurple.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  ),
+                  padding: const EdgeInsets.all(4),
+                  margin: const EdgeInsets.only(bottom: 4),
+                  child: Text(
+                    '${order.orderStatus}'.tr, maxLines: 2, overflow: TextOverflow.ellipsis,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.deepPurple),
+                  ),
                 ),
-                padding: const EdgeInsets.all(4),
-                margin: const EdgeInsets.only(bottom: 4),
-                child: Text('${order.orderStatus}'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.deepPurple)),
-              ),
 
-              Text(DateConverter.stringToLocalDateOnly(order.createdAt!), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
-            ]),
+                Text(DateConverter.stringToLocalDateOnly(order.createdAt!), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+              ]),
+            ),
 
           ]),
         ),

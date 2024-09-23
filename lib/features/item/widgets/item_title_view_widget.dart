@@ -120,9 +120,6 @@ class ItemTitleViewWidget extends StatelessWidget {
           (itemController.item!.genericName != null && itemController.item!.genericName!.isNotEmpty) ? Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('generic_name'.tr, style: robotoMedium),
-              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
               Wrap(children: List.generate(itemController.item!.genericName!.length, (index) {
                 return Text(
                   '${itemController.item!.genericName![index]}${itemController.item!.genericName!.length-1 == index ? '.' : ', '}',
@@ -242,6 +239,19 @@ class ItemTitleViewWidget extends StatelessWidget {
 
             ]),
             const SizedBox(height: 5),
+
+            (item!.genericName != null && item!.genericName!.isNotEmpty) ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(children: List.generate(item!.genericName!.length, (index) {
+                  return Text(
+                    '${item!.genericName![index]}${item!.genericName!.length-1 == index ? '.' : ', '}',
+                    style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withOpacity(0.5)),
+                  );
+                })),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+              ],
+            ) : const SizedBox(),
 
             InkWell(
               onTap: () {
