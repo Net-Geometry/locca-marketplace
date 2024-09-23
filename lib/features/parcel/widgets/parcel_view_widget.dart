@@ -159,7 +159,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                 widget.floorController.text = senderAddress[index].floor ?? '';
                                 widget.nameController.text = senderAddress[index].contactPersonName ?? '';
                                 await _splitPhoneNumber(senderAddress[index].contactPersonNumber??'');
-                                parcelController.setCountryCode(_addressCountryCode!, true);
+                                parcelController.setCountryCode(_addressCountryCode?? _countryCode!, true);
 
                                 // widget.phoneController.text = senderAddress[index].contactPersonNumber ?? '';
                               }else{
