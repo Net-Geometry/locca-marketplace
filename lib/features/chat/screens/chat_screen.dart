@@ -309,11 +309,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                   Get.dialog(const MessageSuggestionWidget(), barrierColor: Colors.transparent).then((value) async {
                                       if(value != null) {
                                         _inputMessageController.text = value;
-                                        await chatController.sendMessage(
-                                          message: _inputMessageController.text, notificationBody: widget.notificationBody,
-                                          conversationID: widget.conversationID, index: widget.index,
-                                        );
-                                        _inputMessageController.clear();
+                                        chatController.toggleSendButtonActivity();
                                       }
                                   });
                                 } else {
@@ -321,11 +317,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                       backgroundColor: Colors.transparent, isScrollControlled: true).then((value) async {
                                         if(value != null) {
                                           _inputMessageController.text = value;
-                                          await chatController.sendMessage(
-                                            message: _inputMessageController.text, notificationBody: widget.notificationBody,
-                                            conversationID: widget.conversationID, index: widget.index,
-                                          );
-                                          _inputMessageController.clear();
+                                          chatController.toggleSendButtonActivity();
                                         }
                                   });
                                 }

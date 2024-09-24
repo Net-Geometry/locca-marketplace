@@ -1285,5 +1285,7 @@
   "generic_name": "Nombre genérico",
   "house_name": "Nombre de la casa",
   "floor_number": "Número de piso",
-  "road": "Calle"
+  "road": "Calle",
+  "modules_are_available": "Los módulos están disponibles",
+  "no_modules_are_available": "No hay módulos disponibles"
 }

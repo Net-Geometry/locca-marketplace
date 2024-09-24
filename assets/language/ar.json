@@ -1286,5 +1286,7 @@
   "generic_name": "الاسم العام",
   "house_name": "اسم المنزل",
   "floor_number": "رقم الطابق",
-  "road": "الطريق"
+  "road": "الطريق",
+  "modules_are_available": "الوحدات متاحة",
+  "no_modules_are_available": "لا توجد وحدات متاحة"
 }

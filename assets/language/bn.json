@@ -1286,5 +1286,7 @@
   "generic_name": "সাধারণ নাম",
   "house_name": "বাড়ির নাম",
   "floor_number": "তলার সংখ্যা",
-  "road": "রাস্তা"
+  "road": "রাস্তা",
+  "modules_are_available": "মডিউলগুলি উপলব্ধ",
+  "no_modules_are_available": "কোন মডিউল উপলব্ধ নেই"
 }
