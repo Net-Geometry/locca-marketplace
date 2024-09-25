@@ -100,6 +100,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                         id: address.id, addressType: address.addressType, contactPersonNumber: address.contactPersonNumber, contactPersonName: address.contactPersonName,
                                         address: address.address, latitude: address.latitude, longitude: address.longitude, zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0,
                                         zoneIds: address.zoneIds, method: address.method, streetNumber: address.streetNumber, house: address.house, floor: address.floor,
+                                        zoneData: responseModel.zoneData,
                                       );
 
                                       if(parcelController.isPickedUp!) {
