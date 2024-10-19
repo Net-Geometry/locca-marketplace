@@ -7,6 +7,7 @@ import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/domain/models/signup_body_model.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/features/auth/widgets/condition_check_box_widget.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -357,6 +358,7 @@ class SignUpScreenState extends State<SignUpScreen> {
         SignUpBodyModel signUpBody = SignUpBodyModel(
           fName: firstName, lName: lastName, email: email, phone: numberWithCountryCode,
           password: password, refCode: referCode, deviceToken: deviceToken,
+          guestId: int.parse(AuthHelper.getGuestId()),
         );
         authController.registration(signUpBody).then((status) async {
           if (status.isSuccess) {

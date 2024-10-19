@@ -6,6 +6,7 @@ class SignUpBodyModel {
   String? password;
   String? refCode;
   String? deviceToken;
+  int? guestId;
 
   SignUpBodyModel({
     this.fName,
@@ -15,6 +16,7 @@ class SignUpBodyModel {
     this.password,
     this.refCode = '',
     this.deviceToken,
+    this.guestId,
   });
 
   SignUpBodyModel.fromJson(Map<String, dynamic> json) {
@@ -25,6 +27,7 @@ class SignUpBodyModel {
     password = json['password'];
     refCode = json['ref_code'];
     deviceToken = json['cm_firebase_token'];
+    guestId = json['guest_id'];
   }
 
   Map<String, dynamic> toJson() {
@@ -36,6 +39,7 @@ class SignUpBodyModel {
     data['password'] = password;
     data['ref_code'] = refCode;
     data['cm_firebase_token'] = deviceToken;
+    data['guest_id'] = guestId;
     return data;
   }
 }
