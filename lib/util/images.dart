@@ -276,6 +276,10 @@ class Images {
   static const String languageBackground = 'assets/image/language_bg.png';
   static const String chatSupport = 'assets/image/chat_support.png';
   static const String suggestionMessage = 'assets/image/suggestion_message.png';
+  static const String otp = 'assets/image/otp.png';
+  static const String otpVerification = 'assets/image/otp_verification.png';
+  static const String verifiedIcon = 'assets/image/verified.png';
+  static const String unverifiedIcon = 'assets/image/unverified.png';
 
 
   static const String referBg = 'assets/image/refer_bg.svg';

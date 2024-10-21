@@ -1,23 +1,8 @@
-import 'dart:convert';
-import 'package:country_code_picker/country_code_picker.dart';
-import 'package:sixam_mart/features/language/controllers/language_controller.dart';
-import 'package:sixam_mart/features/location/controllers/location_controller.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
-import 'package:sixam_mart/features/auth/domain/models/signup_body_model.dart';
-import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
-import 'package:sixam_mart/features/auth/widgets/condition_check_box_widget.dart';
-import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/custom_validator.dart';
+import 'package:sixam_mart/features/auth/widgets/sign_up_widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/helper/validate_check.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/common/widgets/custom_button.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/common/widgets/menu_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -31,7 +16,7 @@ class SignUpScreen extends StatefulWidget {
 }
 
 class SignUpScreenState extends State<SignUpScreen> {
-  final FocusNode _firstNameFocus = FocusNode();
+/*  final FocusNode _firstNameFocus = FocusNode();
   final FocusNode _lastNameFocus = FocusNode();
   final FocusNode _emailFocus = FocusNode();
   final FocusNode _phoneFocus = FocusNode();
@@ -55,29 +40,30 @@ class SignUpScreenState extends State<SignUpScreen> {
 
     _formKeySignUp = GlobalKey<FormState>();
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
-  }
+  }*/
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        appBar: (ResponsiveHelper.isDesktop(context) ? null : !widget.exitFromApp ? AppBar(leading: IconButton(
-          onPressed: () => Get.back(),
-          icon: Icon(Icons.arrow_back_ios_rounded, color: Theme.of(context).textTheme.bodyLarge!.color),
-        ), elevation: 0, backgroundColor: Colors.transparent,
-          actions: const [SizedBox()],
-        ) : null),
-        backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).cardColor,
-        endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
-        body: Center(
+    return Scaffold(
+      appBar: (ResponsiveHelper.isDesktop(context) ? null : !widget.exitFromApp ? AppBar(leading: IconButton(
+        onPressed: () => Get.back(),
+        icon: Icon(Icons.arrow_back_ios_rounded, color: Theme.of(context).textTheme.bodyLarge!.color),
+      ), elevation: 0, backgroundColor: Colors.transparent,
+        actions: const [SizedBox()],
+      ) : null),
+      backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).cardColor,
+      endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
+      body: SafeArea(
+        child: Center(
           child: Container(
             width: context.width > 700 ? 700 : context.width,
             padding: context.width > 700 ? const EdgeInsets.all(0) : const EdgeInsets.all(Dimensions.paddingSizeLarge),
             margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
             decoration: context.width > 700 ? BoxDecoration(
-              color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              color: Theme.of(context).cardColor,
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             ) : null,
-            child: GetBuilder<AuthController>(builder: (authController) {
+            child: /*GetBuilder<AuthController>(builder: (authController) {
 
               return SingleChildScrollView(
                 child: Stack(
@@ -312,14 +298,40 @@ class SignUpScreenState extends State<SignUpScreen> {
                 ),
               );
 
-            }),
+            }),*/
+
+            SingleChildScrollView(
+              child: Column(children: [
+
+                ResponsiveHelper.isDesktop(context) ? Align(
+                  alignment: Alignment.topRight,
+                  child: IconButton(
+                    onPressed: () => Get.back(),
+                    icon: const Icon(Icons.clear),
+                  ),
+                ) : const SizedBox(),
+
+                Image.asset(Images.logo, width: 125),
+                const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: Text('sign_up'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+                ),
+                const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                const SignUpWidget(),
+
+              ]),
+            ),
+
           ),
         ),
       ),
     );
   }
 
-  void _register(AuthController authController, String countryCode) async {
+  /*void _register(AuthController authController, String countryCode) async {
     String firstName = _firstNameController.text.trim();
     String lastName = _lastNameController.text.trim();
     String email = _emailController.text.trim();
@@ -383,5 +395,5 @@ class SignUpScreenState extends State<SignUpScreen> {
       }
     }
 
-  }
+  }*/
 }

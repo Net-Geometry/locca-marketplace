@@ -14,7 +14,7 @@ class ConditionCheckBoxWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(mainAxisAlignment: forDeliveryMan ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
+    return Row(mainAxisAlignment: MainAxisAlignment.start, children: [
 
       forDeliveryMan ? GetBuilder<DeliverymanRegistrationController>(builder: (dmRegController) {
         return GetBuilder<AuthController>(builder: (authController) {

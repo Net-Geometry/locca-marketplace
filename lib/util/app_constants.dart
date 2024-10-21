@@ -145,6 +145,8 @@ class AppConstants {
   static const String searchSuggestionsUri = '/api/v1/items/item-or-store-search';
   static const String searchPopularCategoriesUri = '/api/v1/categories/popular';
   static const String firebaseAuthVerify = '/api/v1/auth/firebase-verify-token';
+  static const String personalInformationUri = '/api/v1/auth/update-info';
+  static const String firebaseResetPassword = '/api/v1/auth/firebase-reset-password';
 
   ///Subscription
   static const String businessPlanUri = '/api/v1/vendor/business_plan';

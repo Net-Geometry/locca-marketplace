@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:sixam_mart/features/auth/widgets/sign_in/sign_in_view.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
@@ -36,15 +37,15 @@ class SignInScreen extends StatefulWidget {
 }
 
 class SignInScreenState extends State<SignInScreen> {
-  final FocusNode _phoneFocus = FocusNode();
+/*  final FocusNode _phoneFocus = FocusNode();
   final FocusNode _passwordFocus = FocusNode();
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  String? _countryDialCode;
+  String? _countryDialCode;*/
   bool _canExit = GetPlatform.isWeb ? true : false;
-  GlobalKey<FormState>? _formKeyLogin;
+  //GlobalKey<FormState>? _formKeyLogin;
 
-  @override
+/*  @override
   void initState() {
     super.initState();
 
@@ -53,7 +54,7 @@ class SignInScreenState extends State<SignInScreen> {
         : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
     _phoneController.text =  Get.find<AuthController>().getUserNumber();
     _passwordController.text = Get.find<AuthController>().getUserPassword();
-  }
+  }*/
 
   @override
   Widget build(BuildContext context) {
@@ -88,10 +89,10 @@ class SignInScreenState extends State<SignInScreen> {
           return;
         }
       },
-      child: SafeArea(
-        child: Scaffold(
-          backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).cardColor,
-          appBar: (ResponsiveHelper.isDesktop(context) ? null : !widget.exitFromApp ? AppBar(leading: IconButton(
+      child: Scaffold(
+        backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).cardColor,
+        appBar: (ResponsiveHelper.isDesktop(context) ? null : !widget.exitFromApp ? AppBar(
+          leading: IconButton(
             onPressed: () {
               if(widget.fromNotification) {
                 Navigator.pushNamed(context, RouteHelper.getInitialRoute());
@@ -100,20 +101,23 @@ class SignInScreenState extends State<SignInScreen> {
               }
             },
             icon: Icon(Icons.arrow_back_ios_rounded, color: Theme.of(context).textTheme.bodyLarge!.color),
-          ), elevation: 0, backgroundColor: Colors.transparent,
-          actions: const [SizedBox()],
-          ) : null),
-          endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-          body: Center(
+          ),
+          elevation: 0, backgroundColor: Theme.of(context).cardColor, actions: const [SizedBox()],
+        ) : null),
+        endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+
+        body: SafeArea(
+          child: Align(
+            alignment: Alignment.center,
             child: Container(
-              height: ResponsiveHelper.isDesktop(context) ? 690 : null,
               width: context.width > 700 ? 500 : context.width,
-              padding: context.width > 700 ? const EdgeInsets.symmetric(horizontal: 0) : const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge),
+              padding: context.width > 700 ? const EdgeInsets.all(50) : const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge),
+              margin: context.width > 700 ? const EdgeInsets.all(50) : EdgeInsets.zero,
               decoration: context.width > 700 ? BoxDecoration(
                 color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 boxShadow: ResponsiveHelper.isDesktop(context) ? null : const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
               ) : null,
-              child: GetBuilder<AuthController>(builder: (authController) {
+              child: /*GetBuilder<AuthController>(builder: (authController) {
                 return Center(
                     child: SingleChildScrollView(
                       child: Stack(
@@ -273,7 +277,26 @@ class SignInScreenState extends State<SignInScreen> {
                       ),
                     ),
                   );
-              }),
+              }),*/
+
+              SingleChildScrollView(
+                child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
+
+                  ResponsiveHelper.isDesktop(context) ? Align(
+                    alignment: Alignment.topRight,
+                    child: IconButton(
+                      onPressed: () => Get.back(),
+                      icon: const Icon(Icons.clear),
+                    ),
+                  ) : const SizedBox(),
+
+                  Image.asset(Images.logo, width: 125),
+                  const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
+
+                  SignInView(exitFromApp: widget.exitFromApp, backFromThis: widget.backFromThis, isOtpViewEnable: (v){},),
+
+                ]),
+              ),
             ),
           ),
         ),
@@ -281,7 +304,7 @@ class SignInScreenState extends State<SignInScreen> {
     );
   }
 
-  void _login(AuthController authController, String countryDialCode) async {
+/*  void _login(AuthController authController, String countryDialCode) async {
     String phone = _phoneController.text.trim();
     String password = _passwordController.text.trim();
     String numberWithCountryCode = countryDialCode+phone;
@@ -336,5 +359,5 @@ class SignInScreenState extends State<SignInScreen> {
       }
     }
 
-  }
+  }*/
 }
