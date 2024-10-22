@@ -69,7 +69,7 @@ class AddressController extends GetxController implements GetxService {
         responseModel = ResponseModel(false, (Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'your_selected_location_is_from_different_zone'.tr : 'your_selected_location_is_from_different_zone_store'.tr));
       }else {
         await getAddressList();
-        // Get.find<CheckoutController>().setAddressIndex(1);
+        Get.find<CheckoutController>().setAddressIndex(1);
         responseModel = ResponseModel(true, responseModel.message);
       }
     }
