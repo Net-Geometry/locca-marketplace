@@ -110,9 +110,14 @@ class _ChatScreenState extends State<ChatScreen> {
               },
               icon: const Icon(Icons.arrow_back_ios),
             ),
-            title: Text(chatController.messageModel != null ? '${chatController.messageModel!.conversation!.receiver!.fName}'
-                ' ${chatController.messageModel!.conversation!.receiver!.lName}' : 'receiver_name'.tr),
-            backgroundColor: Theme.of(context).primaryColor,
+            title: Text(
+              chatController.messageModel != null ? '${chatController.messageModel!.conversation!.receiver!.fName}'' ${chatController.messageModel!.conversation!.receiver!.lName}' : 'receiver_name'.tr,
+              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, fontWeight: FontWeight.w600, color: Theme.of(context).textTheme.bodyLarge!.color),
+            ),
+            backgroundColor: Theme.of(context).cardColor,
+            surfaceTintColor: Theme.of(context).cardColor,
+            shadowColor: Theme.of(context).disabledColor.withOpacity(0.5),
+            elevation: 2,
             actions: <Widget>[
               Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -120,7 +125,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   width: 40, height: 40, alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(50),
-                    border: Border.all(width: 2,color: Theme.of(context).cardColor),
+                    border: Border.all(width: 1, color: Theme.of(context).primaryColor),
                     color: Theme.of(context).cardColor,
                   ),
                   child: ClipOval(child: CustomImage(
@@ -202,48 +207,55 @@ class _ChatScreenState extends State<ChatScreen> {
                   }),
 
                   (chatController.messageModel != null && (chatController.messageModel!.status! || chatController.messageModel!.messages!.isEmpty)) ? Container(
-                    color: Theme.of(context).cardColor,
+                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+                    ),
                     child: Column(children: [
 
                       GetBuilder<ChatController>(builder: (chatController) {
 
                         return chatController.chatImage.isNotEmpty ? SizedBox(height: 100,
                           child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: chatController.chatImage.length,
-                              itemBuilder: (BuildContext context, index){
-                                return  chatController.chatImage.isNotEmpty ? Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Stack(children: [
+                            scrollDirection: Axis.horizontal,
+                            itemCount: chatController.chatImage.length,
+                            itemBuilder: (BuildContext context, index){
+                              return  chatController.chatImage.isNotEmpty ? Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Stack(clipBehavior: Clip.none, children: [
 
-                                    Container(width: 100, height: 100,
-                                      decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(20))),
-                                      child: ClipRRect(
-                                        borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault)),
-                                        child: Image.memory(
-                                          chatController.chatRawImage[index], width: 100, height: 100, fit: BoxFit.cover,
+                                  Container(
+                                    width: 70, height: 90,
+                                    decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(20))),
+                                    child: ClipRRect(
+                                      borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeSmall)),
+                                      child: Image.memory(
+                                        chatController.chatRawImage[index], width: 70, height: 90, fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                  ),
+
+                                  Positioned(
+                                    top: -5, right: -5,
+                                    child: InkWell(
+                                      onTap : () => chatController.removeImage(index, _inputMessageController.text.trim()),
+                                      child: Container(
+                                        decoration: const BoxDecoration(
+                                          color: Color(0xff9EADC1),
+                                          borderRadius: BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault)),
+                                        ),
+                                        child: const Padding(
+                                          padding: EdgeInsets.all(4.0),
+                                          child: Icon(Icons.clear, color: Colors.white, size: 15),
                                         ),
                                       ),
                                     ),
-
-                                    Positioned(top:0, right:0,
-                                      child: InkWell(
-                                        onTap : () => chatController.removeImage(index, _inputMessageController.text.trim()),
-                                        child: Container(
-                                          decoration: const BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius: BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault))
-                                          ),
-                                          child: const Padding(
-                                            padding: EdgeInsets.all(4.0),
-                                            child: Icon(Icons.clear, color: Colors.red, size: 15),
-                                          ),
-                                        ),
-                                      ),
-                                    )],
-                                  ),
-                                ) : const SizedBox();
-                              }),
+                                  )],
+                                ),
+                              ) : const SizedBox();
+                            },
+                          ),
                         ) : const SizedBox();
                       }),
 
@@ -259,11 +271,11 @@ class _ChatScreenState extends State<ChatScreen> {
                           ),
                         ),
 
-                        SizedBox(
+                       /* SizedBox(
                           height: 25,
                           child: VerticalDivider(width: 0, thickness: 1, color: Theme.of(context).hintColor),
-                        ),
-                        const SizedBox(width: Dimensions.paddingSizeDefault),
+                        ),*/
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                         Expanded(
                           child: TextField(
@@ -341,8 +353,7 @@ class _ChatScreenState extends State<ChatScreen> {
                               ),
                             ),
                           );
-                        }
-                        ),
+                        }),
 
                       ]),
                     ]),

@@ -83,7 +83,7 @@ class SocialLoginWidget extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Image.asset(Images.facebook, height: 20, width: 20),
+                    Image.asset(Images.socialFacebook, height: 20, width: 20),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
                     Text('continue_with_facebook'.tr, style: robotoMedium.copyWith()),
@@ -197,7 +197,7 @@ class SocialLoginWidget extends StatelessWidget {
                 borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
                 boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5, offset: const Offset(2, 2))],
               ),
-              child: Image.asset(Images.facebook),
+              child: Image.asset(Images.socialFacebook),
             ),
           ),
         ) : const SizedBox(),
