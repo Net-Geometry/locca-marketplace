@@ -72,6 +72,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<CampaignController>().getItemCampaignList(reload);
       Get.find<ItemController>().getPopularItemList(reload, 'all', false);
       Get.find<StoreController>().getLatestStoreList(reload, 'all', false);
+      Get.find<StoreController>().getTopOfferStoreList(reload, false);
       Get.find<ItemController>().getReviewedItemList(reload, 'all', false);
       Get.find<ItemController>().getRecommendedItemList(reload, 'all', false);
       Get.find<StoreController>().getStoreList(1, reload);
@@ -215,6 +216,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Get.find<CampaignController>().getBasicCampaignList(true);
                   await Get.find<ItemController>().getPopularItemList(true, 'all', false);
                   await Get.find<StoreController>().getLatestStoreList(true, 'all', false);
+                  await Get.find<StoreController>().getTopOfferStoreList(true, false);
                   await Get.find<ItemController>().getReviewedItemList(true, 'all', false);
                   await Get.find<StoreController>().getStoreList(1, true);
                   Get.find<AdvertisementController>().getAdvertisementList();

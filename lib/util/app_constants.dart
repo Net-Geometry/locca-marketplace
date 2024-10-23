@@ -13,8 +13,8 @@ class AppConstants {
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'http://192.168.50.235/Backend-6amMart';
-  //static const String baseUrl = 'https://6ammart-demo.6amdev.xyz';
+  static const String baseUrl = 'http://192.168.50.170/mart';
+  // static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
@@ -66,6 +66,7 @@ class AppConstants {
   static const String storeUri = '/api/v1/stores/get-stores';
   static const String popularStoreUri = '/api/v1/stores/popular';
   static const String latestStoreUri = '/api/v1/stores/latest';
+  static const String topOfferStoreUri = '/api/v1/stores/top-offer-near-me';
   static const String storeDetailsUri = '/api/v1/stores/details/';
   static const String basicCampaignUri = '/api/v1/campaigns/basic';
   static const String itemCampaignUri = '/api/v1/campaigns/item';

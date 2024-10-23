@@ -147,7 +147,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                     : isFood ? const WebItemThatYouLoveViewWidget()
                     : isShop ? const WebSpecialOfferView(isFood: false, isShop: true)
                     : GetBuilder<CampaignController>(builder: (campaignController) {
-                  return campaignController.basicCampaignList == null ?  WebMostPopularItemBannerViewWidget(campaignController: campaignController)
+                      return campaignController.basicCampaignList == null ?  WebMostPopularItemBannerViewWidget(campaignController: campaignController)
                       : campaignController.basicCampaignList!.isEmpty ? const SizedBox()
                       : WebMostPopularItemBannerViewWidget(campaignController: campaignController);
                 }),

@@ -23,8 +23,8 @@ import 'package:sixam_mart/features/store/screens/store_screen.dart';
 
 class StoreCard extends StatelessWidget {
   final Store store;
-  final bool? isNewStore;
-  const StoreCard({super.key, required this.store, this.isNewStore = false});
+  final bool? isTopOffers;
+  const StoreCard({super.key, required this.store, this.isTopOffers = false});
 
   @override
   Widget build(BuildContext context) {
@@ -32,6 +32,10 @@ class StoreCard extends StatelessWidget {
     double distance = Get.find<StoreController>().getRestaurantDistance(
       LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
     );
+    double discount = store.discount?.discount ?? 0;
+    String discountType = store.discount?.discountType ?? '';
+    bool isRightSide = Get.find<SplashController>().configModel!.currencySymbolDirection == 'right';
+    String currencySymbol = Get.find<SplashController>().configModel!.currencySymbol!;
 
     return Stack(children: [
 
@@ -40,7 +44,7 @@ class StoreCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          boxShadow: ResponsiveHelper.isMobile(context) ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : null,
+          boxShadow: ResponsiveHelper.isMobile(context) ? [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 5, spreadRadius: 1)] : null,
         ),
         child: CustomInkWell(
           onTap: () {
@@ -126,7 +130,41 @@ class StoreCard extends StatelessWidget {
               ),
               Expanded(
                 flex: 2,
-                child: Row(children: [
+                child: isTopOffers! ? Container(
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).primaryColor.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                  ),
+                  child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Row(children: [
+                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                      Image.asset(Images.distanceLine, height: 15, width: 15, color: Theme.of(context).disabledColor,),
+                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                      Text('${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}', style: robotoBold.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                      Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+                    ]),
+
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).primaryColor,
+                        borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
+                      child: Text(
+                        discount > 0 ? '${(isRightSide || discountType == 'percent') ? '' : currencySymbol}$discount${discountType == 'percent' ? '%'
+                            : isRightSide ? currencySymbol : ''} ${'off'.tr}' : 'free_delivery'.tr,
+                        style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  ]),
+
+                ) : Row(children: [
 
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
@@ -192,7 +230,7 @@ class StoreCard extends StatelessWidget {
         ),
       ),
 
-      const NewTag(),
+      !isTopOffers! ? const NewTag() : const SizedBox(),
     ]);
   }
 }

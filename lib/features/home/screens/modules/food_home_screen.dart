@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/home/widgets/highlight_widget.dart';
 import 'package:sixam_mart/features/home/widgets/views/category_view.dart';
+import 'package:sixam_mart/features/home/widgets/views/top_offers_near_me.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/features/home/widgets/bad_weather_widget.dart';
@@ -49,6 +50,7 @@ class FoodHomeScreen extends StatelessWidget {
       const BestReviewItemView(),
       const BestStoreNearbyView(),
       const ItemThatYouLoveView(forShop: false),
+      const TopOffersNearMe(),
       const MostPopularItemView(isFood: true, isShop: false),
       const JustForYouView(),
       const NewOnMartView(isNewStore: true, isPharmacy: false, isShop: false),
