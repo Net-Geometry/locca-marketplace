@@ -107,21 +107,42 @@ class CategoryItemScreenState extends State<CategoryItemScreen> with TickerProvi
         },
         child: Scaffold(
           appBar: (ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : AppBar(
-            title: catController.isSearching ? TextField(
-              autofocus: true,
-              textInputAction: TextInputAction.search,
-              decoration: const InputDecoration(
-                hintText: 'Search...',
-                border: InputBorder.none,
+            backgroundColor: Theme.of(context).cardColor,
+            surfaceTintColor: Theme.of(context).cardColor,
+            shadowColor: Theme.of(context).disabledColor.withOpacity(0.5),
+            elevation: 2,
+            title: catController.isSearching ? SizedBox(
+              height: 45,
+              child: TextField(
+                autofocus: true,
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: 'Search...',
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    borderSide: BorderSide(color: Theme.of(context).disabledColor),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    borderSide: BorderSide(color: Theme.of(context).disabledColor),
+                  ),
+                  suffixIcon: IconButton(
+                    onPressed: () => catController.toggleSearch(),
+                    icon: Icon(
+                      catController.isSearching ? Icons.close_sharp : Icons.search,
+                      color: Theme.of(context).disabledColor,
+                    ),
+                  ),
+                ),
+                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge),
+                onSubmitted: (String query) {
+                  catController.searchData(
+                    query, catController.subCategoryIndex == 0 ? widget.categoryID
+                      : catController.subCategoryList![catController.subCategoryIndex].id.toString(),
+                    catController.type,
+                  );
+                }
               ),
-              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge),
-              onSubmitted: (String query) {
-                catController.searchData(
-                  query, catController.subCategoryIndex == 0 ? widget.categoryID
-                    : catController.subCategoryList![catController.subCategoryIndex].id.toString(),
-                  catController.type,
-                );
-              }
             ) : Text(widget.categoryName, style: robotoRegular.copyWith(
               fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
             )),
@@ -137,16 +158,16 @@ class CategoryItemScreenState extends State<CategoryItemScreen> with TickerProvi
                 }
               },
             ),
-            backgroundColor: Theme.of(context).cardColor,
-            elevation: 0,
             actions: [
-              IconButton(
+
+              !catController.isSearching ? IconButton(
                 onPressed: () => catController.toggleSearch(),
                 icon: Icon(
                   catController.isSearching ? Icons.close_sharp : Icons.search,
                   color: Theme.of(context).textTheme.bodyLarge!.color,
                 ),
-              ),
+              ) : const SizedBox(),
+
               IconButton(
                 onPressed: () => Get.toNamed(RouteHelper.getCartRoute()),
                 icon: CartWidget(color: Theme.of(context).textTheme.bodyLarge!.color, size: 25),
@@ -180,6 +201,7 @@ class CategoryItemScreenState extends State<CategoryItemScreen> with TickerProvi
           body: Center(child: SizedBox(
             width: Dimensions.webMaxWidth,
             child: Column(children: [
+              SizedBox(height: ResponsiveHelper.isDesktop(context) ? 0 : 10),
 
               (catController.subCategoryList != null && !catController.isSearching) ? Center(child: Container(
                 height: 40, width: Dimensions.webMaxWidth, color: Theme.of(context).cardColor,
