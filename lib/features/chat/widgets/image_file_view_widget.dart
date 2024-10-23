@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/features/chat/domain/models/chat_model.dart';
 import 'package:sixam_mart/features/chat/widgets/image_preview_widget.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
@@ -32,7 +33,16 @@ class _ImageFileViewWidgetState extends State<ImageFileViewWidget> {
 
         return InkWell(
           onTap: () {
-            Get.to(() => ImagePreviewWidget(currentMessage: widget.currentMessage, currentIndex: index));
+            if(ResponsiveHelper.isDesktop(context)){
+              Get.dialog(
+                Dialog(
+                  insetPadding: EdgeInsets.zero,
+                  child: ImagePreviewWidget(currentMessage: widget.currentMessage, currentIndex: index),
+                ),
+              );
+            }else{
+              Get.to(() => ImagePreviewWidget(currentMessage: widget.currentMessage, currentIndex: index));
+            }
           },
           child: Stack(
             children: [
@@ -47,7 +57,16 @@ class _ImageFileViewWidgetState extends State<ImageFileViewWidget> {
               if((widget.isRightMessage ? index == 2 : index == 4) && widget.currentMessage.fileFullUrl!.length > 3 && widget.currentMessage.fileFullUrl!.length != 4)
               InkWell(
                 onTap: (){
-                  Get.to(() => ImagePreviewWidget(currentMessage: widget.currentMessage, currentIndex: index));
+                  if(ResponsiveHelper.isDesktop(context)){
+                    Get.dialog(
+                      Dialog(
+                        insetPadding: EdgeInsets.zero,
+                        child: ImagePreviewWidget(currentMessage: widget.currentMessage, currentIndex: index),
+                      ),
+                    );
+                  }else{
+                    Get.to(() => ImagePreviewWidget(currentMessage: widget.currentMessage, currentIndex: index));
+                  }
                 },
                 child: Container(
                   height: double.infinity, width: double.infinity,

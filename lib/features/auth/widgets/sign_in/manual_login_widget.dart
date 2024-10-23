@@ -190,7 +190,7 @@ class ManualLoginWidget extends StatelessWidget {
       child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
         Expanded(
-          flex: 5,
+          flex: 6,
           child: Column(children: [
             Align(
               alignment: Alignment.topLeft,
@@ -371,7 +371,7 @@ class ManualLoginWidget extends StatelessWidget {
           ),
         ) : const SizedBox(),
 
-        !onlyManualLoginEnable ? Expanded(flex: 4, child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
+        !onlyManualLoginEnable ? Expanded(flex: 5, child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
 
           socialEnable ? const SocialLoginWidget(onlySocialLogin: true, showWelcomeText: false) : const SizedBox(),
 

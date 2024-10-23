@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/features/chat/domain/models/chat_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
 class ImagePreviewWidget extends StatefulWidget {
@@ -31,10 +32,16 @@ class _ImagePreviewWidgetState extends State<ImagePreviewWidget> {
 
   @override
   Widget build(BuildContext context) {
+
+    bool isDesktop = ResponsiveHelper.isDesktop(context);
+
     return Container(
-      color: Colors.black,
-      width: MediaQuery.of(context).size.width,
-      height: MediaQuery.of(context).size.width,
+      width: isDesktop ? 500 : MediaQuery.of(context).size.width,
+      height: isDesktop ? 600 : MediaQuery.of(context).size.height,
+      decoration: BoxDecoration(
+        color: Colors.black,
+        borderRadius: isDesktop ? const BorderRadius.all(Radius.circular(Dimensions.radiusExtraLarge)) : null,
+      ),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -49,7 +56,7 @@ class _ImagePreviewWidgetState extends State<ImagePreviewWidget> {
         Stack(
           children: [
             SizedBox(
-              height: MediaQuery.of(context).size.height - 70,
+              height: isDesktop ? 500 : MediaQuery.of(context).size.height - 70,
               width: double.infinity,
               child: PageView.builder(
                 controller: _pageController,
