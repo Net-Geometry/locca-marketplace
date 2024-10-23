@@ -95,7 +95,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
                   Row(children: [
                     Expanded(
                       child: CustomTextField(
-                        hintText: 'ex_jhon'.tr,
+                        titleText: 'ex_jhon'.tr,
                         labelText: 'user_name'.tr,
                         showLabelText: true,
                         required: true,
@@ -112,13 +112,12 @@ class SignUpWidgetState extends State<SignUpWidget> {
 
                     (Get.find<SplashController>().configModel!.refEarningStatus == 1 && isDesktop) ? Expanded(
                       child: CustomTextField(
-                        hintText: 'refer_code'.tr,
+                        titleText: 'refer_code'.tr,
                         labelText: 'refer_code'.tr,
                         showLabelText: true,
                         controller: _referCodeController,
                         focusNode: _referCodeFocus,
                         nextFocus: isDesktop ? _emailFocus : _phoneFocus,
-                        // inputAction: TextInputAction.done,
                         inputType: TextInputType.text,
                         capitalization: TextCapitalization.words,
                         prefixImage : Images.referCode,
@@ -132,7 +131,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
                   Row(children: [
                     isDesktop ? Expanded(
                       child: CustomTextField(
-                        hintText: 'enter_email'.tr,
+                        titleText: 'enter_email'.tr,
                         labelText: 'email'.tr,
                         showLabelText: true,
                         required: true,
@@ -148,7 +147,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
 
                     Expanded(
                       child: CustomTextField(
-                        hintText: 'xxx-xxx-xxxxx'.tr,
+                        titleText: 'xxx-xxx-xxxxx'.tr,
                         labelText: 'phone'.tr,
                         showLabelText: true,
                         required: true,
@@ -171,7 +170,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
 
                   !isDesktop ? CustomTextField(
                     labelText: 'email'.tr,
-                    hintText: 'enter_email'.tr,
+                    titleText: 'enter_email'.tr,
                     showLabelText: true,
                     required: true,
                     controller: _emailController,
@@ -188,7 +187,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
                     Expanded(
                       child: Column(children: [
                         CustomTextField(
-                          hintText: '8+characters'.tr,
+                          titleText: '8+characters'.tr,
                           labelText: 'password'.tr,
                           showLabelText: true,
                           required: true,
@@ -205,7 +204,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
                     SizedBox(width: isDesktop ? Dimensions.paddingSizeSmall : 0),
 
                     isDesktop ? Expanded(child: CustomTextField(
-                      hintText: '8+characters'.tr,
+                      titleText: '8+characters'.tr,
                       labelText: 'confirm_password'.tr,
                       showLabelText: true,
                       required: true,
@@ -224,7 +223,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
                 SizedBox(height: isDesktop ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeLarge),
 
                   !isDesktop ? CustomTextField(
-                    hintText: '8+characters'.tr,
+                    titleText: '8+characters'.tr,
                     labelText: 'confirm_password'.tr,
                     showLabelText: true,
                     required: true,
@@ -242,7 +241,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
 
 
                   (Get.find<SplashController>().configModel!.refEarningStatus == 1 && !isDesktop) ? CustomTextField(
-                    hintText: 'refer_code'.tr,
+                    titleText: 'refer_code'.tr,
                     labelText: 'refer_code'.tr,
                     showLabelText: true,
                     controller: _referCodeController,
@@ -325,6 +324,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
 
     if (status.isSuccess) {
       if(ResponsiveHelper.isDesktop(context)) {
+        print('Cart_Cleared========================>>3');
         Get.find<CartController>().getCartDataOnline();
       }
       if(status.authResponseModel != null && !status.authResponseModel!.isPhoneVerified!) {

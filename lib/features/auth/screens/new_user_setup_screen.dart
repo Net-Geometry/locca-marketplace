@@ -87,7 +87,7 @@ class _NewUserSetupScreenState extends State<NewUserSetupScreen> {
                 const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                 CustomTextField(
-                  hintText: 'ex_jhon'.tr,
+                  titleText: 'ex_jhon'.tr,
                   labelText: 'user_name'.tr,
                   showLabelText: true,
                   required: true,
@@ -103,7 +103,7 @@ class _NewUserSetupScreenState extends State<NewUserSetupScreen> {
                 const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                 _isSocial ? CustomTextField(
-                  hintText: 'xxx-xxx-xxxxx'.tr,
+                  titleText: 'xxx-xxx-xxxxx'.tr,
                   labelText: 'phone'.tr,
                   showLabelText: true,
                   required: true,
@@ -119,7 +119,7 @@ class _NewUserSetupScreenState extends State<NewUserSetupScreen> {
                       : Get.find<LocalizationController>().locale.countryCode,
                   validator: (value) => ValidateCheck.validateEmptyText(value, "please_enter_phone_number".tr),
                 ) : CustomTextField(
-                  hintText: 'enter_email'.tr,
+                  titleText: 'enter_email'.tr,
                   labelText: 'email'.tr,
                   showLabelText: true,
                   required: true,
@@ -133,7 +133,7 @@ class _NewUserSetupScreenState extends State<NewUserSetupScreen> {
                 const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                 (Get.find<SplashController>().configModel!.refEarningStatus == 1 ) ? CustomTextField(
-                  hintText: 'refer_code'.tr,
+                  titleText: 'refer_code'.tr,
                   labelText: 'refer_code'.tr,
                   showLabelText: true,
                   controller: _referCodeController,

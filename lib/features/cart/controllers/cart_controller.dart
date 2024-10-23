@@ -292,6 +292,7 @@ class CartController extends GetxController implements GetxService {
     update();
     bool success = await cartServiceInterface.clearCartOnline();
     if(success) {
+      print('Cart_Cleared========================>>1');
       getCartDataOnline();
     }
     _isLoading = false;

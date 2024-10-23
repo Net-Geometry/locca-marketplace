@@ -51,8 +51,8 @@ class ExistingUserBottomSheet extends StatelessWidget {
         SizedBox(height: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeLarge),
 
         ClipOval(child: CustomImage(
-          placeholder: Images.guestIconLight,
-          image: userModel.image??'',
+          placeholder: Images.guestIcon,
+          image: userModel.image ?? '',
           height: 70, width: 70, fit: BoxFit.cover,
         )),
         const SizedBox(height: Dimensions.paddingSizeExtraSmall),

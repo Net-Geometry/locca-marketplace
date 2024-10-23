@@ -126,6 +126,7 @@ class _MyAppState extends State<MyApp> {
       }
 
       if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
+        print('Cart_Cleared========================>>3');
         Get.find<CartController>().getCartDataOnline();
       }
 

@@ -318,8 +318,14 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         children: [
 
           GetBuilder<ProfileController>(builder: (profileController) {
+
             if(profileController.userInfoModel != null && _phoneController.text.isEmpty && _isPhoneLoading) {
-              _splitPhoneNumber(profileController.userInfoModel!.phone??'');
+              if(profileController.userInfoModel?.phone != null && profileController.userInfoModel!.phone!.isNotEmpty){
+                _splitPhoneNumber(profileController.userInfoModel!.phone!);
+              }
+            }
+
+            if(profileController.userInfoModel != null){
               _nameController.text = '${profileController.userInfoModel!.fName} ${profileController.userInfoModel!.lName}';
               _emailController.text = profileController.userInfoModel!.email ?? '';
             }
@@ -361,7 +367,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                               ),
                               const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
 
-                              !_isPhoneLoading ? Stack(
+                              /*!_isPhoneLoading ?*/ Stack(
                                 children: [
                                   CustomTextField(
                                     titleText: 'write_phone_number'.tr,
@@ -392,7 +398,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                                     ) : const SizedBox(),
                                   )
                                 ],
-                              ) : const Center(child: CircularProgressIndicator()),
+                              ) /*: const Center(child: CircularProgressIndicator())*/,
                               const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
 
                               CustomTextField(
@@ -623,7 +629,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                           Expanded(
                             child: Stack(
                               children: [
-                                !_isPhoneLoading ? CustomTextField(
+                               /* !_isPhoneLoading ? */CustomTextField(
                                   titleText: 'phone'.tr,
                                   controller: _phoneController,
                                   focusNode: _phoneFocus,
@@ -636,7 +642,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                                   onCountryChanged: (CountryCode countryCode) => _countryDialCode = countryCode.dialCode,
                                   countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
                                   suffixImage: profileController.userInfoModel!.isPhoneVerified! ? Images.verifiedIcon : null,
-                                ) : Center(child: CircularProgressIndicator()),
+                                )/* : Center(child: CircularProgressIndicator())*/,
 
                                 Positioned(
                                   right: 10, top: 10,

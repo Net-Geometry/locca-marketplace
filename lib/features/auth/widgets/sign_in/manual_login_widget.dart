@@ -49,7 +49,7 @@ class ManualLoginWidget extends StatelessWidget {
           onCountryChanged: (countryCode) => authController.countryDialCode = countryCode.dialCode!,
           countryDialCode: authController.isNumberLogin ? authController.countryDialCode : null,
           labelText: 'email_or_phone'.tr,
-          hintText: 'enter_email_or_password'.tr,
+          titleText: 'enter_email_or_phone'.tr,
           controller: phoneController,
           focusNode: phoneFocus,
           nextFocus: passwordFocus,
@@ -83,7 +83,7 @@ class ManualLoginWidget extends StatelessWidget {
         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
         CustomTextField(
-          hintText: '8_character'.tr,
+          titleText: '8_character'.tr,
           controller: passwordController,
           focusNode: passwordFocus,
           inputAction: TextInputAction.done,
@@ -202,7 +202,7 @@ class ManualLoginWidget extends StatelessWidget {
               onCountryChanged: (countryCode) => authController.countryDialCode = countryCode.dialCode!,
               countryDialCode: authController.isNumberLogin ? authController.countryDialCode : null,
               labelText: 'email_or_phone'.tr,
-              hintText: 'enter_email_or_password'.tr,
+              titleText: 'enter_email_or_phone'.tr,
               controller: phoneController,
               focusNode: phoneFocus,
               nextFocus: passwordFocus,
@@ -239,7 +239,7 @@ class ManualLoginWidget extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
             CustomTextField(
-              hintText: '8_character'.tr,
+              titleText: '8_character'.tr,
               controller: passwordController,
               focusNode: passwordFocus,
               inputAction: TextInputAction.done,

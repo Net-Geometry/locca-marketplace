@@ -36,7 +36,7 @@ class OtpLoginWidget extends StatelessWidget {
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
           CustomTextField(
-            hintText: 'xxx-xxx-xxxxx'.tr,
+            titleText: 'xxx-xxx-xxxxx'.tr,
             controller: phoneController,
             focusNode: phoneFocus,
             inputAction: TextInputAction.done,

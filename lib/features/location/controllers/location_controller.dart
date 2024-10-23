@@ -236,6 +236,7 @@ class LocationController extends GetxController implements GetxService {
   void _prepareZoneData(AddressModel address, bool fromSignUp, String? route, bool canRoute, bool isDesktop) {
     getZone(address.latitude, address.longitude, false).then((response) async {
       if (response.isSuccess) {
+        print('Cart_Cleared========================>>6');
         Get.find<CartController>().getCartDataOnline();
         address.zoneId = response.zoneIds[0];
         address.zoneIds = [];

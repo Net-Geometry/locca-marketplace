@@ -225,7 +225,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
                   Column(children: [
 
                     CustomTextField(
-                      hintText: '8+characters'.tr,
+                      titleText: '8+characters'.tr,
                       controller: _newPasswordController,
                       focusNode: _newPasswordFocus,
                       nextFocus: _confirmPasswordFocus,
@@ -239,7 +239,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
                     CustomTextField(
-                      hintText: '8+characters'.tr,
+                      titleText: '8+characters'.tr,
                       controller: _confirmPasswordController,
                       focusNode: _confirmPasswordFocus,
                       inputAction: TextInputAction.done,
