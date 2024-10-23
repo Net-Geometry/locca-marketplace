@@ -2,6 +2,7 @@ import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/home/widgets/all_store_filter_widget.dart';
 import 'package:sixam_mart/features/home/widgets/web/web_brands_view_widget.dart';
 import 'package:sixam_mart/features/home/widgets/web/web_highlight_widget.dart';
+import 'package:sixam_mart/features/home/widgets/web/web_top_offers_near_me.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/flash_sale/controllers/flash_sale_controller.dart';
@@ -161,6 +162,8 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                     : isFood ? const WebJustForYouViewWidget()
                     : isShop ? const WebJustForYouViewWidget()
                     : const SizedBox(),
+
+                const WebTopOffersNearMe(),
 
                 isPharmacy ? const SizedBox()
                     : isFood ? const WebNewOnMartViewWidget()
