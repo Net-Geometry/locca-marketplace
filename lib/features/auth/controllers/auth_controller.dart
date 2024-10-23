@@ -143,7 +143,6 @@ class AuthController extends GetxController implements GetxService {
         && responseModel.authResponseModel!.isEmailVerified! && responseModel.authResponseModel!.isPersonalInfo!
         && responseModel.authResponseModel!.isExistUser == null) {
       Get.find<ProfileController>().getUserInfo();
-      print('Cart_Cleared========================>>2');
       Get.find<CartController>().getCartDataOnline();
     }
   }

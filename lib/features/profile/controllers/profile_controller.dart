@@ -1,4 +1,3 @@
-import 'dart:typed_data';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';

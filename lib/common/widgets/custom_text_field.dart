@@ -179,9 +179,9 @@ class CustomTextFieldState extends State<CustomTextField> {
 
               ])) : null,
 
-              /*prefixIcon: widget.isPhone ? SizedBox(width: 95, child: Row(children: [
+              prefixIcon: (widget.isPhone || widget.countryDialCode != null) ? SizedBox(width: 95, child: Row(children: [
                 Container(
-                  width: 85, height: ResponsiveHelper.isDesktop(context) ? 40 : 50,
+                  width: 85,height: 50,
                   decoration: const BoxDecoration(
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(Dimensions.radiusSmall),
@@ -191,63 +191,19 @@ class CustomTextFieldState extends State<CustomTextField> {
                   margin: const EdgeInsets.only(right: 0),
                   padding: const EdgeInsets.only(left: 5),
                   child: Center(
-                  child: CodePickerWidget(
-                    boxDecoration: BoxDecoration(color: Theme.of(context).cardColor),
-                    flagWidth: 25,
-                    padding: EdgeInsets.zero,
-                    onChanged: widget.onCountryChanged,
-                    initialSelection: widget.countryDialCode,
-                    favorite: [widget.countryDialCode!],
-                    enabled: Get.find<SplashController>().configModel?.countryPickerStatus,
-                    textStyle: robotoRegular.copyWith(
-                      fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyMedium!.color,
+                    child: CodePickerWidget(
+                      flagWidth: 25,
+                      padding: EdgeInsets.zero,
+                      onChanged: widget.onCountryChanged,
+                      initialSelection: widget.countryDialCode,
+                      favorite: [widget.countryDialCode ?? ''],
+                      enabled: Get.find<SplashController>().configModel?.countryPickerStatus,
+                      dialogBackgroundColor: Theme.of(context).cardColor,
+                      textStyle: robotoRegular.copyWith(
+                        fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyMedium!.color,
+                      ),
                     ),
                   ),
-                  )),
-
-                Container(
-                  height: 20, width: 2,
-                  color: Theme.of(context).disabledColor,
-                )
-              ]),
-              ) : widget.prefixImage != null && widget.prefixIcon == null ? Padding(
-                padding: EdgeInsets.symmetric(horizontal: widget.prefixSize),
-                child: CustomAssetImageWidget(widget.prefixImage!, height: 25, width: 25, fit: BoxFit.scaleDown),
-              ) : widget.prefixImage == null && widget.prefixIcon != null ? Icon(widget.prefixIcon, size: widget.iconSize, color: Theme.of(context).disabledColor) : null,
-              */
-
-              prefixIcon: (widget.isPhone || widget.countryDialCode != null) ? SizedBox(width: 95, child: Row(children: [
-                Builder(
-                  builder: (context) {
-
-                    print('Country_Picker_Status: ${Get.find<SplashController>().configModel?.countryPickerStatus} ${widget.countryDialCode}');
-
-                    return Container(
-                      width: 85,height: 50,
-                      decoration: const BoxDecoration(
-                        borderRadius: BorderRadius.only(
-                          topLeft: Radius.circular(Dimensions.radiusSmall),
-                          bottomLeft: Radius.circular(Dimensions.radiusSmall),
-                        ),
-                      ),
-                      margin: const EdgeInsets.only(right: 0),
-                      padding: const EdgeInsets.only(left: 5),
-                      child: Center(
-                        child: CodePickerWidget(
-                          flagWidth: 25,
-                          padding: EdgeInsets.zero,
-                          onChanged: widget.onCountryChanged,
-                          initialSelection: widget.countryDialCode,
-                          favorite: [widget.countryDialCode ?? ''],
-                          enabled: Get.find<SplashController>().configModel?.countryPickerStatus,
-                          dialogBackgroundColor: Theme.of(context).cardColor,
-                          textStyle: robotoRegular.copyWith(
-                            fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyMedium!.color,
-                          ),
-                        ),
-                      ),
-                    );
-                  }
                 ),
 
                 Container(

@@ -145,7 +145,6 @@ class SplashController extends GetxController implements GetxService {
       }
       await splashServiceInterface.setCacheModule(module);
       if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
-        print('Cart_Cleared========================>>7');
         Get.find<CartController>().getCartDataOnline();
       }
     }
@@ -187,7 +186,6 @@ class SplashController extends GetxController implements GetxService {
   void switchModule(int index, bool fromPhone) async {
     if(_module == null || _module!.id != _moduleList![index].id) {
       await Get.find<SplashController>().setModule(_moduleList![index]);
-      print('Cart_Cleared========================>>5');
       Get.find<CartController>().getCartDataOnline();
       if(AuthHelper.isLoggedIn()) {
         Get.find<HomeController>().getCashBackOfferList();

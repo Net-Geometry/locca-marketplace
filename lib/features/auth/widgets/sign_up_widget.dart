@@ -324,7 +324,6 @@ class SignUpWidgetState extends State<SignUpWidget> {
 
     if (status.isSuccess) {
       if(ResponsiveHelper.isDesktop(context)) {
-        print('Cart_Cleared========================>>3');
         Get.find<CartController>().getCartDataOnline();
       }
       if(status.authResponseModel != null && !status.authResponseModel!.isPhoneVerified!) {
