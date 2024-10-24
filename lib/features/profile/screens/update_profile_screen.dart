@@ -93,7 +93,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       backgroundColor: Theme.of(context).colorScheme.surface,
-      key: UniqueKey(),
       body: GetBuilder<ProfileController>(builder: (profileController) {
 
         if(profileController.userInfoModel != null && _phoneController.text.isEmpty && _isPhoneLoading) {
@@ -107,134 +106,132 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           _emailController.text = profileController.userInfoModel!.email ?? '';
         }
 
-        return Expanded(
-          child: isLoggedIn ? profileController.userInfoModel != null ? ResponsiveHelper.isDesktop(context) ? webView(profileController, isLoggedIn) : ProfileBgWidget(
-            backButton: true,
-            circularImage: Center(child: Stack(children: [
+        return isLoggedIn ? profileController.userInfoModel != null ? ResponsiveHelper.isDesktop(context) ? webView(profileController, isLoggedIn) : ProfileBgWidget(
+          backButton: true,
+          circularImage: Center(child: Stack(children: [
 
-              ClipOval(child: profileController.pickedFile != null ? GetPlatform.isWeb ? Image.network(
-                profileController.pickedFile!.path, width: 100, height: 100, fit: BoxFit.cover) : Image.file(
-                File(profileController.pickedFile!.path), width: 100, height: 100, fit: BoxFit.cover) : FadeInImage.assetNetwork(
-                  placeholder: Images.placeholder,
-                  image: '${profileController.userInfoModel!.imageFullUrl}',
-                  height: 100, width: 100, fit: BoxFit.cover,
-                  imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholder, height: 100, width: 100, fit: BoxFit.cover),
-              )),
+            ClipOval(child: profileController.pickedFile != null ? GetPlatform.isWeb ? Image.network(
+              profileController.pickedFile!.path, width: 100, height: 100, fit: BoxFit.cover) : Image.file(
+              File(profileController.pickedFile!.path), width: 100, height: 100, fit: BoxFit.cover) : FadeInImage.assetNetwork(
+                placeholder: Images.placeholder,
+                image: '${profileController.userInfoModel!.imageFullUrl}',
+                height: 100, width: 100, fit: BoxFit.cover,
+                imageErrorBuilder: (c, o, s) => Image.asset(Images.placeholder, height: 100, width: 100, fit: BoxFit.cover),
+            )),
 
-              Positioned(
-                bottom: 0, right: 0, top: 0, left: 0,
-                child: InkWell(
-                  onTap: () => profileController.pickImage(),
+            Positioned(
+              bottom: 0, right: 0, top: 0, left: 0,
+              child: InkWell(
+                onTap: () => profileController.pickImage(),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.3), shape: BoxShape.circle,
+                    border: Border.all(width: 1, color: Theme.of(context).primaryColor),
+                  ),
                   child: Container(
+                    margin: const EdgeInsets.all(25),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.3), shape: BoxShape.circle,
-                      border: Border.all(width: 1, color: Theme.of(context).primaryColor),
+                      border: Border.all(width: 2, color: Colors.white),
+                      shape: BoxShape.circle,
                     ),
-                    child: Container(
-                      margin: const EdgeInsets.all(25),
-                      decoration: BoxDecoration(
-                        border: Border.all(width: 2, color: Colors.white),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(Icons.camera_alt, color: Colors.white),
-                    ),
+                    child: const Icon(Icons.camera_alt, color: Colors.white),
                   ),
                 ),
               ),
+            ),
 
-            ])),
-            mainWidget: Column(children: [
+          ])),
+          mainWidget: Column(children: [
 
-              Expanded(child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                child: Center(child: SizedBox(width: 1170, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              child: Center(child: SizedBox(width: 1170, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                  SizedBox(height: 20, width: context.width),
+                SizedBox(height: 20, width: context.width),
+
+                CustomTextField(
+                  titleText: 'enter_name'.tr,
+                  controller: _nameController,
+                  capitalization: TextCapitalization.words,
+                  inputType: TextInputType.name,
+                  focusNode: _nameFocus,
+                  nextFocus: _emailFocus,
+                  prefixIcon: CupertinoIcons.person_alt_circle_fill,
+                  labelText: 'name'.tr,
+                  required: true,
+                  validator: (value) => ValidateCheck.validateEmptyText(value, "please_enter_first_name".tr),
+                ),
+                const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
+
+                CustomTextField(
+                  titleText: 'enter_email'.tr,
+                  controller: _emailController,
+                  focusNode: _emailFocus,
+                  inputType: TextInputType.emailAddress,
+                  prefixIcon: CupertinoIcons.mail_solid,
+                  labelText: 'email'.tr,
+                  required: true,
+                  validator: (value) => ValidateCheck.validateEmail(value),
+                  suffixImage: profileController.userInfoModel!.isEmailVerified! && profileController.userInfoModel!.email == _emailController.text
+                   ? Images.verifiedIcon : Get.find<SplashController>().configModel!.centralizeLoginSetup!.emailVerificationStatus! ? Images.unverifiedIcon : null,
+                  suffixOnPressed: () async {
+                    if(!profileController.userInfoModel!.isEmailVerified! || profileController.userInfoModel!.email != _emailController.text) {
+                      Get.dialog(const CustomLoaderWidget());
+                      await _updateProfile(profileController: profileController, fromButton: false, fromPhone: false);
+                    }
+                  },
+                ),
+                const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
+
+                Stack(children: [
 
                   CustomTextField(
-                    titleText: 'enter_name'.tr,
-                    controller: _nameController,
-                    capitalization: TextCapitalization.words,
-                    inputType: TextInputType.name,
-                    focusNode: _nameFocus,
-                    nextFocus: _emailFocus,
-                    prefixIcon: CupertinoIcons.person_alt_circle_fill,
-                    labelText: 'name'.tr,
+                    titleText: 'write_phone_number'.tr,
+                    controller: _phoneController,
+                    focusNode: _phoneFocus,
+                    inputType: TextInputType.phone,
+                    prefixIcon: CupertinoIcons.lock_fill,
+                    isEnabled: !profileController.userInfoModel!.isPhoneVerified! || profileController.userInfoModel!.phone == null,
+                    fromUpdateProfile: true,
+                    labelText: 'phone'.tr,
                     required: true,
-                    validator: (value) => ValidateCheck.validateEmptyText(value, "please_enter_first_name".tr),
+                    isPhone: true,
+                    onCountryChanged: (CountryCode countryCode) => _countryDialCode = countryCode.dialCode,
+                    countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
+                    suffixImage: profileController.userInfoModel!.isPhoneVerified! ? Images.verifiedIcon : null,
                   ),
-                  const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
 
-                  CustomTextField(
-                    titleText: 'enter_email'.tr,
-                    controller: _emailController,
-                    focusNode: _emailFocus,
-                    inputType: TextInputType.emailAddress,
-                    prefixIcon: CupertinoIcons.mail_solid,
-                    labelText: 'email'.tr,
-                    required: true,
-                    validator: (value) => ValidateCheck.validateEmail(value),
-                    suffixImage: profileController.userInfoModel!.isEmailVerified! && profileController.userInfoModel!.email == _emailController.text
-                     ? Images.verifiedIcon : Get.find<SplashController>().configModel!.centralizeLoginSetup!.emailVerificationStatus! ? Images.unverifiedIcon : null,
-                    suffixOnPressed: () async {
-                      if(!profileController.userInfoModel!.isEmailVerified! || profileController.userInfoModel!.email != _emailController.text) {
-                        Get.dialog(const CustomLoaderWidget());
-                        await _updateProfile(profileController: profileController, fromButton: false, fromPhone: false);
-                      }
-                    },
+                  Positioned(
+                    right: 15, top: 15,
+                    child: !profileController.userInfoModel!.isPhoneVerified! && Get.find<SplashController>().configModel!.centralizeLoginSetup!.phoneVerificationStatus! ? InkWell(
+                      onTap: () async {
+                        if(!profileController.userInfoModel!.isPhoneVerified! && Get.find<SplashController>().configModel!.centralizeLoginSetup!.phoneVerificationStatus!) {
+                          Get.dialog(const CustomLoaderWidget());
+                          await _updateProfile(profileController: profileController, fromButton: false, fromPhone: true);
+                        }
+                      },
+                      child: Image.asset(Images.unverifiedIcon, height: 20, width: 20, fit: BoxFit.cover),
+                    ) : const SizedBox(),
                   ),
-                  const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
 
-                  Stack(children: [
+                ]),
 
-                    CustomTextField(
-                      titleText: 'write_phone_number'.tr,
-                      controller: _phoneController,
-                      focusNode: _phoneFocus,
-                      inputType: TextInputType.phone,
-                      prefixIcon: CupertinoIcons.lock_fill,
-                      isEnabled: !profileController.userInfoModel!.isPhoneVerified! || profileController.userInfoModel!.phone == null,
-                      fromUpdateProfile: true,
-                      labelText: 'phone'.tr,
-                      required: true,
-                      isPhone: true,
-                      onCountryChanged: (CountryCode countryCode) => _countryDialCode = countryCode.dialCode,
-                      countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
-                      suffixImage: profileController.userInfoModel!.isPhoneVerified! ? Images.verifiedIcon : null,
-                    ),
+              ]))),
+            )),
 
-                    Positioned(
-                      right: 15, top: 15,
-                      child: !profileController.userInfoModel!.isPhoneVerified! && Get.find<SplashController>().configModel!.centralizeLoginSetup!.phoneVerificationStatus! ? InkWell(
-                        onTap: () async {
-                          if(!profileController.userInfoModel!.isPhoneVerified! && Get.find<SplashController>().configModel!.centralizeLoginSetup!.phoneVerificationStatus!) {
-                            Get.dialog(const CustomLoaderWidget());
-                            await _updateProfile(profileController: profileController, fromButton: false, fromPhone: true);
-                          }
-                        },
-                        child: Image.asset(Images.unverifiedIcon, height: 20, width: 20, fit: BoxFit.cover),
-                      ) : const SizedBox(),
-                    ),
+            CustomButton(
+              isLoading: profileController.isLoading,
+              onPressed: () => _updateProfile(profileController: profileController, fromButton: true, fromPhone: false),
+              margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              buttonText: 'update'.tr,
+            ),
 
-                  ]),
-
-                ]))),
-              )),
-
-              CustomButton(
-                isLoading: profileController.isLoading,
-                onPressed: () => _updateProfile(profileController: profileController, fromButton: true, fromPhone: false),
-                margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                buttonText: 'update'.tr,
-              ),
-
-            ]),
-          ) : const Center(child: CircularProgressIndicator()) : NotLoggedInScreen(callBack: (value){
-            _initCall();
-            setState(() {});
-          }),
-        );
+          ]),
+        ) : const Center(child: CircularProgressIndicator()) : NotLoggedInScreen(callBack: (value){
+          _initCall();
+          setState(() {});
+        });
       }),
     );
   }

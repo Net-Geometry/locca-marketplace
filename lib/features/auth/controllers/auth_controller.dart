@@ -311,36 +311,4 @@ class AuthController extends GetxController implements GetxService {
 
   }
 
- /* Future<void> firebaseVerifyPhoneNumber(String phoneNumber, String? token, {bool fromSignUp = true, bool canRoute = true})async {
-    _isLoading = true;
-    update();
-
-    await FirebaseAuth.instance.verifyPhoneNumber(
-      phoneNumber: phoneNumber,
-      verificationCompleted: (PhoneAuthCredential credential) {},
-      verificationFailed: (FirebaseAuthException e) {
-        _isLoading = false;
-        update();
-
-        if(e.code == 'invalid-phone-number') {
-          showCustomSnackBar('please_submit_a_valid_phone_number'.tr);
-        }else{
-          showCustomSnackBar(e.message?.replaceAll('_', ' '));
-        }
-
-      },
-      codeSent: (String vId, int? resendToken) {
-
-        _isLoading = false;
-        update();
-
-        if(canRoute) {
-          Get.toNamed(RouteHelper.getVerificationRoute(phoneNumber, token, fromSignUp ? RouteHelper.signUp : RouteHelper.forgotPassword, '', session: vId));
-        }
-      },
-      codeAutoRetrievalTimeout: (String verificationId) {},
-    );
-
-  }*/
-
 }

@@ -101,28 +101,19 @@ class ProfileController extends GetxController implements GetxService {
         Get.toNamed(RouteHelper.getVerificationRoute(null, updateUserModel.email!, '', '', null, '', updateUserModel: updateUserModel));
       }
     } else if(responseModel.isSuccess && responseModel.updateProfileResponseModel == null){
-      Get.back();
+      await getUserInfo();
+      if(!ResponsiveHelper.isDesktop(Get.context)){
+        Get.back();
+        Get.back();
+      }
       _pickedFile = null;
       showCustomSnackBar(responseModel.message, isError: false);
-      await getUserInfo();
     }  else if(!responseModel.isSuccess && responseModel.updateProfileResponseModel != null){
       showCustomSnackBar(responseModel.updateProfileResponseModel!.message);
+    } else {
+      showCustomSnackBar(responseModel.message);
     }
   }
-
-/*  Future<ResponseModel> changePassword(UserInfoModel updatedUserModel) async {
-    _isLoading = true;
-    update();
-    ResponseModel responseModel = await profileServiceInterface.changePassword(updatedUserModel);
-    _isLoading = false;
-    if (responseModel.isSuccess) {
-      responseModel = ResponseModel(true, responseModel.message);
-    } else {
-      responseModel = ResponseModel(false, responseModel.message);
-    }
-    update();
-    return responseModel;
-  }*/
 
   Future<ResponseModel> changePassword(UserInfoModel updatedUserModel) async {
     _isLoading = true;
@@ -148,22 +139,6 @@ class ProfileController extends GetxController implements GetxService {
       update();
     }
   }
-
- /* Future deleteUser() async {
-    _isLoading = true;
-    update();
-    ResponseModel responseModel = await profileServiceInterface.deleteUser();
-    _isLoading = false;
-    if (responseModel.isSuccess) {
-      showCustomSnackBar(responseModel.message, isError: false);
-      Get.find<AuthController>().clearSharedData();
-      Get.find<FavouriteController>().removeFavourite();
-      Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
-    }else{
-      Get.back();
-      showCustomSnackBar(responseModel.message, isError: true);
-    }
-  }*/
 
   Future<void> deleteUser() async {
     _isLoading = true;

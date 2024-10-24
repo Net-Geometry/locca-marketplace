@@ -185,18 +185,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                         });
                       } else if(widget.userModel != null) {
                         widget.userModel!.otp = verificationController.verificationCode;
-                        Get.find<ProfileController>().updateUserInfo(widget.userModel!, Get.find<AuthController>().getUserToken(), fromButton: true).then((response) async {
-                          if(response.isSuccess) {
-                            profileController.getUserInfo();
-                            Get.back();
-                            Get.back();
-                            showCustomSnackBar(response.message, isError: false);
-                          } else if(!response.isSuccess && response.updateProfileResponseModel != null){
-                            showCustomSnackBar(response.updateProfileResponseModel!.message);
-                          } else {
-                            showCustomSnackBar(response.message);
-                          }
-                        });
+                        Get.find<ProfileController>().updateUserInfo(widget.userModel!, Get.find<AuthController>().getUserToken(), fromButton: true);
                       }
                       else if(widget.fromSignUp) {
                         verificationController.verifyPhone(data: VerificationDataModel(
@@ -288,19 +277,7 @@ class VerificationScreenState extends State<VerificationScreen> {
         Get.toNamed(RouteHelper.getResetPasswordRoute(_number, Get.find<VerificationController>().verificationCode, 'reset-password'));
       } else {
         Get.find<LocationController>().navigateToLocationScreen('verification', offNamed: true);
-        // Get.offNamed(RouteHelper.getAccessLocationRoute('verification'));
       }
-
-      // showCustomSnackBar('successfully_verified'.tr, isError: false);
-
-      // Future.delayed(const Duration(seconds: 1), () {
-      //   if(widget.fromSignUp) {
-      //     Get.offNamed(RouteHelper.getAccessLocationRoute('verification'));
-      //     // Get.find<LocationController>().navigateToLocationScreen('verification', offAll: true);
-      //   } else {
-      //     Get.toNamed(RouteHelper.getResetPasswordRoute(_number, verificationController.verificationCode, 'reset-password'));
-      //   }
-      // });
     }
   }
 
