@@ -9,6 +9,7 @@ class SocialLogInBody {
   String? loginType;
   String? verified;
   String? guestId;
+  String? platform;
 
   SocialLogInBody({
     this.email,
@@ -21,6 +22,7 @@ class SocialLogInBody {
     this.loginType,
     this.verified,
     this.guestId,
+    this.platform,
   });
 
   SocialLogInBody.fromJson(Map<String, dynamic> json) {
@@ -34,6 +36,7 @@ class SocialLogInBody {
     loginType = json['login_type'];
     verified = json['verified'];
     guestId = json['guest_id'];
+    platform = json['platform'];
   }
 
   Map<String, dynamic> toJson() {
@@ -53,6 +56,9 @@ class SocialLogInBody {
     }
     if (guestId != null) {
       data['guest_id'] = guestId;
+    }
+    if (platform != null) {
+      data['platform'] = platform;
     }
     return data;
   }
