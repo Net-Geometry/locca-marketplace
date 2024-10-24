@@ -101,8 +101,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           }
         }
 
-        if(profileController.userInfoModel != null){
+        if(profileController.userInfoModel != null && _nameController.text.isEmpty ) {
           _nameController.text = '${profileController.userInfoModel!.fName} ${profileController.userInfoModel!.lName}';
+        }
+
+        if(profileController.userInfoModel != null && _emailController.text.isEmpty) {
           _emailController.text = profileController.userInfoModel!.email ?? '';
         }
 
