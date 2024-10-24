@@ -4,6 +4,7 @@ import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/features/auth/domain/enum/centralize_login_enum.dart';
 import 'package:sixam_mart/features/auth/screens/new_user_setup_screen.dart';
 import 'package:sixam_mart/features/auth/widgets/sign_in/existing_user_bottom_sheet.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/profile/domain/models/update_user_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -286,7 +287,8 @@ class VerificationScreenState extends State<VerificationScreen> {
       if(widget.fromForgetPassword) {
         Get.toNamed(RouteHelper.getResetPasswordRoute(_number, Get.find<VerificationController>().verificationCode, 'reset-password'));
       } else {
-        Get.offNamed(RouteHelper.getAccessLocationRoute('verification'));
+        Get.find<LocationController>().navigateToLocationScreen('verification', offNamed: true);
+        // Get.offNamed(RouteHelper.getAccessLocationRoute('verification'));
       }
 
       // showCustomSnackBar('successfully_verified'.tr, isError: false);

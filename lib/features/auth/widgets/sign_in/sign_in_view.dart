@@ -25,8 +25,9 @@ import 'package:sixam_mart/helper/validate_check.dart';
 class SignInView extends StatefulWidget {
   final bool exitFromApp;
   final bool backFromThis;
+  final bool fromResetPassword;
   final Function(bool val)? isOtpViewEnable;
-  const SignInView({super.key, required this.exitFromApp, required this.backFromThis, this.isOtpViewEnable});
+  const SignInView({super.key, required this.exitFromApp, required this.backFromThis, this.fromResetPassword = false, this.isOtpViewEnable});
 
   @override
   State<SignInView> createState() => _SignInViewState();
@@ -245,7 +246,7 @@ class _SignInViewState extends State<SignInView> {
       Get.toNamed(RouteHelper.getVerificationRoute(null, email, token, RouteHelper.signUp, data, CentralizeLoginType.manual.name));
     } else {
       if(widget.backFromThis) {
-        if(ResponsiveHelper.isDesktop(Get.context)){
+        if(ResponsiveHelper.isDesktop(Get.context) || widget.fromResetPassword){
           Get.offAllNamed(RouteHelper.getInitialRoute(fromSplash: false));
         } else {
           Get.back();

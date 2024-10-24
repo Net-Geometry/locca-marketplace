@@ -1330,9 +1330,10 @@
   "write_phone_number" : "Write phone number",
   "phone_verification" : "Phone Verification",
   "email_verification" : "Email Verification",
-  "or_login_with" : "Or Login with",
+  "or_login_with" : "Or Login With",
   "top_offers_near_me" : "Top offers near me",
   "here_is_what_you_might_like_to_test" : "Here is what you might like to test",
   "recommended_for_you" : "Recommended for You",
-  "we_have_a_verification_code" : "We’ve sent a verification code to"
+  "we_have_a_verification_code" : "We’ve sent a verification code to",
+  "password_reset_successfully" : "Password reset successfully"
 }
