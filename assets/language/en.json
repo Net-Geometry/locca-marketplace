@@ -1330,5 +1330,7 @@
   "write_phone_number" : "Write phone number",
   "phone_verification" : "Phone Verification",
   "email_verification" : "Email Verification",
-  "or_login_with" : "Or Login with"
+  "or_login_with" : "Or Login with",
+  "here_is_what_you_might_like_to_test" : "Here is what you might like to test",
+  "recommended_for_you" : "Recommended for You"
 }
