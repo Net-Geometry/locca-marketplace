@@ -8,7 +8,9 @@ import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/domain/enum/centralize_login_enum.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/helper/validate_check.dart';
@@ -156,21 +158,21 @@ class _NewUserSetupScreenState extends State<NewUserSetupScreen> {
                     fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : null,
                     buttonText: 'done'.tr,
                     isLoading: authController.isLoading,
-                    onPressed: () {
+                    onPressed: () async {
                       if(_formKeyInfo!.currentState!.validate()) {
 
-                        String name = _nameController.text.trim();
-                        authController.updatePersonalInfo(
-                          name: name.isNotEmpty ? name : widget.name, phone: (widget.phone != null && widget.phone!.isNotEmpty) ?  widget.phone : _countryDialCode! + _phoneController.text.trim(),
-                          loginType: widget.loginType, email: widget.email ?? _emailController.text.trim(),
-                          referCode: _referCodeController.text.trim(),
-                        ).then((response) {
-                          if(response.isSuccess) {
-                            Get.offAllNamed(RouteHelper.getAccessLocationRoute('sign-in'));
+                        if(widget.phone == null) {
+                          String numberWithCountryCode =  _countryDialCode! + _phoneController.text.trim();
+                          PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
+                          numberWithCountryCode = phoneValid.phone;
+                          if(!phoneValid.isValid) {
+                            showCustomSnackBar('invalid_phone_number'.tr);
                           } else {
-                            showCustomSnackBar(response.message);
+                            _updatePersonalInfo(authController, numberWithCountryCode);
                           }
-                        });
+                        } else {
+                          _updatePersonalInfo(authController, '');
+                        }
 
                       }
                     },
@@ -184,5 +186,21 @@ class _NewUserSetupScreenState extends State<NewUserSetupScreen> {
         ),
       )),
     );
+  }
+
+  void _updatePersonalInfo(AuthController authController, String numberWithCountryCode) {
+    String name = _nameController.text.trim();
+    authController.updatePersonalInfo(
+      name: name.isNotEmpty ? name : widget.name, phone: (widget.phone != null && widget.phone!.isNotEmpty) ?  widget.phone : numberWithCountryCode,
+      loginType: widget.loginType, email: widget.email ?? _emailController.text.trim(),
+      referCode: _referCodeController.text.trim(),
+    ).then((response) {
+      if(response.isSuccess) {
+        // Get.offAllNamed(RouteHelper.getInitialRoute());
+        Get.find<LocationController>().navigateToLocationScreen('sign-in', offNamed: true);
+      } else {
+        showCustomSnackBar(response.message);
+      }
+    });
   }
 }

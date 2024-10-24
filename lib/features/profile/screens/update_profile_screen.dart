@@ -5,6 +5,8 @@ import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_loader.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/common/widgets/menu_drawer.dart';
+import 'package:sixam_mart/common/widgets/web_menu_bar.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/profile/domain/models/update_user_model.dart';
@@ -88,6 +90,10 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   Widget build(BuildContext context) {
     bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
+      appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
+      endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      key: UniqueKey(),
       body: GetBuilder<ProfileController>(builder: (profileController) {
 
         if(profileController.userInfoModel != null && _phoneController.text.isEmpty && _isPhoneLoading) {

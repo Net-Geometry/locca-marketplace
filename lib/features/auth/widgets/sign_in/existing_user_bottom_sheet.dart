@@ -9,6 +9,7 @@ import 'package:sixam_mart/features/auth/domain/enum/centralize_login_enum.dart'
 import 'package:sixam_mart/features/auth/domain/models/auth_response_model.dart';
 import 'package:sixam_mart/features/auth/domain/models/social_log_in_body.dart';
 import 'package:sixam_mart/features/auth/screens/new_user_setup_screen.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -143,7 +144,8 @@ class ExistingUserBottomSheet extends StatelessWidget {
         Get.toNamed(RouteHelper.getNewUserSetupScreen(name: userModel.name??'', loginType: loginType, phone: number, email: email));
       }
     } else if(response.isSuccess && response.authResponseModel!.isPersonalInfo!) {
-      Get.offAllNamed(RouteHelper.getAccessLocationRoute('sign-in'));
+      // Get.offAllNamed(RouteHelper.getInitialRoute());
+      Get.find<LocationController>().navigateToLocationScreen('sign-in', offNamed: true);
     } else {
       Future.delayed(const Duration(milliseconds: 600), () {
         showCustomSnackBar(response.message);

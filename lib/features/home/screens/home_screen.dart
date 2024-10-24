@@ -51,7 +51,7 @@ class HomeScreen extends StatefulWidget {
 
 
   static Future<void> loadData(bool reload, {bool fromModule = false}) async {
-    Get.find<LocationController>().syncZoneData();
+    await Get.find<LocationController>().syncZoneData();
     Get.find<FlashSaleController>().setEmptyFlashSale(fromModule: fromModule);
     await Get.find<CartController>().getCartDataOnline();
     if(Get.find<SplashController>().module != null && !Get.find<SplashController>().configModel!.moduleConfig!.module!.isParcel!) {

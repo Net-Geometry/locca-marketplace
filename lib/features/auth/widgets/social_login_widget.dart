@@ -12,6 +12,7 @@ import 'package:sixam_mart/features/auth/domain/models/social_log_in_body.dart';
 import 'package:sixam_mart/features/auth/screens/new_user_setup_screen.dart';
 import 'package:sixam_mart/features/auth/widgets/sign_in/existing_user_bottom_sheet.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -322,7 +323,8 @@ class SocialLoginWidget extends StatelessWidget {
         Get.toNamed(RouteHelper.getNewUserSetupScreen(name: '', loginType: CentralizeLoginType.social.name, phone: '', email: email));
       }
     } else {
-      Get.offAllNamed(RouteHelper.getAccessLocationRoute('sign-in'));
+      // Get.offAllNamed(RouteHelper.getInitialRoute());
+      Get.find<LocationController>().navigateToLocationScreen('sign-in', offNamed: true);
     }
   }
 }
