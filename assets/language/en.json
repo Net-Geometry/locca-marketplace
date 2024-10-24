@@ -1331,5 +1331,7 @@
   "phone_verification" : "Phone Verification",
   "email_verification" : "Email Verification",
   "or_login_with" : "Or Login with",
-  "top_offers_near_me" : "Top offers near me"
+  "top_offers_near_me" : "Top offers near me",
+  "here_is_what_you_might_like_to_test" : "Here is what you might like to test",
+  "recommended_for_you" : "Recommended for You"
 }
