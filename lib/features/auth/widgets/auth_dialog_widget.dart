@@ -42,7 +42,7 @@ class AuthDialogWidgetState extends State<AuthDialogWidget> {
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtremeLarge),
                 child: Column(children: [
 
-                  Image.asset(Images.logo, height: 40, width: 125),
+                  Image.asset(Images.logo, width: 130),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   SignInView(exitFromApp: widget.exitFromApp, backFromThis: widget.backFromThis,

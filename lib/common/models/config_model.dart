@@ -693,13 +693,15 @@ class SocialLogin {
   String? loginMedium;
   bool? status;
   String? clientId;
+  String? redirectUrl;
 
-  SocialLogin({this.loginMedium, this.status, this.clientId});
+  SocialLogin({this.loginMedium, this.status, this.clientId, this.redirectUrl});
 
   SocialLogin.fromJson(Map<String, dynamic> json) {
     loginMedium = json['login_medium'];
     status = json['status'];
     clientId = json['client_id'];
+    redirectUrl = json['redirect_url_flutter'];
   }
 
   Map<String, dynamic> toJson() {
@@ -707,6 +709,7 @@ class SocialLogin {
     data['login_medium'] = loginMedium;
     data['status'] = status;
     data['client_id'] = clientId;
+    data['redirect_url_flutter'] = redirectUrl;
     return data;
   }
 }

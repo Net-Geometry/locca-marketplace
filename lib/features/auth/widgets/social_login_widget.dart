@@ -32,7 +32,7 @@ class SocialLoginWidget extends StatelessWidget {
     final GoogleSignIn googleSignIn = GoogleSignIn();
 
     bool canAppleLogin = Get.find<SplashController>().configModel!.appleLogin!.isNotEmpty && Get.find<SplashController>().configModel!.appleLogin![0].status!
-        && !GetPlatform.isAndroid && !GetPlatform.isWeb;
+        && !GetPlatform.isAndroid/* && !GetPlatform.isWeb*/;
 
     bool canGoogleAndFacebookLogin = Get.find<SplashController>().configModel!.socialLogin!.isNotEmpty && (Get.find<SplashController>().configModel!.socialLogin![0].status!
         || Get.find<SplashController>().configModel!.socialLogin![1].status!);
@@ -267,10 +267,19 @@ class SocialLoginWidget extends StatelessWidget {
   }
 
   void _appleLogin() async {
-    final credential = await SignInWithApple.getAppleIDCredential(scopes: [
-      AppleIDAuthorizationScopes.email,
-      AppleIDAuthorizationScopes.fullName,
-    ]);
+    String clientID = Get.find<SplashController>().configModel!.appleLogin![0].clientId! /*'com.sixamtech.sixamMartApp'*/;
+    String redirectURL = Get.find<SplashController>().configModel!.appleLogin![0].redirectUrl!;//'https://ammart-8bc78.web.app/?from-splash=false';
+
+    final credential = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+      webAuthenticationOptions: GetPlatform.isIOS ? null : WebAuthenticationOptions(
+        clientId: clientID,
+        redirectUri: Uri.parse(redirectURL),
+      ),
+    );
 
     // webAuthenticationOptions: WebAuthenticationOptions(
     //   clientId: Get.find<SplashController>().configModel.appleLogin[0].clientId,
@@ -279,7 +288,7 @@ class SocialLoginWidget extends StatelessWidget {
 
     SocialLogInBody appleBodyModel = SocialLogInBody(
       email: credential.email, token: credential.authorizationCode, uniqueId: credential.authorizationCode,
-      medium: 'apple', loginType: CentralizeLoginType.social.name, platform: 'flutter_app',
+      medium: 'apple', loginType: CentralizeLoginType.social.name, platform: GetPlatform.isIOS ? 'flutter_app' : 'flutter_web',
     );
 
     Get.find<AuthController>().loginWithSocialMedia(appleBodyModel).then((response) {
