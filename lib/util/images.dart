@@ -281,6 +281,7 @@ class Images {
   static const String verifiedIcon = 'assets/image/verified.png';
   static const String unverifiedIcon = 'assets/image/unverified.png';
   static const String fireIcon = 'assets/image/fire.png';
+  static const String orderPlaceHolder = 'assets/image/order_place_holder.png';
 
 
   static const String referBg = 'assets/image/refer_bg.svg';
@@ -297,5 +298,7 @@ class Images {
   static const String favouriteIcon = 'assets/image/favourite_icon.svg';
   static const String unFavouriteIcon = 'assets/image/unfavourite_icon.svg';
   static const String languageBg = 'assets/image/language_bg.svg';
-
+  static const String orderConfirmIcon = 'assets/image/order_confirm_icon.svg';
+  static const String pushNotificationIcon = 'assets/image/push_notification.svg';
+  static const String referEarnIcon = 'assets/image/refer_earn_icon.svg';
 }

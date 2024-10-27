@@ -180,6 +180,7 @@ class AppConstants {
   static const String userNumber = '6ammart_user_number';
   static const String userCountryCode = '6ammart_user_country_code';
   static const String notification = '6ammart_notification';
+  static const String notificationIdList = 'notification_id_list';
   static const String searchHistory = '6ammart_search_history';
   static const String intro = '6ammart_intro';
   static const String notificationCount = '6ammart_notification_count';

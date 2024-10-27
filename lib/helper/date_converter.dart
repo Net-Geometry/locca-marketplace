@@ -199,4 +199,8 @@ class DateConverter {
     return DateFormat('hh:mm a').format(DateFormat('HH:mm:ss').parse(time).toLocal());
   }
 
+  static String dateTimeStringToFormattedTime(String dateTime) {
+    return DateFormat(_timeFormatter()).format(DateFormat('yyyy-MM-dd HH:mm:ss').parse(dateTime));
+  }
+
 }
