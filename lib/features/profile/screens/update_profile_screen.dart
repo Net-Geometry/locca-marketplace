@@ -102,11 +102,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         }
 
         if(profileController.userInfoModel != null && _nameController.text.isEmpty ) {
-          _nameController.text = '${profileController.userInfoModel!.fName} ${profileController.userInfoModel!.lName}';
+          _nameController.text = '${profileController.userInfoModel?.fName ?? ''} ${profileController.userInfoModel?.lName ?? ''}';
         }
 
         if(profileController.userInfoModel != null && _emailController.text.isEmpty) {
-          _emailController.text = profileController.userInfoModel!.email ?? '';
+          _emailController.text = profileController.userInfoModel?.email ?? '';
         }
 
         return isLoggedIn ? profileController.userInfoModel != null ? ResponsiveHelper.isDesktop(context) ? webView(profileController, isLoggedIn) : ProfileBgWidget(

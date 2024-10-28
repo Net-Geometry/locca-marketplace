@@ -59,7 +59,7 @@ class _NewUserSetupScreenState extends State<NewUserSetupScreen> {
         icon: Icon(Icons.arrow_back_ios_rounded, color: Theme.of(context).textTheme.bodyLarge!.color),
       ), elevation: 0, backgroundColor: Theme.of(context).cardColor),
       body: SafeArea(child: Align(
-        alignment: ResponsiveHelper.isDesktop(context) ? Alignment.center : Alignment.topCenter,
+        alignment: Alignment.center,
         child: Container(
           width: context.width > 700 ? 500 : context.width,
           padding: context.width > 700 ? const EdgeInsets.all(50) : const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge),
@@ -146,7 +146,7 @@ class _NewUserSetupScreenState extends State<NewUserSetupScreen> {
                   divider: false,
                   prefixSize: 14,
                 ) : const SizedBox(),
-                const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
+                SizedBox(height: (Get.find<SplashController>().configModel!.refEarningStatus == 1 ) ? Dimensions.paddingSizeExtraOverLarge : 0),
 
                 GetBuilder<AuthController>(builder: (authController) {
                   return CustomButton(
