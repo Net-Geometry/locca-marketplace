@@ -1,3 +1,4 @@
+import 'package:sixam_mart/common/widgets/cart_count_view.dart';
 import 'package:sixam_mart/common/widgets/corner_banner/banner.dart';
 import 'package:sixam_mart/common/widgets/corner_banner/corner_discount_tag.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
@@ -129,6 +130,19 @@ class ItemWidget extends StatelessWidget {
                     !isStore ? OrganicTag(item: item!, placeInImage: true) : const SizedBox(),
 
                     isAvailable ? const SizedBox() : NotAvailableWidget(isStore: isStore),
+
+                    Positioned(
+                      top: 5, left: 5,
+                      child: GetBuilder<FavouriteController>(builder: (favouriteController) {
+                        bool isWished = isStore ? favouriteController.wishStoreIdList.contains(store!.id) : favouriteController.wishItemIdList.contains(item!.id);
+                        return CustomFavouriteWidget(
+                          isWished: isWished,
+                          isStore: isStore,
+                          store: store,
+                          item: item,
+                        );
+                      }),
+                    ),
                   ]),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
@@ -247,22 +261,10 @@ class ItemWidget extends StatelessWidget {
 
                     const SizedBox(),
 
-                    fromCartSuggestion ? Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).primaryColor,
-                        shape: BoxShape.circle,
-                      ),
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                      child: Icon(Icons.add, color: Theme.of(context).cardColor, size: 12),
-                    ) : GetBuilder<FavouriteController>(builder: (favouriteController) {
-                      bool isWished = isStore ? favouriteController.wishStoreIdList.contains(store!.id) : favouriteController.wishItemIdList.contains(item!.id);
-                      return CustomFavouriteWidget(
-                        isWished: isWished,
-                        isStore: isStore,
-                        store: store,
-                        item: item,
-                      );
-                    }),
+                    CartCountView(
+                      item: item!,
+                      index: index,
+                    ),
 
                   ]),
 
