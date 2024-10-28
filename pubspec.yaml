@@ -62,10 +62,11 @@ dependencies:
   smooth_page_indicator: ^1.2.0+3
   chewie: ^1.8.4
   location: ^7.0.0
+  universal_io: ^2.2.2
 
 dependency_overrides:
-  collection: ^1.19.0
-  web: ^1.0.0
+  collection: ^1.19.1
+  web: ^1.1.0
 
 dev_dependencies:
   flutter_test:

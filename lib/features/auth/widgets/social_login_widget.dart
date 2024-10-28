@@ -20,6 +20,7 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:universal_io/io.dart';
 
 class SocialLoginWidget extends StatelessWidget {
   final bool onlySocialLogin;
@@ -32,7 +33,7 @@ class SocialLoginWidget extends StatelessWidget {
     final GoogleSignIn googleSignIn = GoogleSignIn();
 
     bool canAppleLogin = Get.find<SplashController>().configModel!.appleLogin!.isNotEmpty && Get.find<SplashController>().configModel!.appleLogin![0].status!
-        && !GetPlatform.isAndroid/* && !GetPlatform.isWeb*/;
+    && !GetPlatform.isAndroid && isRunningOnMacOS();
 
     bool canGoogleAndFacebookLogin = Get.find<SplashController>().configModel!.socialLogin!.isNotEmpty && (Get.find<SplashController>().configModel!.socialLogin![0].status!
         || Get.find<SplashController>().configModel!.socialLogin![1].status!);
@@ -116,7 +117,7 @@ class SocialLoginWidget extends StatelessWidget {
                 ),
               ),
             ) : const SizedBox(),
-            SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : onOtpViewClick != null ? 0 : Dimensions.paddingSizeLarge),
+            SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : onOtpViewClick != null ? 0 : Dimensions.paddingSizeLarge),
 
           ]) : const SizedBox(),
 
@@ -267,8 +268,8 @@ class SocialLoginWidget extends StatelessWidget {
   }
 
   void _appleLogin() async {
-    String clientID = Get.find<SplashController>().configModel!.appleLogin![0].clientId! /*'com.sixamtech.sixamMartApp'*/;
-    String redirectURL = Get.find<SplashController>().configModel!.appleLogin![0].redirectUrl!;//'https://ammart-8bc78.web.app/?from-splash=false';
+    String clientID = Get.find<SplashController>().configModel!.appleLogin![0].clientId!;
+    String redirectURL = Get.find<SplashController>().configModel!.appleLogin![0].redirectUrl!;
 
     final credential = await SignInWithApple.getAppleIDCredential(
       scopes: [
@@ -332,8 +333,16 @@ class SocialLoginWidget extends StatelessWidget {
         Get.toNamed(RouteHelper.getNewUserSetupScreen(name: '', loginType: CentralizeLoginType.social.name, phone: '', email: email));
       }
     } else {
-      // Get.offAllNamed(RouteHelper.getInitialRoute());
       Get.find<LocationController>().navigateToLocationScreen('sign-in', offNamed: true);
     }
   }
+}
+
+bool isRunningOnMacOS() {
+  if(GetPlatform.isWeb) {
+    return Platform.operatingSystem == 'macos';
+  } else if (GetPlatform.isIOS) {
+    return true;
+  }
+  return false;
 }
