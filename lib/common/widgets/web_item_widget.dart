@@ -1,3 +1,4 @@
+import 'package:sixam_mart/common/widgets/cart_count_view.dart';
 import 'package:sixam_mart/common/widgets/custom_favourite_widget.dart';
 import 'package:sixam_mart/common/widgets/hover/on_hover.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
@@ -118,6 +119,14 @@ class WebItemWidget extends StatelessWidget {
                     ),
 
                     !isStore ? OrganicTag(item: item!, placeInImage: false, placeTop: false) : const SizedBox(),
+
+                    isStore ? const SizedBox() : Positioned(
+                      bottom: 10, right: 10,
+                      child: CartCountView(
+                        item: item!,
+                        index: index,
+                      ),
+                    ),
 
                     isAvailable ? const SizedBox() : NotAvailableWidget(isStore: isStore),
                   ]),
