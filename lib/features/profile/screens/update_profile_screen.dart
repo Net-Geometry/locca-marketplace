@@ -348,10 +348,13 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                             labelText: 'email'.tr,
                             required: true,
                             validator: (value) => ValidateCheck.validateEmail(value),
+                            onChanged: (value) {
+                              profileController.update();
+                            },
                             suffixImage: profileController.userInfoModel!.isEmailVerified! && profileController.userInfoModel!.email == _emailController.text
                               ? Images.verifiedIcon : Get.find<SplashController>().configModel!.centralizeLoginSetup!.emailVerificationStatus! ? Images.unverifiedIcon : null,
                             suffixOnPressed: () {
-                              if(!profileController.userInfoModel!.isEmailVerified!) {
+                              if(!profileController.userInfoModel!.isEmailVerified! || profileController.userInfoModel!.email != _emailController.text) {
                                 _updateProfile(profileController: profileController, fromButton: false, fromPhone: false);
                               }
                             },

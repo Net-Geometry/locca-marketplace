@@ -1332,9 +1332,10 @@
   "email_verification" : "Email Verification",
   "or_login_with" : "Or Login With",
   "top_offers_near_me" : "Top offers near me",
-  "here_is_what_you_might_like_to_test" : "Here is what you might like to test",
-  "recommended_for_you" : "Recommended for You",
+  "here_is_what_you_might_like" : "Here is what you might like",
+  "recommended_for_you" : "Recommended For You",
   "we_have_a_verification_code" : "We’ve sent a verification code to",
   "password_reset_successfully" : "Password reset successfully",
-  "enter_name" : "Enter Name"
+  "enter_name" : "Enter Name",
+  "phone_number_uneditable" : "Phone number uneditable"
 }

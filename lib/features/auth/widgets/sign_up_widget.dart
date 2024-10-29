@@ -92,7 +92,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
 
                 SizedBox(height: isDesktop ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeSmall),
 
-                  Row(children: [
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
                       child: CustomTextField(
                         titleText: 'ex_jhon'.tr,

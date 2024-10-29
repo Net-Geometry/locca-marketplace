@@ -330,14 +330,14 @@ class _StoreScreenState extends State<StoreScreen> {
                   child: Center(
                     child: SizedBox(
                       width: Dimensions.webMaxWidth,
-                      height: ResponsiveHelper.isDesktop(context) ? 315 : 125,
+                      height: ResponsiveHelper.isDesktop(context) ? 325 : 125,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(height: Dimensions.paddingSizeSmall),
                           Text('recommended_for_you'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, fontWeight: FontWeight.w700)),
                           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                          Text('here_is_what_you_might_like_to_test'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                          Text('here_is_what_you_might_like'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
                           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                           SizedBox(
