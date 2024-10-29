@@ -98,7 +98,7 @@ class SignInScreenState extends State<SignInScreen> {
                   Image.asset(Images.logo, width: 125),
                   const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
-                  SignInView(exitFromApp: widget.exitFromApp, backFromThis: widget.backFromThis, isOtpViewEnable: (v){},),
+                  SignInView(exitFromApp: widget.exitFromApp, backFromThis: widget.backFromThis, fromResetPassword: widget.fromResetPassword, isOtpViewEnable: (v){},),
 
                 ]),
               ),
