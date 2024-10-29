@@ -178,46 +178,6 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
                 isFood ? const SizedBox() : const WebPromotionalBannerView(),
 
-                // Padding(
-                //   padding: const EdgeInsets.fromLTRB(10, 20, 0, 5),
-                //   child: GetBuilder<StoreController>(builder: (storeController) {
-                //     return Row(children: [
-                //       Expanded(child: Text(
-                //         '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
-                //         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                //       )),
-                //
-                //       storeController.storeModel != null ? Row(children: [
-                //         InkWell(
-                //           onTap: () => storeController.setFilterType('all'),
-                //           child: StoreSortingButton(
-                //             storeType: 'all',
-                //             storeTypeText: 'all'.tr,
-                //           ),
-                //         ),
-                //         const SizedBox(width: Dimensions.paddingSizeSmall),
-                //
-                //         InkWell(
-                //           onTap: () => storeController.setFilterType('delivery'),
-                //           child: StoreSortingButton(
-                //             storeType: 'delivery',
-                //             storeTypeText: 'delivery'.tr,
-                //           ),
-                //         ),
-                //         const SizedBox(width: Dimensions.paddingSizeSmall),
-                //
-                //         InkWell(
-                //           onTap: () => storeController.setFilterType('take_away'),
-                //           child: StoreSortingButton(
-                //             storeType: 'take_away',
-                //             storeTypeText: 'take_away'.tr,
-                //           ),
-                //         ),
-                //       ]) : const SizedBox(),
-                //     ]);
-                //   }),
-                // ),
-
               ])),
             ),
           ),
@@ -226,9 +186,6 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
             pinned: true,
             delegate: SliverDelegate(
               height: 85,
-              // callback: (val) {
-              //   searchBgShow = val;
-              // },
               child: const AllStoreFilterWidget(),
             ),
           ),

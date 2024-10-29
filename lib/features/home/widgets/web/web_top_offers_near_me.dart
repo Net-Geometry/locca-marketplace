@@ -7,6 +7,7 @@ import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/common/widgets/add_favourite_view.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/hover/on_hover.dart';
+import 'package:sixam_mart/common/widgets/hover/text_hover.dart';
 import 'package:sixam_mart/common/widgets/title_widget.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
@@ -109,180 +110,185 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
                       left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
                       right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
                     ),
-                    child: InkWell(
-                      hoverColor: Colors.transparent,
-                      onTap: () {
-                        if(Get.find<SplashController>().moduleList != null) {
-                          for(ModuleModel module in Get.find<SplashController>().moduleList!) {
-                            if(module.id == storeList[index].moduleId) {
-                              Get.find<SplashController>().setModule(module);
-                              break;
+                    child: TextHover(
+                      builder: (hovered) {
+                        return InkWell(
+                          hoverColor: Colors.transparent,
+                          onTap: () {
+                            if(Get.find<SplashController>().moduleList != null) {
+                              for(ModuleModel module in Get.find<SplashController>().moduleList!) {
+                                if(module.id == storeList[index].moduleId) {
+                                  Get.find<SplashController>().setModule(module);
+                                  break;
+                                }
+                              }
                             }
-                          }
-                        }
-                        Get.toNamed(
-                          RouteHelper.getStoreRoute(id: storeList[index].id, page: 'store'),
-                          arguments: StoreScreen(store: storeList[index], fromModule: false),
-                        );
-                      },
-                      child: Stack(
-                        children: [
+                            Get.toNamed(
+                              RouteHelper.getStoreRoute(id: storeList[index].id, page: 'store'),
+                              arguments: StoreScreen(store: storeList[index], fromModule: false),
+                            );
+                          },
+                          child: Stack(
+                            children: [
 
-                          OnHover(
-                            isItem: true,
-                            child: Container(
-                              height: 160, width: 300,
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).cardColor,
-                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), blurRadius: 10)]
-                              ),
-                              child: Column(children: [
-
-                                Expanded(
-                                  flex: 6,
-                                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                      child: CustomImage(
-                                        image: '${storeList[index].logoFullUrl}',
-                                        height: 90, width: 90, fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                    const SizedBox(width: Dimensions.paddingSizeSmall),
+                              OnHover(
+                                isItem: true,
+                                child: Container(
+                                  height: 160, width: 300,
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).cardColor,
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                    boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), blurRadius: 10)]
+                                  ),
+                                  child: Column(children: [
 
                                     Expanded(
-                                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                      flex: 6,
+                                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                                        SizedBox(
-                                          width: 150,
-                                          child: Text(storeList[index].name ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                          child: CustomImage(
+                                            isHovered: hovered,
+                                            image: '${storeList[index].logoFullUrl}',
+                                            height: 90, width: 90, fit: BoxFit.cover,
                                           ),
                                         ),
+                                        const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                                        // RatingBar(
-                                        //   rating: storeList[index].avgRating,
-                                        //   ratingCount: storeList[index].ratingCount,
-                                        //   size: 12,
-                                        // ),
+                                        Expanded(
+                                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                                        if(storeList[index].ratingCount! > 0)
-                                        Row(mainAxisAlignment: MainAxisAlignment.start, children: [
-                                          Icon(Icons.star, size: 14, color: Theme.of(context).primaryColor),
-                                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                                          Text(storeList[index].avgRating!.toStringAsFixed(1), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                                          Text("(${storeList[index].ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
-                                        ]),
-
-                                        // Row(mainAxisAlignment: MainAxisAlignment.start, children: [
-                                        //
-                                        //   Image.asset(Images.clockIcon, height: 15, width: 15, color: storeController.isOpenNow(storeList[index]) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error),
-                                        //   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                                        //
-                                        //   Text(storeController.isOpenNow(storeList[index]) ? 'open_now'.tr : 'closed_now'.tr, style: robotoRegular.copyWith(color: storeController.isOpenNow(storeList[index]) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error, fontSize: Dimensions.fontSizeSmall)),
-                                        // ]),
-
-                                        Row(children: [
-
-                                          Icon(Icons.storefront, size: 15, color: Theme.of(context).primaryColor),
-                                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                                          Expanded(
-                                            child: Text(storeList[index].address ?? '',
-                                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-                                              maxLines: 1, overflow: TextOverflow.ellipsis,
+                                            SizedBox(
+                                              width: 150,
+                                              child: Text(storeList[index].name ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                                              ),
                                             ),
-                                          ),
-                                        ]),
 
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
-                                          decoration: BoxDecoration(
-                                            color: Theme.of(context).primaryColor.withOpacity(0.1),
-                                            borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                                          ),
-                                          child: Row(children: [
+                                            // RatingBar(
+                                            //   rating: storeList[index].avgRating,
+                                            //   ratingCount: storeList[index].ratingCount,
+                                            //   size: 12,
+                                            // ),
 
-                                            Image.asset(Images.distanceLine, height: 10, width: 10, color: Theme.of(context).disabledColor),
-                                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                            if(storeList[index].ratingCount! > 0)
+                                            Row(mainAxisAlignment: MainAxisAlignment.start, children: [
+                                              Icon(Icons.star, size: 14, color: Theme.of(context).primaryColor),
+                                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                              Text(storeList[index].avgRating!.toStringAsFixed(1), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                              Text("(${storeList[index].ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                            ]),
 
-                                            Text(
-                                              '${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}',
-                                              style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+                                            // Row(mainAxisAlignment: MainAxisAlignment.start, children: [
+                                            //
+                                            //   Image.asset(Images.clockIcon, height: 15, width: 15, color: storeController.isOpenNow(storeList[index]) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error),
+                                            //   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                            //
+                                            //   Text(storeController.isOpenNow(storeList[index]) ? 'open_now'.tr : 'closed_now'.tr, style: robotoRegular.copyWith(color: storeController.isOpenNow(storeList[index]) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error, fontSize: Dimensions.fontSizeSmall)),
+                                            // ]),
+
+                                            Row(children: [
+
+                                              Icon(Icons.storefront, size: 15, color: Theme.of(context).primaryColor),
+                                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                              Expanded(
+                                                child: Text(storeList[index].address ?? '',
+                                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                                                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                            ]),
+
+                                            Container(
+                                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
+                                              decoration: BoxDecoration(
+                                                color: Theme.of(context).primaryColor.withOpacity(0.1),
+                                                borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                                              ),
+                                              child: Row(children: [
+
+                                                Image.asset(Images.distanceLine, height: 10, width: 10, color: Theme.of(context).disabledColor),
+                                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                                Text(
+                                                  '${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}',
+                                                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+                                                ),
+                                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                                Text('from_you'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor)),
+                                              ]),
                                             ),
-                                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                                            Text('from_you'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor)),
                                           ]),
                                         ),
 
                                       ]),
                                     ),
+                                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
+                                    // Expanded(
+                                    //   flex: 2,
+                                    //   child: Row(children: [
+                                    //
+                                    //     Container(
+                                    //       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
+                                    //       decoration: BoxDecoration(
+                                    //         color: Theme.of(context).primaryColor.withOpacity(0.1),
+                                    //         borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                                    //       ),
+                                    //       child: Row(children: [
+                                    //
+                                    //         Image.asset(Images.distanceLine, height: 15, width: 15),
+                                    //         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                    //
+                                    //         Text(
+                                    //           '${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}',
+                                    //           style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
+                                    //         ),
+                                    //         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                    //
+                                    //         Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+                                    //       ]),
+                                    //     ),
+                                    //   ]),
+                                    // ),
                                   ]),
                                 ),
-                                const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                                // Expanded(
-                                //   flex: 2,
-                                //   child: Row(children: [
-                                //
-                                //     Container(
-                                //       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
-                                //       decoration: BoxDecoration(
-                                //         color: Theme.of(context).primaryColor.withOpacity(0.1),
-                                //         borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                                //       ),
-                                //       child: Row(children: [
-                                //
-                                //         Image.asset(Images.distanceLine, height: 15, width: 15),
-                                //         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                                //
-                                //         Text(
-                                //           '${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}',
-                                //           style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
-                                //         ),
-                                //         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                                //
-                                //         Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
-                                //       ]),
-                                //     ),
-                                //   ]),
-                                // ),
-                              ]),
-                            ),
-                          ),
-
-                          Positioned(
-                            bottom: 0, right: Get.find<LocalizationController>().isLtr ? 0 : null,
-                            left: Get.find<LocalizationController>().isLtr ? null : 0,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
-                              decoration: BoxDecoration(
-                                borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), bottomRight: Radius.circular(Dimensions.radiusDefault)),
-                                color: Theme.of(context).primaryColor,
                               ),
-                              child: Text(
-                                discount > 0 ? '${(isRightSide || discountType == 'percent') ? '' : currencySymbol}$discount${discountType == 'percent' ? '%'
-                                    : isRightSide ? currencySymbol : ''} ${'off'.tr}' : 'free_delivery'.tr,
-                                style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
-                                textAlign: TextAlign.center,
-                              ),
-                              // child: Text('new'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
-                            ),
-                          ),
 
-                          AddFavouriteView(
-                            left: Get.find<LocalizationController>().isLtr ? null : 15,
-                            right: Get.find<LocalizationController>().isLtr ? 15 : null,
-                            item: Item(id: storeList[index].id),
+                              Positioned(
+                                bottom: 0, right: Get.find<LocalizationController>().isLtr ? 0 : null,
+                                left: Get.find<LocalizationController>().isLtr ? null : 0,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), bottomRight: Radius.circular(Dimensions.radiusDefault)),
+                                    color: Theme.of(context).primaryColor,
+                                  ),
+                                  child: Text(
+                                    discount > 0 ? '${(isRightSide || discountType == 'percent') ? '' : currencySymbol}$discount${discountType == 'percent' ? '%'
+                                        : isRightSide ? currencySymbol : ''} ${'off'.tr}' : 'free_delivery'.tr,
+                                    style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  // child: Text('new'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
+                                ),
+                              ),
+
+                              AddFavouriteView(
+                                left: Get.find<LocalizationController>().isLtr ? null : 15,
+                                right: Get.find<LocalizationController>().isLtr ? 15 : null,
+                                item: Item(id: storeList[index].id),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
+                        );
+                      }
                     ),
                   );
                 },
