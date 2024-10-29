@@ -112,6 +112,9 @@ class CustomTextFieldState extends State<CustomTextField> {
         SizedBox(height: widget.showTitle ? ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeDefault : Dimensions.paddingSizeExtraSmall : 0),
 
         InkWell(
+          splashColor: Colors.transparent,
+          hoverColor: Colors.transparent,
+          focusColor: Colors.transparent,
           onTap: () {
             FocusScope.of(context).requestFocus(widget.focusNode);
           },
@@ -212,7 +215,7 @@ class CustomTextFieldState extends State<CustomTextField> {
                 )
               ]),
               ) : widget.prefixImage != null && widget.prefixIcon == null ? Padding(
-                padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : Dimensions.paddingSizeDefault),
                 child: Image.asset(widget.prefixImage!, height: 10, width: 10, fit: BoxFit.cover, color: widget.focusNode?.hasFocus == true ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).hintColor.withOpacity(0.7)),
               ) : widget.prefixImage == null && widget.prefixIcon != null ? Icon(widget.prefixIcon, size: widget.iconSize, color: widget.focusNode?.hasFocus == true ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).hintColor.withOpacity(0.7)) : null,
 
