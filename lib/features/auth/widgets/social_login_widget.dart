@@ -20,7 +20,6 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:universal_io/io.dart';
 
 class SocialLoginWidget extends StatelessWidget {
   final bool onlySocialLogin;
@@ -33,7 +32,7 @@ class SocialLoginWidget extends StatelessWidget {
     final GoogleSignIn googleSignIn = GoogleSignIn();
 
     bool canAppleLogin = Get.find<SplashController>().configModel!.appleLogin!.isNotEmpty && Get.find<SplashController>().configModel!.appleLogin![0].status!
-    && !GetPlatform.isAndroid && isRunningOnMacOS();
+    && !GetPlatform.isAndroid;
 
     bool canGoogleAndFacebookLogin = Get.find<SplashController>().configModel!.socialLogin!.isNotEmpty && (Get.find<SplashController>().configModel!.socialLogin![0].status!
         || Get.find<SplashController>().configModel!.socialLogin![1].status!);
@@ -337,12 +336,12 @@ class SocialLoginWidget extends StatelessWidget {
     }
   }
 }
-
-bool isRunningOnMacOS() {
-  if(GetPlatform.isWeb) {
-    return Platform.operatingSystem == 'macos';
-  } else if (GetPlatform.isIOS) {
-    return true;
-  }
-  return false;
-}
+//
+// bool isRunningOnMacOS() {
+//   if(GetPlatform.isWeb) {
+//     return Platform.operatingSystem == 'macos';
+//   } else if (GetPlatform.isIOS) {
+//     return true;
+//   }
+//   return false;
+// }
