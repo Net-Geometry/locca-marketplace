@@ -160,7 +160,7 @@ class _NewUserSetupScreenState extends State<NewUserSetupScreen> {
                     onPressed: () async {
                       if(_formKeyInfo!.currentState!.validate()) {
 
-                        if(widget.phone == null) {
+                        if(widget.phone == null || widget.phone!.isEmpty) {
                           String numberWithCountryCode =  _countryDialCode! + _phoneController.text.trim();
                           PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
                           numberWithCountryCode = phoneValid.phone;
