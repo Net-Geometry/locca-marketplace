@@ -273,7 +273,7 @@ class RouteHelper {
   static String getOrderRoute() => order;
   static String getItemDetailsRoute(int? itemID, bool isRestaurant) => '$itemDetails?id=$itemID&page=${isRestaurant ? 'restaurant' : 'item'}';
   static String getWalletRoute({String? fundStatus, String? token,  bool fromNotification = false}) => '$wallet?payment_status=$fundStatus&token=$token&from_notification=$fromNotification';
-  static String getLoyaltyRoute() => loyalty;
+  static String getLoyaltyRoute({bool fromNotification = false}) => '$loyalty?from_notification=$fromNotification';
   static String getReferAndEarnRoute() => referAndEarn;
   static String getChatRoute({required NotificationBodyModel? notificationBody, User? user, int? conversationID, int? index, bool? fromNotification, OrderChatModel? orderChatModel}) {
     String notificationBody0 = 'null';
@@ -534,7 +534,7 @@ class RouteHelper {
         fromNotification: Get.parameters['from_notification'] == 'true',
       ));
     }),
-    GetPage(name: loyalty, page: () => getRoute(const LoyaltyScreen())),
+    GetPage(name: loyalty, page: () => getRoute(LoyaltyScreen(fromNotification: Get.parameters['from_notification'] == 'true'))),
     GetPage(name: referAndEarn, page: () => getRoute(const ReferAndEarnScreen())),
     GetPage(name: messages, page: () {
       NotificationBodyModel? notificationBody;

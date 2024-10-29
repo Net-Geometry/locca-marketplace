@@ -46,6 +46,7 @@ class NotificationHelper {
             NotificationType.add_fund: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
             NotificationType.referral_earn: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
             NotificationType.cashback: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+            NotificationType.loyalty_point: () => Get.toNamed(RouteHelper.getLoyaltyRoute(fromNotification: true)),
             NotificationType.general: () => Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
           };
 
@@ -126,6 +127,7 @@ class NotificationHelper {
             NotificationType.add_fund: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
             NotificationType.referral_earn: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
             NotificationType.cashback: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+            NotificationType.loyalty_point: () => Get.toNamed(RouteHelper.getLoyaltyRoute(fromNotification: true)),
             NotificationType.general: () => Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
           };
 
@@ -221,6 +223,8 @@ class NotificationHelper {
         return NotificationBodyModel(notificationType: NotificationType.referral_earn);
       case 'cashback':
         return NotificationBodyModel(notificationType: NotificationType.cashback);
+      case 'loyalty_point':
+        return NotificationBodyModel(notificationType: NotificationType.loyalty_point);
       case 'otp':
         return NotificationBodyModel(notificationType: NotificationType.otp);
       case 'add_fund':

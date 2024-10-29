@@ -113,7 +113,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                 ),
               ) : const SizedBox(),
 
-              const CustomAssetImageWidget(Images.otpVerification, height: 100),
+              CustomAssetImageWidget(_email != null ? Images.emailVerifiedIcon : Images.otpVerification, height: 100),
               const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
               Get.find<SplashController>().configModel!.demo! ? Text(

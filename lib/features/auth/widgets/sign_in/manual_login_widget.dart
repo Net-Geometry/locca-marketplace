@@ -54,7 +54,7 @@ class ManualLoginWidget extends StatelessWidget {
           focusNode: phoneFocus,
           nextFocus: passwordFocus,
           inputType: TextInputType.emailAddress,
-          prefixIcon: authController.isNumberLogin ? null : Icons.email,
+          prefixImage: authController.isNumberLogin ? null : Images.emailWithPhoneIcon,
           onChanged: (String text){
             final numberRegExp = RegExp(r'^[+]?[0-9]+$');
 
@@ -206,6 +206,7 @@ class ManualLoginWidget extends StatelessWidget {
               controller: phoneController,
               focusNode: phoneFocus,
               nextFocus: passwordFocus,
+              prefixImage: authController.isNumberLogin ? null : Images.emailWithPhoneIcon,
               inputType: TextInputType.emailAddress,
               onChanged: (String text){
                 final numberRegExp = RegExp(r'^[+]?[0-9]+$');
