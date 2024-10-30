@@ -519,23 +519,20 @@ class _StoreScreenState extends State<StoreScreen> {
                                       padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                                       physics: const NeverScrollableScrollPhysics(),
                                       itemBuilder: (context, index) {
-                                        return InkWell(
-                                          // onTap: () => storeController.setCategoryIndex(index),
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                                            child:  CustomCheckBoxWidget(
-                                              title: Get.find<ItemController>().itemTypeList[index].tr,
-                                              value: storeController.type == Get.find<ItemController>().itemTypeList[index],
-                                              onClick: () {
-                                                if(storeController.isSearching){
-                                                  storeController.getStoreSearchItemList(
-                                                    storeController.searchText, widget.store!.id.toString(), 1, Get.find<ItemController>().itemTypeList[index],
-                                                  );
-                                                } else {
-                                                  storeController.getStoreItemList(storeController.store!.id, 1, Get.find<ItemController>().itemTypeList[index], true);
-                                                }
-                                              },
-                                            ),
+                                        return Padding(
+                                          padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                          child:  CustomCheckBoxWidget(
+                                            title: Get.find<ItemController>().itemTypeList[index].tr,
+                                            value: storeController.type == Get.find<ItemController>().itemTypeList[index],
+                                            onClick: () {
+                                              if(storeController.isSearching){
+                                                storeController.getStoreSearchItemList(
+                                                  storeController.searchText, widget.store!.id.toString(), 1, Get.find<ItemController>().itemTypeList[index],
+                                                );
+                                              } else {
+                                                storeController.getStoreItemList(storeController.store!.id, 1, Get.find<ItemController>().itemTypeList[index], true);
+                                              }
+                                            },
                                           ),
                                         );
                                       },

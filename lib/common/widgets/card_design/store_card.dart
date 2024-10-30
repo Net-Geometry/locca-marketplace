@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/common/widgets/hover/text_hover.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
@@ -63,170 +64,175 @@ class StoreCard extends StatelessWidget {
           },
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           radius: Dimensions.radiusDefault,
-          child: Stack(children: [
+          child: TextHover(
+            builder: (hovered) {
+              return Stack(children: [
 
-            Column(children: [
-
-              Expanded(
-                flex: 5,
-                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                    child: CustomImage(
-                      image: '${store.logoFullUrl}',
-                      height: 50, width: 50, fit: BoxFit.cover,
-                    ),
-                  ),
-                  const SizedBox(width: Dimensions.paddingSizeSmall),
+                Column(children: [
 
                   Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    flex: 5,
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      SizedBox(
-                        width: 190,
-                        child: Text(store.name ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                        child: CustomImage(
+                          isHovered: hovered,
+                          image: '${store.logoFullUrl}',
+                          height: 50, width: 50, fit: BoxFit.cover,
                         ),
                       ),
-                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                      !isPharmacy ? store.ratingCount! > 0 ? RatingBar(
-                        rating: store.avgRating,
-                        ratingCount: store.ratingCount,
-                        size: 12,
-                      ) : const SizedBox() : Row(children: [
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                        Icon(Icons.storefront, size: 15, color: Theme.of(context).primaryColor),
-                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                        Expanded(
-                          child: Text(store.address ?? '',
-                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
-                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                          SizedBox(
+                            width: 190,
+                            child: Text(store.name ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                              maxLines: 1, overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                        ),
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                      ]),
-                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                          !isPharmacy ? store.ratingCount! > 0 ? RatingBar(
+                            rating: store.avgRating,
+                            ratingCount: store.ratingCount,
+                            size: 12,
+                          ) : const SizedBox() : Row(children: [
 
-                      !isPharmacy ? Row(children: [
+                            Icon(Icons.storefront, size: 15, color: Theme.of(context).primaryColor),
+                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                        Icon(Icons.storefront, size: 15, color: Theme.of(context).primaryColor),
-                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                            Expanded(
+                              child: Text(store.address ?? '',
+                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
 
-                        Flexible(
-                          child: Text(store.address ?? '',
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
-                            maxLines: 1, overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
+                          ]),
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                      ]) : Text('${store.itemCount}' ' ' 'items'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                          !isPharmacy ? Row(children: [
 
+                            Icon(Icons.storefront, size: 15, color: Theme.of(context).primaryColor),
+                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                            Flexible(
+                              child: Text(store.address ?? '',
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+
+                          ]) : Text('${store.itemCount}' ' ' 'items'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+
+                        ]),
+                      ),
                     ]),
                   ),
-                ]),
-              ),
-              Expanded(
-                flex: 2,
-                child: isTopOffers! ? Container(
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).primaryColor.withOpacity(0.1),
-                    borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                  ),
-                  child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Row(children: [
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                      Image.asset(Images.distanceLine, height: 15, width: 15, color: Theme.of(context).disabledColor,),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                      Text('${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}', style: robotoBold.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                      Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
-                    ]),
-
-                    Container(
+                  Expanded(
+                    flex: 2,
+                    child: isTopOffers! ? Container(
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall, vertical: 3),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).primaryColor,
+                        color: Theme.of(context).primaryColor.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
                       ),
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
-                      child: Text(
-                        discount > 0 ? '${(isRightSide || discountType == 'percent') ? '' : currencySymbol}$discount${discountType == 'percent' ? '%'
-                            : isRightSide ? currencySymbol : ''} ${'off'.tr}' : 'free_delivery'.tr,
-                        style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
-                        textAlign: TextAlign.center,
+                      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        Row(children: [
+                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                          Image.asset(Images.distanceLine, height: 15, width: 15, color: Theme.of(context).disabledColor,),
+                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                          Text('${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}', style: robotoBold.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                          Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+                        ]),
+
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).primaryColor,
+                            borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
+                          child: Text(
+                            discount > 0 ? '${(isRightSide || discountType == 'percent') ? '' : currencySymbol}$discount${discountType == 'percent' ? '%'
+                                : isRightSide ? currencySymbol : ''} ${'off'.tr}' : 'free_delivery'.tr,
+                            style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
+                            textAlign: TextAlign.center,
+                          ),
+                        )
+                      ]),
+
+                    ) : Row(children: [
+
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).primaryColor.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                        ),
+                        child: Row(children: [
+
+                          Image.asset(Images.distanceLine, height: 15, width: 15),
+                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                          Text('${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}', style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
+                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                          Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
+                        ]),
                       ),
-                    )
-                  ]),
+                      const Spacer(),
 
-                ) : Row(children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                        ),
+                        child: Row(children: [
 
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).primaryColor.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                    ),
-                    child: Row(children: [
+                          Image.asset(Images.clockIcon, height: 15, width: 15, color: Get.find<StoreController>().isOpenNow(store) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error),
+                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                      Image.asset(Images.distanceLine, height: 15, width: 15),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                      Text('${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}', style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                      Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
-                    ]),
-                  ),
-                  const Spacer(),
-
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                    ),
-                    child: Row(children: [
-
-                      Image.asset(Images.clockIcon, height: 15, width: 15, color: Get.find<StoreController>().isOpenNow(store) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                      Text(Get.find<StoreController>().isOpenNow(store) ? 'open_now'.tr : 'closed_now'.tr, style: robotoBold.copyWith(color: Get.find<StoreController>().isOpenNow(store) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error, fontSize: Dimensions.fontSizeSmall)),
+                          Text(Get.find<StoreController>().isOpenNow(store) ? 'open_now'.tr : 'closed_now'.tr, style: robotoBold.copyWith(color: Get.find<StoreController>().isOpenNow(store) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error, fontSize: Dimensions.fontSizeSmall)),
+                        ]),
+                      ),
                     ]),
                   ),
                 ]),
-              ),
-            ]),
 
-            Positioned(
-              top: 0,
-              left: Get.find<LocalizationController>().isLtr ? null : 0,
-              right: Get.find<LocalizationController>().isLtr ? 0 : null,
-              child: GetBuilder<FavouriteController>(builder: (favouriteController) {
-                bool isWished = favouriteController.wishStoreIdList.contains(store.id);
-                return InkWell(
-                  onTap: () {
-                    if(AuthHelper.isLoggedIn()) {
-                      isWished ? favouriteController.removeFromFavouriteList(store.id, true)
-                          : favouriteController.addToFavouriteList(null, store.id, true);
-                    }else {
-                      showCustomSnackBar('you_are_not_logged_in'.tr);
-                    }
-                  },
-                  child: Icon(
-                    isWished ? Icons.favorite : Icons.favorite_border,  size: 20,
-                    color: Theme.of(context).primaryColor,
-                  ),
-                );
-              }),
-            ),
+                Positioned(
+                  top: 0,
+                  left: Get.find<LocalizationController>().isLtr ? null : 0,
+                  right: Get.find<LocalizationController>().isLtr ? 0 : null,
+                  child: GetBuilder<FavouriteController>(builder: (favouriteController) {
+                    bool isWished = favouriteController.wishStoreIdList.contains(store.id);
+                    return InkWell(
+                      onTap: () {
+                        if(AuthHelper.isLoggedIn()) {
+                          isWished ? favouriteController.removeFromFavouriteList(store.id, true)
+                              : favouriteController.addToFavouriteList(null, store.id, true);
+                        }else {
+                          showCustomSnackBar('you_are_not_logged_in'.tr);
+                        }
+                      },
+                      child: Icon(
+                        isWished ? Icons.favorite : Icons.favorite_border,  size: 20,
+                        color: Theme.of(context).primaryColor,
+                      ),
+                    );
+                  }),
+                ),
 
-          ]),
+              ]);
+            }
+          ),
         ),
       ),
 
