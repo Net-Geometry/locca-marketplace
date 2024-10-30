@@ -233,7 +233,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                               Text('${'version'.tr}:', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
                               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                              Text(AppConstants.appVersion.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                              Text(AppConstants.appVersion.toStringAsFixed(2), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
                             ]),
                           ]),
                         ),
