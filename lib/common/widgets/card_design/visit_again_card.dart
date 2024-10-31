@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/hover/text_hover.dart';
+import 'package:sixam_mart/common/widgets/not_available_widget.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -24,6 +25,7 @@ class VisitAgainCard extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isPharmacy = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy;
     bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
+    bool isAvailable = store.open == 1 && store.active!;
 
     return TextHover(
       builder: (hovered) {
@@ -130,10 +132,17 @@ class VisitAgainCard extends StatelessWidget {
               ),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(fromFood ? 100 : Dimensions.radiusDefault),
-                child: CustomImage(
-                  isHovered: hovered,
-                  image: '${store.coverPhotoFullUrl}',
-                  fit: BoxFit.cover, height: 54, width: 54,
+                child: Stack(
+                  children: [
+                    CustomImage(
+                      isHovered: hovered,
+                      image: '${store.coverPhotoFullUrl}',
+                      fit: BoxFit.cover, height: 54, width: 54,
+                    ),
+
+                    isAvailable ? const SizedBox() : NotAvailableWidget(isStore: true, store: store, fontSize: 8, isAllSideRound: true),
+
+                  ],
                 ),
               ),
             ),

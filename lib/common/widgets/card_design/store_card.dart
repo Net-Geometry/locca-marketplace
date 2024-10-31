@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/hover/text_hover.dart';
+import 'package:sixam_mart/common/widgets/not_available_widget.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
@@ -37,6 +38,8 @@ class StoreCard extends StatelessWidget {
     String discountType = store.discount?.discountType ?? '';
     bool isRightSide = Get.find<SplashController>().configModel!.currencySymbolDirection == 'right';
     String currencySymbol = Get.find<SplashController>().configModel!.currencySymbol!;
+    bool isAvailable = store.open == 1 && store.active!;
+    print('===abailable===> $isAvailable');
 
     return Stack(children: [
 
@@ -74,13 +77,19 @@ class StoreCard extends StatelessWidget {
                     flex: 5,
                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        child: CustomImage(
-                          isHovered: hovered,
-                          image: '${store.logoFullUrl}',
-                          height: 50, width: 50, fit: BoxFit.cover,
-                        ),
+                      Stack(
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            child: CustomImage(
+                              isHovered: hovered,
+                              image: '${store.logoFullUrl}',
+                              height: 50, width: 50, fit: BoxFit.cover,
+                            ),
+                          ),
+
+                          isAvailable ? const SizedBox() : NotAvailableWidget(isStore: true, store: store, fontSize: Dimensions.fontSizeExtraSmall, isAllSideRound: true),
+                        ],
                       ),
                       const SizedBox(width: Dimensions.paddingSizeSmall),
 

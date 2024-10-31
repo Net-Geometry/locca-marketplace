@@ -26,12 +26,18 @@ class StoreCardWithDistance extends StatelessWidget {
   final Store store;
   final bool fromAllStore;
   final bool? isNewStore;
-  const StoreCardWithDistance({super.key, required this.store, this.fromAllStore = false, this.isNewStore = false});
+  final bool? fromTopOffers;
+  const StoreCardWithDistance({super.key, required this.store, this.fromAllStore = false, this.isNewStore = false, this.fromTopOffers = false});
 
   @override
   Widget build(BuildContext context) {
     bool isPharmacy = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy;
     double distance = (store.distance!/1000);
+    double discount = store.discount?.discount ?? 0;
+    String discountType = store.discount?.discountType ?? '';
+    bool isRightSide = Get.find<SplashController>().configModel!.currencySymbolDirection == 'right';
+    String currencySymbol = Get.find<SplashController>().configModel!.currencySymbol!;
+
     return Stack(
       children: [
         Container(
@@ -71,11 +77,11 @@ class StoreCardWithDistance extends StatelessWidget {
                           fit: BoxFit.cover, height: double.infinity, width: double.infinity,
                         ),
 
-                        DiscountTag(
+                       !fromTopOffers! ? DiscountTag(
                           discount: Get.find<StoreController>().getDiscount(store),
                           discountType: Get.find<StoreController>().getDiscountType(store),
                           freeDelivery: store.freeDelivery,
-                        ),
+                        ) : const SizedBox(),
 
                         Get.find<StoreController>().isOpenNow(store) ? const SizedBox()
                             : const NotAvailableWidget(isStore: true),
@@ -83,6 +89,24 @@ class StoreCardWithDistance extends StatelessWidget {
                        /* AddFavouriteView(
                           item: Item(id: store.id),
                         ),*/
+
+                        fromTopOffers! ? Positioned(
+                          right: 0, bottom: 0,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
+                            decoration: const BoxDecoration(
+                              borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault)),
+                              color: Colors.red,
+                            ),
+                            child: Text(
+                              discount > 0 ? '${(isRightSide || discountType == 'percent') ? '' : currencySymbol}$discount${discountType == 'percent' ? '%'
+                                  : isRightSide ? currencySymbol : ''} ${'off'.tr}' : 'free_delivery'.tr,
+                              style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
+                              textAlign: TextAlign.center,
+                            ),
+                            // child: Text('new'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
+                          ),
+                        ) : const SizedBox(),
 
                         Positioned(
                           top: 15,
@@ -125,7 +149,7 @@ class StoreCardWithDistance extends StatelessWidget {
                             Flexible(child: Text(store.name ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium)),
                             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                            Row(children: [
+                           !fromTopOffers! ? Row(children: [
                               Icon(Icons.location_on_outlined, color: isPharmacy ? Colors.blue : Theme.of(context).primaryColor, size: 15),
                               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                               Expanded(child: Text(
@@ -134,12 +158,50 @@ class StoreCardWithDistance extends StatelessWidget {
                                   color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall,
                                 ),
                               )),
-                            ]),
+                            ]) : const SizedBox(),
                           ]),
                         ),
                       ),
 
-                      Expanded(
+                     fromTopOffers! ? Expanded(
+                       flex: 3,
+                       child: Padding(
+                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                           Flexible(
+                             child: Text(
+                               store.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
+                               style: robotoRegular.copyWith(
+                                 color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall,
+                               ),
+                             ),
+                           ),
+
+                           Row(children: [
+                             if(store.ratingCount! > 0)
+                             Padding(
+                               padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
+                               child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
+
+                                 Icon(Icons.star, color: Theme.of(context).primaryColor, size: 14),
+                                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                 Text('${store.avgRating}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                 Text('(${store.ratingCount})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor)),
+                               ]),
+                             ),
+
+                             Text('${store.itemCount} ${'items'.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor)),
+
+                           ]),
+
+                         ]),
+                       ),
+                     ) : Expanded(
                         flex: 3,
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
