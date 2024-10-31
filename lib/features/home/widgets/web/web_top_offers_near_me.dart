@@ -9,7 +9,6 @@ import 'package:sixam_mart/common/widgets/card_design/store_card_with_distance.d
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/hover/on_hover.dart';
 import 'package:sixam_mart/common/widgets/hover/text_hover.dart';
-import 'package:sixam_mart/common/widgets/not_available_widget.dart';
 import 'package:sixam_mart/common/widgets/rating_bar.dart';
 import 'package:sixam_mart/common/widgets/title_widget.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.dart';
@@ -252,7 +251,6 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
 
                                 if(isPharmacy)
                                   distanceWidget(distance),
-
 
 
                               ]),
