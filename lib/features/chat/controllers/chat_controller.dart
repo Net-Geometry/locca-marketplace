@@ -182,15 +182,20 @@ class ChatController extends GetxController implements GetxService {
   Future<void> getMessages(int offset, NotificationBodyModel? notificationBody, User? user, int? conversationID, {bool firstLoad = false}) async {
     Response? response;
     if(firstLoad) {
+      print('=======1====> here: $offset');
       _messageModel = null;
       _isSendButtonActive = false;
       _isLoading = false;
     }
+    print('=======2====> here: $offset // ${notificationBody?.toJson()}');
     if(notificationBody == null || notificationBody.adminId != null) {
+      print('=======3====> here: $offset');
       response = await chatServiceInterface.getMessages(offset, 0, UserType.admin.name, null);
     } else if(notificationBody.restaurantId != null) {
+      print('=======4====> here: $offset');
       response = await chatServiceInterface.getMessages(offset, notificationBody.restaurantId, UserType.vendor.name, conversationID);
     } else if(notificationBody.deliverymanId != null) {
+      print('=======5====> here: $offset');
       response = await chatServiceInterface.getMessages(offset, notificationBody.deliverymanId, UserType.delivery_man.name, conversationID);
     }
 

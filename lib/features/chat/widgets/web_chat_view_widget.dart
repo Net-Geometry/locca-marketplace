@@ -44,12 +44,20 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
   final ScrollController _scrollController1 = ScrollController();
   late TabController _tabController;
   User? user;
+  bool isHovered = false;
 
   @override
   void initState() {
     _tabController = TabController(length: 2, vsync: this);
     super.initState();
   }
+
+  void onEntered(bool isHovered) {
+    setState(() {
+      this.isHovered = isHovered;
+    });
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +72,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
 
         Expanded(child: SingleChildScrollView(
           controller: widget.scrollController,
-          physics: const BouncingScrollPhysics(),
+          physics: isHovered ? const NeverScrollableScrollPhysics()  : const BouncingScrollPhysics(),
           child: AuthHelper.isLoggedIn() ? FooterView(child: SizedBox(
             width: Dimensions.webMaxWidth,
             child:  Row(
@@ -90,54 +98,54 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                       )
                     ],
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                  child: MouseRegion(
+                    onEnter: (event) => onEntered(true),
+                    onExit: (event) => onEntered(false),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
 
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-                        child: Text('messages'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                      ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                          child: Text('messages'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                        ),
 
-                      /// Search
-                      (AuthHelper.isLoggedIn() && widget.conversation != null && widget.conversation?.conversations != null
-                      && widget.chatController.conversationModel!.conversations!.isNotEmpty) ? Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-                        child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: WebSearchField(
-                          prefixWidget: widget.chatController.searchConversationModel != null ? null: Padding(
-                            padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeSmall),
-                            child: Image.asset(Images.searchIcon, height: 18, width: 18,),
-                          ),
-                          controller: widget.searchController,
-                          hint: 'search_'.tr,
-                          suffixIcon: widget.chatController.searchConversationModel != null ? Icons.close : null,
+                        /// Search
+                        (AuthHelper.isLoggedIn() && widget.conversation != null && widget.conversation?.conversations != null
+                        && widget.chatController.conversationModel!.conversations!.isNotEmpty) ? Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                          child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: WebSearchField(
+                            prefixWidget: widget.chatController.searchConversationModel != null ? null: Padding(
+                              padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeSmall),
+                              child: Image.asset(Images.searchIcon, height: 18, width: 18,),
+                            ),
+                            controller: widget.searchController,
+                            hint: 'search_'.tr,
+                            suffixIcon: widget.chatController.searchConversationModel != null ? Icons.close : null,
 
-                          onSubmit: (String text) {
-                            if(widget.searchController.text.trim().isNotEmpty) {
-                              widget.chatController.searchConversation(widget.searchController.text.trim());
-                            }else {
-                              showCustomSnackBar('write_something'.tr);
-                            }
-                          },
-                          iconPressed: () {
-                            if(widget.chatController.searchConversationModel != null) {
-                              widget.searchController.text = '';
-                              widget.chatController.removeSearchMode();
-                            }else {
+                            onSubmit: (String text) {
                               if(widget.searchController.text.trim().isNotEmpty) {
                                 widget.chatController.searchConversation(widget.searchController.text.trim());
                               }else {
                                 showCustomSnackBar('write_something'.tr);
                               }
-                            }
-                          },
-                        ))),
-                      ) : const SizedBox(),
+                            },
+                            iconPressed: () {
+                              if(widget.chatController.searchConversationModel != null) {
+                                widget.searchController.text = '';
+                                widget.chatController.removeSearchMode();
+                              }else {
+                                if(widget.searchController.text.trim().isNotEmpty) {
+                                  widget.chatController.searchConversation(widget.searchController.text.trim());
+                                }else {
+                                  showCustomSnackBar('write_something'.tr);
+                                }
+                              }
+                            },
+                          ))),
+                        ) : const SizedBox(),
 
-                    Expanded(
-                      child: SingleChildScrollView(
-                        controller: _scrollController,
-                        physics: const BouncingScrollPhysics(),
+                      Expanded(
                         child: Column(
                           children: [
                             /// admin conversationList
@@ -242,32 +250,34 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
 
 
                             /// TabBarView
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                              child: SizedBox(
-                                height: MediaQuery.of(context).size.height * 0.5,
-                                child: TabBarView(
-                                  controller: _tabController,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  children: [
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                                child: SizedBox(
+                                  height: MediaQuery.of(context).size.height * 0.5,
+                                  child: TabBarView(
+                                    controller: _tabController,
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    children: [
 
-                                    /// Store
-                                    WebConversationListViewWidget(
-                                      chatController: widget.chatController,
-                                      conversation: widget.conversation,
-                                      scrollController: _scrollController1,
-                                      type: 'vendor',
-                                    ),
+                                      /// Store
+                                      WebConversationListViewWidget(
+                                        chatController: widget.chatController,
+                                        conversation: widget.conversation,
+                                        scrollController: _scrollController1,
+                                        type: 'vendor',
+                                      ),
 
-                                    /// Delivery Man
-                                    WebConversationListViewWidget(
-                                      chatController: widget.chatController,
-                                      conversation: widget.conversation,
-                                      scrollController: _scrollController1,
-                                      type: 'delivery_man',
-                                    ),
+                                      /// Delivery Man
+                                      WebConversationListViewWidget(
+                                        chatController: widget.chatController,
+                                        conversation: widget.conversation,
+                                        scrollController: _scrollController1,
+                                        type: 'delivery_man',
+                                      ),
 
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -275,9 +285,9 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
 
                         ),
                       ),
-                    ),
 
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(width: Dimensions.paddingSizeLarge),
@@ -362,11 +372,10 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                             offset!, NotificationBodyModel(
                             type: widget.chatController.notificationBody!.type,
                             notificationType: NotificationType.message,
-                            adminId: widget.chatController.notificationBody!.type == UserType.admin.name ? 0 : null,
-                            restaurantId: widget.chatController.notificationBody!.type == UserType.vendor.name ? user?.id : null,
-                            deliverymanId: widget.chatController.notificationBody!.type == UserType.delivery_man.name ? user?.id : null,
-                          ), user, widget.chatController.notificationBody!.conversationId,
-                          ),
+                            adminId: widget.chatController.notificationBody!.adminId,
+                            restaurantId: widget.chatController.notificationBody!.restaurantId,
+                            deliverymanId: widget.chatController.notificationBody!.deliverymanId,
+                          ), user, widget.chatController.notificationBody!.conversationId),
                           itemView: ListView.builder(
                             physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,

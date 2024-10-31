@@ -103,6 +103,8 @@ class MessageBubbleWidget extends StatelessWidget {
                   ),
                 ) : const SizedBox(),
 
+                SizedBox(height: (message.message != null && message.message!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
+
                 (message.fileFullUrl != null && message.fileFullUrl!.isNotEmpty) ? Directionality(
                   textDirection: TextDirection.rtl,
                   child: SizedBox(
