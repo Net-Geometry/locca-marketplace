@@ -39,7 +39,6 @@ class WebChatViewWidget extends StatefulWidget {
 
 class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProviderStateMixin{
   final TextEditingController _inputMessageController = TextEditingController();
-  final ScrollController _scrollController = ScrollController();
   final ScrollController _scrollControllerChat = ScrollController();
   final ScrollController _scrollController1 = ScrollController();
   late TabController _tabController;
