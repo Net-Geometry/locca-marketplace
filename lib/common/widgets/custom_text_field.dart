@@ -177,7 +177,7 @@ class CustomTextFieldState extends State<CustomTextField> {
                   TextSpan(text : ' *', style: robotoRegular.copyWith(color: Theme.of(context).colorScheme.error, fontSize: Dimensions.fontSizeLarge)),
 
                 if(widget.isEnabled == false)
-                  TextSpan(text: widget.fromUpdateProfile ? ' (${'phone_number_uneditable'.tr})' : ' (${'non_changeable'.tr})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).colorScheme.error)),
+                  TextSpan(text: widget.fromUpdateProfile ? ' (${'non_changeable'.tr})' : ' (${'non_changeable'.tr})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).colorScheme.error)),
 
               ])) : null,
 
