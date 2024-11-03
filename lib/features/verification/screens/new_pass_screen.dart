@@ -1,6 +1,6 @@
+import 'package:sixam_mart/features/auth/widgets/auth_dialog_widget.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/profile/domain/models/userinfo_model.dart';
-import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/features/verification/controllers/verification_controller.dart';
 import 'package:sixam_mart/helper/validate_check.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -161,7 +161,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
           Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.resetPassword));
         }else{
           Get.offAllNamed(RouteHelper.getInitialRoute(fromSplash: false))?.then((value) {
-            Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: false));
+            Get.dialog(const Center(child: AuthDialogWidget(exitFromApp: true, backFromThis: false)));
           });
         }
         showCustomSnackBar('password_reset_successfully'.tr, isError: false);
