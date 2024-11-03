@@ -48,6 +48,7 @@ class _NewUserSetupScreenState extends State<NewUserSetupScreen> {
     _isSocial = widget.loginType == CentralizeLoginType.social.name;
     _formKeyInfo = GlobalKey<FormState>();
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
+    _isSocial ? _nameController.text = widget.name : _nameController.text = '';
   }
 
   @override

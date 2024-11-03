@@ -211,10 +211,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             }) : const SizedBox(),
                             SizedBox(height: isLoggedIn ? Dimensions.paddingSizeSmall : 0),
 
-                            isLoggedIn ? ProfileButtonWidget(icon: Icons.lock, title: 'change_password'.tr, onTap: () {
+                            isLoggedIn && Get.find<SplashController>().configModel!.centralizeLoginSetup!.manualLoginStatus! ? ProfileButtonWidget(icon: Icons.lock, title: 'change_password'.tr, onTap: () {
                               Get.toNamed(RouteHelper.getResetPasswordRoute('', '', 'password-change'));
                             }) : const SizedBox(),
-                            SizedBox(height: isLoggedIn ? Dimensions.paddingSizeSmall : 0),
+                            SizedBox(height: isLoggedIn && Get.find<SplashController>().configModel!.centralizeLoginSetup!.manualLoginStatus! ? Dimensions.paddingSizeSmall : 0),
 
                             isLoggedIn ? ProfileButtonWidget(
                               icon: Icons.delete, title: 'delete_account'.tr,
