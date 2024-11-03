@@ -10,7 +10,7 @@ import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/domain/enum/centralize_login_enum.dart';
 import 'package:sixam_mart/features/auth/domain/models/signup_body_model.dart';
-import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
+import 'package:sixam_mart/features/auth/widgets/auth_dialog_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/condition_check_box_widget.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
@@ -279,7 +279,8 @@ class SignUpWidgetState extends State<SignUpWidget> {
                         onTap: authController.isLoading ? null : () {
                           if(isDesktop){
                             Get.back();
-                            Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: false));
+                            Get.dialog(const Center(child: AuthDialogWidget(exitFromApp: false, backFromThis: false)));
+
                           }else{
                             if(Get.currentRoute == RouteHelper.signUp) {
                             Get.back();
