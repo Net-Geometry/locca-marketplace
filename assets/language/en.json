@@ -1336,6 +1336,5 @@
   "recommended_for_you" : "Recommended For You",
   "we_have_a_verification_code" : "We’ve sent a verification code to",
   "password_reset_successfully" : "Password reset successfully",
-  "enter_name" : "Enter Name",
-  "phone_number_uneditable" : "Phone number uneditable"
+  "enter_name" : "Enter Name"
 }
