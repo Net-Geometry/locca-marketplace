@@ -327,7 +327,7 @@ class _StoreScreenState extends State<StoreScreen> {
                 width: Dimensions.webMaxWidth,
                 color: Theme.of(context).cardColor,
                 child: Column(children: [
-                  // isDesktop ? const SizedBox() : RestaurantDescriptionView(restaurant: restaurant),
+
                   Container(
                     width: context.width,
                     margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeSmall),
