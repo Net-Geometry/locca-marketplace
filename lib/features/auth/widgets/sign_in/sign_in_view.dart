@@ -8,6 +8,7 @@ import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/domain/enum/centralize_login_enum.dart';
+import 'package:sixam_mart/features/auth/screens/new_user_setup_screen.dart';
 import 'package:sixam_mart/features/auth/widgets/sign_in/manual_login_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/sign_in/otp_login_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/social_login_widget.dart';
@@ -210,7 +211,16 @@ class _SignInViewState extends State<SignInView> {
           alreadyInApp: widget.backFromThis,
         ).then((status) async {
           if (status.isSuccess) {
-            _processSuccessSetup(authController, phone, isPhone, password, status);
+            if(status.isSuccess && !status.authResponseModel!.isPersonalInfo!) {
+              if(ResponsiveHelper.isDesktop(Get.context)) {
+                Get.back();
+                Get.dialog(NewUserSetupScreen(name: '', loginType: loginType.name, phone: numberWithCountryCode, email: ''));
+              } else {
+                Get.toNamed(RouteHelper.getNewUserSetupScreen(name: '', loginType: loginType.name, phone: numberWithCountryCode, email: ''));
+              }
+            } else {
+              _processSuccessSetup(authController, phone, isPhone, password, status);
+            }
           } else {
             showCustomSnackBar(status.message);
           }

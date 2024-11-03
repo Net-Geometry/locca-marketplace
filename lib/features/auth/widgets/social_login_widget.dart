@@ -37,6 +37,15 @@ class SocialLoginWidget extends StatelessWidget {
     bool canGoogleAndFacebookLogin = Get.find<SplashController>().configModel!.socialLogin!.isNotEmpty && (Get.find<SplashController>().configModel!.socialLogin![0].status!
         || Get.find<SplashController>().configModel!.socialLogin![1].status!);
 
+    bool googleLoginActive = Get.find<SplashController>().configModel!.socialLogin![0].status! && Get.find<SplashController>().configModel!.centralizeLoginSetup!.socialLoginStatus!
+    && Get.find<SplashController>().configModel!.centralizeLoginSetup!.googleLoginStatus!;
+
+    bool facebookLoginActive = Get.find<SplashController>().configModel!.socialLogin![1].status! && Get.find<SplashController>().configModel!.centralizeLoginSetup!.socialLoginStatus!
+    && Get.find<SplashController>().configModel!.centralizeLoginSetup!.facebookLoginStatus!;
+
+    bool appleLoginActive = canAppleLogin && Get.find<SplashController>().configModel!.centralizeLoginSetup!.socialLoginStatus!
+    && Get.find<SplashController>().configModel!.centralizeLoginSetup!.appleLoginStatus!;
+
     if(onlySocialLogin) {
       return Column(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -46,7 +55,7 @@ class SocialLoginWidget extends StatelessWidget {
             showWelcomeText ? Text('${'welcome_to'.tr} ${AppConstants.appName}', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)) : const SizedBox(),
             const SizedBox(height: Dimensions.paddingSizeLarge),
 
-            Get.find<SplashController>().configModel!.socialLogin![0].status! ? Container(
+            googleLoginActive ? Container(
               height: 50,
               padding: const EdgeInsets.all(1),
               decoration: BoxDecoration(
@@ -68,9 +77,9 @@ class SocialLoginWidget extends StatelessWidget {
                 ),
               ),
             ) : const SizedBox(),
-            SizedBox(height: Get.find<SplashController>().configModel!.socialLogin![0].status! ? Dimensions.paddingSizeLarge : 0),
+            SizedBox(height: googleLoginActive ? Dimensions.paddingSizeLarge : 0),
 
-            Get.find<SplashController>().configModel!.socialLogin![1].status! ? Container(
+            facebookLoginActive ? Container(
               height: 50,
               padding: const EdgeInsets.all(1),
               decoration: BoxDecoration(
@@ -92,9 +101,9 @@ class SocialLoginWidget extends StatelessWidget {
                 ),
               ),
             ) : const SizedBox(),
-            SizedBox(height: Get.find<SplashController>().configModel!.socialLogin![1].status! ? Dimensions.paddingSizeLarge : 0),
+            SizedBox(height: facebookLoginActive ? Dimensions.paddingSizeLarge : 0),
 
-            canAppleLogin ? Container(
+            appleLoginActive ? Container(
               height: 50,
               padding: const EdgeInsets.all(1),
               decoration: BoxDecoration(
@@ -166,7 +175,7 @@ class SocialLoginWidget extends StatelessWidget {
 
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-        Get.find<SplashController>().configModel!.socialLogin![0].status! ? InkWell(
+        googleLoginActive ? InkWell(
           onTap: () => _googleLogin(googleSignIn),
           child: Container(
             height: 40,width: 40,
@@ -184,9 +193,8 @@ class SocialLoginWidget extends StatelessWidget {
             ),
           ),
         ) : const SizedBox(),
-        // SizedBox(width: Get.find<SplashController>().configModel!.socialLogin![0].status! ? Dimensions.paddingSizeLarge : 0),
 
-        Get.find<SplashController>().configModel!.socialLogin![1].status! ? Padding(
+        facebookLoginActive ? Padding(
           padding: EdgeInsets.only(left: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeLarge : 0, right: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeLarge),
           child: InkWell(
             onTap: () => _facebookLogin(),
@@ -202,9 +210,8 @@ class SocialLoginWidget extends StatelessWidget {
             ),
           ),
         ) : const SizedBox(),
-        // const SizedBox(width: Dimensions.paddingSizeLarge),
 
-        canAppleLogin ? Padding(
+        appleLoginActive ? Padding(
           padding: const EdgeInsets.only(left: Dimensions.paddingSizeLarge),
           child: InkWell(
             onTap: ()=> _appleLogin(),
@@ -322,26 +329,20 @@ class SocialLoginWidget extends StatelessWidget {
         ));
       }
     } else if(response.isSuccess && response.authResponseModel != null && !response.authResponseModel!.isPersonalInfo!) {
+
+      String? displayName = googleBodyModel != null ? googleBodyModel.email?.split('@')[0] : appleBodyModel != null ? appleBodyModel.email?.split('@')[0] : facebookBodyModel?.email?.split('@')[0];
+
       if(appleBodyModel != null) {
         email = response.authResponseModel!.email;
       }
       if(ResponsiveHelper.isDesktop(Get.context)){
         Get.back();
-        Get.dialog(NewUserSetupScreen(name: '', loginType: CentralizeLoginType.social.name, phone: '', email: email));
+        Get.dialog(NewUserSetupScreen(name: displayName ?? '', loginType: CentralizeLoginType.social.name, phone: '', email: email));
       } else {
-        Get.toNamed(RouteHelper.getNewUserSetupScreen(name: '', loginType: CentralizeLoginType.social.name, phone: '', email: email));
+        Get.toNamed(RouteHelper.getNewUserSetupScreen(name: displayName ?? '', loginType: CentralizeLoginType.social.name, phone: '', email: email));
       }
     } else {
       Get.find<LocationController>().navigateToLocationScreen('sign-in', offNamed: true);
     }
   }
 }
-//
-// bool isRunningOnMacOS() {
-//   if(GetPlatform.isWeb) {
-//     return Platform.operatingSystem == 'macos';
-//   } else if (GetPlatform.isIOS) {
-//     return true;
-//   }
-//   return false;
-// }
