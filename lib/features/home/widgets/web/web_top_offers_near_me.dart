@@ -74,7 +74,7 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
     return GetBuilder<StoreController>(builder: (storeController) {
       List<Store>? storeList = storeController.topOfferStoreList;
 
-      if(storeList != null && storeList.length > 5 && isFirstTime){
+      if(storeList != null && storeList.length > 3 && isFirstTime){
         showForwardButton = true;
         isFirstTime = false;
       }
