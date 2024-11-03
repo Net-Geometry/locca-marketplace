@@ -240,7 +240,7 @@ class _WebNewOnMartViewWidgetState extends State<WebNewOnMartViewWidget> {
                               AddFavouriteView(
                                 left: Get.find<LocalizationController>().isLtr ? null : 15,
                                 right: Get.find<LocalizationController>().isLtr ? 15 : null,
-                                item: Item(id: storeList[index].id),
+                                item: null, storeId: storeList[index].id,
                               ),
                             ],
                           ),

@@ -166,8 +166,9 @@ class ItemTitleViewWidget extends StatelessWidget {
           ),
           //const SizedBox(height: Dimensions.paddingSizeSmall),
 
-          RatingBar(rating: item!.avgRating, ratingCount: item!.ratingCount, size: 18),
-          const SizedBox(height: Dimensions.paddingSizeSmall),
+          if(item!.ratingCount! > 0)
+            RatingBar(rating: item!.avgRating, ratingCount: item!.ratingCount, size: 18),
+          SizedBox(height: item!.ratingCount! > 0 ? Dimensions.paddingSizeSmall : 0),
 
           Row(children: [
             discount! > 0 ? Flexible(

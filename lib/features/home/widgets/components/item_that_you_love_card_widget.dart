@@ -110,6 +110,7 @@ class ItemThatYouLoveCard extends StatelessWidget {
 
                       Text(item.name ?? '', style: robotoBold),
 
+                      if(item.ratingCount! > 0)
                       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                         Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),

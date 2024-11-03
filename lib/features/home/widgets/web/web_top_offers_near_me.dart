@@ -11,6 +11,7 @@ import 'package:sixam_mart/common/widgets/hover/on_hover.dart';
 import 'package:sixam_mart/common/widgets/hover/text_hover.dart';
 import 'package:sixam_mart/common/widgets/rating_bar.dart';
 import 'package:sixam_mart/common/widgets/title_widget.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -116,7 +117,7 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
 
         if(showBackButton)
           Positioned(
-            top: 110, left: 0,
+            top: 130, left: 0,
             child: ArrowIconButton(
               isRight: false,
               onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
@@ -126,7 +127,7 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
 
         if(showForwardButton)
           Positioned(
-            top: 110, right: 0,
+            top: 130, right: 0,
             child: ArrowIconButton(
               onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
                   duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
@@ -342,7 +343,7 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
                   AddFavouriteView(
                     left: Get.find<LocalizationController>().isLtr ? null : 15,
                     right: Get.find<LocalizationController>().isLtr ? 15 : null,
-                    item: Item(id: store.id),
+                    item: null, storeId: store.id,
                   ),
                 ],
               ),
