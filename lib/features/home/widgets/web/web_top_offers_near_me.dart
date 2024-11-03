@@ -105,7 +105,10 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
                 itemBuilder: (context, index){
 
                   if(widget.isShop) {
-                    return StoreCardWithDistance(store: storeList[index], fromAllStore: false, fromTopOffers: true,);
+                    return Padding(
+                      padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
+                      child: StoreCardWithDistance(store: storeList[index], fromAllStore: false, fromTopOffers: true,),
+                    );
                   }
                   return topOfferCard(storeList[index], widget.isFood, widget.isPharmacy);
 
@@ -213,7 +216,7 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
                                 // if(store.ratingCount! > 0)
 
                                 if(store.ratingCount! > 0)
-                                isFood || isPharmacy ? RatingBar(
+                                isFood ? RatingBar(
                                   rating: store.avgRating,
                                   ratingCount: store.ratingCount,
                                   size: 12,
@@ -326,9 +329,9 @@ class _WebTopOffersNearMeState extends State<WebTopOffersNearMe> {
                     left: Get.find<LocalizationController>().isLtr ? null : 0,
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
-                      decoration: const BoxDecoration(
-                        borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), bottomRight: Radius.circular(Dimensions.radiusDefault)),
-                        color: Colors.red,
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), bottomRight: Radius.circular(Dimensions.radiusDefault)),
+                        color: Theme.of(context).colorScheme.error.withOpacity(0.8),
                       ),
                       child: Text(
                         discount > 0 ? '${(isRightSide || discountType == 'percent') ? '' : currencySymbol}$discount${discountType == 'percent' ? '%'

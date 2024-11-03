@@ -336,7 +336,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                                       ),
                                     ),
 
-                                    Text('(${widget.chatController.notificationBody!.receiverType!.tr})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor)),
+                                    // Text('(${widget.chatController.notificationBody!.receiverType!.tr})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor)),
                                   ],
                                 ),
                                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),

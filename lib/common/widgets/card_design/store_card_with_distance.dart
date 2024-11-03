@@ -94,9 +94,9 @@ class StoreCardWithDistance extends StatelessWidget {
                           right: 0, bottom: 0,
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
-                            decoration: const BoxDecoration(
-                              borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault)),
-                              color: Colors.red,
+                            decoration: BoxDecoration(
+                              borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault)),
+                              color: Theme.of(context).colorScheme.error.withOpacity(0.8),
                             ),
                             child: Text(
                               discount > 0 ? '${(isRightSide || discountType == 'percent') ? '' : currencySymbol}$discount${discountType == 'percent' ? '%'
@@ -164,7 +164,7 @@ class StoreCardWithDistance extends StatelessWidget {
                       ),
 
                      fromTopOffers! ? Expanded(
-                       flex: 3,
+                       flex: 4,
                        child: Padding(
                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -261,7 +261,7 @@ class StoreCardWithDistance extends StatelessWidget {
         ),
 
         Positioned(
-          top: 60, left: 15,
+          top: fromTopOffers! ? 40 : 60, left: 15,
           child: Stack(
             clipBehavior: Clip.none,
             children: [
