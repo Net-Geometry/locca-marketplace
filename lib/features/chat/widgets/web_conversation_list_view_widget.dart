@@ -58,7 +58,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
             itemCount: widget.conversation!.conversations!.length,
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
-            padding: EdgeInsets.zero,
+            padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
             itemBuilder: (context, index) {
 
               String? type;

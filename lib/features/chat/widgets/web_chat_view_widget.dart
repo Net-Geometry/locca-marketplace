@@ -250,33 +250,30 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
 
                             /// TabBarView
                             Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                                child: SizedBox(
-                                  height: MediaQuery.of(context).size.height * 0.5,
-                                  child: TabBarView(
-                                    controller: _tabController,
-                                    physics: const NeverScrollableScrollPhysics(),
-                                    children: [
+                              child: SizedBox(
+                                height: MediaQuery.of(context).size.height * 0.5,
+                                child: TabBarView(
+                                  controller: _tabController,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  children: [
 
-                                      /// Store
-                                      WebConversationListViewWidget(
-                                        chatController: widget.chatController,
-                                        conversation: widget.conversation,
-                                        scrollController: _scrollController1,
-                                        type: 'vendor',
-                                      ),
+                                    /// Store
+                                    WebConversationListViewWidget(
+                                      chatController: widget.chatController,
+                                      conversation: widget.conversation,
+                                      scrollController: _scrollController1,
+                                      type: 'vendor',
+                                    ),
 
-                                      /// Delivery Man
-                                      WebConversationListViewWidget(
-                                        chatController: widget.chatController,
-                                        conversation: widget.conversation,
-                                        scrollController: _scrollController1,
-                                        type: 'delivery_man',
-                                      ),
+                                    /// Delivery Man
+                                    WebConversationListViewWidget(
+                                      chatController: widget.chatController,
+                                      conversation: widget.conversation,
+                                      scrollController: _scrollController1,
+                                      type: 'delivery_man',
+                                    ),
 
-                                    ],
-                                  ),
+                                  ],
                                 ),
                               ),
                             ),
