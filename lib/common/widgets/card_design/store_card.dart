@@ -39,7 +39,6 @@ class StoreCard extends StatelessWidget {
     bool isRightSide = Get.find<SplashController>().configModel!.currencySymbolDirection == 'right';
     String currencySymbol = Get.find<SplashController>().configModel!.currencySymbol!;
     bool isAvailable = store.open == 1 && store.active!;
-    print('===abailable===> $isAvailable');
 
     return Stack(children: [
 

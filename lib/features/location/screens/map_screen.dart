@@ -40,7 +40,6 @@ class MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
 
-    print('=-=====> ${widget.storeName}');
     _latLng = LatLng(double.parse(widget.address.latitude!), double.parse(widget.address.longitude!));
     // _setMarker();
   }

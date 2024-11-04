@@ -29,8 +29,6 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
   void initState() {
     super.initState();
 
-    print('=====s===> ${widget.isTopOfferStore}');
-
     if(widget.isFeatured) {
       Get.find<StoreController>().getFeaturedStoreList();
     }else if(widget.isPopular) {

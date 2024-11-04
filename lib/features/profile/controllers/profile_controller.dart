@@ -40,24 +40,6 @@ class ProfileController extends GetxController implements GetxService {
     _userInfoModel = null;
   }
 
-/*  Future<ResponseModel> updateUserInfo(UserInfoModel updateUserModel, String token) async {
-    _isLoading = true;
-    update();
-    ResponseModel responseModel = await profileServiceInterface.updateProfile(updateUserModel, _pickedFile, token);
-    _isLoading = false;
-    if (responseModel.isSuccess) {
-      Get.back();
-      responseModel = ResponseModel(true, responseModel.message);
-      _pickedFile = null;
-      _rawFile = null;
-      getUserInfo();
-    } else {
-      responseModel = ResponseModel(false, responseModel.message);
-    }
-    update();
-    return responseModel;
-  }*/
-
   Future<ResponseModel> updateUserInfo(UpdateUserModel updateUserModel, String token, {bool fromVerification = false, bool fromButton = false}) async {
     if(fromButton) {
       _isLoading = true;
