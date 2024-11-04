@@ -253,9 +253,9 @@ class SignUpWidgetState extends State<SignUpWidget> {
                     divider: false,
                     prefixSize: 14,
                   ) : const SizedBox(),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                  SizedBox(height: isDesktop ? 0 : Dimensions.paddingSizeLarge),
 
-                  const ConditionCheckBoxWidget(forSignUp: true),
+                  const ConditionCheckBoxWidget(forDeliveryMan: true),
                   SizedBox(height: isDesktop ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeDefault),
 
                   CustomButton(
@@ -270,7 +270,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
                   ),
                   SizedBox(height: isDesktop ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeDefault),
 
-                  !isDesktop ?  Padding(
+                  Padding(
                     padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge),
                     child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text('already_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
@@ -295,7 +295,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
                         ),
                       ),
                     ]),
-                  ) : const SizedBox(),
+                  ),
 
                 ]),
             ),
