@@ -37,6 +37,11 @@ class CategoryItemScreenState extends State<CategoryItemScreen> with TickerProvi
 
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
     Get.find<CategoryController>().getSubCategoryList(widget.categoryID);
+
+    Get.find<CategoryController>().getCategoryStoreList(
+      widget.categoryID, 1, Get.find<CategoryController>().type, false,
+    );
+
     scrollController.addListener(() {
       if (scrollController.position.pixels == scrollController.position.maxScrollExtent
           && Get.find<CategoryController>().categoryItemList != null
