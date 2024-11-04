@@ -21,7 +21,7 @@ class NotificationBottomSheet extends StatelessWidget {
           topLeft: Radius.circular(20), topRight: Radius.circular(20),
         ),
       ),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           const SizedBox(),
