@@ -1322,5 +1322,6 @@
   "recommended_for_you": "موصى به لك",
   "we_have_a_verification_code": "لقد أرسلنا رمز التحقق إلى",
   "password_reset_successfully": "تم إعادة تعيين كلمة المرور بنجاح",
-  "enter_name": "أدخل الاسم"
+  "enter_name": "أدخل الاسم",
+  "timed_out_please_try_again_after_few_minutes" : "انتهت المهلة، يرجى المحاولة مرة أخرى بعد بضع دقائق"
 }

@@ -129,9 +129,35 @@ class _StoreScreenState extends State<StoreScreen> {
                       Expanded(
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                          child: CustomImage(
-                            fit: BoxFit.cover, height: 240, width: 590,
-                            image: store?.coverPhotoFullUrl ?? '',
+                          child: Stack(
+                            children: [
+                              CustomImage(
+                                fit: BoxFit.cover, height: 240, width: 590,
+                                image: store?.coverPhotoFullUrl ?? '',
+                              ),
+
+                              store?.discount != null ? Positioned(
+                                bottom: 0, left: 0, right: 0,
+                                child: Container(
+                                  width: double.infinity,
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).primaryColor,
+                                  ),
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                  child: Text('${store?.discount!.discountType == 'percent' ? '${store?.discount!.discount}% ${'off'.tr}'
+                                      : '${PriceConverter.convertPrice(store?.discount!.discount)} ${'off'.tr}'} '
+                                      '${'on_all_products'.tr}, ${'after_minimum_purchase'.tr} ${PriceConverter.convertPrice(store?.discount!.minPurchase)},'
+                                      ' ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(store!.discount!.startTime!)} '
+                                      '- ${DateConverter.convertTimeToTime(store.discount!.endTime!)}',
+                                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
+                                      color: Colors.black,
+                                    ),
+                                    textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ) : const SizedBox(),
+
+                            ],
                           ),
                         ),
                       ),
@@ -322,57 +348,6 @@ class _StoreScreenState extends State<StoreScreen> {
                   SizedBox(),
                 ],
               ),
-
-              ResponsiveHelper.isDesktop(context) && store != null && store.discount != null ? SliverToBoxAdapter(child: Center(child: Container(
-                width: Dimensions.webMaxWidth,
-                color: Theme.of(context).cardColor,
-                child: Column(children: [
-
-                  Container(
-                    width: context.width,
-                    margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeSmall),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).primaryColor),
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-
-                      Text(
-                        store.discount!.discountType == 'percent' ? '${store.discount!.discount}% ${'off'.tr}'
-                            : '${PriceConverter.convertPrice(store.discount!.discount)} ${'off'.tr}',
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).cardColor),
-                      ),
-
-                      Text(
-                        store.discount!.discountType == 'percent'
-                            ? '${'enjoy'.tr} ${store.discount!.discount}% ${'off_on_all_categories'.tr}'
-                            : '${'enjoy'.tr} ${PriceConverter.convertPrice(store.discount!.discount)}'
-                            ' ${'off_on_all_categories'.tr}',
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                      ),
-                      SizedBox(height: (store.discount!.minPurchase != 0 || store.discount!.maxDiscount != 0) ? 5 : 0),
-
-                      store.discount!.minPurchase != 0 ? Text(
-                        '[ ${'minimum_purchase'.tr}: ${PriceConverter.convertPrice(
-                            store.discount!.minPurchase)} ]',
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor),
-                      ) : const SizedBox(),
-
-                      store.discount!.maxDiscount != 0 ? Text(
-                        '[ ${'maximum_discount'.tr}: ${PriceConverter.convertPrice(store.discount!.maxDiscount)} ]',
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor),
-                      ) : const SizedBox(),
-
-                      Text(
-                        '[ ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(store.discount!.startTime!)} '
-                            '- ${DateConverter.convertTimeToTime(store.discount!.endTime!)} ]',
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor),
-                      ),
-
-                    ]),
-                  ),
-
-                ]),
-              ))) : const SliverToBoxAdapter(),
 
               (ResponsiveHelper.isDesktop(context)  && storeController.recommendedItemModel != null && storeController.recommendedItemModel!.items!.isNotEmpty)
               ? SliverToBoxAdapter(

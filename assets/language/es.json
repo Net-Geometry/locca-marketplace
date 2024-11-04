@@ -1321,5 +1321,6 @@
   "recommended_for_you": "Recomendado para ti",
   "we_have_a_verification_code": "Hemos enviado un código de verificación a",
   "password_reset_successfully": "Contraseña restablecida con éxito",
-  "enter_name": "Ingrese el nombre"
+  "enter_name": "Ingrese el nombre",
+  "timed_out_please_try_again_after_few_minutes" : "Se acabó el tiempo. Por favor, inténtelo de nuevo después de unos minutos"
 }

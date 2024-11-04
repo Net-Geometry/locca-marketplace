@@ -57,13 +57,14 @@ class ProfileController extends GetxController implements GetxService {
   Future<void> _updateProfileResponseHandle(ResponseModel responseModel, UpdateUserModel updateUserModel, String token) async {
     updateUserModel.verificationOn = responseModel.updateProfileResponseModel?.verificationOn;
     updateUserModel.verificationMedium = responseModel.updateProfileResponseModel?.verificationMedium;
-    if(Get.isDialogOpen!) {
-      Get.back();
-    }
+
     if(responseModel.isSuccess && responseModel.updateProfileResponseModel != null && responseModel.updateProfileResponseModel!.verificationOn != null && responseModel.updateProfileResponseModel!.verificationOn! == 'phone'){
       if(responseModel.updateProfileResponseModel!.verificationMedium! == 'firebase') {
         Get.find<AuthController>().firebaseVerifyPhoneNumber(updateUserModel.phone!, token, '', fromSignUp: false, updateUserModel: updateUserModel);
       } else {
+        if(Get.isDialogOpen!) {
+          Get.back();
+        }
         if(ResponsiveHelper.isDesktop(Get.context)) {
           Get.dialog(VerificationScreen(
             number: updateUserModel.phone!, email: null, token: '', fromSignUp: false,
@@ -74,6 +75,9 @@ class ProfileController extends GetxController implements GetxService {
         }
       }
     } else if(responseModel.isSuccess && responseModel.updateProfileResponseModel != null && responseModel.updateProfileResponseModel!.verificationOn != null && responseModel.updateProfileResponseModel!.verificationOn! == 'email'){
+      if(Get.isDialogOpen!) {
+        Get.back();
+      }
       if(ResponsiveHelper.isDesktop(Get.context)) {
         Get.dialog(VerificationScreen(
           number: null, email: updateUserModel.email!, token: '', fromSignUp: false,
@@ -83,6 +87,9 @@ class ProfileController extends GetxController implements GetxService {
         Get.toNamed(RouteHelper.getVerificationRoute(null, updateUserModel.email!, '', '', null, '', updateUserModel: updateUserModel));
       }
     } else if(responseModel.isSuccess && responseModel.updateProfileResponseModel == null){
+      if(Get.isDialogOpen!) {
+        Get.back();
+      }
       await getUserInfo();
       if(!ResponsiveHelper.isDesktop(Get.context)){
         Get.back();
@@ -91,8 +98,14 @@ class ProfileController extends GetxController implements GetxService {
       _pickedFile = null;
       showCustomSnackBar(responseModel.message, isError: false);
     }  else if(!responseModel.isSuccess && responseModel.updateProfileResponseModel != null){
+      if(Get.isDialogOpen!) {
+        Get.back();
+      }
       showCustomSnackBar(responseModel.updateProfileResponseModel!.message);
     } else {
+      if(Get.isDialogOpen!) {
+        Get.back();
+      }
       showCustomSnackBar(responseModel.message);
     }
   }

@@ -275,6 +275,10 @@ class AuthController extends GetxController implements GetxService {
         _isLoading = false;
         update();
 
+        if(Get.isDialogOpen!) {
+          Get.back();
+        }
+
         if(e.code == 'invalid-phone-number') {
           showCustomSnackBar('please_submit_a_valid_phone_number'.tr);
         }else{
@@ -283,6 +287,10 @@ class AuthController extends GetxController implements GetxService {
 
       },
       codeSent: (String vId, int? resendToken) {
+
+        if(Get.isDialogOpen!) {
+          Get.back();
+        }
 
         _isLoading = false;
         update();
@@ -306,7 +314,12 @@ class AuthController extends GetxController implements GetxService {
           }
         }
       },
-      codeAutoRetrievalTimeout: (String verificationId) {},
+      codeAutoRetrievalTimeout: (String verificationId) {
+        if(Get.isDialogOpen!) {
+          Get.back();
+        }
+        showCustomSnackBar('timed_out_please_try_again_after_few_minutes'.tr);
+      },
     );
 
   }
