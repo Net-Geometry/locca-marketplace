@@ -28,6 +28,15 @@ import 'package:sixam_mart/features/home/widgets/cookies_view.dart';
 import 'package:url_strategy/url_strategy.dart';
 import 'helper/get_di.dart' as di;
 
+import 'package:js/js.dart';
+
+@JS('removePreloader') // Link to the JavaScript function
+external void removePreloader();
+
+void callPreloaderRemoveScript() {
+  removePreloader();
+}
+
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
 Future<void> main() async {
@@ -129,11 +138,13 @@ class _MyAppState extends State<MyApp> {
       }
 
       if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
+        print('------------call from main');
         Get.find<CartController>().getCartDataOnline();
       }
 
     }
-    Get.find<SplashController>().getConfigData(loadLandingData: GetPlatform.isWeb).then((bool isSuccess) async {
+    Get.find<SplashController>().getConfigData(loadLandingData: (GetPlatform.isWeb && AddressHelper.getUserAddressFromSharedPref() == null)).then((bool isSuccess) async {
+      callPreloaderRemoveScript();
       if (isSuccess) {
         if (Get.find<AuthController>().isLoggedIn()) {
           Get.find<AuthController>().updateToken();
