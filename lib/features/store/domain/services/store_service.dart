@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/domain/models/cart_suggested_item_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
@@ -22,18 +23,18 @@ class StoreService implements StoreServiceInterface {
   }
 
   @override
-  Future<List<Store>?> getPopularStoreList(String type) async {
-    return await storeRepositoryInterface.getList(isPopularStoreList: true, type: type);
+  Future<List<Store>?> getPopularStoreList(String type, {required DataSourceEnum source}) async {
+    return await storeRepositoryInterface.getList(isPopularStoreList: true, type: type, source: source);
   }
 
   @override
-  Future<List<Store>?> getLatestStoreList(String type) async {
-    return await storeRepositoryInterface.getList(isLatestStoreList: true, type: type);
+  Future<List<Store>?> getLatestStoreList(String type, {required DataSourceEnum source}) async {
+    return await storeRepositoryInterface.getList(isLatestStoreList: true, type: type, source: source);
   }
 
   @override
-  Future<List<Store>?> getTopOfferStoreList() async {
-    return await storeRepositoryInterface.getList(isTopOfferStoreList: true);
+  Future<List<Store>?> getTopOfferStoreList({required DataSourceEnum source}) async {
+    return await storeRepositoryInterface.getList(isTopOfferStoreList: true, source: source);
   }
 
   @override

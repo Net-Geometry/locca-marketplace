@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/store/domain/models/cart_suggested_item_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
@@ -9,9 +10,9 @@ import 'package:sixam_mart/features/location/domain/models/zone_response_model.d
 
 abstract class StoreServiceInterface {
   Future<StoreModel?> getStoreList(int offset, String filterBy, String storeType);
-  Future<List<Store>?> getPopularStoreList(String type);
-  Future<List<Store>?> getLatestStoreList(String type);
-  Future<List<Store>?> getTopOfferStoreList();
+  Future<List<Store>?> getPopularStoreList(String type, {required DataSourceEnum source});
+  Future<List<Store>?> getLatestStoreList(String type, {required DataSourceEnum source});
+  Future<List<Store>?> getTopOfferStoreList({required DataSourceEnum source});
   Future<Response> getFeaturedStoreList();
   Future<Response> getVisitAgainStoreList();
   Future<Store?> getStoreDetails(String storeID, bool fromCart, String slug, String languageCode, ModuleModel? module, int? cacheModuleId, int? moduleId);

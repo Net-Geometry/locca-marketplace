@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
@@ -215,7 +216,7 @@ class StoreController extends GetxController implements GetxService {
     _storeType = 'all';
   }
 
-  Future<void> getPopularStoreList(bool reload, String type, bool notify) async {
+  Future<void> getPopularStoreList(bool reload, String type, bool notify, {DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
     _type = type;
     if(reload) {
       _popularStoreList = null;
@@ -223,17 +224,29 @@ class StoreController extends GetxController implements GetxService {
     if(notify) {
       update();
     }
-    if(_popularStoreList == null || reload) {
-      List<Store>? popularStoreList = await storeServiceInterface.getPopularStoreList(type);
-      if (popularStoreList != null) {
-        _popularStoreList = [];
-        _popularStoreList!.addAll(popularStoreList);
+    if(_popularStoreList == null || reload || fromRecall) {
+      List<Store>? popularStoreList;
+      if(dataSource == DataSourceEnum.local) {
+        popularStoreList = await storeServiceInterface.getPopularStoreList(type, source: DataSourceEnum.local);
+        if (popularStoreList != null) {
+          _popularStoreList = [];
+          _popularStoreList!.addAll(popularStoreList);
+        }
+        update();
+        getPopularStoreList(false, type, notify, dataSource: DataSourceEnum.client, fromRecall: true);
+      } else {
+        popularStoreList = await storeServiceInterface.getPopularStoreList(type, source: DataSourceEnum.client);
+        if (popularStoreList != null) {
+          _popularStoreList = [];
+          _popularStoreList!.addAll(popularStoreList);
+        }
+        update();
       }
-      update();
+
     }
   }
 
-  Future<void> getLatestStoreList(bool reload, String type, bool notify) async {
+  Future<void> getLatestStoreList(bool reload, String type, bool notify, {DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
     _type = type;
     if(reload){
       _latestStoreList = null;
@@ -241,30 +254,52 @@ class StoreController extends GetxController implements GetxService {
     if(notify) {
       update();
     }
-    if(_latestStoreList == null || reload) {
-      List<Store>? latestStoreList = await storeServiceInterface.getLatestStoreList(type);
-      if (latestStoreList != null) {
-        _latestStoreList = [];
-        _latestStoreList!.addAll(latestStoreList);
+    if(_latestStoreList == null || reload || fromRecall) {
+      List<Store>? latestStoreList;
+      if(dataSource == DataSourceEnum.local) {
+        latestStoreList = await storeServiceInterface.getLatestStoreList(type, source: DataSourceEnum.local);
+        if (latestStoreList != null) {
+          _latestStoreList = [];
+          _latestStoreList!.addAll(latestStoreList);
+        }
+        update();
+        getLatestStoreList(false, type, notify, fromRecall: true, dataSource: DataSourceEnum.client);
+      } else {
+        latestStoreList = await storeServiceInterface.getLatestStoreList(type, source: DataSourceEnum.client);
+        if (latestStoreList != null) {
+          _latestStoreList = [];
+          _latestStoreList!.addAll(latestStoreList);
+        }
+        update();
       }
-      update();
     }
   }
 
-  Future<void> getTopOfferStoreList(bool reload, bool notify) async {
+  Future<void> getTopOfferStoreList(bool reload, bool notify, {DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
     if(reload){
       _topOfferStoreList = null;
     }
     if(notify) {
       update();
     }
-    if(_topOfferStoreList == null || reload) {
-      List<Store>? latestStoreList = await storeServiceInterface.getTopOfferStoreList();
-      if (latestStoreList != null) {
-        _topOfferStoreList = [];
-        _topOfferStoreList!.addAll(latestStoreList);
+    if(_topOfferStoreList == null || reload || fromRecall) {
+      List<Store>? latestStoreList;
+      if(dataSource == DataSourceEnum.local) {
+        latestStoreList = await storeServiceInterface.getTopOfferStoreList(source: DataSourceEnum.local);
+        if (latestStoreList != null) {
+          _topOfferStoreList = [];
+          _topOfferStoreList!.addAll(latestStoreList);
+        }
+        update();
+        getTopOfferStoreList(false, notify, dataSource: DataSourceEnum.client, fromRecall: true);
+      } else {
+        latestStoreList = await storeServiceInterface.getTopOfferStoreList(source: DataSourceEnum.client);
+        if (latestStoreList != null) {
+          _topOfferStoreList = [];
+          _topOfferStoreList!.addAll(latestStoreList);
+        }
+        update();
       }
-      update();
     }
   }
 

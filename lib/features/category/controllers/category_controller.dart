@@ -57,9 +57,15 @@ class CategoryController extends GetxController implements GetxService {
   int _offset = 1;
   int get offset => _offset;
 
+  void clearCategoryList() {
+    _categoryList = null;
+  }
+
   Future<void> getCategoryList(bool reload, {bool allCategory = false, DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
     if(_categoryList == null || reload || fromRecall) {
-      _categoryList = null;
+      if(reload) {
+        _categoryList = null;
+      }
       List<CategoryModel>? categoryList;
       if(dataSource == DataSourceEnum.local) {
         categoryList = await categoryServiceInterface.getCategoryList(allCategory, source: DataSourceEnum.local);

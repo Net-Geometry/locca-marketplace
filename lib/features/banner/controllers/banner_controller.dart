@@ -73,15 +73,21 @@ class BannerController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getBannerList(bool reload, {DataSourceEnum dataSource = DataSourceEnum.local}) async {
-    if(_bannerImageList == null || reload) {
-      _bannerImageList = null;
+  void clearBanner() {
+    _bannerImageList = null;
+  }
+
+  Future<void> getBannerList(bool reload, {DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
+    if(_bannerImageList == null || reload || fromRecall) {
+      if(reload) {
+        _bannerImageList = null;
+      }
       BannerModel? bannerModel;
       if(dataSource == DataSourceEnum.local) {
         bannerModel = await bannerServiceInterface.getBannerList(source: DataSourceEnum.local);
-        _prepareBanner(bannerModel);
+        await _prepareBanner(bannerModel);
 
-        getBannerList(false, dataSource: DataSourceEnum.client);
+        getBannerList(false, dataSource: DataSourceEnum.client, fromRecall: true);
       } else {
         bannerModel = await bannerServiceInterface.getBannerList(source: DataSourceEnum.client);
         _prepareBanner(bannerModel);
@@ -90,7 +96,7 @@ class BannerController extends GetxController implements GetxService {
     }
   }
 
-  _prepareBanner(BannerModel? bannerModel) {
+  _prepareBanner(BannerModel? bannerModel) async{
     if (bannerModel != null) {
       _bannerImageList = [];
       _bannerDataList = [];
@@ -121,7 +127,6 @@ class BannerController extends GetxController implements GetxService {
         }
       }
     }
-
     update();
   }
 

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/api/local_client.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/banner/domain/models/banner_model.dart';
 import 'package:sixam_mart/features/banner/domain/models/others_banner_model.dart';
@@ -35,7 +36,7 @@ class BannerRepository implements BannerRepositoryInterface {
 
   Future<BannerModel?> _getBannerList({required DataSourceEnum source}) async {
     BannerModel? bannerModel;
-    int moduleId = Get.find<SplashController>().module!.id!;
+    String cacheId = '${AppConstants.bannerUri}-${Get.find<SplashController>().module!.id!}';
 
     print('======source is: $source');
     switch(source) {
@@ -43,37 +44,14 @@ class BannerRepository implements BannerRepositoryInterface {
         Response response = await apiClient.getData(AppConstants.bannerUri);
         if (response.statusCode == 200) {
           bannerModel = BannerModel.fromJson(response.body);
+          LocalClient.organize(source, cacheId, jsonEncode(response.body), apiClient.getHeader());
 
-          try{
-            print('==========cache data : endpoint=${AppConstants.bannerUri}'
-                'module id: $moduleId'
-                'header= ${apiClient.getHeader().toString()}'
-                'response= ${jsonEncode(response.body)}');
-
-            DbHelper.insertOrUpdate(
-                id: AppConstants.bannerUri,
-                moduleId: moduleId,
-                data: CacheResponseCompanion(
-                  endPoint: const drift.Value(AppConstants.bannerUri),
-                  module: drift.Value(moduleId),
-                  header: drift.Value(apiClient.getHeader().toString()),
-                  response: drift.Value(jsonEncode(response.body)),
-                ),
-            );
-          } catch(e) {
-            print('=====error occure in repo api: $e');
-          }
         }
       case DataSourceEnum.local:
-        try {
-          final CacheResponseData? cacheResponseData = await database.getCacheResponseById(AppConstants.bannerUri, moduleId);
-          print('=======cache response : ${cacheResponseData}');
-          if(cacheResponseData != null) {
-            bannerModel = BannerModel.fromJson(jsonDecode(cacheResponseData.response));
-          }
 
-        } catch (e) {
-          print('=====error occur in repo local: $e');
+        CacheResponseData? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        if(cacheResponseData != null) {
+          bannerModel = BannerModel.fromJson(jsonDecode(cacheResponseData.response));
         }
     }
 

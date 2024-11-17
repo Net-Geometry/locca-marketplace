@@ -6,7 +6,6 @@ part 'cache_response.g.dart';
 class CacheResponse extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get endPoint => text().unique()();
-  IntColumn get module => integer()();
   TextColumn get header => text()();
   TextColumn get response => text()();
 }
@@ -33,8 +32,8 @@ class AppDatabase extends _$AppDatabase {
   }
 
 
-  Future<CacheResponseData?> getCacheResponseById(String endPoint, int moduleId) async {
-    return await (select(cacheResponse)..where((tbl) => (tbl.endPoint.equals(endPoint) & tbl.module.equals(moduleId))))
+  Future<CacheResponseData?> getCacheResponseById(String endPoint) async {
+    return await (select(cacheResponse)..where((tbl) => tbl.endPoint.equals(endPoint)))
         .getSingleOrNull();
   }
 

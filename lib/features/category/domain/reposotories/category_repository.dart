@@ -1,12 +1,19 @@
+import 'dart:convert';
+
+import 'package:audioplayers/audioplayers.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/category/domain/models/category_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/helper/db_helper.dart';
+import 'package:sixam_mart/local/cache_response.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/features/category/domain/reposotories/category_repository_interface.dart';
+import 'package:drift/drift.dart' as drift;
 
 class CategoryRepository implements CategoryRepositoryInterface {
   final ApiClient apiClient;
@@ -28,15 +35,62 @@ class CategoryRepository implements CategoryRepositoryInterface {
 
   Future<List<CategoryModel>?> _getCategoryList(bool allCategory, DataSourceEnum source) async {
     List<CategoryModel>? categoryList;
-    Response response = await apiClient.getData(AppConstants.categoryUri, headers: allCategory ? {
+    Map<String, String>? header = allCategory ? {
       'Content-Type': 'application/json; charset=UTF-8',
-      AppConstants.localizationKey: Get.find<LocalizationController>().locale.languageCode} : null);
-    if (response.statusCode == 200) {
-      categoryList = [];
-      response.body.forEach((category) {
-        categoryList!.add(CategoryModel.fromJson(category));
-      });
+      AppConstants.localizationKey: Get.find<LocalizationController>().locale.languageCode,
+    } : null;
+
+    Map<String, String>? cacheHeader = header ?? apiClient.getHeader();
+
+    String cacheId = AppConstants.categoryUri + Get.find<SplashController>().module!.id!.toString();
+
+    print('=========check source : $source');
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.categoryUri, headers: header);
+        if (response.statusCode == 200) {
+          categoryList = [];
+          response.body.forEach((category) {
+            categoryList!.add(CategoryModel.fromJson(category));
+          });
+
+          try{
+            print('==========cache data : endpoint category=$cacheId, '
+                'header= ${cacheHeader.toString()}, '
+                'response= ${jsonEncode(response.body)}');
+
+            DbHelper.insertOrUpdate(
+              id: cacheId,
+              data: CacheResponseCompanion(
+                endPoint: drift.Value(cacheId),
+                header: drift.Value(cacheHeader.toString()),
+                response: drift.Value(jsonEncode(response.body)),
+              ),
+            );
+            print('====suceesfully category upload');
+          } catch(e) {
+            print('=====error occure in repo api: $e');
+          }
+
+        }
+
+      case DataSourceEnum.local:
+        try {
+          final CacheResponseData? cacheResponseData = await database.getCacheResponseById(cacheId);
+          print('=======cache response category: ${cacheResponseData}');
+          if(cacheResponseData != null) {
+            categoryList = [];
+            // Response response = jsonDecode(cacheResponseData.response);
+            jsonDecode(cacheResponseData.response).forEach((category) {
+              categoryList!.add(CategoryModel.fromJson(category));
+            });
+          }
+
+        } catch (e) {
+          print('=====error occur in repo local: $e');
+        }
     }
+
     return categoryList;
   }
 

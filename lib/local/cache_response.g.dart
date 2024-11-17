@@ -26,11 +26,6 @@ class $CacheResponseTable extends CacheResponse
       type: DriftSqlType.string,
       requiredDuringInsert: true,
       defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'));
-  static const VerificationMeta _moduleMeta = const VerificationMeta('module');
-  @override
-  late final GeneratedColumn<int> module = GeneratedColumn<int>(
-      'module', aliasedName, false,
-      type: DriftSqlType.int, requiredDuringInsert: true);
   static const VerificationMeta _headerMeta = const VerificationMeta('header');
   @override
   late final GeneratedColumn<String> header = GeneratedColumn<String>(
@@ -43,8 +38,7 @@ class $CacheResponseTable extends CacheResponse
       'response', aliasedName, false,
       type: DriftSqlType.string, requiredDuringInsert: true);
   @override
-  List<GeneratedColumn> get $columns =>
-      [id, endPoint, module, header, response];
+  List<GeneratedColumn> get $columns => [id, endPoint, header, response];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -63,12 +57,6 @@ class $CacheResponseTable extends CacheResponse
           endPoint.isAcceptableOrUnknown(data['end_point']!, _endPointMeta));
     } else if (isInserting) {
       context.missing(_endPointMeta);
-    }
-    if (data.containsKey('module')) {
-      context.handle(_moduleMeta,
-          module.isAcceptableOrUnknown(data['module']!, _moduleMeta));
-    } else if (isInserting) {
-      context.missing(_moduleMeta);
     }
     if (data.containsKey('header')) {
       context.handle(_headerMeta,
@@ -95,8 +83,6 @@ class $CacheResponseTable extends CacheResponse
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       endPoint: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}end_point'])!,
-      module: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}module'])!,
       header: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}header'])!,
       response: attachedDatabase.typeMapping
@@ -114,13 +100,11 @@ class CacheResponseData extends DataClass
     implements Insertable<CacheResponseData> {
   final int id;
   final String endPoint;
-  final int module;
   final String header;
   final String response;
   const CacheResponseData(
       {required this.id,
       required this.endPoint,
-      required this.module,
       required this.header,
       required this.response});
   @override
@@ -128,7 +112,6 @@ class CacheResponseData extends DataClass
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['end_point'] = Variable<String>(endPoint);
-    map['module'] = Variable<int>(module);
     map['header'] = Variable<String>(header);
     map['response'] = Variable<String>(response);
     return map;
@@ -138,7 +121,6 @@ class CacheResponseData extends DataClass
     return CacheResponseCompanion(
       id: Value(id),
       endPoint: Value(endPoint),
-      module: Value(module),
       header: Value(header),
       response: Value(response),
     );
@@ -150,7 +132,6 @@ class CacheResponseData extends DataClass
     return CacheResponseData(
       id: serializer.fromJson<int>(json['id']),
       endPoint: serializer.fromJson<String>(json['endPoint']),
-      module: serializer.fromJson<int>(json['module']),
       header: serializer.fromJson<String>(json['header']),
       response: serializer.fromJson<String>(json['response']),
     );
@@ -161,22 +142,16 @@ class CacheResponseData extends DataClass
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'endPoint': serializer.toJson<String>(endPoint),
-      'module': serializer.toJson<int>(module),
       'header': serializer.toJson<String>(header),
       'response': serializer.toJson<String>(response),
     };
   }
 
   CacheResponseData copyWith(
-          {int? id,
-          String? endPoint,
-          int? module,
-          String? header,
-          String? response}) =>
+          {int? id, String? endPoint, String? header, String? response}) =>
       CacheResponseData(
         id: id ?? this.id,
         endPoint: endPoint ?? this.endPoint,
-        module: module ?? this.module,
         header: header ?? this.header,
         response: response ?? this.response,
       );
@@ -184,7 +159,6 @@ class CacheResponseData extends DataClass
     return CacheResponseData(
       id: data.id.present ? data.id.value : this.id,
       endPoint: data.endPoint.present ? data.endPoint.value : this.endPoint,
-      module: data.module.present ? data.module.value : this.module,
       header: data.header.present ? data.header.value : this.header,
       response: data.response.present ? data.response.value : this.response,
     );
@@ -195,7 +169,6 @@ class CacheResponseData extends DataClass
     return (StringBuffer('CacheResponseData(')
           ..write('id: $id, ')
           ..write('endPoint: $endPoint, ')
-          ..write('module: $module, ')
           ..write('header: $header, ')
           ..write('response: $response')
           ..write(')'))
@@ -203,14 +176,13 @@ class CacheResponseData extends DataClass
   }
 
   @override
-  int get hashCode => Object.hash(id, endPoint, module, header, response);
+  int get hashCode => Object.hash(id, endPoint, header, response);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is CacheResponseData &&
           other.id == this.id &&
           other.endPoint == this.endPoint &&
-          other.module == this.module &&
           other.header == this.header &&
           other.response == this.response);
 }
@@ -218,37 +190,31 @@ class CacheResponseData extends DataClass
 class CacheResponseCompanion extends UpdateCompanion<CacheResponseData> {
   final Value<int> id;
   final Value<String> endPoint;
-  final Value<int> module;
   final Value<String> header;
   final Value<String> response;
   const CacheResponseCompanion({
     this.id = const Value.absent(),
     this.endPoint = const Value.absent(),
-    this.module = const Value.absent(),
     this.header = const Value.absent(),
     this.response = const Value.absent(),
   });
   CacheResponseCompanion.insert({
     this.id = const Value.absent(),
     required String endPoint,
-    required int module,
     required String header,
     required String response,
   })  : endPoint = Value(endPoint),
-        module = Value(module),
         header = Value(header),
         response = Value(response);
   static Insertable<CacheResponseData> custom({
     Expression<int>? id,
     Expression<String>? endPoint,
-    Expression<int>? module,
     Expression<String>? header,
     Expression<String>? response,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (endPoint != null) 'end_point': endPoint,
-      if (module != null) 'module': module,
       if (header != null) 'header': header,
       if (response != null) 'response': response,
     });
@@ -257,13 +223,11 @@ class CacheResponseCompanion extends UpdateCompanion<CacheResponseData> {
   CacheResponseCompanion copyWith(
       {Value<int>? id,
       Value<String>? endPoint,
-      Value<int>? module,
       Value<String>? header,
       Value<String>? response}) {
     return CacheResponseCompanion(
       id: id ?? this.id,
       endPoint: endPoint ?? this.endPoint,
-      module: module ?? this.module,
       header: header ?? this.header,
       response: response ?? this.response,
     );
@@ -277,9 +241,6 @@ class CacheResponseCompanion extends UpdateCompanion<CacheResponseData> {
     }
     if (endPoint.present) {
       map['end_point'] = Variable<String>(endPoint.value);
-    }
-    if (module.present) {
-      map['module'] = Variable<int>(module.value);
     }
     if (header.present) {
       map['header'] = Variable<String>(header.value);
@@ -295,7 +256,6 @@ class CacheResponseCompanion extends UpdateCompanion<CacheResponseData> {
     return (StringBuffer('CacheResponseCompanion(')
           ..write('id: $id, ')
           ..write('endPoint: $endPoint, ')
-          ..write('module: $module, ')
           ..write('header: $header, ')
           ..write('response: $response')
           ..write(')'))
@@ -318,7 +278,6 @@ typedef $$CacheResponseTableCreateCompanionBuilder = CacheResponseCompanion
     Function({
   Value<int> id,
   required String endPoint,
-  required int module,
   required String header,
   required String response,
 });
@@ -326,7 +285,6 @@ typedef $$CacheResponseTableUpdateCompanionBuilder = CacheResponseCompanion
     Function({
   Value<int> id,
   Value<String> endPoint,
-  Value<int> module,
   Value<String> header,
   Value<String> response,
 });
@@ -345,9 +303,6 @@ class $$CacheResponseTableFilterComposer
 
   ColumnFilters<String> get endPoint => $composableBuilder(
       column: $table.endPoint, builder: (column) => ColumnFilters(column));
-
-  ColumnFilters<int> get module => $composableBuilder(
-      column: $table.module, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<String> get header => $composableBuilder(
       column: $table.header, builder: (column) => ColumnFilters(column));
@@ -371,9 +326,6 @@ class $$CacheResponseTableOrderingComposer
   ColumnOrderings<String> get endPoint => $composableBuilder(
       column: $table.endPoint, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get module => $composableBuilder(
-      column: $table.module, builder: (column) => ColumnOrderings(column));
-
   ColumnOrderings<String> get header => $composableBuilder(
       column: $table.header, builder: (column) => ColumnOrderings(column));
 
@@ -395,9 +347,6 @@ class $$CacheResponseTableAnnotationComposer
 
   GeneratedColumn<String> get endPoint =>
       $composableBuilder(column: $table.endPoint, builder: (column) => column);
-
-  GeneratedColumn<int> get module =>
-      $composableBuilder(column: $table.module, builder: (column) => column);
 
   GeneratedColumn<String> get header =>
       $composableBuilder(column: $table.header, builder: (column) => column);
@@ -434,28 +383,24 @@ class $$CacheResponseTableTableManager extends RootTableManager<
           updateCompanionCallback: ({
             Value<int> id = const Value.absent(),
             Value<String> endPoint = const Value.absent(),
-            Value<int> module = const Value.absent(),
             Value<String> header = const Value.absent(),
             Value<String> response = const Value.absent(),
           }) =>
               CacheResponseCompanion(
             id: id,
             endPoint: endPoint,
-            module: module,
             header: header,
             response: response,
           ),
           createCompanionCallback: ({
             Value<int> id = const Value.absent(),
             required String endPoint,
-            required int module,
             required String header,
             required String response,
           }) =>
               CacheResponseCompanion.insert(
             id: id,
             endPoint: endPoint,
-            module: module,
             header: header,
             response: response,
           ),
