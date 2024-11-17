@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/category/domain/models/category_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
@@ -13,9 +14,9 @@ class CategoryRepository implements CategoryRepositoryInterface {
 
   @override
   Future getList({int? offset, bool categoryList = false, bool subCategoryList = false, bool categoryItemList = false, bool categoryStoreList = false,
-    bool? allCategory, String? id, String? type}) async {
+    bool? allCategory, String? id, String? type, DataSourceEnum? source}) async {
     if (categoryList) {
-      return await _getCategoryList(allCategory!);
+      return await _getCategoryList(allCategory!, source ?? DataSourceEnum.client);
     } else if (subCategoryList) {
       return await _getSubCategoryList(id);
     } else if (categoryItemList) {
@@ -25,7 +26,7 @@ class CategoryRepository implements CategoryRepositoryInterface {
     }
   }
 
-  Future<List<CategoryModel>?> _getCategoryList(bool allCategory) async {
+  Future<List<CategoryModel>?> _getCategoryList(bool allCategory, DataSourceEnum source) async {
     List<CategoryModel>? categoryList;
     Response response = await apiClient.getData(AppConstants.categoryUri, headers: allCategory ? {
       'Content-Type': 'application/json; charset=UTF-8',

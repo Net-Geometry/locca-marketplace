@@ -50,7 +50,7 @@ class HomeScreen extends StatefulWidget {
 
 
   static Future<void> loadData(bool reload, {bool fromModule = false}) async {
-    await Get.find<LocationController>().syncZoneData();
+    Get.find<LocationController>().syncZoneData();
     Get.find<FlashSaleController>().setEmptyFlashSale(fromModule: fromModule);
     // print('------------call from home');
     // await Get.find<CartController>().getCartDataOnline();

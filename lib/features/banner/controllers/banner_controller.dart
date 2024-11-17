@@ -1,3 +1,4 @@
+import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/banner/domain/models/banner_model.dart';
 import 'package:sixam_mart/features/banner/domain/models/others_banner_model.dart';
 import 'package:sixam_mart/features/banner/domain/models/promotional_banner_model.dart';
@@ -72,42 +73,56 @@ class BannerController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getBannerList(bool reload) async {
+  Future<void> getBannerList(bool reload, {DataSourceEnum dataSource = DataSourceEnum.local}) async {
     if(_bannerImageList == null || reload) {
       _bannerImageList = null;
-      BannerModel? bannerModel = await bannerServiceInterface.getBannerList();
-      if (bannerModel != null) {
-        _bannerImageList = [];
-        _bannerDataList = [];
-        for (var campaign in bannerModel.campaigns!) {
-          if(_bannerImageList!.contains(campaign.imageFullUrl)) {
-            _bannerImageList!.add('${campaign.imageFullUrl}${bannerModel.campaigns!.indexOf(campaign)}');
-          } else {
-            _bannerImageList!.add(campaign.imageFullUrl);
-          }
-          _bannerDataList!.add(campaign);
+      BannerModel? bannerModel;
+      if(dataSource == DataSourceEnum.local) {
+        bannerModel = await bannerServiceInterface.getBannerList(source: DataSourceEnum.local);
+        _prepareBanner(bannerModel);
+
+        getBannerList(false, dataSource: DataSourceEnum.client);
+      } else {
+        bannerModel = await bannerServiceInterface.getBannerList(source: DataSourceEnum.client);
+        _prepareBanner(bannerModel);
+      }
+
+    }
+  }
+
+  _prepareBanner(BannerModel? bannerModel) {
+    if (bannerModel != null) {
+      _bannerImageList = [];
+      _bannerDataList = [];
+      for (var campaign in bannerModel.campaigns!) {
+        if(_bannerImageList!.contains(campaign.imageFullUrl)) {
+          _bannerImageList!.add('${campaign.imageFullUrl}${bannerModel.campaigns!.indexOf(campaign)}');
+        } else {
+          _bannerImageList!.add(campaign.imageFullUrl);
         }
-        for (var banner in bannerModel.banners!) {
+        _bannerDataList!.add(campaign);
+      }
+      for (var banner in bannerModel.banners!) {
 
-          if(_bannerImageList!.contains(banner.imageFullUrl)) {
-            _bannerImageList!.add('${banner.imageFullUrl}${bannerModel.banners!.indexOf(banner)}');
-          } else {
-            _bannerImageList!.add(banner.imageFullUrl);
-          }
+        if(_bannerImageList!.contains(banner.imageFullUrl)) {
+          _bannerImageList!.add('${banner.imageFullUrl}${bannerModel.banners!.indexOf(banner)}');
+        } else {
+          _bannerImageList!.add(banner.imageFullUrl);
+        }
 
-          if(banner.item != null) {
-            _bannerDataList!.add(banner.item);
-          }else if(banner.store != null){
-            _bannerDataList!.add(banner.store);
-          }else if(banner.type == 'default'){
-            _bannerDataList!.add(banner.link);
-          }else{
-            _bannerDataList!.add(null);
-          }
+        if(banner.item != null) {
+          _bannerDataList!.add(banner.item);
+        }else if(banner.store != null){
+          _bannerDataList!.add(banner.store);
+        }else if(banner.type == 'default'){
+          _bannerDataList!.add(banner.link);
+        }else{
+          _bannerDataList!.add(null);
         }
       }
-      update();
     }
+
+    update();
   }
 
   Future<void> getTaxiBannerList(bool reload) async {

@@ -1,20 +1,27 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/banner/domain/models/banner_model.dart';
 import 'package:sixam_mart/features/banner/domain/models/others_banner_model.dart';
 import 'package:sixam_mart/features/banner/domain/models/promotional_banner_model.dart';
 import 'package:sixam_mart/features/banner/domain/repositories/banner_repository_interface.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/helper/db_helper.dart';
 import 'package:sixam_mart/helper/header_helper.dart';
+import 'package:sixam_mart/local/cache_response.dart';
 import 'package:sixam_mart/util/app_constants.dart';
+import 'package:drift/drift.dart' as drift;
 
 class BannerRepository implements BannerRepositoryInterface {
   final ApiClient apiClient;
   BannerRepository({required this.apiClient});
 
   @override
-  Future getList({int? offset, bool isBanner = false, bool isTaxiBanner = false, bool isFeaturedBanner = false, bool isParcelOtherBanner = false, bool isPromotionalBanner = false}) async {
+  Future getList({int? offset, bool isBanner = false, bool isTaxiBanner = false, bool isFeaturedBanner = false, bool isParcelOtherBanner = false, bool isPromotionalBanner = false, DataSourceEnum? source}) async {
     if (isBanner) {
-      return await _getBannerList();
+      return await _getBannerList(source: source!);
     } else if (isTaxiBanner) {
       return await _getTaxiBannerList();
     } else if (isFeaturedBanner) {
@@ -26,12 +33,51 @@ class BannerRepository implements BannerRepositoryInterface {
     }
   }
 
-  Future<BannerModel?> _getBannerList() async {
+  Future<BannerModel?> _getBannerList({required DataSourceEnum source}) async {
     BannerModel? bannerModel;
-    Response response = await apiClient.getData(AppConstants.bannerUri);
-    if (response.statusCode == 200) {
-      bannerModel = BannerModel.fromJson(response.body);
+    int moduleId = Get.find<SplashController>().module!.id!;
+
+    print('======source is: $source');
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.bannerUri);
+        if (response.statusCode == 200) {
+          bannerModel = BannerModel.fromJson(response.body);
+
+          try{
+            print('==========cache data : endpoint=${AppConstants.bannerUri}'
+                'module id: $moduleId'
+                'header= ${apiClient.getHeader().toString()}'
+                'response= ${jsonEncode(response.body)}');
+
+            DbHelper.insertOrUpdate(
+                id: AppConstants.bannerUri,
+                moduleId: moduleId,
+                data: CacheResponseCompanion(
+                  endPoint: const drift.Value(AppConstants.bannerUri),
+                  module: drift.Value(moduleId),
+                  header: drift.Value(apiClient.getHeader().toString()),
+                  response: drift.Value(jsonEncode(response.body)),
+                ),
+            );
+          } catch(e) {
+            print('=====error occure in repo api: $e');
+          }
+        }
+      case DataSourceEnum.local:
+        try {
+          final CacheResponseData? cacheResponseData = await database.getCacheResponseById(AppConstants.bannerUri, moduleId);
+          print('=======cache response : ${cacheResponseData}');
+          if(cacheResponseData != null) {
+            bannerModel = BannerModel.fromJson(jsonDecode(cacheResponseData.response));
+          }
+
+        } catch (e) {
+          print('=====error occur in repo local: $e');
+        }
     }
+
+
     return bannerModel;
   }
 
