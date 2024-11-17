@@ -192,6 +192,7 @@ class SplashController extends GetxController implements GetxService {
       Get.find<ItemController>().clearItemLists();
       Get.find<BannerController>().clearBanner();
       Get.find<CategoryController>().clearCategoryList();
+      Get.find<CampaignController>().itemCampaignNull();
 
       if(AuthHelper.isLoggedIn()) {
         Get.find<HomeController>().getCashBackOfferList();

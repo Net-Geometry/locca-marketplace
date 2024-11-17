@@ -1,3 +1,4 @@
+import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/basic_campaign_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
@@ -31,15 +32,26 @@ class CampaignController extends GetxController implements GetxService {
     _itemCampaignList = null;
   }
 
-  Future<void> getBasicCampaignList(bool reload) async {
-    if(_basicCampaignList == null || reload) {
-      List<BasicCampaignModel>? basicCampaignList = await campaignServiceInterface.getBasicCampaignList();
-      if (basicCampaignList != null) {
-        _basicCampaignList = [];
-        _basicCampaignList!.addAll(basicCampaignList);
+  Future<void> getBasicCampaignList(bool reload, {DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
+    if(_basicCampaignList == null || reload || fromRecall) {
+      List<BasicCampaignModel>? basicCampaignList;
+      if(dataSource == DataSourceEnum.local) {
+        basicCampaignList = await campaignServiceInterface.getBasicCampaignList(DataSourceEnum.local);
+        _prepareBasicCampaign(basicCampaignList);
+        getBasicCampaignList(false, dataSource: DataSourceEnum.client, fromRecall: true);
+      } else {
+        basicCampaignList = await campaignServiceInterface.getBasicCampaignList(DataSourceEnum.client);
       }
-      update();
+
     }
+  }
+
+  _prepareBasicCampaign(List<BasicCampaignModel>? basicCampaignList) {
+    if (basicCampaignList != null) {
+      _basicCampaignList = [];
+      _basicCampaignList!.addAll(basicCampaignList);
+    }
+    update();
   }
 
   Future<void> getBasicCampaignDetails(int? campaignID) async {

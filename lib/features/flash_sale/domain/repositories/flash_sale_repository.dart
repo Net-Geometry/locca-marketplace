@@ -1,8 +1,14 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/api/local_client.dart';
+import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/flash_sale/domain/models/flash_sale_model.dart';
 import 'package:sixam_mart/features/flash_sale/domain/models/product_flash_sale.dart';
 import 'package:sixam_mart/features/flash_sale/domain/repositories/flash_sale_repository_interface.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/local/cache_response.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 class FlashSaleRepository implements FlashSaleRepositoryInterface {
@@ -10,12 +16,25 @@ class FlashSaleRepository implements FlashSaleRepositoryInterface {
   FlashSaleRepository({required this.apiClient});
 
   @override
-  Future<FlashSaleModel?> getFlashSale() async {
+  Future<FlashSaleModel?> getFlashSale({DataSourceEnum source = DataSourceEnum.client}) async {
     FlashSaleModel? flashSaleModel;
-    Response response = await apiClient.getData(AppConstants.flashSaleUri);
-    if(response.statusCode == 200) {
-      flashSaleModel = FlashSaleModel.fromJson(response.body);
+    String cacheId = '${AppConstants.brandListUri}-${Get.find<SplashController>().module!.id!}';
+
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.flashSaleUri);
+        if(response.statusCode == 200) {
+          flashSaleModel = FlashSaleModel.fromJson(response.body);
+          LocalClient.organize(source, cacheId, jsonEncode(response.body), apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+        CacheResponseData? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        if(cacheResponseData != null) {
+          flashSaleModel = FlashSaleModel.fromJson(jsonDecode(cacheResponseData.response));
+        }
     }
+
     return flashSaleModel;
   }
 
