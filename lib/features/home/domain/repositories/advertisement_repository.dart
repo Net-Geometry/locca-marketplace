@@ -31,10 +31,10 @@ class AdvertisementRepository implements AdvertisementRepositoryInterface {
         }
 
       case DataSourceEnum.local:
-        CacheResponseData? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        String? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
         if(cacheResponseData != null) {
           advertisementList = [];
-          jsonDecode(cacheResponseData.response).forEach((data) {
+          jsonDecode(cacheResponseData).forEach((data) {
             advertisementList?.add(AdvertisementModel.fromJson(data));
           });
         }

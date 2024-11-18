@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sixam_mart/api/local_client.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/splash/domain/models/landing_model.dart';
 import 'dart:convert';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
+import 'package:sixam_mart/local/cache_response.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/splash/domain/repositories/splash_repository_interface.dart';
@@ -17,8 +20,30 @@ class SplashRepository implements SplashRepositoryInterface {
   SplashRepository({required this.apiClient, required this.sharedPreferences});
 
   @override
-  Future<Response> getConfigData() async {
-    return await apiClient.getData(AppConstants.configUri);
+  Future<Response> getConfigData({required DataSourceEnum? source}) async {
+    if (source == DataSourceEnum.local) {
+      String? cachedData = sharedPreferences.getString(AppConstants.configUri);
+      if (cachedData != null) {
+        print('Cached Data Found ${jsonDecode(cachedData)}');
+        return Response(statusCode: 200, body: jsonDecode(cachedData));
+      } else {
+        // Fallback to client if no cached data is found
+        return await _getConfigDataFromApi();
+      }
+    } else {
+      return await _getConfigDataFromApi();
+    }
+    // return await apiClient.getData(AppConstants.configUri);
+  }
+
+  Future<Response> _getConfigDataFromApi() async {
+    Response response = await apiClient.getData(AppConstants.configUri);
+    if (response.statusCode == 200) {
+      // Cache the response
+      print('Cache the response' + jsonEncode(response.body));
+      sharedPreferences.setString(AppConstants.configUri, jsonEncode(response.body));
+    }
+    return response;
   }
 
   @override
@@ -101,13 +126,28 @@ class SplashRepository implements SplashRepositoryInterface {
   }
 
   @override
-  Future<List<ModuleModel>?> getModules({Map<String, String>? headers}) async {
+  Future<List<ModuleModel>?> getModules({Map<String, String>? headers, required DataSourceEnum source}) async {
     List<ModuleModel>? moduleList;
-    Response response = await apiClient.getData(AppConstants.moduleUri, headers: headers);
-    if (response.statusCode == 200) {
-      moduleList = [];
-      response.body.forEach((storeCategory) => moduleList!.add(ModuleModel.fromJson(storeCategory)));
+    String cacheId = AppConstants.moduleUri;
+
+    print('======source is: $source');
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.moduleUri, headers: headers);
+        if (response.statusCode == 200) {
+          moduleList = [];
+          response.body.forEach((storeCategory) => moduleList!.add(ModuleModel.fromJson(storeCategory)));
+          LocalClient.organize(source, cacheId, jsonEncode(response.body), apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+        String? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        if(cacheResponseData != null) {
+          moduleList = [];
+          jsonDecode(cacheResponseData).forEach((storeCategory) => moduleList!.add(ModuleModel.fromJson(storeCategory)));
+        }
     }
+
     return moduleList;
   }
 

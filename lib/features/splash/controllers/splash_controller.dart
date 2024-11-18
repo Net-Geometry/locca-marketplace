@@ -1,4 +1,6 @@
+import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
@@ -6,6 +8,7 @@ import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
+import 'package:sixam_mart/features/splash/screens/splash_screen.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/api/api_client.dart';
@@ -19,6 +22,7 @@ import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';
 import 'package:sixam_mart/features/splash/domain/services/splash_service_interface.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/helper/splash_route_helper.dart';
 
 class SplashController extends GetxController implements GetxService {
   final SplashServiceInterface splashServiceInterface;
@@ -75,10 +79,69 @@ class SplashController extends GetxController implements GetxService {
     update();
   }
 
-  Future<bool> getConfigData({bool loadModuleData = false, bool loadLandingData = false}) async {
+  // Future<bool> getConfigData({bool handleMaintenanceMode = false, DataSourceEnum source = DataSourceEnum.local}) async {
+  //   bool isSuccess = false;
+  //
+  //   // Fetch from local cache
+  //   isSuccess = await _fetchAndSetConfigData(source: DataSourceEnum.local, handleMaintenanceMode: handleMaintenanceMode);
+  //
+  //   // Fetch from API in the background
+  //   _fetchAndSetConfigData(source: DataSourceEnum.client, handleMaintenanceMode: handleMaintenanceMode);
+  //
+  //   return isSuccess;
+  // }
+  //
+  // Future<bool> _fetchAndSetConfigData({required DataSourceEnum source, bool? handleMaintenanceMode}) async {
+  //   Response response = await splashServiceInterface.getConfigData(source: source);
+  //   bool isSuccess = false;
+  //
+  //   if(response.statusCode == 200) {
+  //     ConfigModel? fetchedConfig = splashServiceInterface.prepareConfigData(response);
+  //     if(fetchedConfig != null) {
+  //       _configModel = fetchedConfig;
+  //       _handleMaintenanceMode(handleMaintenanceMode: handleMaintenanceMode);
+  //       isSuccess = true;
+  //       update();
+  //     }
+  //   } else {
+  //     if(response.statusText == ApiClient.noInternetMessage) {
+  //       _hasConnection = false;
+  //     }
+  //   }
+  //
+  //   return isSuccess;
+  // }
+  //
+  // void _handleMaintenanceMode({bool? handleMaintenanceMode}) {
+  //   if(!GetPlatform.isWeb){
+  //     bool isMaintenanceMode = _configModel?.maintenanceMode ?? false;
+  //     bool isInMaintenance = MaintenanceHelper.isMaintenanceEnable();
+  //
+  //     if (isInMaintenance) {
+  //       Get.offNamed(RouteHelper.getUpdateRoute(false));
+  //     } else if ((Get.currentRoute.contains(RouteHelper.update) && !isMaintenanceMode) || !isInMaintenance) {
+  //       Get.offNamed(RouteHelper.getInitialRoute());
+  //     }
+  //   }
+  // }
+
+  Future<void> getConfigData({bool loadModuleData = false, bool loadLandingData = false, DataSourceEnum source = DataSourceEnum.local, bool fromMainFunction = false, bool fromDemoReset = false}) async {
     _hasConnection = true;
     _moduleIndex = 0;
-    Response response = await splashServiceInterface.getConfigData();
+    Response response;
+    if(source == DataSourceEnum.local && !fromDemoReset) {
+      response = await splashServiceInterface.getConfigData(source: DataSourceEnum.local);
+      _handleConfigResponse(response, loadModuleData, loadLandingData, fromMainFunction, fromDemoReset);
+      getConfigData(loadModuleData: loadModuleData, loadLandingData: loadLandingData, source: DataSourceEnum.client);
+      // return response.statusCode == 200;
+    } else {
+      response = await splashServiceInterface.getConfigData(source: DataSourceEnum.client);
+      /*return*/ _handleConfigResponse(response, loadModuleData, loadLandingData, fromMainFunction, fromDemoReset);
+    }
+
+  }
+
+  Future<bool> _handleConfigResponse(Response response, bool loadModuleData, bool loadLandingData, bool fromMainFunction, bool fromDemoReset) async {
     bool isSuccess = false;
     if(response.statusCode == 200) {
       _data = response.body;
@@ -91,6 +154,13 @@ class SplashController extends GetxController implements GetxService {
       if(loadLandingData){
         await getLandingPageData();
       }
+      if(fromMainFunction) {
+        _mainConfigRouting();
+      } else if (fromDemoReset) {
+        Get.offAllNamed(RouteHelper.getInitialRoute(fromSplash: true));
+      } else {
+        route();
+      }
       isSuccess = true;
     }else {
       if(response.statusText == ApiClient.noInternetMessage) {
@@ -100,6 +170,15 @@ class SplashController extends GetxController implements GetxService {
     }
     update();
     return isSuccess;
+  }
+
+  _mainConfigRouting() async {
+    if (Get.find<AuthController>().isLoggedIn()) {
+      Get.find<AuthController>().updateToken();
+      if(Get.find<SplashController>().module != null) {
+        await Get.find<FavouriteController>().getFavouriteList();
+      }
+    }
   }
 
   Future<void> getLandingPageData() async {
@@ -167,9 +246,21 @@ class SplashController extends GetxController implements GetxService {
     return module;
   }
 
-  Future<void> getModules({Map<String, String>? headers}) async {
+  Future<void> getModules({Map<String, String>? headers, DataSourceEnum dataSource = DataSourceEnum.local}) async {
     _moduleIndex = 0;
-    List<ModuleModel>? moduleList = await splashServiceInterface.getModules(headers: headers);
+    List<ModuleModel>? moduleList;
+    if(dataSource == DataSourceEnum.local) {
+      moduleList = await splashServiceInterface.getModules(headers: headers, source: DataSourceEnum.local);
+      _prepareModuleList(moduleList);
+      getModules(headers: headers, dataSource: DataSourceEnum.client);
+    } else {
+      moduleList = await splashServiceInterface.getModules(headers: headers, source: DataSourceEnum.client);
+      _prepareModuleList(moduleList);
+    }
+
+  }
+
+  _prepareModuleList(List<ModuleModel>? moduleList) {
     if (moduleList != null) {
       _moduleList = [];
       _moduleList!.addAll(moduleList);

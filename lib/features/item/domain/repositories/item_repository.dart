@@ -2,16 +2,14 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/api/local_client.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/item/domain/models/basic_medicine_model.dart';
 import 'package:sixam_mart/features/item/domain/models/common_condition_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/item/domain/repositories/item_repository_interface.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/helper/db_helper.dart';
-import 'package:sixam_mart/local/cache_response.dart';
 import 'package:sixam_mart/util/app_constants.dart';
-import 'package:drift/drift.dart' as drift;
 
 class ItemRepository implements ItemRepositoryInterface {
   final ApiClient apiClient;
@@ -86,7 +84,6 @@ class ItemRepository implements ItemRepositoryInterface {
     List<Item>? popularItemList;
     String cacheId = '${AppConstants.popularItemUri}?type=$type-${Get.find<SplashController>().module!.id!}';
 
-    print('======source is: $source');
     switch(source) {
 
       case DataSourceEnum.client:
@@ -94,30 +91,14 @@ class ItemRepository implements ItemRepositoryInterface {
         if (response.statusCode == 200) {
           popularItemList = [];
           popularItemList.addAll(ItemModel.fromJson(response.body).items!);
-
-          try{
-            DbHelper.insertOrUpdate(
-              id: cacheId,
-              data: CacheResponseCompanion(
-                endPoint: drift.Value(cacheId),
-                header: drift.Value(apiClient.getHeader().toString()),
-                response: drift.Value(jsonEncode(response.body)),
-              ),
-            );
-          } catch(e) {
-            print('=====error occure in repo api PopularItemList: $e');
-          }
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
         }
-      case DataSourceEnum.local:
-        try {
-          final CacheResponseData? cacheResponseData = await database.getCacheResponseById(cacheId);
-          if(cacheResponseData != null) {
-            popularItemList = [];
-            popularItemList.addAll(ItemModel.fromJson(jsonDecode(cacheResponseData.response)).items!);
-          }
 
-        } catch (e) {
-          print('=====error occur in repo local PopularItemList: $e');
+      case DataSourceEnum.local:
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          popularItemList = [];
+          popularItemList.addAll(ItemModel.fromJson(jsonDecode(cacheResponseData)).items!);
         }
     }
 
@@ -135,30 +116,13 @@ class ItemRepository implements ItemRepositoryInterface {
         Response response = await apiClient.getData('${AppConstants.reviewedItemUri}?type=$type');
         if(response.statusCode == 200) {
           itemModel = ItemModel.fromJson(response.body);
-
-          try{
-            DbHelper.insertOrUpdate(
-              id: cacheId,
-              data: CacheResponseCompanion(
-                endPoint: drift.Value(cacheId),
-                header: drift.Value(apiClient.getHeader().toString()),
-                response: drift.Value(jsonEncode(response.body)),
-              ),
-            );
-          } catch(e) {
-            print('=====error occure in repo api: $e');
-          }
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
         }
+
       case DataSourceEnum.local:
-
-        try {
-          final CacheResponseData? cacheResponseData = await database.getCacheResponseById(cacheId);
-          if(cacheResponseData != null) {
-            itemModel = ItemModel.fromJson(jsonDecode(cacheResponseData.response));
-          }
-
-        } catch (e) {
-          print('=====error occur in repo local: $e');
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          itemModel = ItemModel.fromJson(jsonDecode(cacheResponseData));
         }
     }
 
@@ -169,36 +133,19 @@ class ItemRepository implements ItemRepositoryInterface {
     ItemModel? featuredCategoriesItem;
     String cacheId = '${AppConstants.featuredCategoriesItemsUri}?limit=30&offset=1${Get.find<SplashController>().module!.id!}';
 
-    print('======source is: $source');
     switch(source) {
 
       case DataSourceEnum.client:
         Response response = await apiClient.getData('${AppConstants.featuredCategoriesItemsUri}?limit=30&offset=1');
         if (response.statusCode == 200) {
           featuredCategoriesItem = ItemModel.fromJson(response.body);
-
-          try{
-            DbHelper.insertOrUpdate(
-              id: cacheId,
-              data: CacheResponseCompanion(
-                endPoint: drift.Value(cacheId),
-                header: drift.Value(apiClient.getHeader().toString()),
-                response: drift.Value(jsonEncode(response.body)),
-              ),
-            );
-          } catch(e) {
-            print('=====error occure in repo api: $e');
-          }
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
         }
-      case DataSourceEnum.local:
-        try {
-          final CacheResponseData? cacheResponseData = await database.getCacheResponseById(cacheId);
-          if(cacheResponseData != null) {
-            featuredCategoriesItem = ItemModel.fromJson(jsonDecode(cacheResponseData.response));
-          }
 
-        } catch (e) {
-          print('=====error occur in repo local: $e');
+      case DataSourceEnum.local:
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          featuredCategoriesItem = ItemModel.fromJson(jsonDecode(cacheResponseData));
         }
     }
 
@@ -209,7 +156,6 @@ class ItemRepository implements ItemRepositoryInterface {
     List<Item>? recommendedItemList;
     String cacheId = '${AppConstants.recommendedItemsUri}$type&limit=30${Get.find<SplashController>().module!.id!}';
 
-    print('======source is: $source');
     switch(source) {
 
       case DataSourceEnum.client:
@@ -217,30 +163,14 @@ class ItemRepository implements ItemRepositoryInterface {
         if (response.statusCode == 200) {
           recommendedItemList = [];
           recommendedItemList.addAll(ItemModel.fromJson(response.body).items!);
-
-          try{
-            DbHelper.insertOrUpdate(
-              id: cacheId,
-              data: CacheResponseCompanion(
-                endPoint: drift.Value(cacheId),
-                header: drift.Value(apiClient.getHeader().toString()),
-                response: drift.Value(jsonEncode(response.body)),
-              ),
-            );
-          } catch(e) {
-            print('=====error occure in repo api: $e');
-          }
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
         }
-      case DataSourceEnum.local:
-        try {
-          final CacheResponseData? cacheResponseData = await database.getCacheResponseById(cacheId);
-          if(cacheResponseData != null) {
-            recommendedItemList = [];
-            recommendedItemList.addAll(ItemModel.fromJson(jsonDecode(cacheResponseData.response)).items!);
-          }
 
-        } catch (e) {
-          print('=====error occur in repo local: $e');
+      case DataSourceEnum.local:
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          recommendedItemList = [];
+          recommendedItemList.addAll(ItemModel.fromJson(jsonDecode(cacheResponseData)).items!);
         }
     }
 
@@ -269,31 +199,15 @@ class ItemRepository implements ItemRepositoryInterface {
         if (response.statusCode == 200) {
           discountedItemList = [];
           discountedItemList.addAll(ItemModel.fromJson(response.body).items!);
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
 
-          try{
-            DbHelper.insertOrUpdate(
-              id: cacheId,
-              data: CacheResponseCompanion(
-                endPoint: drift.Value(cacheId),
-                header: drift.Value(apiClient.getHeader().toString()),
-                response: drift.Value(jsonEncode(response.body)),
-              ),
-            );
-          } catch(e) {
-            print('=====error occure in repo api: $e');
-          }
         }
 
       case DataSourceEnum.local:
-        try {
-          final CacheResponseData? cacheResponseData = await database.getCacheResponseById(cacheId);
-          if(cacheResponseData != null) {
-            discountedItemList = [];
-            discountedItemList.addAll(ItemModel.fromJson(jsonDecode(cacheResponseData.response)).items!);
-          }
-
-        } catch (e) {
-          print('=====error occur in repo local: $e');
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          discountedItemList = [];
+          discountedItemList.addAll(ItemModel.fromJson(jsonDecode(cacheResponseData)).items!);
         }
     }
 

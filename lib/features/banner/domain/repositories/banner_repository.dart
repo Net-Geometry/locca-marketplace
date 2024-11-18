@@ -49,9 +49,9 @@ class BannerRepository implements BannerRepositoryInterface {
         }
       case DataSourceEnum.local:
 
-        CacheResponseData? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        String? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
         if(cacheResponseData != null) {
-          bannerModel = BannerModel.fromJson(jsonDecode(cacheResponseData.response));
+          bannerModel = BannerModel.fromJson(jsonDecode(cacheResponseData));
         }
     }
 

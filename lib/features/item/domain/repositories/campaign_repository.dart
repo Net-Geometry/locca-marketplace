@@ -38,10 +38,10 @@ class CampaignRepository implements CampaignRepositoryInterface {
         }
 
       case DataSourceEnum.local:
-        CacheResponseData? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        String? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
         if(cacheResponseData != null) {
           basicCampaignList = [];
-          jsonDecode(cacheResponseData.response).forEach((campaign) => basicCampaignList!.add(BasicCampaignModel.fromJson(campaign)));
+          jsonDecode(cacheResponseData).forEach((campaign) => basicCampaignList!.add(BasicCampaignModel.fromJson(campaign)));
         }
     }
 
@@ -62,10 +62,10 @@ class CampaignRepository implements CampaignRepositoryInterface {
         }
 
       case DataSourceEnum.local:
-        CacheResponseData? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        String? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
         if(cacheResponseData != null) {
           itemCampaignList = [];
-          jsonDecode(cacheResponseData.response).forEach((camp) => itemCampaignList!.add(Item.fromJson(camp)));
+          jsonDecode(cacheResponseData).forEach((camp) => itemCampaignList!.add(Item.fromJson(camp)));
         }
     }
 

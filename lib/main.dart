@@ -142,17 +142,7 @@ class _MyAppState extends State<MyApp> {
         Get.find<CartController>().getCartDataOnline();
       }
 
-       Get.find<SplashController>().getConfigData(loadLandingData: (GetPlatform.isWeb && AddressHelper.getUserAddressFromSharedPref() == null)).then((bool isSuccess) async {
-         // callPreloaderRemoveScript();
-         if (isSuccess) {
-           if (Get.find<AuthController>().isLoggedIn()) {
-             Get.find<AuthController>().updateToken();
-             if(Get.find<SplashController>().module != null) {
-               await Get.find<FavouriteController>().getFavouriteList();
-             }
-           }
-         }
-       });
+       Get.find<SplashController>().getConfigData(loadLandingData: (GetPlatform.isWeb && AddressHelper.getUserAddressFromSharedPref() == null), fromMainFunction: true);
 
     }
   }

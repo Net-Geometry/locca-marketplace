@@ -5,7 +5,7 @@ import 'package:sixam_mart/local/cache_response.dart';
 
 class LocalClient {
 
-  static Future<CacheResponseData?> organize(DataSourceEnum source, String cacheId, String? responseBody, Map<String, String>? header) async {
+  static Future<String?> organize(DataSourceEnum source, String cacheId, String? responseBody, Map<String, String>? header) async {
     switch(source) {
       case DataSourceEnum.client:
         try{
@@ -27,7 +27,7 @@ class LocalClient {
       case DataSourceEnum.local:
         try {
           final CacheResponseData? cacheResponseData = await database.getCacheResponseById(cacheId);
-          return cacheResponseData;
+          return cacheResponseData?.response;
 
         } catch (e) {
           print('=====error occur in repo local banner: $e');

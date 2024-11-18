@@ -162,14 +162,25 @@ class BannerController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getParcelOtherBannerList(bool reload) async {
-    if(_parcelOtherBannerModel == null || reload) {
-      ParcelOtherBannerModel? parcelOtherBannerModel = await bannerServiceInterface.getParcelOtherBannerList();
-      if (parcelOtherBannerModel != null) {
-        _parcelOtherBannerModel = parcelOtherBannerModel;
+  Future<void> getParcelOtherBannerList(bool reload, {DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
+    if(_parcelOtherBannerModel == null || reload || fromRecall) {
+      ParcelOtherBannerModel? parcelOtherBannerModel;
+      if(dataSource == DataSourceEnum.local) {
+        parcelOtherBannerModel = await bannerServiceInterface.getParcelOtherBannerList(source: dataSource);
+        _prepareParcelBanner(parcelOtherBannerModel);
+        getParcelOtherBannerList(false, dataSource: DataSourceEnum.client, fromRecall: true);
+      } else {
+        parcelOtherBannerModel = await bannerServiceInterface.getParcelOtherBannerList(source: dataSource);
+        _prepareParcelBanner(parcelOtherBannerModel);
       }
-      update();
     }
+  }
+
+  _prepareParcelBanner(ParcelOtherBannerModel? parcelOtherBannerModel) {
+    if (parcelOtherBannerModel != null) {
+      _parcelOtherBannerModel = parcelOtherBannerModel;
+    }
+    update();
   }
 
   Future<void> getPromotionalBannerList(bool reload) async {

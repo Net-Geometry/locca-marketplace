@@ -20,7 +20,6 @@ class BrandsRepository implements BrandsRepositoryInterface{
     List<BrandModel>? brandList;
     String cacheId = '${AppConstants.brandListUri}-${Get.find<SplashController>().module!.id!}';
 
-    print('======source is: $source');
     switch(source) {
       case DataSourceEnum.client:
         Response response = await apiClient.getData(AppConstants.brandListUri);
@@ -31,10 +30,10 @@ class BrandsRepository implements BrandsRepositoryInterface{
         }
 
       case DataSourceEnum.local:
-        CacheResponseData? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        String? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
         if(cacheResponseData != null) {
           brandList = [];
-          jsonDecode(cacheResponseData.response).forEach((brand) => brandList!.add(BrandModel.fromJson(brand)));
+          jsonDecode(cacheResponseData).forEach((brand) => brandList!.add(BrandModel.fromJson(brand)));
         }
     }
 

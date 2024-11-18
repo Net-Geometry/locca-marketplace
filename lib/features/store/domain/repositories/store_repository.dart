@@ -74,10 +74,10 @@ class StoreRepository implements StoreRepositoryInterface {
 
       case DataSourceEnum.local:
 
-        CacheResponseData? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
         if(cacheResponseData != null) {
           popularStoreList = [];
-          jsonDecode(cacheResponseData.response).forEach((store) => popularStoreList!.add(Store.fromJson(store)));
+          jsonDecode(cacheResponseData).forEach((store) => popularStoreList!.add(Store.fromJson(store)));
         }
     }
     return popularStoreList;
@@ -98,10 +98,10 @@ class StoreRepository implements StoreRepositoryInterface {
         }
 
       case DataSourceEnum.local:
-        CacheResponseData? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
         if(cacheResponseData != null) {
           latestStoreList = [];
-          jsonDecode(cacheResponseData.response).forEach((store) => latestStoreList!.add(Store.fromJson(store)));
+          jsonDecode(cacheResponseData).forEach((store) => latestStoreList!.add(Store.fromJson(store)));
         }
     }
 
@@ -123,10 +123,10 @@ class StoreRepository implements StoreRepositoryInterface {
         }
 
       case DataSourceEnum.local:
-        CacheResponseData? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
         if(cacheResponseData != null) {
           topOfferStoreList = [];
-          jsonDecode(cacheResponseData.response).forEach((store) => topOfferStoreList!.add(Store.fromJson(store)));
+          jsonDecode(cacheResponseData).forEach((store) => topOfferStoreList!.add(Store.fromJson(store)));
         }
     }
     return topOfferStoreList;

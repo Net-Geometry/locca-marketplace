@@ -27,8 +27,8 @@ class BannerService implements BannerServiceInterface {
   }
 
   @override
-  Future<ParcelOtherBannerModel?> getParcelOtherBannerList() async {
-    return await bannerRepositoryInterface.getList(isParcelOtherBanner: true);
+  Future<ParcelOtherBannerModel?> getParcelOtherBannerList({required DataSourceEnum source}) async {
+    return await bannerRepositoryInterface.getList(isParcelOtherBanner: true, source: source);
   }
 
   @override

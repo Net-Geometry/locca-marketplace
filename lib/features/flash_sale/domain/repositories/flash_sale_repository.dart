@@ -29,9 +29,9 @@ class FlashSaleRepository implements FlashSaleRepositoryInterface {
         }
 
       case DataSourceEnum.local:
-        CacheResponseData? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        String? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
         if(cacheResponseData != null) {
-          flashSaleModel = FlashSaleModel.fromJson(jsonDecode(cacheResponseData.response));
+          flashSaleModel = FlashSaleModel.fromJson(jsonDecode(cacheResponseData));
         }
     }
 
