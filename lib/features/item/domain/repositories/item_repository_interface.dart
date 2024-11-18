@@ -11,7 +11,7 @@ abstract class ItemRepositoryInterface implements RepositoryInterface {
   // Future<dynamic> getRecommendedItemList(String type);
   // Future<dynamic> getDiscountedItemList();
   // Future<dynamic> getItemDetails(int? itemID);
-  Future<BasicMedicineModel?> getBasicMedicine();
+  Future<BasicMedicineModel?> getBasicMedicine(DataSourceEnum source);
   @override
   Future get(String? id, {bool isConditionWiseItem = false});
   // Future<dynamic> getCommonConditions();

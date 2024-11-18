@@ -291,17 +291,24 @@ class ItemController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getBasicMedicine(bool reload, bool notify) async {
+  Future<void> getBasicMedicine(bool reload, bool notify, {DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
     if(reload) {
       _basicMedicineModel = null;
     }
     if(notify) {
       update();
     }
-    if(_basicMedicineModel == null || reload) {
-      _basicMedicineModel = await itemServiceInterface.getBasicMedicine();
-      _isLoading = false;
-      update();
+    if(_basicMedicineModel == null || reload || fromRecall) {
+      if(dataSource == DataSourceEnum.local) {
+        _basicMedicineModel = await itemServiceInterface.getBasicMedicine(DataSourceEnum.local);
+        _isLoading = false;
+        update();
+        getBasicMedicine(false, notify, fromRecall: true, dataSource: DataSourceEnum.client);
+      } else {
+        _basicMedicineModel = await itemServiceInterface.getBasicMedicine(DataSourceEnum.client);
+        _isLoading = false;
+        update();
+      }
     }
   }
 

@@ -413,9 +413,22 @@ class StoreController extends GetxController implements GetxService {
     return _store;
   }
 
-  Future<void> getRecommendedStoreList() async {
-    _recommendedStoreList = null;
-    List<Store>? recommendedStoreList = await storeServiceInterface.getRecommendedStoreList();
+  Future<void> getRecommendedStoreList({DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
+    if(!fromRecall) {
+      _recommendedStoreList = null;
+    }
+    List<Store>? recommendedStoreList;
+    if(dataSource == DataSourceEnum.local) {
+      recommendedStoreList = await storeServiceInterface.getRecommendedStoreList(source: dataSource);
+      _prepareRecommendedStores(recommendedStoreList);
+      // getRecommendedStoreList(dataSource: DataSourceEnum.client, fromRecall: true);
+    } else {
+      recommendedStoreList = await storeServiceInterface.getRecommendedStoreList(source: dataSource);
+      _prepareRecommendedStores(recommendedStoreList);
+    }
+  }
+
+  _prepareRecommendedStores(List<Store>? recommendedStoreList) {
     if (recommendedStoreList != null) {
       _recommendedStoreList = [];
       _recommendedStoreList!.addAll(recommendedStoreList);

@@ -44,8 +44,8 @@ class ItemService implements ItemServiceInterface {
   }
 
   @override
-  Future<BasicMedicineModel?> getBasicMedicine() async {
-    return await itemRepositoryInterface.getBasicMedicine();
+  Future<BasicMedicineModel?> getBasicMedicine(DataSourceEnum source) async {
+    return await itemRepositoryInterface.getBasicMedicine(source);
   }
 
   @override

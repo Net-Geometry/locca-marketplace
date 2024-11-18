@@ -16,11 +16,24 @@ class ItemRepository implements ItemRepositoryInterface {
   ItemRepository({required this.apiClient});
 
   @override
-  Future<BasicMedicineModel?> getBasicMedicine() async {
+  Future<BasicMedicineModel?> getBasicMedicine(DataSourceEnum source) async {
     BasicMedicineModel? basicMedicineModel;
-    Response response = await apiClient.getData('${AppConstants.basicMedicineUri}?offset=1&limit=50');
-    if (response.statusCode == 200) {
-      basicMedicineModel = BasicMedicineModel.fromJson(response.body);
+    String cacheId = '${AppConstants.basicMedicineUri}?offset=1&limit=50-${Get.find<SplashController>().module!.id!}';
+
+    switch(source) {
+
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData('${AppConstants.basicMedicineUri}?offset=1&limit=50');
+        if (response.statusCode == 200) {
+          basicMedicineModel = BasicMedicineModel.fromJson(response.body);
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          basicMedicineModel = BasicMedicineModel.fromJson(jsonDecode(cacheResponseData));
+        }
     }
     return basicMedicineModel;
   }

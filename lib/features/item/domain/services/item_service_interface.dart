@@ -11,7 +11,7 @@ abstract class ItemServiceInterface {
   Future<List<Item>?> getRecommendedItemList(String type, DataSourceEnum? source);
   Future<List<Item>?> getDiscountedItemList(String type, DataSourceEnum? source);
   Future<Item?> getItemDetails(int? itemID);
-  Future<BasicMedicineModel?> getBasicMedicine();
+  Future<BasicMedicineModel?> getBasicMedicine(DataSourceEnum source);
   Future<List<CommonConditionModel>?> getCommonConditions();
   Future<List<Item>?> getConditionsWiseItems(int id);
   List<bool> initializeCartAddonActiveList(List<AddOn>? addOnIds, List<AddOns>? addOns);

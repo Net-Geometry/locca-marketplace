@@ -21,7 +21,7 @@ abstract class StoreServiceInterface {
   Future<RecommendedItemModel?> getStoreRecommendedItemList(int? storeId);
   Future<CartSuggestItemModel?> getCartStoreSuggestedItemList(int? storeId, String languageCode, ModuleModel? module, int? cacheModuleId, int? moduleId);
   Future<List<StoreBannerModel>?> getStoreBannerList(int? storeId);
-  Future<List<Store>?> getRecommendedStoreList();
+  Future<List<Store>?> getRecommendedStoreList({required DataSourceEnum source});
   List<Modules> moduleList();
   String filterRestaurantLinkUrl(String slug, Store store);
 }
