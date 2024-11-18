@@ -183,12 +183,23 @@ class StoreController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getStoreList(int offset, bool reload) async {
+  Future<void> getStoreList(int offset, bool reload, {DataSourceEnum source = DataSourceEnum.local}) async {
     if(reload) {
       _storeModel = null;
       update();
     }
-    StoreModel? storeModel = await storeServiceInterface.getStoreList(offset, _filterType, _storeType);
+    StoreModel? storeModel;
+    if(source == DataSourceEnum.local && offset == 1) {
+      storeModel = await storeServiceInterface.getStoreList(offset, _filterType, _storeType, source: DataSourceEnum.local);
+      _prepareStoreModel(storeModel, offset);
+      getStoreList(offset, false, source: DataSourceEnum.client);
+    } else {
+      storeModel = await storeServiceInterface.getStoreList(offset, _filterType, _storeType, source: DataSourceEnum.client);
+      _prepareStoreModel(storeModel, offset);
+    }
+  }
+
+  _prepareStoreModel(StoreModel? storeModel, int offset) {
     if (storeModel != null) {
       if (offset == 1) {
         _storeModel = storeModel;

@@ -29,7 +29,7 @@ class StoreRepository implements StoreRepositoryInterface {
     bool isFeaturedStoreList = false, bool isVisitAgainStoreList = false, bool isStoreRecommendedItemList = false, int? storeId,
     bool isStoreBannerList = false, bool isRecommendedStoreList = false, bool isTopOfferStoreList = false, DataSourceEnum? source}) async {
     if(isStoreList){
-      return await _getStoreList(offset!, filterBy!, type!);
+      return await _getStoreList(offset!, filterBy!, type!, source: source ?? DataSourceEnum.client);
     }else if(isPopularStoreList){
       return await _getPopularStoreList(type!, source: source ?? DataSourceEnum.client);
     }else if(isLatestStoreList){
@@ -49,11 +49,24 @@ class StoreRepository implements StoreRepositoryInterface {
     }
   }
 
-  Future<StoreModel?> _getStoreList(int offset, String filterBy, String storeType) async {
+  Future<StoreModel?> _getStoreList(int offset, String filterBy, String storeType, {required DataSourceEnum source}) async {
     StoreModel? storeModel;
-    Response response = await apiClient.getData('${AppConstants.storeUri}/$filterBy?store_type=$storeType&offset=$offset&limit=12');
-    if(response.statusCode == 200){
-      storeModel = StoreModel.fromJson(response.body);
+    String cacheId = '${AppConstants.storeUri}/$filterBy?store_type=$storeType&offset=$offset&limit=12-${Get.find<SplashController>().module!.id!}';
+
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData('${AppConstants.storeUri}/$filterBy?store_type=$storeType&offset=$offset&limit=12');
+        if(response.statusCode == 200){
+          storeModel = StoreModel.fromJson(response.body);
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          storeModel = StoreModel.fromJson(jsonDecode(cacheResponseData));
+        }
     }
     return storeModel;
   }
@@ -62,7 +75,6 @@ class StoreRepository implements StoreRepositoryInterface {
     List<Store>? popularStoreList;
     String cacheId = '${AppConstants.popularStoreUri}?type=$type}-${Get.find<SplashController>().module!.id!}';
 
-    print('======source is: $source');
     switch(source) {
       case DataSourceEnum.client:
         Response response = await apiClient.getData('${AppConstants.popularStoreUri}?type=$type');

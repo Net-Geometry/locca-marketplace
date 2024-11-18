@@ -18,8 +18,8 @@ class StoreService implements StoreServiceInterface {
   StoreService({required this.storeRepositoryInterface});
 
   @override
-  Future<StoreModel?> getStoreList(int offset, String filterBy, String storeType) async {
-    return await storeRepositoryInterface.getList(offset: offset, isStoreList: true, filterBy: filterBy, type: storeType);
+  Future<StoreModel?> getStoreList(int offset, String filterBy, String storeType, {required DataSourceEnum source}) async {
+    return await storeRepositoryInterface.getList(offset: offset, isStoreList: true, filterBy: filterBy, type: storeType, source: source);
   }
 
   @override
