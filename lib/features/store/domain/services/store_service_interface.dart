@@ -14,7 +14,7 @@ abstract class StoreServiceInterface {
   Future<List<Store>?> getLatestStoreList(String type, {required DataSourceEnum source});
   Future<List<Store>?> getTopOfferStoreList({required DataSourceEnum source});
   Future<List<Store>?> getFeaturedStoreList({required DataSourceEnum source});
-  Future<Response> getVisitAgainStoreList();
+  Future<List<Store>?> getVisitAgainStoreList({required DataSourceEnum source});
   Future<Store?> getStoreDetails(String storeID, bool fromCart, String slug, String languageCode, ModuleModel? module, int? cacheModuleId, int? moduleId);
   Future<ItemModel?> getStoreItemList(int? storeID, int offset, int? categoryID, String type);
   Future<ItemModel?> getStoreSearchItemList(String searchText, String? storeID, int offset, String type, int? categoryID);

@@ -127,7 +127,7 @@ class _WebBasicMedicineNearbyViewWidgetState extends State<WebBasicMedicineNearb
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             ),
             child: SizedBox(
-              height: 250, width: Get.width,
+              height: 280, width: Get.width,
               child: itemController.basicMedicineModel != null ?  ListView.builder(
                 controller: scrollController,
                 scrollDirection: Axis.horizontal,

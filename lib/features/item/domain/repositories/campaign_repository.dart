@@ -26,7 +26,7 @@ class CampaignRepository implements CampaignRepositoryInterface {
 
   Future<List<BasicCampaignModel>?> _getBasicCampaignList(DataSourceEnum source) async {
     List<BasicCampaignModel>? basicCampaignList;
-    String cacheId = '${AppConstants.basicCampaignUri}-${Get.find<SplashController>().module!.id!}';
+    String cacheId = '${AppConstants.basicCampaignUri}-banner-${Get.find<SplashController>().module!.id!}';
 
     switch(source) {
       case DataSourceEnum.client:

@@ -16,9 +16,9 @@ class FlashSaleRepository implements FlashSaleRepositoryInterface {
   FlashSaleRepository({required this.apiClient});
 
   @override
-  Future<FlashSaleModel?> getFlashSale({DataSourceEnum source = DataSourceEnum.client}) async {
+  Future<FlashSaleModel?> getFlashSale({required DataSourceEnum source}) async {
     FlashSaleModel? flashSaleModel;
-    String cacheId = '${AppConstants.brandListUri}-${Get.find<SplashController>().module!.id!}';
+    String cacheId = '${AppConstants.flashSaleUri}-${Get.find<SplashController>().module!.id!}';
 
     switch(source) {
       case DataSourceEnum.client:

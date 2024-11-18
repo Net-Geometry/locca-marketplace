@@ -45,11 +45,11 @@ class FlashSaleController extends GetxController implements GetxService {
     if(_flashSaleModel == null || reload || fromRecall) {
       FlashSaleModel? flashSaleModel;
       if(dataSource == DataSourceEnum.local) {
-        flashSaleModel = await flashSaleServiceInterface.getFlashSale();
+        flashSaleModel = await flashSaleServiceInterface.getFlashSale(DataSourceEnum.local);
         _prepareFlashModel(flashSaleModel);
         getFlashSale(false, notify, dataSource: DataSourceEnum.client, fromRecall: true);
       } else {
-        flashSaleModel = await flashSaleServiceInterface.getFlashSale();
+        flashSaleModel = await flashSaleServiceInterface.getFlashSale(DataSourceEnum.client);
         _prepareFlashModel(flashSaleModel);
       }
 

@@ -36,7 +36,7 @@ class StoreRepository implements StoreRepositoryInterface {
     }else if(isFeaturedStoreList){
       return await _getFeaturedStoreList(source: source ?? DataSourceEnum.client);
     }else if(isVisitAgainStoreList){
-      return await _getVisitAgainStoreList();
+      return await _getVisitAgainStoreList(source: source ?? DataSourceEnum.client);
     }else if(isStoreRecommendedItemList){
       return await _getStoreRecommendedItemList(storeId);
     }else if(isStoreBannerList){
@@ -168,8 +168,27 @@ class StoreRepository implements StoreRepositoryInterface {
     return featuredStoreList;
   }
 
-  Future<Response> _getVisitAgainStoreList() async {
-    return await apiClient.getData(AppConstants.visitAgainStoreUri);
+  Future<List<Store>?> _getVisitAgainStoreList({required DataSourceEnum source}) async {
+    List<Store>? visitAgainStoreList;
+    String cacheId = AppConstants.visitAgainStoreUri;
+
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.visitAgainStoreUri);
+        if (response.statusCode == 200) {
+          visitAgainStoreList = [];
+          response.body.forEach((store) => visitAgainStoreList!.add(Store.fromJson(store)));
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          visitAgainStoreList = [];
+          jsonDecode(cacheResponseData).forEach((store) => visitAgainStoreList!.add(Store.fromJson(store)));
+        }
+    }
+    return visitAgainStoreList;
   }
 
   @override

@@ -345,24 +345,36 @@ class StoreController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getVisitAgainStoreList({bool fromModule = false}) async {
-    if(fromModule) {
+  Future<void> getVisitAgainStoreList({bool fromModule = false, DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
+    if(fromModule && !fromRecall) {
       _visitAgainStoreList = null;
     }
-    Response response = await storeServiceInterface.getVisitAgainStoreList();
-    if (response.statusCode == 200) {
+    List<Store>? stores;
+    if(dataSource == DataSourceEnum.local) {
+      stores = await storeServiceInterface.getVisitAgainStoreList(source: DataSourceEnum.local);
+      _prepareVisitAgainStore(stores);
+      getVisitAgainStoreList(dataSource: DataSourceEnum.client, fromRecall: true);
+    } else {
+      stores = await storeServiceInterface.getVisitAgainStoreList(source: DataSourceEnum.client);
+      _prepareVisitAgainStore(stores);
+    }
+
+  }
+
+  _prepareVisitAgainStore(List<Store>? stores) {
+    if (stores != null) {
       _visitAgainStoreList = [];
       List<Modules> moduleList = [];
       moduleList.addAll(storeServiceInterface.moduleList());
-      response.body.forEach((store) {
+      for (var store in stores) {
         for (var module in moduleList) {
-          if(module.id == Store.fromJson(store).moduleId){
-            if(module.pivot!.zoneId == Store.fromJson(store).zoneId){
-              _visitAgainStoreList!.add(Store.fromJson(store));
+          if(module.id == store.moduleId){
+            if(module.pivot!.zoneId == store.zoneId){
+              _visitAgainStoreList!.add(store);
             }
           }
         }
-      });
+      }
     }
     update();
   }

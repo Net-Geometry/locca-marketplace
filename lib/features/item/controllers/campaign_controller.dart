@@ -28,8 +28,9 @@ class CampaignController extends GetxController implements GetxService {
     }
   }
 
-  void itemCampaignNull(){
+  void itemAndBasicCampaignNull(){
     _itemCampaignList = null;
+    _basicCampaignList = null;
   }
 
   Future<void> getBasicCampaignList(bool reload, {DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
@@ -41,6 +42,7 @@ class CampaignController extends GetxController implements GetxService {
         getBasicCampaignList(false, dataSource: DataSourceEnum.client, fromRecall: true);
       } else {
         basicCampaignList = await campaignServiceInterface.getBasicCampaignList(DataSourceEnum.client);
+        _prepareBasicCampaign(basicCampaignList);
       }
 
     }
@@ -63,21 +65,33 @@ class CampaignController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getItemCampaignList(bool reload) async {
-    if(_itemCampaignList == null || reload) {
-      List<Item>? itemCampaignList = await campaignServiceInterface.getItemCampaignList();
-      if (itemCampaignList != null) {
-        _itemCampaignList = [];
-        List<Item> campaign = [];
-        campaign.addAll(itemCampaignList);
-        for (var c in campaign) {
-          if(!Get.find<SplashController>().getModuleConfig(c.moduleType).newVariation! || c.variations!.isEmpty || c.foodVariations!.isNotEmpty) {
-            _itemCampaignList!.add(c);
-          }
+  Future<void> getItemCampaignList(bool reload, {DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
+    if(_itemCampaignList == null || reload || fromRecall) {
+      List<Item>? itemCampaignList;
+      if(dataSource == DataSourceEnum.local) {
+        itemCampaignList = await campaignServiceInterface.getItemCampaignList(DataSourceEnum.local);
+        _prepareItemCampaign(itemCampaignList);
+        getItemCampaignList(false, dataSource: DataSourceEnum.client, fromRecall: true);
+      } else {
+        itemCampaignList = await campaignServiceInterface.getItemCampaignList(DataSourceEnum.client);
+        _prepareItemCampaign(itemCampaignList);
+      }
+
+    }
+  }
+
+  _prepareItemCampaign(List<Item>? itemCampaignList) {
+    if (itemCampaignList != null) {
+      _itemCampaignList = [];
+      List<Item> campaign = [];
+      campaign.addAll(itemCampaignList);
+      for (var c in campaign) {
+        if(!Get.find<SplashController>().getModuleConfig(c.moduleType).newVariation! || c.variations!.isEmpty || c.foodVariations!.isNotEmpty) {
+          _itemCampaignList!.add(c);
         }
       }
-      update();
     }
+    update();
   }
 
 }

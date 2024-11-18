@@ -105,7 +105,7 @@ class _WebCommonConditionViewWidgetState extends State<WebCommonConditionViewWid
 
           Stack(children: [
               SizedBox(
-                height: 250, width: Get.width,
+                height: 280, width: Get.width,
                 child: itemController.conditionWiseProduct != null ? itemController.conditionWiseProduct!.isNotEmpty ? ListView.builder(
                   controller: scrollController,
                   scrollDirection: Axis.horizontal,

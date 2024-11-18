@@ -3,6 +3,7 @@ import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
+import 'package:sixam_mart/features/flash_sale/controllers/flash_sale_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
@@ -284,7 +285,8 @@ class SplashController extends GetxController implements GetxService {
       Get.find<ItemController>().clearItemLists();
       Get.find<BannerController>().clearBanner();
       Get.find<CategoryController>().clearCategoryList();
-      Get.find<CampaignController>().itemCampaignNull();
+      Get.find<CampaignController>().itemAndBasicCampaignNull();
+      Get.find<FlashSaleController>().setEmptyFlashSale(fromModule: true);
 
       if(AuthHelper.isLoggedIn()) {
         Get.find<HomeController>().getCashBackOfferList();
@@ -312,7 +314,7 @@ class SplashController extends GetxController implements GetxService {
       Get.find<AddressController>().getAddressList();
     }
     Get.find<StoreController>().getFeaturedStoreList();
-    Get.find<CampaignController>().itemCampaignNull();
+    Get.find<CampaignController>().itemAndBasicCampaignNull();
   }
 
   void removeCacheModule() {

@@ -1,14 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
-import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -103,7 +101,6 @@ Future<void> main() async {
       version: "v15.0",
     );
   }
-  handleError();
 
   runApp(MyApp(languages: languages, body: body));
 }
@@ -138,11 +135,9 @@ class _MyAppState extends State<MyApp> {
       }
 
       if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
-        print('------------call from main');
         Get.find<CartController>().getCartDataOnline();
       }
 
-      print('====from main function config');
       Get.find<SplashController>().getConfigData(loadLandingData: (GetPlatform.isWeb && AddressHelper.getUserAddressFromSharedPref() == null), fromMainFunction: true);
 
     }
@@ -197,35 +192,4 @@ class MyHttpOverrides extends HttpOverrides {
   HttpClient createHttpClient(SecurityContext? context) {
     return super.createHttpClient(context)..badCertificateCallback = (X509Certificate cert, String host, int port) => true;
   }
-}
-
-void handleError() {
-  FlutterError.onError = (FlutterErrorDetails details) {
-    if (kDebugMode) {
-      print("Caught an error in a widget: ${details.exceptionAsString()}");
-    }
-    FlutterError.presentError(details);
-  };
-
-  ErrorWidget.builder = (FlutterErrorDetails details) {
-    return Center(
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        const Icon(Icons.error_outline_outlined, color: Colors.red, size: 34),
-        const SizedBox(height: 10),
-
-        const Text(
-          'Oops! Something went wrong.',
-          style: TextStyle(fontWeight: FontWeight.bold),
-          textAlign: TextAlign.center,
-        ),
-        const SizedBox(height: 10),
-
-        Text(
-          '${details.exception}',
-          style: const TextStyle(color: Colors.red),
-          textAlign: TextAlign.center,
-        ),
-      ]),
-    );
-  };
 }

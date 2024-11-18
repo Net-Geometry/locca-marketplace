@@ -19,8 +19,8 @@ class CampaignService implements CampaignServiceInterface {
   }
 
   @override
-  Future<List<Item>?> getItemCampaignList() async {
-    return await campaignRepositoryInterface.getList(isItemCampaign: true);
+  Future<List<Item>?> getItemCampaignList(DataSourceEnum dataSource) async {
+    return await campaignRepositoryInterface.getList(isItemCampaign: true, source: dataSource);
   }
 
 }

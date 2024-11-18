@@ -31,6 +31,7 @@ class BrandsRepository implements BrandsRepositoryInterface{
 
       case DataSourceEnum.local:
         String? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        print('=======brand cache: $cacheResponseData');
         if(cacheResponseData != null) {
           brandList = [];
           jsonDecode(cacheResponseData).forEach((brand) => brandList!.add(BrandModel.fromJson(brand)));

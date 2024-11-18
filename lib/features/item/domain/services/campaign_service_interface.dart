@@ -5,5 +5,5 @@ import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 abstract class CampaignServiceInterface {
   Future<List<BasicCampaignModel>?> getBasicCampaignList(DataSourceEnum source);
   Future<BasicCampaignModel?> getCampaignDetails(String campaignID);
-  Future<List<Item>?> getItemCampaignList();
+  Future<List<Item>?> getItemCampaignList(DataSourceEnum dataSource);
 }
