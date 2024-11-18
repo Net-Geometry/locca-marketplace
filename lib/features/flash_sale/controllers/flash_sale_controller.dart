@@ -36,7 +36,7 @@ class FlashSaleController extends GetxController implements GetxService {
   }
 
   Future<void> getFlashSale(bool reload, bool notify, {DataSourceEnum dataSource = DataSourceEnum.local, bool fromRecall = false}) async {
-    if(_flashSaleModel == null || reload) {
+    if(_flashSaleModel == null || reload && !fromRecall) {
       _flashSaleModel = null;
     }
     if(notify) {

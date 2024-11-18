@@ -430,12 +430,13 @@ class StoreController extends GetxController implements GetxService {
       _recommendedStoreList = null;
     }
     List<Store>? recommendedStoreList;
+    print('=====recommanded call $dataSource');
     if(dataSource == DataSourceEnum.local) {
-      recommendedStoreList = await storeServiceInterface.getRecommendedStoreList(source: dataSource);
+      recommendedStoreList = await storeServiceInterface.getRecommendedStoreList(source: DataSourceEnum.local);
       _prepareRecommendedStores(recommendedStoreList);
-      // getRecommendedStoreList(dataSource: DataSourceEnum.client, fromRecall: true);
+      getRecommendedStoreList(dataSource: DataSourceEnum.client, fromRecall: true);
     } else {
-      recommendedStoreList = await storeServiceInterface.getRecommendedStoreList(source: dataSource);
+      recommendedStoreList = await storeServiceInterface.getRecommendedStoreList(source: DataSourceEnum.client);
       _prepareRecommendedStores(recommendedStoreList);
     }
   }

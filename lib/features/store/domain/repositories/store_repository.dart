@@ -42,7 +42,7 @@ class StoreRepository implements StoreRepositoryInterface {
     }else if(isStoreBannerList){
       return await _getStoreBannerList(storeId);
     }else if(isRecommendedStoreList){
-      return await _getRecommendedStoreList();
+      return await _getRecommendedStoreList(source: source ?? DataSourceEnum.client);
     }else if(isTopOfferStoreList){
       return await _getTopOfferStoreList(source: source ?? DataSourceEnum.client);
     }
@@ -254,13 +254,27 @@ class StoreRepository implements StoreRepositoryInterface {
     return storeBanners;
   }
 
-  Future<List<Store>?> _getRecommendedStoreList() async {
+  Future<List<Store>?> _getRecommendedStoreList({required DataSourceEnum source}) async {
     List<Store>? recommendedStoreList;
-    Response response = await apiClient.getData(AppConstants.recommendedStoreUri);
-    if (response.statusCode == 200) {
-      recommendedStoreList = [];
-      response.body['stores'].forEach((store) => recommendedStoreList!.add(Store.fromJson(store)));
+    String cacheId = '${AppConstants.storeUri}/all?featured=1&offset=1&limit=50-${Get.find<SplashController>().module?.id??''}';
+
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.recommendedStoreUri);
+        if (response.statusCode == 200) {
+          recommendedStoreList = [];
+          response.body['stores'].forEach((store) => recommendedStoreList!.add(Store.fromJson(store)));
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body['stores']), apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          recommendedStoreList = [];
+          jsonDecode(cacheResponseData).forEach((store) => recommendedStoreList!.add(Store.fromJson(store)));
+        }
     }
+
     return recommendedStoreList;
   }
 
