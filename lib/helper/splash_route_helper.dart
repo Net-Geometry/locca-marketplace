@@ -18,7 +18,7 @@ import 'package:sixam_mart/util/app_constants.dart';
 
     if(needsUpdate || isMaintenanceMode) {
       Get.offNamed(RouteHelper.getUpdateRoute(needsUpdate));
-    }else {
+    }else if(!GetPlatform.isWeb){
       if(body != null) {
         _forNotificationRouteProcess(body);
       }else {

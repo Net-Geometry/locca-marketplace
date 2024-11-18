@@ -159,6 +159,7 @@ class SplashController extends GetxController implements GetxService {
       } else if (fromDemoReset) {
         Get.offAllNamed(RouteHelper.getInitialRoute(fromSplash: true));
       } else {
+        print('=======in route case');
         route();
       }
       isSuccess = true;

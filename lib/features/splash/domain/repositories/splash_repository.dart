@@ -4,12 +4,10 @@ import 'package:sixam_mart/api/local_client.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/api/api_client.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/splash/domain/models/landing_model.dart';
 import 'dart:convert';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
-import 'package:sixam_mart/local/cache_response.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/splash/domain/repositories/splash_repository_interface.dart';
@@ -130,7 +128,6 @@ class SplashRepository implements SplashRepositoryInterface {
     List<ModuleModel>? moduleList;
     String cacheId = AppConstants.moduleUri;
 
-    print('======source is: $source');
     switch(source) {
       case DataSourceEnum.client:
         Response response = await apiClient.getData(AppConstants.moduleUri, headers: headers);
