@@ -16,7 +16,6 @@ import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/store/domain/repositories/store_repository_interface.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/header_helper.dart';
-import 'package:sixam_mart/local/cache_response.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 class StoreRepository implements StoreRepositoryInterface {
@@ -35,7 +34,7 @@ class StoreRepository implements StoreRepositoryInterface {
     }else if(isLatestStoreList){
       return await _getLatestStoreList(type!, source: source ?? DataSourceEnum.client);
     }else if(isFeaturedStoreList){
-      return await _getFeaturedStoreList();
+      return await _getFeaturedStoreList(source: source ?? DataSourceEnum.client);
     }else if(isVisitAgainStoreList){
       return await _getVisitAgainStoreList();
     }else if(isStoreRecommendedItemList){
@@ -99,7 +98,6 @@ class StoreRepository implements StoreRepositoryInterface {
     List<Store>? latestStoreList;
     String cacheId = '${AppConstants.popularStoreUri}?type=$type-${Get.find<SplashController>().module!.id!}';
 
-    print('======source is: $source');
     switch(source) {
       case DataSourceEnum.client:
         Response response = await apiClient.getData('${AppConstants.latestStoreUri}?type=$type');
@@ -124,7 +122,6 @@ class StoreRepository implements StoreRepositoryInterface {
     List<Store>? topOfferStoreList;
     String cacheId = '${AppConstants.topOfferStoreUri}-${Get.find<SplashController>().module!.id!}';
 
-    print('======source is: $source');
     switch(source) {
       case DataSourceEnum.client:
         Response response = await apiClient.getData(AppConstants.topOfferStoreUri);
@@ -144,11 +141,31 @@ class StoreRepository implements StoreRepositoryInterface {
     return topOfferStoreList;
   }
 
-  Future<Response> _getFeaturedStoreList() async {
-    return await apiClient.getData(
-      '${AppConstants.storeUri}/all?featured=1&offset=1&limit=50',
-      headers: Get.find<SplashController>().module == null && Get.find<SplashController>().configModel!.module == null ? HeaderHelper.featuredHeader() : null,
-    );
+  Future<List<Store>?> _getFeaturedStoreList({required DataSourceEnum source}) async {
+    List<Store>? featuredStoreList;
+    String cacheId = '${AppConstants.storeUri}/all?featured=1&offset=1&limit=50-${Get.find<SplashController>().module?.id??''}';
+    Map<String, String> header = (Get.find<SplashController>().module == null && Get.find<SplashController>().configModel!.module == null) ? HeaderHelper.featuredHeader() : apiClient.getHeader();
+
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(
+          '${AppConstants.storeUri}/all?featured=1&offset=1&limit=50',
+          headers: Get.find<SplashController>().module == null && Get.find<SplashController>().configModel!.module == null ? HeaderHelper.featuredHeader() : null,
+        );
+        if (response.statusCode == 200) {
+          featuredStoreList = [];
+          response.body['stores'].forEach((store) => featuredStoreList!.add(Store.fromJson(store)));
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body['stores']), header);
+        }
+
+      case DataSourceEnum.local:
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          featuredStoreList = [];
+          jsonDecode(cacheResponseData).forEach((store) => featuredStoreList!.add(Store.fromJson(store)));
+        }
+    }
+    return featuredStoreList;
   }
 
   Future<Response> _getVisitAgainStoreList() async {

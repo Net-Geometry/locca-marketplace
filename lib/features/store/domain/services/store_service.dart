@@ -38,8 +38,8 @@ class StoreService implements StoreServiceInterface {
   }
 
   @override
-  Future<Response> getFeaturedStoreList() async {
-    return await storeRepositoryInterface.getList(isFeaturedStoreList: true);
+  Future<List<Store>?> getFeaturedStoreList({required DataSourceEnum source}) async {
+    return await storeRepositoryInterface.getList(isFeaturedStoreList: true, source: source);
   }
 
   @override

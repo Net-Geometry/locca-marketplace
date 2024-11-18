@@ -314,21 +314,33 @@ class StoreController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getFeaturedStoreList() async {
-    Response response = await storeServiceInterface.getFeaturedStoreList();
-    if (response.statusCode == 200) {
+  Future<void> getFeaturedStoreList({DataSourceEnum dataSource = DataSourceEnum.local}) async {
+    List<Store>? stores;
+    if(dataSource == DataSourceEnum.local) {
+      stores = await storeServiceInterface.getFeaturedStoreList(source: dataSource);
+      _prepareFeaturedStore(stores);
+      getFeaturedStoreList(dataSource: DataSourceEnum.client);
+    } else {
+      stores = await storeServiceInterface.getFeaturedStoreList(source: dataSource);
+      _prepareFeaturedStore(stores);
+    }
+
+  }
+
+  _prepareFeaturedStore(List<Store>? stores) {
+    if (stores != null) {
       _featuredStoreList = [];
       List<Modules> moduleList = [];
       moduleList.addAll(storeServiceInterface.moduleList());
-      response.body['stores'].forEach((store) {
+      for (Store store in stores) {
         for (var module in moduleList) {
-          if(module.id == Store.fromJson(store).moduleId){
-            if(module.pivot!.zoneId == Store.fromJson(store).zoneId){
-              _featuredStoreList!.add(Store.fromJson(store));
+          if(module.id == store.moduleId){
+            if(module.pivot!.zoneId == store.zoneId){
+              _featuredStoreList!.add(store);
             }
           }
         }
-      });
+      }
     }
     update();
   }

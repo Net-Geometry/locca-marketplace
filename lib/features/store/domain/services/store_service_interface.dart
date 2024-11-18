@@ -13,7 +13,7 @@ abstract class StoreServiceInterface {
   Future<List<Store>?> getPopularStoreList(String type, {required DataSourceEnum source});
   Future<List<Store>?> getLatestStoreList(String type, {required DataSourceEnum source});
   Future<List<Store>?> getTopOfferStoreList({required DataSourceEnum source});
-  Future<Response> getFeaturedStoreList();
+  Future<List<Store>?> getFeaturedStoreList({required DataSourceEnum source});
   Future<Response> getVisitAgainStoreList();
   Future<Store?> getStoreDetails(String storeID, bool fromCart, String slug, String languageCode, ModuleModel? module, int? cacheModuleId, int? moduleId);
   Future<ItemModel?> getStoreItemList(int? storeID, int offset, int? categoryID, String type);
