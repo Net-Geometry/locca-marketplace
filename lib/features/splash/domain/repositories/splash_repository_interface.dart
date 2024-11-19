@@ -4,7 +4,7 @@ import 'package:sixam_mart/interfaces/repository_interface.dart';
 
 abstract class SplashRepositoryInterface extends RepositoryInterface {
   Future<dynamic> getConfigData({required DataSourceEnum source});
-  Future<dynamic> getLandingPageData();
+  Future<dynamic> getLandingPageData({required DataSourceEnum source});
   Future<ModuleModel?> initSharedData();
   void disableIntro();
   bool? showIntro();

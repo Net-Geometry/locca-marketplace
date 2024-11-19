@@ -8,7 +8,7 @@ import 'package:sixam_mart/common/models/module_model.dart';
 abstract class SplashServiceInterface {
   Future<Response> getConfigData({required DataSourceEnum source});
   ConfigModel? prepareConfigData(Response response);
-  Future<LandingModel?> getLandingPageData();
+  Future<LandingModel?> getLandingPageData({required DataSourceEnum source});
   Future<ModuleModel?> initSharedData();
   void disableIntro();
   bool? showIntro();

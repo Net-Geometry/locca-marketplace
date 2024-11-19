@@ -158,15 +158,6 @@
              if(document.getElementById('splash'))
                document.getElementById('splash').remove();
              appRunner.runApp();
-
-               // Delay the removal of the preloader by 500 milliseconds
-              setTimeout(function() {
-                const preloader = document.querySelector('.preloader');
-                if (preloader) {
-                  preloader.remove();
-                }
-              }, 10000);
-
            });
          }
        });

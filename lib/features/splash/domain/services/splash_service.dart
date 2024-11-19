@@ -27,8 +27,8 @@ class SplashService implements SplashServiceInterface {
   }
 
   @override
-  Future<LandingModel?> getLandingPageData() async {
-    return await splashRepositoryInterface.getLandingPageData();
+  Future<LandingModel?> getLandingPageData({required DataSourceEnum source}) async {
+    return await splashRepositoryInterface.getLandingPageData(source: source);
   }
 
   @override

@@ -37,37 +37,26 @@ class SplashRepository implements SplashRepositoryInterface {
         }
     }
     return responseData;
-    /*if (source == DataSourceEnum.local) {
-      String? cachedData = sharedPreferences.getString(AppConstants.configUri);
-      if (cachedData != null) {
-        print('Cached Data Found ${jsonDecode(cachedData)}');
-        return Response(statusCode: 200, body: jsonDecode(cachedData));
-      } else {
-        // Fallback to client if no cached data is found
-        return await _getConfigDataFromApi();
-      }
-    } else {
-      return await _getConfigDataFromApi();
-    }*/
-    // return await apiClient.getData(AppConstants.configUri);
-  }
-
-  Future<Response> _getConfigDataFromApi() async {
-    Response response = await apiClient.getData(AppConstants.configUri);
-    if (response.statusCode == 200) {
-      // Cache the response
-      print('Cache the response' + jsonEncode(response.body));
-      sharedPreferences.setString(AppConstants.configUri, jsonEncode(response.body));
-    }
-    return response;
   }
 
   @override
-  Future<LandingModel?> getLandingPageData() async {
+  Future<LandingModel?> getLandingPageData({required DataSourceEnum source}) async {
     LandingModel? landingModel;
-    Response response = await apiClient.getData(AppConstants.landingPageUri);
-    if(response.statusCode == 200) {
-      landingModel = LandingModel.fromJson(response.body);
+    String cacheId = AppConstants.landingPageUri;
+
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.landingPageUri);
+        if(response.statusCode == 200) {
+          landingModel = LandingModel.fromJson(response.body);
+          LocalClient.organize(source, cacheId, jsonEncode(response.body), apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+        String? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        if(cacheResponseData != null) {
+          landingModel = LandingModel.fromJson(jsonDecode(cacheResponseData));
+        }
     }
     return landingModel;
   }
