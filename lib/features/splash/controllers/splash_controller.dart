@@ -8,6 +8,7 @@ import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/splash/screens/splash_screen.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
@@ -126,23 +127,23 @@ class SplashController extends GetxController implements GetxService {
   //   }
   // }
 
-  Future<void> getConfigData({bool loadModuleData = false, bool loadLandingData = false, DataSourceEnum source = DataSourceEnum.local, bool fromMainFunction = false, bool fromDemoReset = false}) async {
+  Future<void> getConfigData({NotificationBodyModel? notificationBody, bool loadModuleData = false, bool loadLandingData = false, DataSourceEnum source = DataSourceEnum.local, bool fromMainFunction = false, bool fromDemoReset = false}) async {
     _hasConnection = true;
     _moduleIndex = 0;
     Response response;
     if(source == DataSourceEnum.local && !fromDemoReset) {
       response = await splashServiceInterface.getConfigData(source: DataSourceEnum.local);
-      _handleConfigResponse(response, loadModuleData, loadLandingData, fromMainFunction, fromDemoReset);
+      _handleConfigResponse(response, loadModuleData, loadLandingData, fromMainFunction, fromDemoReset, notificationBody);
       getConfigData(loadModuleData: loadModuleData, loadLandingData: loadLandingData, source: DataSourceEnum.client);
       // return response.statusCode == 200;
     } else {
       response = await splashServiceInterface.getConfigData(source: DataSourceEnum.client);
-      /*return*/ _handleConfigResponse(response, loadModuleData, loadLandingData, fromMainFunction, fromDemoReset);
+      /*return*/ _handleConfigResponse(response, loadModuleData, loadLandingData, fromMainFunction, fromDemoReset, notificationBody);
     }
 
   }
 
-  Future<bool> _handleConfigResponse(Response response, bool loadModuleData, bool loadLandingData, bool fromMainFunction, bool fromDemoReset) async {
+  Future<bool> _handleConfigResponse(Response response, bool loadModuleData, bool loadLandingData, bool fromMainFunction, bool fromDemoReset, NotificationBodyModel? notificationBody) async {
     bool isSuccess = false;
     if(response.statusCode == 200) {
       _data = response.body;
@@ -160,8 +161,7 @@ class SplashController extends GetxController implements GetxService {
       } else if (fromDemoReset) {
         Get.offAllNamed(RouteHelper.getInitialRoute(fromSplash: true));
       } else {
-        print('=======in route case');
-        route();
+        route(body: notificationBody);
       }
       isSuccess = true;
     }else {

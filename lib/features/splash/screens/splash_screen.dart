@@ -45,8 +45,7 @@ class SplashScreenState extends State<SplashScreen> {
           content: Text(isConnected ? 'connected'.tr : 'no_connection'.tr, textAlign: TextAlign.center),
         ));
         if(isConnected) {
-          // _route();
-          Get.find<SplashController>().getConfigData();
+          Get.find<SplashController>().getConfigData(notificationBody: widget.body);
         }
       }
 
@@ -58,7 +57,7 @@ class SplashScreenState extends State<SplashScreen> {
       Get.find<CartController>().getCartDataOnline();
     }
     // _route();
-    Get.find<SplashController>().getConfigData();
+    Get.find<SplashController>().getConfigData(notificationBody: widget.body);
 
   }
 
