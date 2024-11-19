@@ -12,7 +12,7 @@ class SplashService implements SplashServiceInterface {
   SplashService({required this.splashRepositoryInterface});
 
   @override
-  Future<Response> getConfigData({required DataSourceEnum? source}) async {
+  Future<Response> getConfigData({required DataSourceEnum source}) async {
     Response response = await splashRepositoryInterface.getConfigData(source: source);
     return response;
   }

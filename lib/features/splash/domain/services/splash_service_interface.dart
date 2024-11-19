@@ -6,7 +6,7 @@ import 'package:sixam_mart/features/splash/domain/models/landing_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 
 abstract class SplashServiceInterface {
-  Future<Response> getConfigData({required DataSourceEnum? source});
+  Future<Response> getConfigData({required DataSourceEnum source});
   ConfigModel? prepareConfigData(Response response);
   Future<LandingModel?> getLandingPageData();
   Future<ModuleModel?> initSharedData();

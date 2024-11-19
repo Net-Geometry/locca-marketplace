@@ -18,8 +18,26 @@ class SplashRepository implements SplashRepositoryInterface {
   SplashRepository({required this.apiClient, required this.sharedPreferences});
 
   @override
-  Future<Response> getConfigData({required DataSourceEnum? source}) async {
-    if (source == DataSourceEnum.local) {
+  Future<Response> getConfigData({required DataSourceEnum source}) async {
+    Response responseData = const Response(statusCode: 00, body: null);
+    String cacheId = AppConstants.configUri;
+
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.configUri);
+        if (response.statusCode == 200) {
+          responseData = Response(statusCode: 200, body: response.body);
+          LocalClient.organize(source, cacheId, jsonEncode(response.body), apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+        String? cacheResponseData = await LocalClient.organize(source, cacheId, null, null);
+        if(cacheResponseData != null) {
+          responseData = Response(statusCode: 200, body: jsonDecode(cacheResponseData));
+        }
+    }
+    return responseData;
+    /*if (source == DataSourceEnum.local) {
       String? cachedData = sharedPreferences.getString(AppConstants.configUri);
       if (cachedData != null) {
         print('Cached Data Found ${jsonDecode(cachedData)}');
@@ -30,7 +48,7 @@ class SplashRepository implements SplashRepositoryInterface {
       }
     } else {
       return await _getConfigDataFromApi();
-    }
+    }*/
     // return await apiClient.getData(AppConstants.configUri);
   }
 
