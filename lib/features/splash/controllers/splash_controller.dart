@@ -81,52 +81,6 @@ class SplashController extends GetxController implements GetxService {
     update();
   }
 
-  // Future<bool> getConfigData({bool handleMaintenanceMode = false, DataSourceEnum source = DataSourceEnum.local}) async {
-  //   bool isSuccess = false;
-  //
-  //   // Fetch from local cache
-  //   isSuccess = await _fetchAndSetConfigData(source: DataSourceEnum.local, handleMaintenanceMode: handleMaintenanceMode);
-  //
-  //   // Fetch from API in the background
-  //   _fetchAndSetConfigData(source: DataSourceEnum.client, handleMaintenanceMode: handleMaintenanceMode);
-  //
-  //   return isSuccess;
-  // }
-  //
-  // Future<bool> _fetchAndSetConfigData({required DataSourceEnum source, bool? handleMaintenanceMode}) async {
-  //   Response response = await splashServiceInterface.getConfigData(source: source);
-  //   bool isSuccess = false;
-  //
-  //   if(response.statusCode == 200) {
-  //     ConfigModel? fetchedConfig = splashServiceInterface.prepareConfigData(response);
-  //     if(fetchedConfig != null) {
-  //       _configModel = fetchedConfig;
-  //       _handleMaintenanceMode(handleMaintenanceMode: handleMaintenanceMode);
-  //       isSuccess = true;
-  //       update();
-  //     }
-  //   } else {
-  //     if(response.statusText == ApiClient.noInternetMessage) {
-  //       _hasConnection = false;
-  //     }
-  //   }
-  //
-  //   return isSuccess;
-  // }
-  //
-  // void _handleMaintenanceMode({bool? handleMaintenanceMode}) {
-  //   if(!GetPlatform.isWeb){
-  //     bool isMaintenanceMode = _configModel?.maintenanceMode ?? false;
-  //     bool isInMaintenance = MaintenanceHelper.isMaintenanceEnable();
-  //
-  //     if (isInMaintenance) {
-  //       Get.offNamed(RouteHelper.getUpdateRoute(false));
-  //     } else if ((Get.currentRoute.contains(RouteHelper.update) && !isMaintenanceMode) || !isInMaintenance) {
-  //       Get.offNamed(RouteHelper.getInitialRoute());
-  //     }
-  //   }
-  // }
-
   Future<void> getConfigData({NotificationBodyModel? notificationBody, bool loadModuleData = false, bool loadLandingData = false, DataSourceEnum source = DataSourceEnum.local, bool fromMainFunction = false, bool fromDemoReset = false}) async {
     _hasConnection = true;
     _moduleIndex = 0;
@@ -135,10 +89,10 @@ class SplashController extends GetxController implements GetxService {
       response = await splashServiceInterface.getConfigData(source: DataSourceEnum.local);
       _handleConfigResponse(response, loadModuleData, loadLandingData, fromMainFunction, fromDemoReset, notificationBody);
       getConfigData(loadModuleData: loadModuleData, loadLandingData: loadLandingData, source: DataSourceEnum.client);
-      // return response.statusCode == 200;
+
     } else {
       response = await splashServiceInterface.getConfigData(source: DataSourceEnum.client);
-      /*return*/ _handleConfigResponse(response, loadModuleData, loadLandingData, fromMainFunction, fromDemoReset, notificationBody);
+      _handleConfigResponse(response, loadModuleData, loadLandingData, fromMainFunction, fromDemoReset, notificationBody);
     }
 
   }
