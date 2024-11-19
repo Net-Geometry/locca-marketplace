@@ -32,9 +32,7 @@
   "confirm_password_does_not_matched": "পসওয়ার্ড মেলেনি",
   "password_should_be": "পাসওয়ার্ড ৮ টি অক্ষরের চেয়ে বেশি হওয়া উচিত",
   "otp_verification": "ওটিপি ভেরিফিকেশন",
-  """enter_the_verification_sent_to"": ""আপনার কাছে পাঠানো ভেরিফিকেশন কোড (OTP) দিন
-
-  "","
+  "enter_the_verification_sent_to": "আপনার কাছে পাঠানো ভেরিফিকেশন কোড (OTP) দিন",
   "verify": "ভেরিফাই করুন",
   "did_not_receive_the_code": "কোডটি পান নি?",
   "resend": "পুনরায় পাঠান",
