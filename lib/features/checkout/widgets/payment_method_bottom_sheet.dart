@@ -40,6 +40,8 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   void initState() {
     super.initState();
 
+    print('=====digital payments : ${Get.find<SplashController>().configModel!.activePaymentMethodList!}');
+
     if(!AuthHelper.isGuestLoggedIn()) {
       double walletBalance = Get.find<ProfileController>().userInfoModel!.walletBalance!;
       if(walletBalance < widget.totalPrice){
@@ -59,6 +61,8 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
         }
       }
     }
+
+    print('=====check: ${widget.storeId == null} && ${widget.isDigitalPaymentActive} && ${notHideDigital}');
   }
   @override
   Widget build(BuildContext context) {

@@ -430,7 +430,6 @@
   "track_delivery": "Track Delivery",
   "cancel_delivery": "Cancel Delivery",
   "delivery_id": "Delivery ID",
-
   "version_1.1": "Version 1.1",
   "featured_stores": "Featured Stores",
   "max_size_2_mb": "Max size 2MB",
@@ -1063,7 +1062,7 @@
   "mins": "mins",
   "sec": "sec",
   "most_popular_items": "Most Popular Items",
-  "from_you": "From You",
+  "কাছা": "From You",
   "open_now": "Open Now",
   "item_that_you_love": "Item that You’ll Love",
   "best_store_nearby": "Best Stores Nearby",

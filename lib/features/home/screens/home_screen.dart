@@ -54,6 +54,9 @@ class HomeScreen extends StatefulWidget {
     Get.find<FlashSaleController>().setEmptyFlashSale(fromModule: fromModule);
     // print('------------call from home');
     // await Get.find<CartController>().getCartDataOnline();
+    if(AuthHelper.isLoggedIn()) {
+      Get.find<StoreController>().getVisitAgainStoreList(fromModule: fromModule);
+    }
     if(Get.find<SplashController>().module != null && !Get.find<SplashController>().configModel!.moduleConfig!.module!.isParcel!) {
       Get.find<BannerController>().getBannerList(reload);
       Get.find<StoreController>().getRecommendedStoreList();
@@ -80,7 +83,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<AdvertisementController>().getAdvertisementList();
     }
     if(AuthHelper.isLoggedIn()) {
-      Get.find<StoreController>().getVisitAgainStoreList(fromModule: fromModule);
+      // Get.find<StoreController>().getVisitAgainStoreList(fromModule: fromModule);
       await Get.find<ProfileController>().getUserInfo();
       Get.find<NotificationController>().getNotificationList(reload);
       Get.find<CouponController>().getCouponList();
