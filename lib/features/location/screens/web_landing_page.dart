@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
@@ -115,7 +116,10 @@ class _WebLandingPageState extends State<WebLandingPage> {
             Stack(children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                child: Opacity(opacity: 0.05, child: Image.asset(Images.landingBg, height: 130, width: context.width, fit: BoxFit.fill)),
+                child: Opacity(opacity: 0.05, child: SizedBox(
+                  height: 130, width: context.width,
+                  child: CustomAssetImageWidget(Images.landingBg, height: 130, width: context.width, fit: BoxFit.fill),
+                )),
               ),
               Container(
                 height: 130,
@@ -126,8 +130,8 @@ class _WebLandingPageState extends State<WebLandingPage> {
                 child: Row(children: [
                   Expanded(flex: 3, child: Padding(
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                    child: Column(children: [
-                      Image.asset(Images.landingChooseLocation, height: 70, width: 70),
+                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      const CustomAssetImageWidget(Images.landingChooseLocation, height: 70, width: 70),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
