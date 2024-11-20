@@ -5,7 +5,7 @@ import 'package:sixam_mart/util/images.dart';
 
 class AppConstants {
   static const String appName = '6amMart';
-  static const double appVersion = 2.11; ///Flutter Version: 3.24.5
+  static const double appVersion = 2.12; ///Flutter Version: 3.24.5
 
   static const String fontFamily = 'Roboto';
   static const bool payInWevView = false;
