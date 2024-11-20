@@ -141,6 +141,9 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                                   nextFocus: i != paymentController.informationControllerList.length-1 ? paymentController.informationFocusList[i+1] : _customerNoteNode,
                                   labelText: methodInformation[i].customerPlaceholder!,
                                   required: methodInformation[i].isRequired!,
+                                  onChanged: (value) {
+                                    setState(() {});
+                                  },
                                 ),
                               );
                             },
