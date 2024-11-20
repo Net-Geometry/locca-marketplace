@@ -136,7 +136,7 @@ class VisitAgainCard extends StatelessWidget {
                   children: [
                     CustomImage(
                       isHovered: hovered,
-                      image: '${store.coverPhotoFullUrl}',
+                      image: '${store.logoFullUrl}',
                       fit: BoxFit.cover, height: 54, width: 54,
                     ),
 
