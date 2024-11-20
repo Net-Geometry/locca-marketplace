@@ -468,7 +468,7 @@
   "register_as_seller_and_open_shop_in": "বিক্রেতা হিসেবে রেজিস্টার করুন এবং শপ খুলুন",
   "to_start_your_business": "আপনার ব্যবসা শুরু করতে",
   "explore_more": "আরও অনুসন্ধান করুন",
-  "pick_from_map": "ম্যাপ থেকে নির্বাচন করুন",
+  "pick_from_map": "ম্যাপ থেকে নিন",
   "register": "রেজিস্টার",
   "register_as_delivery_man_and_earn_money": "ডেলিভারি ম্যান হিসেবে রেজিস্ট্রেশন করুন এবং আয় করুন",
   "version_1.4": "ভার্সন 1.4",
@@ -1292,9 +1292,9 @@
   "sign_in_with": "দিয়ে সাইন ইন করুন",
   "otp": "ওটিপি",
   "please_enter_phone_number": "অনুগ্রহ করে ফোন নম্বর লিখুন",
-  "continue_with_google": "গুগল দিয়ে কন্টিনিউ করুন",
-  "continue_with_facebook": "ফেসবুক দিয়ে কন্টিনিউ করুন",
-  "continue_with_apple": "অ্যাপল দিয়ে কন্টিনিউ করুন",
+  "continue_with_google": "গুগল লগইন করুন",
+  "continue_with_facebook": "ফেসবুক লগইন করুন",
+  "continue_with_apple": "অ্যাপল লগইন করুন",
   "otp_sign_in": "ওটিপি লগ ইন",
   "user_name": "ইউসার নেম",
   "please_enter_your_name": "অনুগ্রহ করে আপনার নাম লিখুন",
@@ -1318,5 +1318,5 @@
   "password_reset_successfully": "পাসওয়ার্ড সফলভাবে পুনরায় সেট করা হয়েছে",
   "enter_name": "নাম লিখুন",
   "timed_out_please_try_again_after_few_minutes": "সময় উত্তীর্ণ হয়েছে। দয়া করে কয়েক মিনিট পর আবার চেষ্টা করুন",
-  "from_you": "আপনার কাছ থেকে"
+  "from_you": "দূরে"
 }
