@@ -28,6 +28,17 @@ import 'package:sixam_mart/features/auth/screens/store_registration_screen.dart'
 import 'package:sixam_mart/features/category/screens/category_screen.dart';
 import 'package:sixam_mart/features/location/screens/map_screen.dart';
 import 'package:sixam_mart/features/store/screens/campaign_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/domain/models/last_and_popular_search_model.dart';
+import 'package:sixam_mart/features/texi_module_new/screens/review_details_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/screens/search_vehicle_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/screens/select_vehicle_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/screens/taxi_cart_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/screens/taxi_checkout_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/screens/taxi_order_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/screens/vehicle_location.dart';
+import 'package:sixam_mart/features/texi_module_new/screens/vehicle_vendor_detail_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/screens/taxi_module_home_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -149,6 +160,18 @@ class RouteHelper {
   static const String subscriptionSuccess = '/subscription-success';
   static const String subscriptionPayment = '/subscription-payment';
   static const String newUserSetupScreen = '/new-user-setup-screen';
+
+  static const String newHome = '/new-home';
+  static const String texiModuleLocation = '/texi-module-location';
+  static const String selectVehicle = '/select-vehicle';
+  static const String serviceVehicle = '/service-vehicle';
+  static const String searchVehicle = '/search-vehicle';
+  static const String cartVehicle = '/cart-vehicle';
+  static const String texiCheckout = '/texi-checkout';
+  static const String taxiOrderPage = '/taxi-order-page';
+  static const String vehicleDetails = '/vehicle-details';
+  static const String vehicleProviderDetails = '/vehicle-provider-details';
+  static const String reviewDetailsScreen = '/review-details-screen';
 
 
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
@@ -315,6 +338,18 @@ class RouteHelper {
   static String getNewUserSetupScreen({required String name, required String loginType, required String? phone, required String? email}) {
     return '$newUserSetupScreen?name=$name&login_type=$loginType&phone=$phone&email=$email';
   }
+
+  static String getNewHomeRoute() => newHome;
+  static String getTexiModuleLocationRoute() => texiModuleLocation;
+  // static const String selectVehicle = '/select-vehicle';
+  static String getSelectVehicleRoute() => serviceVehicle;
+  static String getSearchVehicleRoute() => searchVehicle;
+  static String getCartVehicleRoute() => cartVehicle;
+  static String getTextCheckoutRoute() => texiCheckout;
+  static String getTaxiOrderPageRoute() => taxiOrderPage;
+  static String getVehicleDetailsPageRoute() => vehicleDetails;
+  static String getVehicleProviderDetailsRoute() => vehicleProviderDetails;
+  static String getReviewDetailsScreenRoute() => reviewDetailsScreen;
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
@@ -588,6 +623,25 @@ class RouteHelper {
       phone: Get.parameters['phone'] != '' && Get.parameters['phone'] != 'null' ? Get.parameters['phone']!.replaceAll(' ', '+') : null,
       email: Get.parameters['email'] != '' && Get.parameters['email'] != 'null' ? Get.parameters['email']!.replaceAll(' ', '+') : null,
     )),
+
+    GetPage(name: newHome, page: () => getRoute(const TaxiModuleHomeScreen())),
+    GetPage(name: texiModuleLocation, page: () => getRoute(VehicleLocation())),
+    // static const String selectVehicle = '/select-vehicle';
+    GetPage(name: serviceVehicle, page: () => getRoute(const SelectVehicleScreen())),
+    GetPage(
+      name: searchVehicle,
+      page: () {
+        LastSearchModel lastSearchModel = LastSearchModel(carName: 'Toyota');
+        PopularSearchModel popularSearchModel = PopularSearchModel(carName: 'BMW E Series');
+        return SearchVehicleScreen(lastSearchModel: lastSearchModel, popularSearchModel: popularSearchModel,);
+      },
+    ),
+    GetPage(name: cartVehicle, page: () => getRoute(const TaxiCartScreen())),
+    GetPage(name: texiCheckout, page: () => getRoute(const TaxiCheckoutScreen())),
+    GetPage(name: taxiOrderPage, page: () => getRoute(const TaxiOrderScreen(isOrderScreen: true,))),
+    GetPage(name: vehicleDetails, page: () => getRoute(const VehicleDetailsScreen())),
+    GetPage(name: vehicleProviderDetails, page: () => getRoute(const VehicleVendorDetailScreen())),
+    GetPage(name: reviewDetailsScreen, page: () => getRoute(const ReviewDetailsScreen())),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen, bool byPuss = false}) {

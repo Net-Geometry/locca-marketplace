@@ -26,6 +26,7 @@ import 'package:sixam_mart/features/home/screens/modules/grocery_home_screen.dar
 import 'package:sixam_mart/features/home/screens/modules/pharmacy_home_screen.dart';
 import 'package:sixam_mart/features/home/screens/modules/shop_home_screen.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/screens/taxi_module_home_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -194,6 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
       bool isFood = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.food;
       bool isShop = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.ecommerce;
       bool isGrocery = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.grocery;
+      bool isTaxi = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi;
 
       return GetBuilder<HomeController>(builder: (homeController) {
         return Scaffold(
@@ -325,13 +327,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
 
                   /// Search Button
-                  !showMobileModule ? SliverPersistentHeader(
+                  !showMobileModule && !isTaxi ? SliverPersistentHeader(
                     pinned: true,
                     delegate: SliverDelegate(callback: (val){}, child: Center(child: Container(
                       height: 50, width: Dimensions.webMaxWidth,
                       color: searchBgShow ? Get.find<ThemeController>().darkTheme ? Theme.of(context).colorScheme.surface : Theme.of(context).cardColor : null,
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                      child: InkWell(
+                      child: isTaxi? Container(color: Theme.of(context).primaryColor): InkWell(
                         onTap: () => Get.toNamed(RouteHelper.getSearchRoute()),
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
@@ -369,13 +371,14 @@ class _HomeScreenState extends State<HomeScreen> {
                             : isPharmacy ? const PharmacyHomeScreen()
                             : isFood ? const FoodHomeScreen()
                             : isShop ? const ShopHomeScreen()
+                            : isTaxi ? const TaxiModuleHomeScreen()
                             : const SizedBox(),
 
                       ]) : ModuleView(splashController: splashController),
                     )),
                   ),
 
-                  !showMobileModule ? SliverPersistentHeader(
+                  !showMobileModule && !isTaxi ? SliverPersistentHeader(
                     key: _headerKey,
                     pinned: true,
                     delegate: SliverDelegate(
@@ -387,7 +390,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ) : const SliverToBoxAdapter(),
 
-                  SliverToBoxAdapter(child: !showMobileModule ? Center(child: GetBuilder<StoreController>(builder: (storeController) {
+                  SliverToBoxAdapter(child: !showMobileModule && !isTaxi ? Center(child: GetBuilder<StoreController>(builder: (storeController) {
                     return Padding(
                       padding: EdgeInsets.only(bottom: ResponsiveHelper.isDesktop(context) ? 0 : 100),
                       child: PaginatedListView(

@@ -305,4 +305,46 @@ class Images {
   static const String landingSellerBg = 'assets/image/landing_seller_bg.svg';
   static const String landingStoreOpen = 'assets/image/landing_store_open.svg';
   static const String landingChooseLocation = 'assets/image/landing_choose_location.svg';
+
+  //texi module
+
+  static const String searchIconNewHome = 'assets/image/search.png';
+  static const String addAddress = 'assets/image/add_address.png';
+  static const String carToyota = 'assets/image/car_toyota.jpeg';
+  static const String carMahindra = 'assets/image/car_mahindra.jpg';
+  static const String carAudi = 'assets/image/car_audi.jpg';
+  static const String carMustang = 'assets/image/car_mustang.jpeg';
+  static const String mapUserMarker = 'assets/image/map_user_marker.png';
+  static const String hourGlass = 'assets/image/hourglass.png';
+  static const String success = 'assets/image/success.png';
+  static const String carOrder = 'assets/image/car_order.png';
+  static const String pendingForAllGIF = 'assets/image/pending_for_all.gif';
+  static const String locationDistance = 'assets/image/location_distance.png';
+  static const String finalLocation = 'assets/image/final_location.png';
+
+
+  static const String hyundaiLogo = 'assets/image/hyundai_logo.png';
+  static const String bmwLogo = 'assets/image/bmw_logo.png';
+  static const String nissanLogo = 'assets/image/nissan_logo.png';
+  static const String volkswagenLogo = 'assets/image/volkswagen_logo.png';
+  static const String toyotaLogo = 'assets/image/toyota_logo.png';
+  static const String checkMark = 'assets/image/check_mark.png';
+  static const String errorIcon = 'assets/image/error_icon.png';
+
+  static const String referIconNew = 'assets/image/refer_icon_new.png';
+  static const String starOutline = 'assets/image/star_outline.png';
+  static const String airConditioner = 'assets/image/air_conditioner.png';
+  static const String seats = 'assets/image/seats.png';
+  static const String petrol = 'assets/image/petrol.png';
+  static const String automatic = 'assets/image/automatic.png';
+  static const String suvCar = 'assets/image/suv_car.png';
+  static const String abs = 'assets/image/abs.png';
+  static const String litre = 'assets/image/litre.png';
+  static const String mercadoPago = 'assets/image/mercado_pago.png';
+  static const String bkashLogo = 'assets/image/bkash_logo.png';
+  static const String distancePath = 'assets/image/distance_path.png';
+  static const String clockDark = 'assets/image/clock_dark.png';
+
+  static const String arrivingGIF = 'assets/image/arriving_gif.gif';
+  static const String paymentCompleteGIF = 'assets/image/payment_complete_gif.gif';
 }

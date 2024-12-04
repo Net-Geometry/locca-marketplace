@@ -192,7 +192,7 @@ class SplashController extends GetxController implements GetxService {
   Future<void> setModule(ModuleModel? module, {bool notify = true}) async {
     _module = module;
     splashServiceInterface.setModule(module);
-    if(module != null) {
+    if(module != null && module.id != -1) {
       if(_configModel != null) {
         _configModel!.moduleConfig!.module = Module.fromJson(_data!['module_config'][module.moduleType]);
       }
@@ -201,7 +201,7 @@ class SplashController extends GetxController implements GetxService {
         Get.find<CartController>().getCartDataOnline();
       }
     }
-    if(AuthHelper.isLoggedIn()) {
+    if(AuthHelper.isLoggedIn() && module?.id != -1) {
       if(Get.find<SplashController>().module != null) {
         Get.find<HomeController>().getCashBackOfferList();
         Get.find<FavouriteController>().getFavouriteList();
@@ -233,9 +233,16 @@ class SplashController extends GetxController implements GetxService {
   }
 
   _prepareModuleList(List<ModuleModel>? moduleList) {
+    ModuleModel taxiModule = ModuleModel(
+      id: -1,
+      moduleName: 'Taxi Module',
+      moduleType: 'taxi',
+      iconFullUrl: 'https://img.freepik.com/premium-vector/drawing-car-with-hood-open-front-windshield-open_1230457-34358.jpg'
+    );
     if (moduleList != null) {
       _moduleList = [];
       _moduleList!.addAll(moduleList);
+      _moduleList!.add(taxiModule);
     }
     update();
   }
@@ -251,18 +258,21 @@ class SplashController extends GetxController implements GetxService {
   void switchModule(int index, bool fromPhone) async {
     if(_module == null || _module!.id != _moduleList![index].id) {
       await Get.find<SplashController>().setModule(_moduleList![index]);
-      Get.find<CartController>().getCartDataOnline();
-      Get.find<ItemController>().clearItemLists();
-      Get.find<BannerController>().clearBanner();
-      Get.find<CategoryController>().clearCategoryList();
-      Get.find<CampaignController>().itemAndBasicCampaignNull();
-      Get.find<FlashSaleController>().setEmptyFlashSale(fromModule: true);
 
-      if(AuthHelper.isLoggedIn()) {
-        Get.find<HomeController>().getCashBackOfferList();
-        await _showInterestPage();
+      if(_module!.id != -1) {
+        Get.find<CartController>().getCartDataOnline();
+        Get.find<ItemController>().clearItemLists();
+        Get.find<BannerController>().clearBanner();
+        Get.find<CategoryController>().clearCategoryList();
+        Get.find<CampaignController>().itemAndBasicCampaignNull();
+        Get.find<FlashSaleController>().setEmptyFlashSale(fromModule: true);
+
+        if(AuthHelper.isLoggedIn()) {
+          Get.find<HomeController>().getCashBackOfferList();
+          await _showInterestPage();
+        }
+        HomeScreen.loadData(true, fromModule: true);
       }
-      HomeScreen.loadData(true, fromModule: true);
     }
   }
 
