@@ -36,9 +36,9 @@ import 'package:sixam_mart/features/texi_module_new/screens/taxi_cart_screen.dar
 import 'package:sixam_mart/features/texi_module_new/screens/taxi_checkout_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/taxi_order_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
-import 'package:sixam_mart/features/texi_module_new/screens/vehicle_location.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/vehicle_vendor_detail_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/taxi_module_home_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/taxi_location_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -340,7 +340,14 @@ class RouteHelper {
   }
 
   static String getNewHomeRoute() => newHome;
-  static String getTexiModuleLocationRoute() => texiModuleLocation;
+  static String getTaxiModuleLocationRoute(String riderType, AddressModel? addressModel) {
+    String riderType0 = base64Url.encode(utf8.encode(jsonEncode(riderType)));
+    String address = 'null';
+    if(addressModel != null){
+      address = base64Url.encode(utf8.encode(jsonEncode(addressModel)));
+    }
+    return '$texiModuleLocation?rider_type=$riderType0&address=$address';
+  }
   // static const String selectVehicle = '/select-vehicle';
   static String getSelectVehicleRoute() => serviceVehicle;
   static String getSearchVehicleRoute() => searchVehicle;
@@ -625,7 +632,16 @@ class RouteHelper {
     )),
 
     GetPage(name: newHome, page: () => getRoute(const TaxiModuleHomeScreen())),
-    GetPage(name: texiModuleLocation, page: () => getRoute(VehicleLocation())),
+    GetPage(name: texiModuleLocation, page: () {
+      AddressModel? addressModel;
+      if(Get.parameters['address'] != 'null') {
+        addressModel = AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['address']!.replaceAll(' ', '+')))));
+      }
+      return getRoute(TaxiLocationScreen(
+        riderType: jsonDecode(utf8.decode(base64Url.decode(Get.parameters['rider_type']!.replaceAll(' ', '+')))),
+        address: addressModel,
+      ));
+    }),
     // static const String selectVehicle = '/select-vehicle';
     GetPage(name: serviceVehicle, page: () => getRoute(const SelectVehicleScreen())),
     GetPage(

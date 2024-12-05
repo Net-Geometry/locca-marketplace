@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import '../../../../../util/images.dart';
 import '../../../../../util/styles.dart';
 
@@ -14,7 +15,7 @@ class SearchbarWidget extends StatelessWidget {
       decoration: BoxDecoration(border: Border.all(color: Colors.grey.shade300), borderRadius: BorderRadius.circular(30),color: Theme.of(context).colorScheme.surface),
       height: 40,
       child: InkWell(
-        onTap: (){},
+        onTap: ()=> Get.toNamed(RouteHelper.getTaxiModuleLocationRoute('initial', null)),
         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
           Expanded(child: Text('where_to_go'.tr, style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).hintColor,),),),
