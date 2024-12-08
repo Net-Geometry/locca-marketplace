@@ -5,8 +5,9 @@ import '../../../util/dimensions.dart';
 class CustomFloatingActionButton extends StatelessWidget {
   final IconData icon;
   final String heroTag;
+  final Function() onTap;
 
-  const CustomFloatingActionButton({super.key, required this.icon, required this.heroTag});
+  const CustomFloatingActionButton({super.key, required this.icon, required this.heroTag, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,7 @@ class CustomFloatingActionButton extends StatelessWidget {
         ),
         child: FloatingActionButton(
           heroTag: heroTag,
-          onPressed: () {},
+          onPressed: onTap,
           backgroundColor: Colors.transparent,
           elevation: 0,
           child: Icon(icon, size: 32, color: Theme.of(context).primaryColor),

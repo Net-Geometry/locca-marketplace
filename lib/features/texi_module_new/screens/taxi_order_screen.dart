@@ -421,7 +421,7 @@ class TaxiOrderScreen extends StatelessWidget {
             Row(children: [
 
               Expanded(flex: 1,
-                child: CustomIconLayout(height: Dimensions.paddingSizeExtremeLarge, width: Dimensions.paddingSizeExtremeLarge, icon: Icons.location_on_rounded, boxColor: Colors.grey.shade100, iconColor: Colors.grey.shade600, iconSize: Dimensions.fontSizeExtraLarge)
+                child: CustomIconLayout(height: Dimensions.paddingSizeExtremeLarge, width: Dimensions.paddingSizeExtremeLarge, icon: Icons.location_on_rounded)
               ),
               const SizedBox(width: 15),
 
@@ -460,7 +460,7 @@ class TaxiOrderScreen extends StatelessWidget {
             Row(children: [
 
               Expanded(flex: 1,
-                child: CustomIconLayout(height: 32, width: 32, icon: Icons.keyboard_return, boxColor: Colors.grey.shade100, iconColor: Colors.grey.shade600, iconSize: 18)
+                child: CustomIconLayout(height: 32, width: 32, icon: Icons.keyboard_return)
               ),
               const SizedBox(width: 16),
 

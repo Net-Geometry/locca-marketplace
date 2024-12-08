@@ -162,6 +162,8 @@ import 'package:sixam_mart/features/store/domain/repositories/store_repository_i
 import 'package:sixam_mart/features/store/domain/services/store_service.dart';
 import 'package:sixam_mart/features/store/domain/services/store_service_interface.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/domain/repository/taxi_repository.dart';
+import 'package:sixam_mart/features/texi_module_new/domain/repository/taxi_repository_interface.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/services/taxi_location_service.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/services/taxi_location_service_interface.dart';
 import 'package:sixam_mart/features/verification/controllers/verification_controller.dart';
@@ -289,6 +291,9 @@ Future<Map<String, Map<String, String>>> init() async {
   AdvertisementRepositoryInterface advertisementRepositoryInterface = AdvertisementRepository(apiClient: Get.find());
   Get.lazyPut(() => advertisementRepositoryInterface);
 
+  TaxiRepositoryInterface taxiRepositoryInterface = TaxiRepository(apiClient: Get.find());
+  Get.lazyPut(() => taxiRepositoryInterface);
+
   /// Service Interface
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
   Get.lazyPut(() => checkoutServiceInterface);
@@ -391,7 +396,7 @@ Future<Map<String, Map<String, String>>> init() async {
   AdvertisementServiceInterface advertisementServiceInterface = AdvertisementService(advertisementRepositoryInterface: Get.find());
   Get.lazyPut(() => advertisementServiceInterface);
 
-  TaxiLocationServiceInterface taxiLocationServiceInterface = TaxiLocationService();
+  TaxiLocationServiceInterface taxiLocationServiceInterface = TaxiLocationService(taxiRepositoryInterface: Get.find());
   Get.lazyPut(() => taxiLocationServiceInterface);
 
 

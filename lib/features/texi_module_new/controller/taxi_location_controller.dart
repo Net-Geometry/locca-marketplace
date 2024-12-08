@@ -1,13 +1,20 @@
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
+import 'package:sixam_mart/features/parcel/domain/models/place_details_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/services/taxi_location_service_interface.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/util/images.dart';
 
 class TaxiLocationController extends GetxController implements GetxService {
@@ -27,6 +34,9 @@ class TaxiLocationController extends GetxController implements GetxService {
   GoogleMapController? _mapController;
   GoogleMapController? get mapController => _mapController;
 
+  CameraPosition? _cameraPosition;
+  CameraPosition? get cameraPosition => _cameraPosition;
+
   Set<Marker> _markers = {};
   Set<Marker> get markers => _markers;
 
@@ -40,34 +50,70 @@ class TaxiLocationController extends GetxController implements GetxService {
   final MarkerId _fromMarkerId = const MarkerId('from_marker');
   final MarkerId _toMarkerId = const MarkerId('to_marker');
 
-  TextEditingController formTextEditingController = TextEditingController();
-  TextEditingController toTextEditingController = TextEditingController();
+  TextEditingController _formTextEditingController = TextEditingController();
+  TextEditingController get formTextEditingController => _formTextEditingController;
 
+  TextEditingController _toTextEditingController = TextEditingController();
+  TextEditingController get toTextEditingController => _toTextEditingController;
+
+  double? _distance = -1;
+  double? get distance => _distance;
+
+  double? _duration = -1;
+  double? get duration => _duration;
+
+  bool _isFormSelected = true;
+  bool get isFormSelected => _isFormSelected;
+
+  bool _showFromToMarker = false;
+  bool get showFromToMarker => _showFromToMarker;
+
+
+
+  void selectLocationType(bool isForm) {
+    _isFormSelected = isForm;
+    update();
+  }
+
+  void clearAddress(bool isFrom){
+    if(isFrom){
+      _formTextEditingController.text = '';
+    }else{
+      _toTextEditingController.text = '';
+    }
+    update();
+  }
 
   void setMapController(GoogleMapController mapController) {
     _mapController = mapController;
   }
 
+  void setCameraPosition(CameraPosition cameraPosition) {
+    _cameraPosition = cameraPosition;
+  }
+
   Future<Position?> getInitialLocation(AddressModel? address) async {
     Position? position;
+    _fromAddress = null;
+    _toAddress = null;
     try {
       if(address == null){
-        // await Geolocator.requestPermission();
-        // position = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.high));
-        // _initialPosition = LatLng(position.latitude, position.longitude);
+        await Geolocator.requestPermission();
+        position = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.high));
+        _initialPosition = LatLng(position.latitude, position.longitude);
       }else{
         _initialPosition = LatLng(double.parse(address.latitude!), double.parse(address.longitude!));
       }
-      _mapController?.animateCamera(CameraUpdate.newLatLngZoom(_initialPosition, 16));
+      _mapController?.animateCamera(CameraUpdate.newLatLngZoom(_initialPosition, 17));
       // _markers[_fromMarkerId] = Marker(markerId: _fromMarkerId, visible: false, position: _initialPosition);
-      final Uint8List liveMarkerIcon = await getBytesFromAsset(Images.liveMarker, 70);
+      final Uint8List liveMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 70);
       Marker marker = Marker(
         markerId: _myMarkerId,
         position: _initialPosition,
         icon: BitmapDescriptor.fromBytes(liveMarkerIcon),
       );
       // _markers = {};
-      _markers.add(marker);
+      // _markers.add(marker);
       update();
     }catch(_){}
     return position;
@@ -81,7 +127,7 @@ class TaxiLocationController extends GetxController implements GetxService {
   }
 
   void setLocationFromPlace(String? placeID, String? address, bool isFrom) async {
-    Response response = await riderRepo.getPlaceDetails(placeID);
+    Response response = await taxiLocationServiceInterface.getPlaceDetails(placeID);
     if(response.statusCode == 200) {
       PlaceDetailsModel placeDetails = PlaceDetailsModel.fromJson(response.body);
       if(placeDetails.status == 'OK') {
@@ -115,6 +161,150 @@ class TaxiLocationController extends GetxController implements GetxService {
       }
     }
     update();
+  }
+
+  Future<void> setFromAddress(AddressModel addressModel) async {
+    _fromAddress = addressModel;
+    LatLng from = LatLng(double.parse(_fromAddress!.latitude!), double.parse(_fromAddress!.longitude!));
+    // _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
+
+    _mapController?.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(target: from, zoom: 17)));
+
+
+    final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 70);
+    Marker fromMarker = Marker(
+      markerId: _fromMarkerId, position: from, visible: true,
+      icon: BitmapDescriptor.fromBytes(fromMarkerIcon),
+    );
+    _markers = {};
+
+    // _markers.add(fromMarker);
+    // _markers[_fromMarkerId] = fromMarker;
+    update();
+  }
+
+  Future<void> setToAddress(AddressModel addressModel) async {
+    _toAddress = addressModel;
+    LatLng to = LatLng(double.parse(_toAddress!.latitude!), double.parse(_toAddress!.longitude!));
+    _mapController?.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(target: to, zoom: 17)));
+    // setFromToMarker(
+    //   from: LatLng(double.parse(_fromAddress!.latitude!), double.parse(_fromAddress!.longitude!)),
+    //   to: LatLng(double.parse(_toAddress!.latitude!), double.parse(_toAddress!.longitude!)),
+    // );
+    update();
+  }
+
+  void setFromToMarker({required LatLng from, required LatLng to}) async {
+    // _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
+    final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 70);
+    final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 70);
+
+    Marker fromMarker = Marker(
+      markerId: _fromMarkerId, position: from, visible: true,
+      icon: BitmapDescriptor.fromBytes(fromMarkerIcon),
+    );
+    _markers.add(fromMarker);
+    // _markers[_fromMarkerId] = fromMarker;
+    Marker toMarker = Marker(
+      markerId: _toMarkerId, position: to,
+      icon: BitmapDescriptor.fromBytes(toMarkerIcon),
+    );
+    _markers.add(toMarker);
+    // _markers[_toMarkerId] = toMarker;
+    _showFromToMarker = true;
+    _mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 100));
+
+    // generatePolyLines(from: from, to: to);
+    _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
+    _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
+    if (kDebugMode) {
+      print('--------------distance------ : $_distance');
+      print('--------------duration------ : $_duration');
+    }
+    update();
+  }
+
+  LatLngBounds boundsFromLatLngList(List<LatLng> list) {
+    double? x0, x1, y0, y1;
+    for (LatLng latLng in list) {
+      if (x0 == null) {
+        x0 = x1 = latLng.latitude;
+        y0 = y1 = latLng.longitude;
+      } else {
+        if (latLng.latitude > (x1 ?? 0)) x1 = latLng.latitude;
+        if (latLng.latitude < x0) x0 = latLng.latitude;
+        if (latLng.longitude > (y1 ?? 0)) y1 = latLng.longitude;
+        if (latLng.longitude < (y0 ?? 0)) y0 = latLng.longitude;
+      }
+    }
+    return LatLngBounds(northeast: LatLng(x1!, y1!), southwest: LatLng(x0!, y0!));
+  }
+
+  void updatePosition(CameraPosition? position, bool fromAddress) async {
+      _isLoading = true;
+      update();
+
+      print('=========check : isFrom: $fromAddress');
+      // if (fromAddress) {
+      Position _position = Position(
+        latitude: position!.target.latitude,
+        longitude: position.target.longitude,
+        timestamp: DateTime.now(),
+        heading: 1,
+        accuracy: 1,
+        altitude: 1,
+        speedAccuracy: 1,
+        speed: 1,
+        altitudeAccuracy: 1,
+        headingAccuracy: 1,
+      );
+      // } else {
+      //   _pickPosition = Position(
+      //     latitude: position!.target.latitude, longitude: position.target.longitude, timestamp: DateTime.now(),
+      //     heading: 1, accuracy: 1, altitude: 1, speedAccuracy: 1, speed: 1, altitudeAccuracy: 1, headingAccuracy: 1,
+      //   );
+      // }
+      ZoneResponseModel response0 = await Get.find<LocationController>().getZone(
+          position.target.latitude.toString(), position.target.longitude.toString(), false);
+      // _buttonDisabled = !responseModel.isSuccess;
+      // if (_changeAddress) {
+      String addressFromGeocode = await Get.find<LocationController>().getAddressFromGeocode(
+          LatLng(position.target.latitude, position.target.longitude));
+      //   fromAddress ? _address = addressFromGeo-code : _pickAddress = addressFromGeocode;
+      // } else {
+      //   _changeAddress = true;
+      // }
+      AddressModel address0 = AddressModel(
+        address: addressFromGeocode,
+        addressType: 'others',
+        latitude: position.target.latitude.toString(),
+        longitude: position.target.longitude.toString(),
+        contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
+        contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
+      );
+      if (response0.isSuccess) {
+        if (AddressHelper.getUserAddressFromSharedPref()!.zoneIds!.contains(response0.zoneIds[0])) {
+          address0.zoneId = response0.zoneIds[0];
+          address0.zoneIds = [];
+          address0.zoneIds!.addAll(response0.zoneIds);
+          address0.zoneData = [];
+          address0.zoneData!.addAll(response0.zoneData);
+          if (fromAddress) {
+            _formTextEditingController.text = address0.address!;
+            setFromAddress(address0);
+          } else {
+            _toTextEditingController.text = address0.address!;
+            setToAddress(address0);
+          }
+        } else {
+          showCustomSnackBar('your_selected_location_is_from_different_zone_store'.tr);
+        }
+      } else {
+        showCustomSnackBar(response0.message);
+      }
+
+      _isLoading = false;
+      update();
   }
 
 }

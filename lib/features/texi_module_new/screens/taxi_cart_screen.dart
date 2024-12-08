@@ -54,7 +54,7 @@ class TaxiCartScreen extends StatelessWidget {
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusDefault), border: Border.all(color: Colors.grey.shade100, width: 1),),
               child: Row(children: [
                 Padding(padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                  child: CustomIconLayout(height: 32, width: 32, icon: Icons.date_range_outlined, boxColor: Colors.grey.shade100, iconColor: Colors.grey.shade600, iconSize: Dimensions.fontSizeExtraLarge)
+                  child: CustomIconLayout(height: 32, width: 32, icon: Icons.date_range_outlined)
                 ),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
 
@@ -78,7 +78,7 @@ class TaxiCartScreen extends StatelessWidget {
               child: Row(children: [
 
                 Padding(padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                  child: CustomIconLayout(height: 32, width: 32, icon: Icons.hourglass_empty_outlined, boxColor: Colors.grey.shade100, iconColor: Colors.grey.shade600, iconSize: Dimensions.fontSizeExtraLarge)
+                  child: CustomIconLayout(height: 32, width: 32, icon: Icons.hourglass_empty_outlined)
                 ),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
 

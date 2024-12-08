@@ -24,7 +24,7 @@ class PickupTimeCard extends StatelessWidget {
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.grey.shade100, width: 1),),
         child: Row(children: [
 
-          CustomIconLayout(height: 32, width: 32, icon: Icons.date_range_outlined, boxColor: Colors.grey.shade100, iconColor: Colors.grey.shade600, iconSize: 18),
+          CustomIconLayout(height: 32, width: 32, icon: Icons.date_range_outlined),
           const SizedBox(width: 16),
 
           Expanded(

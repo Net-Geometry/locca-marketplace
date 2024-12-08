@@ -101,7 +101,6 @@ class Images {
   static const String edit = 'assets/image/edit.png';
   static const String carIcon = 'assets/image/car_icon.png';
   static const String fromLocation = 'assets/image/from.png';
-  static const String liveMarker = 'assets/image/live_marker.png';
   static const String riderSeat = 'assets/image/rider_seat_icon.png';
   static const String riderCarHp = 'assets/image/rider_car_hp.png';
   static const String riderKm = 'assets/image/rider_km.png';
@@ -136,7 +135,6 @@ class Images {
   static const String driverIcon = 'assets/image/driver_icon.png';
   static const String tripCompletedCar = 'assets/image/trip_completed_car.png';
   static const String cancellationIcon = 'assets/image/cancellation_icon.png';
-  static const String toMarker = 'assets/image/to_marker.png';
   static const String banner1 = 'assets/image/banner1.png';
   static const String banner2 = 'assets/image/banner2.png';
   static const String appleLogo = 'assets/image/apple_logo.png';
@@ -322,7 +320,6 @@ class Images {
   static const String locationDistance = 'assets/image/location_distance.png';
   static const String finalLocation = 'assets/image/final_location.png';
 
-
   static const String hyundaiLogo = 'assets/image/hyundai_logo.png';
   static const String bmwLogo = 'assets/image/bmw_logo.png';
   static const String nissanLogo = 'assets/image/nissan_logo.png';
@@ -347,4 +344,8 @@ class Images {
 
   static const String arrivingGIF = 'assets/image/arriving_gif.gif';
   static const String paymentCompleteGIF = 'assets/image/payment_complete_gif.gif';
+  static const String navigationArrowIcon = 'assets/image/navigation_arrow.png';
+  static const String taxiMarker = 'assets/image/taxi_marker.png';
+  static const String taxiPickup = 'assets/image/taxi_picup.png';
+  static const String taxiDestination = 'assets/image/taxi_destination.png';
 }

@@ -1,13 +1,15 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/texi_module_new/domain/repository/taxi_repository_interface.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 
-class TaxiRepository {
+class TaxiRepository implements TaxiRepositoryInterface{
   final ApiClient apiClient;
-  final SharedPreferences sharedPreferences;
 
-  TaxiRepository({required this.apiClient, required this.sharedPreferences});
+  TaxiRepository({required this.apiClient});
 
+  @override
   Future<Response> getPlaceDetails(String? placeID) async {
     return await apiClient.getData('${AppConstants.placeDetailsUri}?placeid=$placeID');
   }

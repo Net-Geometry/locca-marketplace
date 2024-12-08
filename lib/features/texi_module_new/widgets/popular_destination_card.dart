@@ -18,7 +18,7 @@ class PopularDestinationCard extends StatelessWidget {
         child: Row(children: [
 
           Padding(padding: const EdgeInsets.only(right: 18, left: Dimensions.paddingSizeDefault),
-            child: CustomIconLayout(height: Dimensions.paddingSizeLarge, width: Dimensions.paddingSizeLarge, icon: Icons.navigation, boxColor: Colors.grey.shade50, iconColor: Colors.grey.shade400, iconSize: Dimensions.fontSizeSmall)
+            child: CustomIconLayout(height: Dimensions.paddingSizeLarge, width: Dimensions.paddingSizeLarge, icon: Icons.navigation)
           ),
 
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

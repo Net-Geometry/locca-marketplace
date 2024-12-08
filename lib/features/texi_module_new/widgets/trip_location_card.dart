@@ -32,7 +32,7 @@ class TripLocationCard extends StatelessWidget {
 
         Row(children: [
           Padding(padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: CustomIconLayout(height: 32, width: 32, icon: Icons.location_on_rounded, boxColor: Colors.grey.shade100, iconColor: Colors.grey.shade600, iconSize: 18)
+            child: CustomIconLayout(height: 32, width: 32, icon: Icons.location_on_rounded)
           ),
 
           Expanded(
@@ -51,7 +51,7 @@ class TripLocationCard extends StatelessWidget {
         Row(children: [
 
           Padding(padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: CustomIconLayout(height: 32, width: 32, icon: Icons.navigation, boxColor: Colors.grey.shade100, iconColor: Colors.grey.shade600, iconSize: 18)
+            child: CustomIconLayout(height: 32, width: 32, icon: Icons.navigation)
           ),
 
           Expanded(

@@ -16,16 +16,11 @@ class RiderAddressInputField extends StatelessWidget {
       builder: (taxiLocationController) {
         return Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             color: Theme.of(context).cardColor,
           ),
           child: Row(
             children: [
-              const SizedBox(width: Dimensions.paddingSizeSmall),
-
-              isFormAddress ? Image.asset(Images.liveMarker, height: 16, width: 16, color: Theme.of(context).primaryColor)
-                  : Icon(Icons.location_on_rounded, size: 16, color: Theme.of(context).primaryColor),
-              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
               Expanded(
                 child: TypeAheadField(
@@ -33,6 +28,7 @@ class RiderAddressInputField extends StatelessWidget {
                     controller: isFormAddress ? taxiLocationController.formTextEditingController : taxiLocationController.toTextEditingController,
                     textInputAction: TextInputAction.search,
                     autofocus: false,
+                    onTap: ()=> taxiLocationController.selectLocationType(isFormAddress),
                     textCapitalization: TextCapitalization.words,
                     keyboardType: TextInputType.streetAddress,
                     decoration: InputDecoration(
@@ -47,7 +43,7 @@ class RiderAddressInputField extends StatelessWidget {
                       filled: true, fillColor: Theme.of(context).cardColor,
                     ),
                     style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                      color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeLarge,
+                      color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeDefault,
                     ),
                   ),
                   suggestionsCallback: (pattern) async {
@@ -57,7 +53,7 @@ class RiderAddressInputField extends StatelessWidget {
                     return Padding(
                       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                       child: Row(children: [
-                        isFormAddress ? Image.asset(Images.liveMarker, height: 16, width: 16, color: Theme.of(context).primaryColor)
+                        isFormAddress ? Image.asset(Images.taxiPickup, height: 16, width: 16, color: Theme.of(context).primaryColor)
                             : Icon(Icons.location_on_rounded, size: 16, color: Theme.of(context).primaryColor),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
