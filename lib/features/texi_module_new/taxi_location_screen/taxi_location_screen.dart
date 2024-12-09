@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -33,15 +34,27 @@ class TaxiLocationScreen extends StatefulWidget {
 
 class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
 
-  bool confirmClick = false;
+  // bool confirmClick = false;
+  GoogleMapController? _mapController;
+  CameraPosition? _cameraPosition;
+  double _currentZoomLevel = 16.0;
 
   @override
   void initState() {
     super.initState();
 
     Future.delayed(const Duration(milliseconds: 400), (){
-      Get.find<TaxiLocationController>().getInitialLocation(AddressHelper.getUserAddressFromSharedPref());
+      Get.find<TaxiLocationController>().selectLocationType(isForm: true);
+      Get.find<TaxiLocationController>().initialSetup();
+      Get.find<TaxiLocationController>().getInitialLocation(AddressHelper.getUserAddressFromSharedPref(), _mapController);
     });
+  }
+
+  @override
+  void dispose() {
+    _mapController?.dispose();
+
+    super.dispose();
   }
 
   @override
@@ -54,21 +67,28 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
             GoogleMap(
               mapType: MapType.normal,
               markers: taxiLocationController.markers,
-              initialCameraPosition: CameraPosition(target: Get.find<TaxiLocationController>().initialPosition, zoom: 15),
+              polylines: Set<Polyline>.of(taxiLocationController.polyLines.values),
+              zoomControlsEnabled: false,
+              initialCameraPosition: CameraPosition(target: Get.find<TaxiLocationController>().initialPosition, zoom: _currentZoomLevel),
               onMapCreated: (controller) {
-                taxiLocationController.setMapController(controller);
-                taxiLocationController.getInitialLocation(widget.address);
+                _mapController = controller;
+                taxiLocationController.getInitialLocation(widget.address, _mapController);
               },
               onCameraMove: (CameraPosition cameraPosition) {
-                taxiLocationController.setCameraPosition(cameraPosition);
+                _cameraPosition = cameraPosition;
               },
               onCameraMoveStarted: () {
-                print('========camera move started=====');
                 // locationController.disableButton();
               },
               onCameraIdle: () {
-                if(!confirmClick) {
-                  taxiLocationController.updatePosition(taxiLocationController.cameraPosition, taxiLocationController.isFormSelected);
+                try{
+                  if(!taxiLocationController.showFromToMarker) {
+                    taxiLocationController.updatePosition(_cameraPosition?.target, taxiLocationController.isFormSelected, _mapController);
+                  }
+                }catch(e){
+                  if (kDebugMode) {
+                    print(e);
+                  }
                 }
               },
 
@@ -77,7 +97,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
             !taxiLocationController.showFromToMarker ? Center(child: !taxiLocationController.isLoading ? Image.asset(Images.taxiMarker, height: 50, width: 50)
                 : const CircularProgressIndicator()) : const SizedBox(),
 
-             Positioned(
+            Positioned(
               top: Dimensions.paddingSizeLarge,
               left: Dimensions.paddingSizeLarge,
               right: Dimensions.paddingSizeLarge,
@@ -102,54 +122,34 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                     ),
 
                     Expanded(child: Column(children: [
-                      RiderAddressInputField(isFormAddress: true),
+                      RiderAddressInputField(isFormAddress: true, mapController: _mapController),
 
-                      Divider(endIndent: 10,),
-                      RiderAddressInputField(isFormAddress: false),
+                      const Divider(endIndent: 10),
+                      RiderAddressInputField(isFormAddress: false, mapController: _mapController),
                     ])),
-                    // Column(mainAxisSize: MainAxisSize.min, children: [
-                    //   const SizedBox(height: Dimensions.paddingSizeSmall),
-                    //
-                    //   /*riderController.rideStatus == RiderType.initial ?*/
-                    //   const Column(mainAxisSize: MainAxisSize.min, children: [
-                    //
-                    //     RiderAddressInputField(isFormAddress: true),
-                    //     SizedBox(height: Dimensions.paddingSizeSmall),
-                    //
-                    //     // RiderAddressInputField(isFormAddress: false),
-                    //
-                    //   ]) /*:
-                    //   const SizedBox(),*/
-                    //
-                    // ]),
+
                   ],
                 ),
               ),
             ),
 
-            // GetBuilder<DestinationVisibilityController>(
-            //   builder: (controller) {
-            //     return controller.showRecentAddresses ? const MapRecentSavedAddress() : const SizedBox.shrink();
-            //   },
-            // ),
-            //
-            // GetBuilder<DestinationVisibilityController>(
-            //   builder: (controller) {
-            //     return controller.showPopularDestination ? const MapPopularDestination() : const SizedBox.shrink();
-            //   },
-            // ),
-
-            Positioned(right: 16, bottom: 120,
+            Positioned(right: 16, bottom: GetPlatform.isIOS ? 120 : 100,
               child: Column(children: [
 
                 CustomFloatingActionButton(
                   icon: Icons.add, heroTag: 'add_button',
-                  onTap: () {},
+                  onTap: () {
+                    _currentZoomLevel++;
+                    _mapController?.animateCamera(CameraUpdate.zoomTo(_currentZoomLevel));
+                  },
                 ),
 
                 CustomFloatingActionButton(
                   icon: Icons.remove, heroTag: 'remove_button',
-                  onTap: () {},
+                  onTap: () {
+                    _currentZoomLevel--;
+                    _mapController?.animateCamera(CameraUpdate.zoomTo(_currentZoomLevel));
+                  },
                 ),
 
                 Container(width: 50, height: 50,
@@ -158,7 +158,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                   ),
                   child: FloatingActionButton(backgroundColor: Colors.white,
                     onPressed: () {
-                    taxiLocationController.getInitialLocation(null);
+                    taxiLocationController.getInitialLocation(null, _mapController);
                       // showModalBottomSheet(
                       //   isScrollControlled: true,
                       //   context: context,
@@ -181,15 +181,20 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 child: SafeArea(
-                  child: CustomButton(
-                    buttonText: 'confirm'.tr,
-                    onPressed: taxiLocationController.formTextEditingController.text.isEmpty && taxiLocationController.toTextEditingController.text.isEmpty ? null : () {
-                      confirmClick = true;
-                        taxiLocationController.setFromToMarker(
-                        from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
-                        to: LatLng(double.parse(taxiLocationController.toAddress!.latitude!), double.parse(taxiLocationController.toAddress!.longitude!)),
+                  child: Builder(
+                    builder: (context) {
+                      print('======from to addedss: ${taxiLocationController.fromAddress} // ${taxiLocationController.toAddress}');
+                      return CustomButton(
+                        buttonText: 'confirm'.tr,
+                        onPressed: (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null) ? null : () {
+                            taxiLocationController.setFromToMarker(
+                              _mapController,
+                            from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
+                            to: LatLng(double.parse(taxiLocationController.toAddress!.latitude!), double.parse(taxiLocationController.toAddress!.longitude!)),
+                          );
+                        },
                       );
-                    },
+                    }
                   ),
                 ),
               ),

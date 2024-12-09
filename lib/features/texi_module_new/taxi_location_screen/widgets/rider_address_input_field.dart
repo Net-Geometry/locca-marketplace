@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/location/domain/models/prediction_model.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
@@ -8,7 +9,8 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 class RiderAddressInputField extends StatelessWidget {
   final bool isFormAddress;
-  const RiderAddressInputField({super.key, required this.isFormAddress});
+  final GoogleMapController? mapController;
+  const RiderAddressInputField({super.key, required this.isFormAddress, required this.mapController});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,7 @@ class RiderAddressInputField extends StatelessWidget {
                     controller: isFormAddress ? taxiLocationController.formTextEditingController : taxiLocationController.toTextEditingController,
                     textInputAction: TextInputAction.search,
                     autofocus: false,
-                    onTap: ()=> taxiLocationController.selectLocationType(isFormAddress),
+                    onTap: ()=> taxiLocationController.selectLocationType(isForm: isFormAddress),
                     textCapitalization: TextCapitalization.words,
                     keyboardType: TextInputType.streetAddress,
                     decoration: InputDecoration(
@@ -66,13 +68,16 @@ class RiderAddressInputField extends StatelessWidget {
                     );
                   },
                   onSuggestionSelected: (PredictionModel suggestion) {
-                    taxiLocationController.setLocationFromPlace(suggestion.placeId, suggestion.description, isFormAddress);
+                    taxiLocationController.setLocationFromPlace(suggestion.placeId, suggestion.description, isFormAddress, mapController);
                   },
                 ),
               ),
 
               (isFormAddress ? taxiLocationController.formTextEditingController.text != '' : taxiLocationController.toTextEditingController.text != '') ? InkWell(
-                onTap: ()=> taxiLocationController.clearAddress(isFormAddress),
+                onTap: () {
+                  taxiLocationController.clearAddress(isFormAddress);
+                  taxiLocationController.selectLocationType(isForm: isFormAddress);
+                },
                 child: const SizedBox(
                   height: 30, width: 30,
                   child: Icon(Icons.clear, size: 16),
