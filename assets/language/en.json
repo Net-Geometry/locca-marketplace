@@ -1321,5 +1321,10 @@
   "from_you": "from you",
 
 
-  "enter_your_pick_up_point": "Enter your pickup point"
+  "enter_your_pick_up_point": "Enter your pickup point",
+  "trip_location": "Trip Location",
+  "pickup_time": "Pickup Time",
+  "trip_type": "Trip Type",
+  "estimate_time": "Estimate Time",
+  "set_date_and_time": "Set Date and Time"
 }

@@ -1,0 +1,119 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
+import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/trip_location_card.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/estimate_time_input.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/pickup_time_card.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+
+class TaxiLocationResultScreen extends StatefulWidget {
+  const TaxiLocationResultScreen({super.key});
+
+  @override
+  State<TaxiLocationResultScreen> createState() => _TaxiLocationResultScreenState();
+}
+
+class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
+  TextEditingController estimateTimeController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(title: 'location'.tr),
+      body: GetBuilder<TaxiLocationController>(
+        builder: (taxiLocationController) {
+
+          return Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(children: [
+                    SizedBox(
+                      height: 200, width: double.infinity,
+                      child: Image.memory(taxiLocationController.mapScreenshot!, scale: 1.5, fit: BoxFit.fitWidth,),
+                    ),
+
+                    Padding(
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                            Text('trip_location'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+
+                            InkWell(
+                              onTap: () {},
+                              child: Icon(Icons.edit, size: 18, color: Theme.of(context).primaryColor),
+                            )],
+                          ),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        TripLocationCard(fromAddress: taxiLocationController.fromAddress!, toAddress: taxiLocationController.toAddress!),
+                        const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                          child: Text("pickup_time".tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        const PickupTimeCard(),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                          child: Text("trip_type".tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                          Expanded(child: TripTypeCard(tripType: 'hourly', amount: '345', fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)),
+                          SizedBox(width: Dimensions.paddingSizeDefault),
+
+                          Expanded(child: TripTypeCard(tripType: 'distance_wise', amount: '45', fareType: ' /km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,))],
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                        CustomTextField(
+                          controller: estimateTimeController,
+                          hintText: 'Ex: 5',
+                          labelText: 'estimate_time'.tr,
+                        ),
+
+                        // const EstimateTimeInput(),
+                        const SizedBox(height: 70)]),
+                    ),
+                  ]),
+                ),
+              ),
+
+              Container(
+                decoration: BoxDecoration(
+                  boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
+                  color: Theme.of(context).cardColor,
+                ),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                child: SafeArea(
+                  child: CustomButton(
+                    buttonText: 'confirm_and_search_vehicle'.tr,
+                    onPressed: () {}
+                  ),
+                ),
+              ),
+
+            ],
+          );
+        }
+      ),
+    );
+  }
+}

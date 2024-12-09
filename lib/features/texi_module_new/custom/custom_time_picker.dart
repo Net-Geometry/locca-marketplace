@@ -25,6 +25,7 @@ class CustomTimePicker extends StatelessWidget {
           alignment: Alignment.topCenter,
           isForce2Digits: true,
           onTimeChange: (time) {
+            print('=====time : ${time.hour}:${time.minute}:${time.second}');
             //createPostController.selectedTime = "${time.hour}:${time.minute}:${time.second}";
             //createPostController.buildSchedule(scheduleType: ScheduleType.schedule);
           },

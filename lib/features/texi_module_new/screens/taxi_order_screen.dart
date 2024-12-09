@@ -6,7 +6,7 @@ import 'package:sixam_mart/features/texi_module_new/custom/taxi_common_button.da
 import 'package:sixam_mart/features/texi_module_new/widgets/bill_details_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/booking_cancel_bottomsheet.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/payment_method_bottomsheet.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/pickup_time_card.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/rent_type_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/review_bottom_sheet.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_location_card.dart';

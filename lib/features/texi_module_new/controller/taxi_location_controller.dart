@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
@@ -15,6 +16,7 @@ import 'package:sixam_mart/features/parcel/domain/models/place_details_model.dar
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/services/taxi_location_service_interface.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/images.dart';
 
 class TaxiLocationController extends GetxController implements GetxService {
@@ -73,8 +75,35 @@ class TaxiLocationController extends GetxController implements GetxService {
 
   bool _updateAddAddressData = true;
 
+  bool _isCameraMoving = false;
+  bool get isCameraMoving => _isCameraMoving;
+
+  bool _buttonDisabled = true;
+  bool get buttonDisabled => _buttonDisabled;
+
+  Uint8List? _mapScreenshot;
+  Uint8List? get mapScreenshot => _mapScreenshot;
+
+  String _tripType = 'hourly';
+  String get tripType => _tripType;
+
   void selectLocationType({required bool isForm}) {
     _isFormSelected = isForm;
+    update();
+  }
+
+  void selectTripType(String type) {
+    _tripType = type;
+    update();
+  }
+
+  void updateCameraMovingStatus(bool status){
+    _isCameraMoving = status;
+    update();
+  }
+
+  void disableButton() {
+    _buttonDisabled = true;
     update();
   }
 
@@ -225,17 +254,15 @@ class TaxiLocationController extends GetxController implements GetxService {
       icon: BitmapDescriptor.fromBytes(fromMarkerIcon),
     );
     _markers.add(fromMarker);
-    // _markers[_fromMarkerId] = fromMarker;
     Marker toMarker = Marker(
       markerId: _toMarkerId, position: to,
       icon: BitmapDescriptor.fromBytes(toMarkerIcon),
     );
     _markers.add(toMarker);
-    // _markers[_toMarkerId] = toMarker;
     _showFromToMarker = true;
     mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 150));
 
-    generatePolyLines(from: from, to: to);
+    // generatePolyLines(from: from, to: to);
     _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
     _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
     if (kDebugMode) {
@@ -243,6 +270,21 @@ class TaxiLocationController extends GetxController implements GetxService {
       print('--------------duration------ : $_duration');
     }
     update();
+
+    Future.delayed(const Duration(seconds: 2)).then((value) async{
+      Uint8List? mapImage = await mapController!.takeSnapshot();
+      if(mapImage!= null) {
+        _mapScreenshot = mapImage;
+        // _mapScreenshot = XFile.fromData(mapImage);
+
+        Get.toNamed(RouteHelper.getTaxiLocationResultRoute());
+      }
+      print('====screenshot : $_mapScreenshot');
+      // if(_mapScreenshot!= null)
+      // {
+      //   uploadScreenShots(tripDetail!.id!, XFile.fromData(imageFile!));
+      // }
+    });
   }
 
   Future<List<LatLng>> generatePolyLines({required LatLng from, required LatLng to}) async {
@@ -359,8 +401,9 @@ class TaxiLocationController extends GetxController implements GetxService {
       _updateAddAddressData = true;
     }
 
-      _isLoading = false;
-      update();
+    _buttonDisabled = false;
+    _isLoading = false;
+    update();
   }
 
   List<LatLng> _decodeEncodedPolyline(String encoded) {

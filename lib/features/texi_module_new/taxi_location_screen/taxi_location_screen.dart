@@ -5,22 +5,17 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
-import 'package:sixam_mart/features/texi_module_new/controller/destination_visibility_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/animated_map_icon_extended.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/animated_map_icon_minimized.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/rider_address_input_field.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/map_popular_destination.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/util/styles.dart';
 
 import '../custom/custom_floating_action_button.dart';
 import '../custom/custom_vertical_dotted_line.dart';
-import '../custom/taxi_common_button.dart';
-import '../widgets/location_bottom_sheet_restriction.dart';
-import '../widgets/map_bottom_sheet_trip_confirmation.dart';
-import '../widgets/map_recent_saved_address.dart';
 
 
 class TaxiLocationScreen extends StatefulWidget {
@@ -78,9 +73,11 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 _cameraPosition = cameraPosition;
               },
               onCameraMoveStarted: () {
-                // locationController.disableButton();
+                taxiLocationController.updateCameraMovingStatus(true);
+                taxiLocationController.disableButton();
               },
               onCameraIdle: () {
+                taxiLocationController.updateCameraMovingStatus(false);
                 try{
                   if(!taxiLocationController.showFromToMarker) {
                     taxiLocationController.updatePosition(_cameraPosition?.target, taxiLocationController.isFormSelected, _mapController);
@@ -94,8 +91,13 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
 
             ),
 
-            !taxiLocationController.showFromToMarker ? Center(child: !taxiLocationController.isLoading ? Image.asset(Images.taxiMarker, height: 50, width: 50)
-                : const CircularProgressIndicator()) : const SizedBox(),
+            // !taxiLocationController.showFromToMarker ? Center(child: !taxiLocationController.isLoading ? Image.asset(Images.taxiMarker, height: 50, width: 50)
+            //     : const CircularProgressIndicator()) : const SizedBox(),
+
+            !taxiLocationController.showFromToMarker ? Center(child: Padding(
+              padding: const EdgeInsets.only(bottom: Dimensions.pickMapIconSize * 0.65),
+              child: taxiLocationController.isCameraMoving ? const AnimatedMapIconExtended() : const AnimatedMapIconMinimised(),
+            )) : const SizedBox(),
 
             Positioned(
               top: Dimensions.paddingSizeLarge,
@@ -186,7 +188,8 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                       print('======from to addedss: ${taxiLocationController.fromAddress} // ${taxiLocationController.toAddress}');
                       return CustomButton(
                         buttonText: 'confirm'.tr,
-                        onPressed: (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null) ? null : () {
+                        onPressed: (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null) || (taxiLocationController.buttonDisabled || taxiLocationController.isLoading)
+                            ? null : () {
                             taxiLocationController.setFromToMarker(
                               _mapController,
                             from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
