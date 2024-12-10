@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_swipe_button/flutter_swipe_button.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/bill_details_widget.dart';
@@ -399,10 +400,11 @@ class TaxiOrderScreen extends StatelessWidget {
         ),
 
         //pickup Now
-        const Padding(padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-          child: PickupTimeCard(),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+          child: PickupTimeCard(taxiLocationController: Get.find<TaxiLocationController>()),
         ),
-        const SizedBox(height: 10,),
+        const SizedBox(height: 10),
 
         //Rent type
         const Padding(

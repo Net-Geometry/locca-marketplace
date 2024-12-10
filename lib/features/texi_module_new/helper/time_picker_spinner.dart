@@ -2,6 +2,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';
@@ -94,7 +95,8 @@ class TimePickerSpinner extends StatefulWidget {
         this.alignment,
         this.spacing,
         this.isForce2Digits = false,
-        this.onTimeChange})
+        this.onTimeChange,
+      })
   ;
 
   @override
@@ -178,6 +180,16 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
         hour, minute, second);
   }
 
+  void setAmPm(int value) {
+    setState(() {
+      currentSelectedAPIndex = value;
+    });
+    isAPScrolling = false;
+    if (widget.onTimeChange != null) {
+      widget.onTimeChange!(getDateTime());
+    }
+  }
+
   @override
   void initState() {
     currentTime = widget.time ?? DateTime.now();
@@ -216,7 +228,12 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
   @override
   Widget build(BuildContext context) {
     List<Widget> contents = [
-      SizedBox(
+      Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).disabledColor.withOpacity(0.2),
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 1),
         width: _getItemWidth(),
         height: _getItemHeight()! * 2.9,
         child: spinner(
@@ -233,7 +250,12 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
       Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
         child: Text(':',style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),),
       ),
-      SizedBox(
+      Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).disabledColor.withOpacity(0.2),
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 1),
         width: _getItemWidth(),
         height: _getItemHeight()! * 2.9,
         child: spinner(
@@ -253,7 +275,12 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
 
     if (widget.isShowSeconds) {
       contents.add(spacer());
-      contents.add(SizedBox(
+      contents.add(Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).disabledColor.withOpacity(0.2),
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+        ),
+        padding: const EdgeInsets.symmetric(vertical: 1),
         width: _getItemWidth(),
         height: _getItemHeight()! * 2.9,
         child: spinner(
@@ -274,8 +301,8 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
     if (!widget.is24HourMode) {
       contents.add(const SizedBox(width: Dimensions.paddingSizeSmall,));
       contents.add(SizedBox(
-        width: _getItemWidth()! * 1.2,
-        height: _getItemHeight()! * 3,
+        width: 120,
+        height: 70,
         child: apSpinner(),
       ));
     }
@@ -388,6 +415,8 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
   }
 
   Widget apSpinner() {
+    bool isAmSelect = currentSelectedAPIndex == 1;
+    bool isPmSelect = currentSelectedAPIndex == 2;
     Widget spinner = NotificationListener<ScrollNotification>(
       onNotification: (scrollNotification) {
         if (scrollNotification is UserScrollNotification) {
@@ -405,25 +434,78 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
         }
         return true;
       },
-      child: ListView.builder(
-        itemBuilder: (context, index) {
-          String text = index == 1 ? 'am' : (index == 2 ? 'pm' : '');
-          return Container(
-            height: _getItemHeight(),
-            alignment: Alignment.center,
-            child: Text(
-              text,
-              style: currentSelectedAPIndex == index ? _getHighlightedTextStyle() : _getNormalTextStyle(),
-            ),
-          );
-        },
-        controller: apController,
-        itemCount: 4,
-        physics: ItemScrollPhysics(
-          itemHeight: _getItemHeight(),
-          targetPixelsLimit: 1,
+      child: Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).disabledColor.withOpacity(0.2),
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
         ),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+
+          InkWell(
+            onTap: () => setAmPm(1),
+            child: Container(
+              decoration: BoxDecoration(
+                color: isAmSelect ? Theme.of(context).primaryColor : Colors.transparent,
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              ),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              child: Text(
+                'am'.tr, style: robotoMedium.copyWith(color: isAmSelect ? Colors.white : Theme.of(context).textTheme.bodyMedium!.color),
+              ),
+            ),
+          ),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+          InkWell(
+            onTap: () => setAmPm(2),
+            child: Container(
+              decoration: BoxDecoration(
+                color: isPmSelect ? Theme.of(context).primaryColor : Colors.transparent,
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              ),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              child: Text(
+                'pm'.tr, style: robotoMedium.copyWith(color: isPmSelect ? Colors.white : Theme.of(context).textTheme.bodyMedium!.color),
+              ),
+            ),
+          ),
+          // TextButton(
+          //   onPressed: () {},
+          //   child: Text('AM', style: robotoRegular.copyWith (fontSize:14, color: Colors.grey.shade600),),
+          // ),
+          //
+          // ElevatedButton(
+          //   onPressed: () {},
+          //   style: ElevatedButton.styleFrom(
+          //     backgroundColor: Theme.of(context).primaryColor,
+          //     padding: const EdgeInsets.symmetric(vertical: 8),
+          //     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+          //   ),
+          //   child: Text('PM', style: robotoBold.copyWith(color: Colors.white, fontSize: 14)),
+          // ),
+
+        ]),
       ),
+      // child: ListView.builder(
+      //   itemBuilder: (context, index) {
+      //     String text = index == 1 ? 'am' : (index == 2 ? 'pm' : '');
+      //     return Container(
+      //       height: _getItemHeight(),
+      //       alignment: Alignment.center,
+      //       child: Text(
+      //         text,
+      //         style: currentSelectedAPIndex == index ? _getHighlightedTextStyle() : _getNormalTextStyle(),
+      //       ),
+      //     );
+      //   },
+      //   controller: apController,
+      //   itemCount: 4,
+      //   physics: ItemScrollPhysics(
+      //     itemHeight: _getItemHeight(),
+      //     targetPixelsLimit: 1,
+      //   ),
+      // ),
     );
 
     return Stack(

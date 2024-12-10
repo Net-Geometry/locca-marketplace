@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import '../../../../../../util/styles.dart';
 import '../../widgets/date_time_picker_sheet.dart';
 
 class PickupTimeCard extends StatelessWidget {
-
-  const PickupTimeCard({super.key});
+  final TaxiLocationController taxiLocationController;
+  const PickupTimeCard({super.key, required this.taxiLocationController});
 
   @override
   Widget build(BuildContext context) {
@@ -25,25 +29,40 @@ class PickupTimeCard extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-            Text('PickUp Now', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+            Text('pickup_now'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text(
-              '22 Aug 2024, 6:30 pm',
+                taxiLocationController.finalTripDateTime != null ? DateConverter.formatDate(taxiLocationController.finalTripDateTime!) : 'not_set_yet'.tr,
+              // '22 Aug 2024, 6:30 pm',
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
             ),
           ]),
         ),
 
-        GestureDetector(
+        CustomInkWell(
           onTap: () {
             Get.bottomSheet(
               DateTimePickerSheet(),
               backgroundColor: Colors.transparent, isScrollControlled: true,
             );
           },
-          child: Icon(Icons.edit, size: 18, color: Theme.of(context).primaryColor),
+          radius: Dimensions.radiusSmall,
+          child: Padding(
+            padding: const EdgeInsets.all(3),
+            child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
+          ),
         ),
+
+        // GestureDetector(
+        //   onTap: () {
+        //     Get.bottomSheet(
+        //       DateTimePickerSheet(),
+        //       backgroundColor: Colors.transparent, isScrollControlled: true,
+        //     );
+        //   },
+        //   child: Icon(Icons.edit, size: 18, color: Theme.of(context).primaryColor),
+        // ),
       ]),
     );
   }

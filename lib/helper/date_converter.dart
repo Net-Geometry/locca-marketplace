@@ -203,4 +203,9 @@ class DateConverter {
     return DateFormat(_timeFormatter()).format(DateFormat('yyyy-MM-dd HH:mm:ss').parse(dateTime));
   }
 
+  static DateTime formattingTripDateTime(DateTime pickedTime, DateTime pickedDate) {
+    print('=======pick time: $pickedTime and picked date: $pickedDate');
+    return DateTime(pickedDate.year, pickedDate.month, pickedDate.day, pickedTime.hour, pickedTime.minute);
+  }
+
 }

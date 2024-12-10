@@ -346,8 +346,9 @@ class Images {
   static const String paymentCompleteGIF = 'assets/image/payment_complete_gif.gif';
   static const String navigationArrowIcon = 'assets/image/navigation_arrow.png';
   static const String taxiMarker = 'assets/image/taxi_marker.png';
-  static const String taxiPickup = 'assets/image/taxi_picup.png';
+  static const String taxiPickup = 'assets/image/taxi_pickup.png';
   static const String taxiDestination = 'assets/image/taxi_destination.png';
+  static const String taxiEditIcon = 'assets/image/taxi_edit.png';
 
   static const String mapIconExtended = 'assets/json/map-picker-1.json';
   static const String mapIconMinimised = 'assets/json/map-picker-2.json';

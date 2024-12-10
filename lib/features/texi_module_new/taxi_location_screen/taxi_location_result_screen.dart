@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/trip_location_card.dart';
@@ -9,6 +10,7 @@ import 'package:sixam_mart/features/texi_module_new/widgets/estimate_time_input.
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class TaxiLocationResultScreen extends StatefulWidget {
@@ -48,11 +50,16 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
                             Text('trip_location'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
 
-                            InkWell(
-                              onTap: () {},
-                              child: Icon(Icons.edit, size: 18, color: Theme.of(context).primaryColor),
-                            )],
-                          ),
+                            CustomInkWell(
+                              onTap: () => Get.back(),
+                              radius: Dimensions.radiusSmall,
+                              child: Padding(
+                                padding: const EdgeInsets.all(3),
+                                child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
+                              ),
+                            ),
+
+                          ]),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -65,7 +72,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                        const PickupTimeCard(),
+                        PickupTimeCard(taxiLocationController: taxiLocationController),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
                         Padding(
@@ -74,7 +81,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        const Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                           Expanded(child: TripTypeCard(tripType: 'hourly', amount: '345', fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)),
                           SizedBox(width: Dimensions.paddingSizeDefault),

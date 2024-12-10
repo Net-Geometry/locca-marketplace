@@ -1326,5 +1326,8 @@
   "pickup_time": "Pickup Time",
   "trip_type": "Trip Type",
   "estimate_time": "Estimate Time",
-  "set_date_and_time": "Set Date and Time"
+  "set_date_and_time": "Set Date and Time",
+  "confirm_and_search_vehicle": "Confirm & Search Vehicle",
+  "pickup_now": "Pickup Now",
+  "not_set_yet": "Not set yet"
 }

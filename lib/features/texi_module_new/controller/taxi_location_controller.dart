@@ -87,6 +87,15 @@ class TaxiLocationController extends GetxController implements GetxService {
   String _tripType = 'hourly';
   String get tripType => _tripType;
 
+  DateTime? _selectedTripDate;
+  DateTime? get selectedTripDate => _selectedTripDate;
+
+  DateTime? _selectedTripTime;
+  DateTime? get selectedTripTime => _selectedTripTime;
+
+  DateTime? _finalTripDateTime;
+  DateTime? get finalTripDateTime => _finalTripDateTime;
+
   void selectLocationType({required bool isForm}) {
     _isFormSelected = isForm;
     update();
@@ -99,6 +108,25 @@ class TaxiLocationController extends GetxController implements GetxService {
 
   void updateCameraMovingStatus(bool status){
     _isCameraMoving = status;
+    update();
+  }
+
+  void setTripDate(DateTime? date, {bool canUpdate = true}) {
+    _selectedTripDate = date;
+    if(canUpdate) {
+      update();
+    }
+  }
+
+  void setTripTime(DateTime? date, {bool canUpdate = true}) {
+    _selectedTripTime = date;
+    if(canUpdate) {
+      update();
+    }
+  }
+
+  void setFinalTripDateTime(DateTime? date) {
+    _finalTripDateTime = date;
     update();
   }
 
@@ -246,8 +274,8 @@ class TaxiLocationController extends GetxController implements GetxService {
 
   void setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to}) async {
     // _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
-    final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 70);
-    final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 70);
+    final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 100);
+    final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 100);
 
     Marker fromMarker = Marker(
       markerId: _fromMarkerId, position: from, visible: true,
@@ -263,27 +291,21 @@ class TaxiLocationController extends GetxController implements GetxService {
     mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 150));
 
     // generatePolyLines(from: from, to: to);
-    _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
-    _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
+    // _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
+    // _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
     if (kDebugMode) {
       print('--------------distance------ : $_distance');
       print('--------------duration------ : $_duration');
     }
     update();
 
-    Future.delayed(const Duration(seconds: 2)).then((value) async{
+    Future.delayed(const Duration(milliseconds: 500)).then((value) async{
       Uint8List? mapImage = await mapController!.takeSnapshot();
       if(mapImage!= null) {
         _mapScreenshot = mapImage;
-        // _mapScreenshot = XFile.fromData(mapImage);
 
         Get.toNamed(RouteHelper.getTaxiLocationResultRoute());
       }
-      print('====screenshot : $_mapScreenshot');
-      // if(_mapScreenshot!= null)
-      // {
-      //   uploadScreenShots(tripDetail!.id!, XFile.fromData(imageFile!));
-      // }
     });
   }
 
