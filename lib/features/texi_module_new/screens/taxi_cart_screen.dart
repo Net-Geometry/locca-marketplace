@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/edit_trip_type.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_vehicle_list_dialog.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/trip_location_card.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_list.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/horizontal_vehicle_card.dart';
 
 import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';
@@ -45,7 +47,7 @@ class TaxiCartScreen extends StatelessWidget {
             ),
             const SizedBox(height: 8),
 
-            const TripLocationCard(isTripInfo: false),
+            TripFromToCard(fromAddress: AddressModel(), toAddress: AddressModel()),
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             //pickup Now
@@ -114,7 +116,7 @@ class TaxiCartScreen extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
-                return VehicleList(topRatedCarsModel: topCars[index], vehicleListModel: vehicleList[index], isCartPage: false,);
+                return VehicleCard(topRatedCarsModel: topCars[index]);
               },
             ),
 

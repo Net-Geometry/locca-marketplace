@@ -1,25 +1,38 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_common/get_reset.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
-import 'package:sixam_mart/features/auth/widgets/zone_selection_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_vertical_dotted_line.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-class TripLocationCard extends StatelessWidget {
+class TripFromToCard extends StatelessWidget {
   final AddressModel fromAddress;
   final AddressModel toAddress;
-  const TripLocationCard({super.key, required this.fromAddress, required this.toAddress});
+  final bool showTitle;
+  const TripFromToCard({super.key, required this.fromAddress, required this.toAddress, this.showTitle = false});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5), width: 0.5),
       ),
       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+        showTitle ? Padding(
+          padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('trip_info'.tr, style: robotoBold),
+
+            Image.asset(Images.taxiEditIcon, height: 20, width: 20,),
+          ]),
+        ) : const SizedBox(),
+
         Row(children: [
           const Padding(
             padding: EdgeInsets.only(right: Dimensions.paddingSizeSmall),

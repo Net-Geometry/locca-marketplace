@@ -1329,5 +1329,11 @@
   "set_date_and_time": "Set Date and Time",
   "confirm_and_search_vehicle": "Confirm & Search Vehicle",
   "pickup_now": "Pickup Now",
-  "not_set_yet": "Not set yet"
+  "not_set_yet": "Not set yet",
+  "select_vehicle": "Select Vehicle",
+  "vehicle_list": "Vehicle List",
+  "type_here_to_search_vehicle": "Type here to search Vehicle",
+  "last_search": "Last Search",
+  "popular_search": "Popular Search",
+  "search_suggestions": "Search Suggestions"
 }

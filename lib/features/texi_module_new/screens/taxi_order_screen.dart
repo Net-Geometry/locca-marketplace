@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_swipe_button/flutter_swipe_button.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/taxi_common_button.dart';
@@ -10,7 +11,7 @@ import 'package:sixam_mart/features/texi_module_new/widgets/payment_method_botto
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/rent_type_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/review_bottom_sheet.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/trip_location_card.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vendor_profile_card.dart';
 
 import '../../../util/dimensions.dart';
@@ -395,8 +396,8 @@ class TaxiOrderScreen extends StatelessWidget {
         ),
         const SizedBox(height: 8),
 
-        const Padding(padding: EdgeInsets.only(bottom: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeLarge),
-          child: TripLocationCard(isTripInfo: false),
+        Padding(padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeLarge),
+          child: TripFromToCard(fromAddress: AddressModel(), toAddress: AddressModel()),
         ),
 
         //pickup Now

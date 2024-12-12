@@ -5,10 +5,11 @@ import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
-import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/trip_location_card.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/estimate_time_input.dart';
+import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/select_vehicle_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -63,7 +64,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                        TripLocationCard(fromAddress: taxiLocationController.fromAddress!, toAddress: taxiLocationController.toAddress!),
+                        TripFromToCard(fromAddress: taxiLocationController.fromAddress!, toAddress: taxiLocationController.toAddress!),
                         const SizedBox(height: Dimensions.paddingSizeDefault),
 
                         Padding(
@@ -112,7 +113,9 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                 child: SafeArea(
                   child: CustomButton(
                     buttonText: 'confirm_and_search_vehicle'.tr,
-                    onPressed: () {}
+                    onPressed: () {
+                      Get.to(SelectVehicleScreen(fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress));
+                    }
                   ),
                 ),
               ),

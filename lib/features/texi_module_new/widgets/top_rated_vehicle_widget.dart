@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'vehicle_card.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/horizontal_vehicle_card.dart';
 import 'headers_new.dart';
 import '../texi_module_repository/vehicle_repository.dart';
 
@@ -21,7 +21,8 @@ class TopRatedVehicleWidget extends StatelessWidget {
 
       InkWell(
         onTap: (){Get.toNamed('/texi-module-location');},
-        child: SizedBox(height: 210,
+        child: SizedBox(
+          height: 210,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: TopRatedCarRepository.topCar.length,
@@ -29,7 +30,7 @@ class TopRatedVehicleWidget extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             itemBuilder: (context, index) {
               return Padding(padding: const EdgeInsets.only(right: 8.0),
-                child: VehicleCard(topRatedCarsModel:topCars[index],),
+                child: HorizontalVehicleCard(topRatedCarsModel: TopRatedCarRepository.topCar[index]),
               );
             },
           ),
