@@ -9,13 +9,13 @@ import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/select
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class TaxiLocationResultScreen extends StatefulWidget {
-  const TaxiLocationResultScreen({super.key});
+  final bool? fromBottomSheet;
+  const TaxiLocationResultScreen({super.key, this.fromBottomSheet = false});
 
   @override
   State<TaxiLocationResultScreen> createState() => _TaxiLocationResultScreenState();
@@ -27,7 +27,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'location'.tr),
+      appBar: widget.fromBottomSheet! ? null : CustomAppBar(title: 'location'.tr),
       body: GetBuilder<TaxiLocationController>(
         builder: (taxiLocationController) {
 

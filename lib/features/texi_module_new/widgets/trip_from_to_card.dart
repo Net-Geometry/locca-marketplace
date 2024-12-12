@@ -4,6 +4,7 @@ import 'package:get/get_common/get_reset.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_vertical_dotted_line.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/taxi_location_result_screen.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -29,7 +30,23 @@ class TripFromToCard extends StatelessWidget {
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('trip_info'.tr, style: robotoBold),
 
-            Image.asset(Images.taxiEditIcon, height: 20, width: 20,),
+            InkWell(
+              onTap: () {
+                Get.bottomSheet(
+                  Container(
+                    constraints: BoxConstraints(maxHeight: context.height * 0.8),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusLarge), topRight: Radius.circular(Dimensions.radiusLarge),)
+                    ),
+                    padding: EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
+                    child: TaxiLocationResultScreen(fromBottomSheet: true),
+                  ),
+                  backgroundColor: Colors.transparent, isScrollControlled: true,
+                );
+              },
+              child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
+            ),
           ]),
         ) : const SizedBox(),
 
