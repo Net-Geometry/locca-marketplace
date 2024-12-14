@@ -41,7 +41,7 @@ class TaxiCartScreen extends StatelessWidget {
                   Padding(padding: const EdgeInsets.only(top: 12, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                      Text('Trip Details', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                      Text('trip_details'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
                       GestureDetector(
                         onTap: () {},
@@ -78,12 +78,13 @@ class TaxiCartScreen extends StatelessWidget {
 
                   InkWell(
                     onTap: (){
-                      showDialog(context: context,
-                        builder: (BuildContext context) {
-                          return const TripVehicleListDialog();
-                        });
+                      Get.dialog(const TripVehicleListDialog());
+                      // showDialog(context: context,
+                      //   builder: (BuildContext context) {
+                      //     return const TripVehicleListDialog();
+                      //   });
                     },
-                    child: Text('Add More Vehicle +', style: robotoBold.copyWith(fontSize: 14, color: Color(0xFF039D55)),)
+                    child: Text('add_more_vehicle'.tr, style: robotoBold.copyWith(fontSize: 14, color: Theme.of(context).primaryColor)),
                   ),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
                 ]);
