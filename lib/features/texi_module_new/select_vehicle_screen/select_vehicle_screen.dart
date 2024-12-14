@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
+import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/search_vehicle_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/taxi_cart_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_filter_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
 import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';
-import '../custom/taxi_common_button.dart';
 
 class SelectVehicleScreen extends StatefulWidget {
   final AddressModel? fromAddress;
@@ -154,11 +154,20 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
       )),
 
       bottomNavigationBar: BottomAppBar(height: 72,
-        child: Container(padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraLarge, left: Dimensions.paddingSizeExtraLarge, top: Dimensions.paddingSizeExtraSmall),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10)],
+          ),
+          padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraLarge, left: Dimensions.paddingSizeExtraLarge, top: Dimensions.paddingSizeExtraSmall),
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('2 Vehicle Selected', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: const Color(0xFF313F38))),
 
-            TaxiCommonButton(label: 'View Cart', color: Theme.of(context).primaryColor, onPressed: (){Get.toNamed('/cart-vehicle');}, minWidth: 150, minHeight: 40)
+            CustomButton(
+              buttonText: 'view_cart'.tr,
+              width: 100,
+              onPressed: ()=> Get.to(()=> const TaxiCartScreen()),
+            ),
           ]),
         ),
       ),
