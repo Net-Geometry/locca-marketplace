@@ -4,7 +4,7 @@ import 'package:sixam_mart/features/texi_module_new/widgets/providers_vehicle_li
 
 import '../../../util/images.dart';
 import '../../../util/styles.dart';
-import '../widgets/vehicle_filter_bottomsheet.dart';
+import '../widgets/vehicle_filter_widget.dart';
 import '../texi_module_repository/vehicle_repository.dart';
 
 class VehicleVendorDetailScreen extends StatelessWidget {
@@ -143,7 +143,7 @@ class VehicleVendorDetailScreen extends StatelessWidget {
                         isScrollControlled: true,
                         context: context,
                         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))),
-                        builder: (BuildContext context) => const VehicleFilterBottomSheet(),
+                        builder: (BuildContext context) => const VehicleFilterWidget(),
                       );},
                     child: Icon(Icons.filter_list_outlined, size: 18, color: Theme.of(context).primaryColor),
                   ),

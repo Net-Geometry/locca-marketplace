@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/select_vehicle_screen.dart';
@@ -33,12 +34,41 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
           return Column(
             children: [
+
+              widget.fromBottomSheet! ? Padding(
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  const SizedBox(),
+                  Container(
+                    height: 5, width: 50,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).disabledColor,
+                      borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                    ),
+                  ),
+
+                  InkWell(
+                    onTap: ()=> Get.back(),
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                      child: Icon(Icons.clear, color: Theme.of(context).disabledColor),
+                    ),
+                  ),
+                ]),
+              ) : const SizedBox(),
+
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(children: [
-                    SizedBox(
-                      height: 200, width: double.infinity,
-                      child: Image.memory(taxiLocationController.mapScreenshot!, scale: 1.5, fit: BoxFit.fitWidth,),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: widget.fromBottomSheet! ? Dimensions.paddingSizeLarge : 0),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(widget.fromBottomSheet! ? Dimensions.radiusLarge : 0),
+                        child: SizedBox(
+                          height: 200, width: double.infinity,
+                          child: Image.memory(taxiLocationController.mapScreenshot!, scale: 1.5, fit: BoxFit.fitWidth,),
+                        ),
+                      ),
                     ),
 
                     Padding(
@@ -52,7 +82,13 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                             Text('trip_location'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
 
                             CustomInkWell(
-                              onTap: () => Get.back(),
+                              onTap: () {
+                                Get.back();
+                                if(widget.fromBottomSheet!) {
+                                  Get.back();
+                                  Get.back();
+                                }
+                              },
                               radius: Dimensions.radiusSmall,
                               child: Padding(
                                 padding: const EdgeInsets.all(3),
@@ -114,7 +150,11 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                   child: CustomButton(
                     buttonText: 'confirm_and_search_vehicle'.tr,
                     onPressed: () {
-                      Get.to(SelectVehicleScreen(fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress));
+                      if(taxiLocationController.finalTripDateTime == null) {
+                        showCustomSnackBar('please_select_pickup_time'.tr);
+                      } else {
+                        Get.to(() => SelectVehicleScreen(fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress));
+                      }
                     }
                   ),
                 ),

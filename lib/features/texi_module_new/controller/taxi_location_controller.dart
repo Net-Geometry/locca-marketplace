@@ -33,12 +33,6 @@ class TaxiLocationController extends GetxController implements GetxService {
   );
   LatLng get initialPosition => _initialPosition;
 
-  // GoogleMapController? _mapController;
-  // GoogleMapController? get mapController => _mapController;
-  //
-  // CameraPosition? _cameraPosition;
-  // CameraPosition? get cameraPosition => _cameraPosition;
-
   Set<Marker> _markers = {};
   Set<Marker> get markers => _markers;
 
@@ -95,6 +89,18 @@ class TaxiLocationController extends GetxController implements GetxService {
 
   DateTime? _finalTripDateTime;
   DateTime? get finalTripDateTime => _finalTripDateTime;
+
+  int _filterBrandIndex = -1;
+  int get filterBrandIndex => _filterBrandIndex;
+
+  int _filterVehicleTypeIndex = -1;
+  int get filterVehicleTypeIndex => _filterVehicleTypeIndex;
+
+  int _filterSeatIndex = -1;
+  int get filterSeatIndex => _filterSeatIndex;
+
+  int _filterColling = -1;
+  int get filterColling => _filterColling;
 
   void selectLocationType({required bool isForm}) {
     _isFormSelected = isForm;
@@ -456,6 +462,26 @@ class TaxiLocationController extends GetxController implements GetxService {
       poly.add(p);
     }
     return poly;
+  }
+
+  void selectFilterBrand(int index) {
+    _filterBrandIndex = index;
+    update();
+  }
+
+  void selectVehicleType(int index) {
+    _filterVehicleTypeIndex = index;
+    update();
+  }
+
+  void selectSeat(int index) {
+    _filterSeatIndex = index;
+    update();
+  }
+
+  void selectColling(int index) {
+    _filterColling = index;
+    update();
   }
 
 }

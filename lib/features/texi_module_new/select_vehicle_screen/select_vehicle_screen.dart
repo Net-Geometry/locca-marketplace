@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/search_vehicle_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_filter_bottomsheet.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_filter_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
 import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';
@@ -66,7 +67,8 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                 Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall), border: Border.all(color: Colors.grey.shade300, width: 1),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    border: Border.all(color: Theme.of(context).disabledColor, width: 1),
                   ),
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   child: GestureDetector(
@@ -93,12 +95,16 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   child: InkWell(
                     onTap: () {
-                      showModalBottomSheet(
-                        context: context,
-                        isScrollControlled: true,
-                        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusLarge), topRight: Radius.circular(Dimensions.radiusLarge))),
-                        builder: (BuildContext context) => const VehicleFilterBottomSheet(),
+                      Get.bottomSheet(
+                        const VehicleFilterWidget(),
+                        backgroundColor: Colors.transparent, isScrollControlled: true,
                       );
+                      // showModalBottomSheet(
+                      //   context: context,
+                      //   isScrollControlled: true,
+                      //   shape: const RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusLarge), topRight: Radius.circular(Dimensions.radiusLarge))),
+                      //   builder: (BuildContext context) => const VehicleFilterBottomSheet(),
+                      // );
                     },
                     child: Icon(Icons.filter_list_outlined, size: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),
                   ),

@@ -37,10 +37,10 @@ class TripFromToCard extends StatelessWidget {
                     constraints: BoxConstraints(maxHeight: context.height * 0.8),
                     decoration: BoxDecoration(
                       color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusLarge), topRight: Radius.circular(Dimensions.radiusLarge),)
+                      borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusLarge), topRight: Radius.circular(Dimensions.radiusLarge),)
                     ),
-                    padding: EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
-                    child: TaxiLocationResultScreen(fromBottomSheet: true),
+                    padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+                    child: const TaxiLocationResultScreen(fromBottomSheet: true),
                   ),
                   backgroundColor: Colors.transparent, isScrollControlled: true,
                 );
