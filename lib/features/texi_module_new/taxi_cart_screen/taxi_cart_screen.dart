@@ -12,6 +12,7 @@ import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.da
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/horizontal_vehicle_card.dart';
+import 'package:sixam_mart/util/images.dart';
 
 import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';
@@ -43,9 +44,9 @@ class TaxiCartScreen extends StatelessWidget {
 
                       Text('trip_details'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
-                      GestureDetector(
+                      InkWell(
                         onTap: () {},
-                        child: Icon(Icons.edit, size: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),
+                        child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
                       ),
                     ]),
                   ),
@@ -79,10 +80,6 @@ class TaxiCartScreen extends StatelessWidget {
                   InkWell(
                     onTap: (){
                       Get.dialog(const TripVehicleListDialog());
-                      // showDialog(context: context,
-                      //   builder: (BuildContext context) {
-                      //     return const TripVehicleListDialog();
-                      //   });
                     },
                     child: Text('add_more_vehicle'.tr, style: robotoBold.copyWith(fontSize: 14, color: Theme.of(context).primaryColor)),
                   ),
