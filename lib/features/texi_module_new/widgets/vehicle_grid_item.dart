@@ -13,7 +13,7 @@ class VehicleGridItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(children: [
 
-      Image.asset(assetImage!, height: 24, width: 24),
+      Image.asset(assetImage!, height: 20, width: 20),
       const SizedBox(width: 8),
 
       Text(label, style: robotoRegular.copyWith(fontSize: 12, color: const Color(0xFF313F38)),),

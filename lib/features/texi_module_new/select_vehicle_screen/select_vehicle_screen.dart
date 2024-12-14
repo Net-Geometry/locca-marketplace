@@ -99,12 +99,6 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                         const VehicleFilterWidget(),
                         backgroundColor: Colors.transparent, isScrollControlled: true,
                       );
-                      // showModalBottomSheet(
-                      //   context: context,
-                      //   isScrollControlled: true,
-                      //   shape: const RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusLarge), topRight: Radius.circular(Dimensions.radiusLarge))),
-                      //   builder: (BuildContext context) => const VehicleFilterBottomSheet(),
-                      // );
                     },
                     child: Icon(Icons.filter_list_outlined, size: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),
                   ),

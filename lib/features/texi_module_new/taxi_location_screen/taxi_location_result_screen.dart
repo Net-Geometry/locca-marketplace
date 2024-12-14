@@ -123,8 +123,8 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                           Expanded(child: TripTypeCard(tripType: 'hourly', amount: '345', fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)),
                           SizedBox(width: Dimensions.paddingSizeDefault),
 
-                          Expanded(child: TripTypeCard(tripType: 'distance_wise', amount: '45', fareType: ' /km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,))],
-                        ),
+                          Expanded(child: TripTypeCard(tripType: 'distance_wise', amount: '45', fareType: ' /km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,)),
+                        ]),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                         CustomTextField(

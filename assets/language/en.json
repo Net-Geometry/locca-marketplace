@@ -1336,5 +1336,8 @@
   "last_search": "Last Search",
   "popular_search": "Popular Search",
   "search_suggestions": "Search Suggestions",
-  "seats": "Seats"
+  "seats": "Seats",
+  "vehicle_details": "Vehicle Details",
+  "similar_vehicle": "Similar\nVehicle",
+  "rent_this_vehicle": "Rent This Vehicle"
 }

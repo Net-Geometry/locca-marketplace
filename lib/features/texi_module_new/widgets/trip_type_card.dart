@@ -14,8 +14,9 @@ class TripTypeCard extends StatelessWidget {
   final IconData indicatorIcon;
   final bool isVehicleDetailScene;
   final bool isClockIcon;
+  final bool fromVehicleDetails;
 
-  const TripTypeCard({super.key, required this.tripType, required this.amount, required this.fareType, required this.indicatorIcon, required this.isVehicleDetailScene, required this.isClockIcon,});
+  const TripTypeCard({super.key, required this.tripType, required this.amount, required this.fareType, required this.indicatorIcon, required this.isVehicleDetailScene, required this.isClockIcon, this.fromVehicleDetails = false});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +32,7 @@ class TripTypeCard extends StatelessWidget {
           ),
           child: CustomInkWell(
             radius: Dimensions.radiusDefault,
-            onTap: () => taxiController.selectTripType(tripType),
+            onTap: fromVehicleDetails ? null : () => taxiController.selectTripType(tripType),
             child: Column(children: [
 
               Container(
@@ -44,14 +45,10 @@ class TripTypeCard extends StatelessWidget {
 
                   Text(tripType.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
-                  Icon(isSelected ? Icons.radio_button_on : Icons.radio_button_off_outlined,
+                  fromVehicleDetails ? const SizedBox() : Icon(isSelected ? Icons.radio_button_on : Icons.radio_button_off_outlined,
                     size: 22, color: isSelected ? Theme.of(context).primaryColor: Theme.of(context).disabledColor,
                   ),
-                  // GestureDetector(
-                  //   onTap: () {},
-                  //   child: /*isVehicleDetailScene ? Image.asset( isClockIcon? Images.clockDark : Images.distancePath, height: 22, width: 22,) :*/
-                  //   Icon(indicatorIcon, size: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)
-                  // )
+
                 ]),
               ),
 
