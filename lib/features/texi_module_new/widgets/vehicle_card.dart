@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/models/vehicle_model.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
@@ -66,39 +67,41 @@ class VehicleCard extends StatelessWidget {
             ]),
             ),
 
-            Stack(children: [
-              Container(height: 145, margin: const EdgeInsets.only(top: 12),
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(5.00),
-                  image: DecorationImage(image: AssetImage('${topRatedCarsModel.image}'), fit: BoxFit.cover,),
-                ),
-                child: Stack(children: [
+            Container(
+              height: 145, margin: const EdgeInsets.only(top: 12),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(5.00),
+                image: DecorationImage(image: AssetImage('${topRatedCarsModel.image}'), fit: BoxFit.cover,),
+              ),
+              child: Stack(children: [
 
-                  Positioned(top: 10, left: 0,
-                    child: Container(width: 47, height: 18,
-                        decoration: BoxDecoration(color: Colors.red[400], borderRadius: const BorderRadius.only(topRight:Radius.circular(5), bottomRight: Radius.circular(5)),),
-                        child: Center(
-                          child: Text('-${topRatedCarsModel.discountPercentage}', style: robotoBold.copyWith(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),),
-                        )),
-                  ),
-
-                  Positioned(bottom: 5, right: 5, left: 145,
-                    child: Container(height: 25,
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(25),),
-                      child: Row(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.end, children: [
-
-                        Text('Same vehicle ${topRatedCarsModel.quantity} quantity available', style: robotoRegular.copyWith(fontSize: 9, color: Colors.black,),),
-                        const SizedBox(width: 6),
-
-                        Icon(Icons.info, size: 12, color: Colors.blue.shade200,
-                        )],
-                      ),
+                Positioned(
+                  top: 10, left: 0,
+                  child: Container(width: 47, height: 18,
+                    decoration: BoxDecoration(color: Colors.red[400], borderRadius: const BorderRadius.only(topRight:Radius.circular(5), bottomRight: Radius.circular(5)),),
+                    child: Center(
+                      child: Text('-${topRatedCarsModel.discountPercentage} %', style: robotoBold.copyWith(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),),
                     ),
-                  )],
+                  ),
                 ),
-              )]
+
+                Positioned(
+                  bottom: 5, right: 5,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(25)),
+                    child: Row(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.end, children: [
+
+                      Text('Same vehicle ${topRatedCarsModel.quantity} quantity available', style: robotoRegular.copyWith(fontSize: 9, color: Colors.black,),),
+                      const SizedBox(width: 6),
+
+                      Icon(Icons.info, size: 12, color: Colors.blue.shade200,
+                      )],
+                    ),
+                  ),
+                ),
+              ]),
             ),
-            const SizedBox(height: 10,),
+            const SizedBox(height: 10),
 
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -113,10 +116,10 @@ class VehicleCard extends StatelessWidget {
                 )],
               ),
 
-              /*isCartPage ? */ElevatedButton(
-                onPressed: () {},
-                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF039D55), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5))),
-                child: Text('Rent This', style: robotoBold.copyWith(color: Colors.white, fontSize: 14,),),
+              /*isCartPage ? */CustomButton(
+                buttonText: 'rent_this'.tr,
+                width: 100, height: 40,
+                onPressed: (){},
               )
                  /* : SizedBox(height: 30, child: Row(children: [
 

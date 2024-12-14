@@ -8,7 +8,7 @@ import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/select_vehicle_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
-import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/pickup_time_card.dart';
+import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -132,9 +132,8 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                           hintText: 'Ex: 5',
                           labelText: 'estimate_time'.tr,
                         ),
-
-                        // const EstimateTimeInput(),
-                        const SizedBox(height: 70)]),
+                        const SizedBox(height: 70),
+                      ]),
                     ),
                   ]),
                 ),

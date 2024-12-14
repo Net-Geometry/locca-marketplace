@@ -1339,5 +1339,8 @@
   "seats": "Seats",
   "vehicle_details": "Vehicle Details",
   "similar_vehicle": "Similar\nVehicle",
-  "rent_this_vehicle": "Rent This Vehicle"
+  "rent_this_vehicle": "Rent This Vehicle",
+  "rant_type": "Rent Type",
+  "edit_trip_type": "Edit Trip Type",
+  "rent_this": "Rent This"
 }

@@ -54,15 +54,6 @@ class PickupTimeCard extends StatelessWidget {
           ),
         ),
 
-        // GestureDetector(
-        //   onTap: () {
-        //     Get.bottomSheet(
-        //       DateTimePickerSheet(),
-        //       backgroundColor: Colors.transparent, isScrollControlled: true,
-        //     );
-        //   },
-        //   child: Icon(Icons.edit, size: 18, color: Theme.of(context).primaryColor),
-        // ),
       ]),
     );
   }
