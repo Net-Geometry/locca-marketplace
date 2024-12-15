@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/models/trip_history_model_new.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class TripHistoryCard extends StatelessWidget {
@@ -11,15 +13,19 @@ class TripHistoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFFFAFAFA),
       height: 85,
       padding: const EdgeInsets.only(right: 15, top: 9, bottom: 9),
       margin: const EdgeInsets.only(bottom: 10, right: 18, left: 18),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFAFAFA),
+        borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+      ),
       child: Row(children: [
 
-        Expanded(flex: 2,
-          child: Container(height: 80,
-            // width: 80,
+        Expanded(
+          flex: 2,
+          child: Container(
+            height: 80,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
               border: Border.all(color: Theme.of(context).cardColor, width: 2),
@@ -31,9 +37,10 @@ class TripHistoryCard extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(width: 10,),
+        const SizedBox(width: 10),
 
-          Expanded(flex: 7,
+          Expanded(
+            flex: 7,
             child: Padding(
               padding: const EdgeInsets.only(top: 7),
               child: Column(
@@ -58,7 +65,7 @@ class TripHistoryCard extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))],
               ),
-              child: const Icon(Icons.keyboard_return, color: Colors.green,),
+              child: Image.asset(Images.undoIcon, height: 20, width: 20),
             ),
           )],
       ),

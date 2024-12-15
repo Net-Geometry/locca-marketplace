@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/providers_vehicle_list_card.dart';
 
-import '../../../util/images.dart';
-import '../../../util/styles.dart';
-import '../widgets/vehicle_filter_widget.dart';
-import '../texi_module_repository/vehicle_repository.dart';
+import '../../../../util/images.dart';
+import '../../../../util/styles.dart';
+import '../../widgets/vehicle_filter_widget.dart';
+import '../../texi_module_repository/vehicle_repository.dart';
 
 class VehicleVendorDetailScreen extends StatelessWidget {
   const VehicleVendorDetailScreen({super.key});

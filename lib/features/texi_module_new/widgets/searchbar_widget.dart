@@ -13,14 +13,14 @@ class SearchbarWidget extends StatelessWidget {
       margin: const EdgeInsets.only(left: 16, right: 16),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
       decoration: BoxDecoration(border: Border.all(color: Colors.grey.shade300), borderRadius: BorderRadius.circular(30),color: Theme.of(context).colorScheme.surface),
-      height: 40,
+      height: 50,
       child: InkWell(
         onTap: ()=> Get.toNamed(RouteHelper.getTaxiModuleLocationRoute('initial', null)),
         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
           Expanded(child: Text('where_to_go'.tr, style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).hintColor,),),),
 
-          Image.asset(Images.searchIconNewHome,scale: 3,),
+          Image.asset(Images.searchIconNewHome, height: 25, width: 25,),
         ]),
       ),
     );

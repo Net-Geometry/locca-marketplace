@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_common/get_reset.dart';
 
 import 'headers_new.dart';
 import 'trip_history_card.dart';
@@ -14,8 +16,10 @@ class TripHistoryWidget extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Padding(padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: HeadersNew(title: 'TripHistory', onSeeAllPressed: (){}),
+
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: HeadersNew(title: 'trip_history'.tr, onSeeAllPressed: (){}),
         ),
         const SizedBox(height: 10),
 

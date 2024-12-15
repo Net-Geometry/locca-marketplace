@@ -9,9 +9,16 @@ import 'package:sixam_mart/util/dimensions.dart';
 import '../../../../../util/styles.dart';
 import 'featured_item.dart';
 
-class VehicleCard extends StatelessWidget {
+class VehicleCard extends StatefulWidget {
   final TopRatedCarsModel topRatedCarsModel;
   const VehicleCard({super.key, required this.topRatedCarsModel});
+
+  @override
+  State<VehicleCard> createState() => _VehicleCardState();
+}
+
+class _VehicleCardState extends State<VehicleCard> {
+  bool isInfoExpanded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -37,12 +44,12 @@ class VehicleCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Padding(padding: const EdgeInsets.only(bottom: 4),
                   child: SizedBox(width: double.infinity,
-                    child: Text('${topRatedCarsModel.companyName}', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10,), textAlign: TextAlign.left,),
+                    child: Text('${widget.topRatedCarsModel.companyName}', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10,), textAlign: TextAlign.left,),
                   ),
                 ),
 
                 SizedBox(width: double.infinity,
-                  child: Text('${topRatedCarsModel.carName}', style: robotoMedium.copyWith(fontSize: 14, fontWeight: FontWeight.bold,), textAlign: TextAlign.left,),
+                  child: Text('${widget.topRatedCarsModel.carName}', style: robotoMedium.copyWith(fontSize: 14, fontWeight: FontWeight.bold,), textAlign: TextAlign.left,),
                 )]
               ),
             ),
@@ -50,16 +57,16 @@ class VehicleCard extends StatelessWidget {
 
             SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
 
-              FeatureItem(icon: Icons.star, text: '${topRatedCarsModel.rating}', iconColor: Colors.amber),
+              FeatureItem(icon: Icons.star, text: '${widget.topRatedCarsModel.rating}', iconColor: Colors.amber),
               const SizedBox(width: 16),
 
-              FeatureItem(icon: Icons.ac_unit, text: '${topRatedCarsModel.hasAC}', iconColor: Colors.grey),
+              FeatureItem(icon: Icons.ac_unit, text: '${widget.topRatedCarsModel.hasAC}', iconColor: Colors.grey),
               const SizedBox(width: 16),
 
-              FeatureItem(icon: Icons.time_to_leave, text: '${topRatedCarsModel.carType}', iconColor: Colors.grey),
+              FeatureItem(icon: Icons.time_to_leave, text: '${widget.topRatedCarsModel.carType}', iconColor: Colors.grey),
               const SizedBox(width: 16),
 
-              FeatureItem(icon: Icons.people_alt_outlined, text: '${topRatedCarsModel.seats} seats', iconColor: Colors.grey),
+              FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.topRatedCarsModel.seats} seats', iconColor: Colors.grey),
               const SizedBox(width: 16),
 
               FeatureItem(icon: Icons.call_split_rounded, text: '${vehicleListModel[0].gear}', iconColor: Colors.grey),
@@ -70,7 +77,7 @@ class VehicleCard extends StatelessWidget {
             Container(
               height: 145, margin: const EdgeInsets.only(top: 12),
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(5.00),
-                image: DecorationImage(image: AssetImage('${topRatedCarsModel.image}'), fit: BoxFit.cover,),
+                image: DecorationImage(image: AssetImage('${widget.topRatedCarsModel.image}'), fit: BoxFit.cover,),
               ),
               child: Stack(children: [
 
@@ -79,26 +86,43 @@ class VehicleCard extends StatelessWidget {
                   child: Container(width: 47, height: 18,
                     decoration: BoxDecoration(color: Colors.red[400], borderRadius: const BorderRadius.only(topRight:Radius.circular(5), bottomRight: Radius.circular(5)),),
                     child: Center(
-                      child: Text('-${topRatedCarsModel.discountPercentage} %', style: robotoBold.copyWith(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),),
+                      child: Text('-${widget.topRatedCarsModel.discountPercentage} %', style: robotoBold.copyWith(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),),
                     ),
                   ),
                 ),
 
                 Positioned(
                   bottom: 5, right: 5,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(25)),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.end, children: [
+                  child: Row(children: [
 
-                      Text('Same vehicle ${topRatedCarsModel.quantity} quantity available', style: robotoRegular.copyWith(fontSize: 9, color: Colors.black,),),
-                      const SizedBox(width: 6),
-
-                      Icon(Icons.info, size: 12, color: Colors.blue.shade200,
-                      )],
+                    AnimatedContainer(
+                      width: isInfoExpanded ? 160 : 0,
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                      duration: const Duration(milliseconds: 600),
+                      child: Text(
+                        '${'same_vehicle'.tr} ${widget.topRatedCarsModel.quantity} ${'quantity_available'.tr}',
+                        maxLines: 1, overflow: TextOverflow.ellipsis,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                      ),
                     ),
-                  ),
+                    const SizedBox(width: 2),
+
+                    CustomInkWell(
+                      onTap: () {
+                        setState(() {
+                          isInfoExpanded = !isInfoExpanded;
+                        });
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                        child: Icon(Icons.info, size: 18, color: Colors.blue.shade200),
+                      ),
+                    ),
+
+                  ]),
                 ),
+
               ]),
             ),
             const SizedBox(height: 10),
@@ -142,5 +166,4 @@ class VehicleCard extends StatelessWidget {
       ),
     );
   }
-
 }

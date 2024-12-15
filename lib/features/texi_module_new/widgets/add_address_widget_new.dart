@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 
 import '../../../../../util/images.dart';
 import '../../../../../util/styles.dart';
@@ -13,38 +14,45 @@ class AddAddressWidgetNew extends StatelessWidget {
       margin: const EdgeInsets.only(right: 16, left: 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Add Address', style: robotoBold.copyWith(fontSize: 14, height: 1.17),),
+          Text('add_address'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
           const SizedBox(height: 10),
 
-          Container(height: 88, padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(color: Colors.white,
-              borderRadius: BorderRadius.circular(10),
-              boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 5))],
+          Container(
+            // height: 88,
+            padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.3), blurRadius: 10, offset: const Offset(0, 5))],
             ),
             child: Row(children: [
 
               InkWell(
-                onTap: (){Get.toNamed('/service-vehicle');},
-                child: Container(padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(color: Colors.green[50]?.withOpacity(0.4), borderRadius: BorderRadius.circular(5)),
-                    child: Icon(Icons.add, color: Theme.of(context).primaryColor)
-                  ),
+                onTap: (){
+                  // Get.toNamed('/service-vehicle');
+                  },
+                child: Container(
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(5)),
+                  child: Icon(Icons.add, color: Theme.of(context).primaryColor),
+                ),
               ),
-              const SizedBox(width: 17),
+              const SizedBox(width: Dimensions.paddingSizeDefault),
 
-              Expanded(flex: 3,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Padding(padding: const EdgeInsets.only(top: 9),
-                      child: Text('Add address', style: robotoBold.copyWith(fontSize: 12)),
-                    ),
-
-                    Text('Type or select from map', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10))],
+              Expanded(
+                flex: 3,
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+                    child: Text('add_address'.tr, style: robotoBold.copyWith(fontSize: 12)),
                   ),
+
+                  Text('type_or_select_from_map'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+                ]),
               ),
 
-                Expanded(flex: 1, child: Image.asset(Images.addAddress))],
-            ),
+              Expanded(flex: 1, child: Image.asset(Images.addAddress)),
+            ]),
           ),
         ],
       ),

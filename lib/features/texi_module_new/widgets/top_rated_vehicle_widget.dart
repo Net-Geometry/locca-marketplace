@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/horizontal_vehicle_card.dart';
+import 'package:sixam_mart/features/texi_module_new/home/widgets/horizontal_vehicle_card.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 import 'headers_new.dart';
 import '../texi_module_repository/vehicle_repository.dart';
 
@@ -14,13 +15,14 @@ class TopRatedVehicleWidget extends StatelessWidget {
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-      Padding(padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: HeadersNew(title: 'Top Rated Cars', onSeeAllPressed: () {},)
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+        child: HeadersNew(title: 'top_rated_cars'.tr, onSeeAllPressed: () {}),
       ),
       const SizedBox(height: 9),
 
       InkWell(
-        onTap: (){Get.toNamed('/texi-module-location');},
+        onTap: (){},
         child: SizedBox(
           height: 210,
           child: ListView.builder(
@@ -29,7 +31,8 @@ class TopRatedVehicleWidget extends StatelessWidget {
             padding: const EdgeInsets.only(left: 16),
             physics: const BouncingScrollPhysics(),
             itemBuilder: (context, index) {
-              return Padding(padding: const EdgeInsets.only(right: 8.0),
+              return Padding(
+                padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
                 child: HorizontalVehicleCard(topRatedCarsModel: TopRatedCarRepository.topCar[index]),
               );
             },

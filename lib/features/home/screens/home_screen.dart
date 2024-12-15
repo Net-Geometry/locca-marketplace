@@ -26,7 +26,7 @@ import 'package:sixam_mart/features/home/screens/modules/grocery_home_screen.dar
 import 'package:sixam_mart/features/home/screens/modules/pharmacy_home_screen.dart';
 import 'package:sixam_mart/features/home/screens/modules/shop_home_screen.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
-import 'package:sixam_mart/features/texi_module_new/screens/taxi_module_home_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/home/screens/taxi_home_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -371,7 +371,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             : isPharmacy ? const PharmacyHomeScreen()
                             : isFood ? const FoodHomeScreen()
                             : isShop ? const ShopHomeScreen()
-                            : isTaxi ? const TaxiModuleHomeScreen()
+                            : isTaxi ? const TaxiHomeScreen()
                             : const SizedBox(),
 
                       ]) : ModuleView(splashController: splashController),

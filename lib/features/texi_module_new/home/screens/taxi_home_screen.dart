@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/add_address_widget_new.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/banner_widget_new.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/coupons_widget_new.dart';
+import 'package:sixam_mart/features/texi_module_new/home/widgets/banner_widget.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/coupons_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/my_address_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/refer_and_earn_new.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/searchbar_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/top_rated_vehicle_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_history_widget.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 
-class TaxiModuleHomeScreen extends StatefulWidget {
-  const TaxiModuleHomeScreen({super.key});
+class TaxiHomeScreen extends StatefulWidget {
+  const TaxiHomeScreen({super.key});
 
   @override
-  State<TaxiModuleHomeScreen> createState() => _TaxiModuleHomeScreenState();
+  State<TaxiHomeScreen> createState() => _TaxiHomeScreenState();
 }
 
-class _TaxiModuleHomeScreenState extends State<TaxiModuleHomeScreen> {
+class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
@@ -25,12 +26,12 @@ class _TaxiModuleHomeScreenState extends State<TaxiModuleHomeScreen> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             // Banner Image
-            BannerWidgetNew(),
-            SizedBox(height: 20),
+            BannerWidget(),
+            SizedBox(height: Dimensions.paddingSizeLarge),
 
             // Search Bar
             SearchbarWidget(),
-            SizedBox(height: 20),
+            SizedBox(height: Dimensions.paddingSizeLarge),
 
             // Add Address Section
             AddAddressWidgetNew(),
@@ -45,7 +46,7 @@ class _TaxiModuleHomeScreenState extends State<TaxiModuleHomeScreen> {
             TopRatedVehicleWidget(),
 
             //Coupon Section
-            CouponWidgetNew(),
+            CouponWidget(),
 
             //Refer&Earn
             ReferAndEarnCard(),

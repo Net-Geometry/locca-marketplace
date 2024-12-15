@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/models/coupons_model_new.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import '../../../util/images.dart';
 
@@ -10,45 +11,46 @@ class CouponCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(padding: const EdgeInsets.only(right: 15),
-      child: SizedBox(
-        child: Stack(children: [
-          Transform(
-            alignment: Alignment.center,
-            transform: Matrix4.identity()..scale(-1.0, 1.0, 1.0),
-            child: Container(height: 100, width: 208,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                image: const DecorationImage(image: AssetImage(Images.couponBgLight), fit: BoxFit.cover,),
-              ),
-            ),
+    return Padding(
+      padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
+      child: Stack(children: [
+        // Transform(
+        //   alignment: Alignment.center,
+        //   transform: Matrix4.identity()..scale(-1.0, 1.0, 1.0),
+        //   child: Container(height: 100, width: 208,
+        //     decoration: BoxDecoration(
+        //       borderRadius: BorderRadius.circular(16),
+        //       image: const DecorationImage(image: AssetImage(Images.tripCouponBgLight), fit: BoxFit.cover),
+        //     ),
+        //   ),
+        // ),
+
+        Container(
+          height: 80, width: 250,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            image: const DecorationImage(image: AssetImage(Images.tripCouponBgLight), fit: BoxFit.cover),
           ),
+          child: Row(children: [
 
-            Positioned(top: 0, bottom: 10, left: 15, right: 50,
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Expanded(flex: 8, child: Container(
+              // color: Colors.green,
+              padding: const EdgeInsets.only(left: Dimensions.paddingSizeLarge),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [
+                  Text('Code: ', style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey)),
+                  Text(couponsModelNew.code, style: robotoMedium.copyWith(fontSize: 14, color: Colors.black,), overflow: TextOverflow.ellipsis)],
+                ),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                Expanded(
-                  child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [
-                      Text('Code: ', style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey)),
-
-                      Text(couponsModelNew.code, style: robotoMedium.copyWith(fontSize: 14, color: Colors.black,), overflow: TextOverflow.ellipsis)],
-                    ),
-                    const SizedBox(height: 4),
-
-                    Text('${couponsModelNew.discount} discount', style: robotoRegular.copyWith(fontSize: 12, color: Colors.black,), overflow: TextOverflow.ellipsis)],
-                  ),
-                )],
-              ),
-            ),
-
-            Positioned(top: 35, right: 22, child: InkWell(
-              onTap: (){},
-              child: Icon(Icons.copy_rounded, color: Theme.of(context).primaryColor, size: 24,),
-              ),
-            )],
+                Text('${couponsModelNew.discount} discount', style: robotoRegular.copyWith(fontSize: 12, color: Colors.black,), overflow: TextOverflow.ellipsis),
+              ]),
+            )),
+            Expanded(flex: 3,child: Image.asset(Images.taxiCopyIcon, height: 20, width: 20)),
+          ]),
         ),
-      ),
+
+      ]),
     );
   }
 }

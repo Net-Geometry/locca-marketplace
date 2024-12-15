@@ -22,6 +22,7 @@ class Images {
   static const String coupon = 'assets/image/coupon.png';
   static const String couponBgLight = 'assets/image/coupon_bg_light.png';
   static const String couponBgDark = 'assets/image/coupon_bg_dark.png';
+  static const String tripCouponBgLight = 'assets/image/trip_coupon.png';
   static const String language = 'assets/image/language.png';
   static const String logOut = 'assets/image/log_out.png';
   static const String message = 'assets/image/message.png';
@@ -307,7 +308,7 @@ class Images {
   //texi module
 
   static const String searchIconNewHome = 'assets/image/search.png';
-  static const String addAddress = 'assets/image/add_address.png';
+  static const String addAddress = 'assets/image/trip_address.png';
   static const String carToyota = 'assets/image/car_toyota.jpeg';
   static const String carMahindra = 'assets/image/car_mahindra.jpg';
   static const String carAudi = 'assets/image/car_audi.jpg';
@@ -349,6 +350,8 @@ class Images {
   static const String taxiPickup = 'assets/image/taxi_pickup.png';
   static const String taxiDestination = 'assets/image/taxi_destination.png';
   static const String taxiEditIcon = 'assets/image/taxi_edit.png';
+  static const String undoIcon = 'assets/image/undo.png';
+  static const String taxiCopyIcon = 'assets/image/copy_icon.png';
 
   static const String mapIconExtended = 'assets/json/map-picker-1.json';
   static const String mapIconMinimised = 'assets/json/map-picker-2.json';

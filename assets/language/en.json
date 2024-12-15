@@ -1347,5 +1347,8 @@
   "add_more_vehicle": "Add More Vehicle +",
   "trip_vehicle_list": "Trip Vehicle List",
   "remove_and_continue": "Remove & Continue",
-  "cart": "Cart"
+  "cart": "Cart",
+  "same_vehicle": "Same vehicle",
+  "quantity_available": "quantity available",
+  "coupons": "Coupons"
 }

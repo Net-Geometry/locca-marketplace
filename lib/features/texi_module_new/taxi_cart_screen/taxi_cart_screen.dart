@@ -11,7 +11,7 @@ import 'package:sixam_mart/features/texi_module_new/widgets/edit_trip_type.dart'
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/horizontal_vehicle_card.dart';
+import 'package:sixam_mart/features/texi_module_new/home/widgets/horizontal_vehicle_card.dart';
 import 'package:sixam_mart/util/images.dart';
 
 import '../../../util/dimensions.dart';
