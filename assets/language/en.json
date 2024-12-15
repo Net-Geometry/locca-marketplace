@@ -1350,5 +1350,6 @@
   "cart": "Cart",
   "same_vehicle": "Same vehicle",
   "quantity_available": "quantity available",
-  "coupons": "Coupons"
+  "coupons": "Coupons",
+  "vendor_details": "Vendor Details"
 }

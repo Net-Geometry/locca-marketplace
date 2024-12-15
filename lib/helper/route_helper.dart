@@ -36,7 +36,7 @@ import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/taxi_cart_s
 import 'package:sixam_mart/features/texi_module_new/screens/taxi_checkout_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/taxi_order_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
-import 'package:sixam_mart/features/texi_module_new/vendor/screens/vehicle_vendor_detail_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/home/screens/taxi_home_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/taxi_location_result_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/taxi_location_screen.dart';
@@ -671,7 +671,7 @@ class RouteHelper {
     GetPage(name: texiCheckout, page: () => getRoute(const TaxiCheckoutScreen())),
     GetPage(name: taxiOrderPage, page: () => getRoute(const TaxiOrderScreen(isOrderScreen: true,))),
     GetPage(name: vehicleDetails, page: () => getRoute(const VehicleDetailsScreen())),
-    GetPage(name: vehicleProviderDetails, page: () => getRoute(const VehicleVendorDetailScreen())),
+    GetPage(name: vehicleProviderDetails, page: () => getRoute(const VendorDetailScreen())),
     GetPage(name: reviewDetailsScreen, page: () => getRoute(const ReviewDetailsScreen())),
   ];
 

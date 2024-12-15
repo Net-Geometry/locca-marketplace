@@ -5,6 +5,7 @@ import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/models/vehicle_model.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
 import '../../../../util/styles.dart';
@@ -97,13 +98,20 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                 child: Text('${widget.topRatedCarsModel.carName}', style: robotoRegular.copyWith(fontSize: 10, fontWeight: FontWeight.bold,), textAlign: TextAlign.left,),
               ),
 
-              Padding(padding: const EdgeInsets.only(top: 4, bottom: 4),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: Text('${widget.topRatedCarsModel.companyName}', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10,), textAlign: TextAlign.left,),
+              CustomInkWell(
+                onTap: (){
+                  Get.to(()=> const VendorDetailScreen());
+                },
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 4, bottom: 4),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: Text('${widget.topRatedCarsModel.companyName}', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10,), textAlign: TextAlign.left,),
+                  ),
                 ),
-              )],
-            ),
+              ),
+
+            ]),
             const SizedBox(height: Dimensions.paddingSizeSmall-3),
 
             SingleChildScrollView(

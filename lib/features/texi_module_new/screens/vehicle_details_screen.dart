@@ -169,8 +169,9 @@ class VehicleDetailsScreen extends StatelessWidget {
 
               Text('\$3,489.87', style: robotoBold.copyWith(fontSize: 18))
             ]),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            CustomButton(buttonText: 'rent_this_vehicle'.tr, onPressed: (){}),
+            SafeArea(child: CustomButton(buttonText: 'rent_this_vehicle'.tr, onPressed: (){})),
 
           ]),
         ),
