@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/api/local_client.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/repositories/taxi_home_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -37,6 +38,31 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
 
     }
     return carsModel;
+  }
+
+  @override
+  Future<TaxiBannerModel?> getTaxiBannerList({DataSourceEnum source = DataSourceEnum.local}) async {
+    TaxiBannerModel? taxiBannerModel;
+    String cacheId = AppConstants.getTaxiBannerUri;
+
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.getTaxiBannerUri);
+        if (response.statusCode == 200) {
+
+          taxiBannerModel = TaxiBannerModel.fromJson(response.body);
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          taxiBannerModel = TaxiBannerModel.fromJson(jsonDecode(cacheResponseData));
+        }
+
+    }
+    return taxiBannerModel;
   }
 
   @override

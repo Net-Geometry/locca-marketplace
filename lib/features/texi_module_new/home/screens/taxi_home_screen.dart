@@ -25,6 +25,7 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
     super.initState();
 
     Get.find<TaxiHomeController>().getTopRatedCarList(1, false);
+    Get.find<TaxiHomeController>().getTaxiBannerList(false);
   }
 
   @override

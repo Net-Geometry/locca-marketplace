@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/services/taxi_home_service_interface.dart';
 
@@ -10,6 +11,9 @@ class TaxiHomeController extends GetxController implements GetxService {
 
   TopRatedCarsModel? _topRatedCarsModel;
   TopRatedCarsModel? get topRatedCarsModel => _topRatedCarsModel;
+
+  TaxiBannerModel? _taxiBannerModel;
+  TaxiBannerModel? get taxiBannerModel => _taxiBannerModel;
 
 
   Future<void> getTopRatedCarList(int offset, bool reload, {DataSourceEnum source = DataSourceEnum.local}) async {
@@ -41,6 +45,19 @@ class TaxiHomeController extends GetxController implements GetxService {
     }
   }
 
-
+  Future<void> getTaxiBannerList(bool reload, {DataSourceEnum source = DataSourceEnum.local}) async {
+    if(reload) {
+      _taxiBannerModel = null;
+      update();
+    }
+    if(source == DataSourceEnum.local) {
+      _taxiBannerModel = await taxiHomeServiceInterface.getTaxiBannerList(source: DataSourceEnum.local);
+      update();
+      getTaxiBannerList(false, source: DataSourceEnum.client);
+    } else {
+      _taxiBannerModel = await taxiHomeServiceInterface.getTaxiBannerList(source: DataSourceEnum.client);
+      update();
+    }
+  }
 
 }
