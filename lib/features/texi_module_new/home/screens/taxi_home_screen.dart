@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/add_address_widget_new.dart';
 import 'package:sixam_mart/features/texi_module_new/home/widgets/banner_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/coupons_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/my_address_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/refer_and_earn_new.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/searchbar_widget.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/top_rated_vehicle_widget.dart';
+import 'package:sixam_mart/features/texi_module_new/home/widgets/top_rated_vehicle_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_history_widget.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
@@ -17,6 +19,13 @@ class TaxiHomeScreen extends StatefulWidget {
 }
 
 class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    Get.find<TaxiHomeController>().getTopRatedCarList(1, false);
+  }
 
   @override
   Widget build(BuildContext context) {

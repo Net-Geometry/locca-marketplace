@@ -13,7 +13,8 @@ class AppConstants {
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'https://6ammart-test.6amdev.xyz';
+  static const String baseUrl = 'http://192.168.50.177/mart';
+  // static const String baseUrl = 'https://6ammart-test.6amdev.xyz';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
@@ -165,6 +166,9 @@ class AppConstants {
   static const String updateCartUri = '/api/v1/customer/cart/update';
   static const String removeAllCartUri = '/api/v1/customer/cart/remove';
   static const String removeItemCartUri = '/api/v1/customer/cart/remove-item';
+
+  ///taxi
+  static const String getTopRatedCarsUri = '/api/v1/rental/vehicle/top-rated';
 
   /// Shared Key
   static const String theme = '6ammart_theme';

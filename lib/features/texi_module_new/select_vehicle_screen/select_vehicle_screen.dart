@@ -4,10 +4,10 @@ import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/search_vehicle_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/taxi_cart_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_filter_widget.dart';
-import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
 import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';
 

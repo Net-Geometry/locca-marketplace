@@ -1,11 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/models/vehicle_model.dart';
-
 import '../../../util/images.dart';
 
 class TopRatedCarRepository {
-  static final List<TopRatedCarsModel> topCar = [
-    TopRatedCarsModel(image: 'assets/image/car_toyota.jpeg',
+  static final List<VehicleModel> topCar = [
+    VehicleModel(image: 'assets/image/car_toyota.jpeg',
       quantity: 1,
       carName: 'Toyota Urban Cruiser Hyryder',
       companyName: 'ABC rent a car',
@@ -15,7 +14,7 @@ class TopRatedCarRepository {
       seats: 5,
       discountPercentage: 23,
     ),
-    TopRatedCarsModel(image: 'assets/image/car_mahindra.jpg',
+    VehicleModel(image: 'assets/image/car_mahindra.jpg',
       quantity: 2,
       carName: '2023 Mahindra XUV700 AX7 7Str Diesel',
       companyName: 'DEF rent a car',
@@ -25,7 +24,7 @@ class TopRatedCarRepository {
       seats: 5,
       discountPercentage: 20,
     ),
-    TopRatedCarsModel(image: 'assets/image/car_audi.jpg',
+    VehicleModel(image: 'assets/image/car_audi.jpg',
       quantity: 1,
       carName: 'Audi Q7 – Luxury SUV',
       companyName: 'ABC rent a car',
@@ -35,7 +34,7 @@ class TopRatedCarRepository {
       seats: 5,
       discountPercentage: 23,
     ),
-    TopRatedCarsModel(image: 'assets/image/car_mustang.jpeg',
+    VehicleModel(image: 'assets/image/car_mustang.jpeg',
       quantity: 3,
       carName: 'Mustang Mach-E – Electric Innovation',
       companyName: 'ABC rent a car',
@@ -45,7 +44,7 @@ class TopRatedCarRepository {
       seats: 5,
       discountPercentage: 23,
     ),
-    TopRatedCarsModel(image: 'assets/image/car_audi.jpg',
+    VehicleModel(image: 'assets/image/car_audi.jpg',
       quantity: 2,
       carName: 'Mercedes AMG GT – Ultimate Speed',
       companyName: 'ABC rent a car',
@@ -58,7 +57,7 @@ class TopRatedCarRepository {
 
   ];
 
-  List<TopRatedCarsModel> getCarModel(){
+  List<VehicleModel> getCarModel(){
     return topCar;
   }
 }

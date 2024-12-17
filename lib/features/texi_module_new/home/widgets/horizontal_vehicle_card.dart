@@ -1,20 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_common/get_reset.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
-import 'package:sixam_mart/features/texi_module_new/domain/models/vehicle_model.dart';
+import 'package:sixam_mart/common/widgets/discount_tag.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
-import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/screens/vendor_detail_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/featured_item.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-
-import '../../../../util/styles.dart';
-import '../../widgets/featured_item.dart';
+import 'package:sixam_mart/util/styles.dart';
 
 class HorizontalVehicleCard extends StatefulWidget {
-  final TopRatedCarsModel topRatedCarsModel;
+  final Vehicle vehicleModel;
 
-  const HorizontalVehicleCard({super.key, required this.topRatedCarsModel});
+  const HorizontalVehicleCard({super.key, required this.vehicleModel});
 
   @override
   State<HorizontalVehicleCard> createState() => _HorizontalVehicleCardState();
@@ -25,7 +24,10 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
 
   @override
   Widget build(BuildContext context) {
-    final vehicleListModel = VehicleListRepository().getVehicleList();
+
+    double discount = widget.vehicleModel.discountPrice ?? 0;
+    String discountType = widget.vehicleModel.discountType ?? 'percent';
+
     return Container(
         width: 240,
         decoration: BoxDecoration(
@@ -37,65 +39,71 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
           radius: Dimensions.radiusDefault,
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: Column(children: [
+
             Stack(children: [
               Container(
                 width: 230, height: 105,
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(5.00),
-                  image: DecorationImage(image: AssetImage('${widget.topRatedCarsModel.image}'), fit: BoxFit.cover,),
+                  image: DecorationImage(image: NetworkImage('${widget.vehicleModel.imagesFullUrl}'), fit: BoxFit.cover,),
                 ),
-                child: Stack(children: [
+                child: CustomImage(image: widget.vehicleModel.thumbnailFullUrl??''),
+              ),
 
-                  Positioned(top: 10, left: 0,
-                    child: Container(width: 47, height: 18,
-                      decoration: BoxDecoration(color: Colors.red[400], borderRadius: const BorderRadius.only(topRight:Radius.circular(5), bottomRight: Radius.circular(5)),),
-                      child: Center(
-                        child: Text('-${widget.topRatedCarsModel.discountPercentage}', style: robotoBold.copyWith(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),),
-                      ),
+              DiscountTag(
+                discount: discount, discountType: discountType,
+                freeDelivery: false, isFloating: false,
+              ),
 
+              // Positioned(
+              //   top: 10, left: 0,
+              //   child: Container(width: 47, height: 18,
+              //     decoration: BoxDecoration(color: Colors.red[400], borderRadius: const BorderRadius.only(topRight:Radius.circular(5), bottomRight: Radius.circular(5)),),
+              //     child: Center(
+              //       child: Text('-${widget.vehicleModel.discountPercentage}', style: robotoBold.copyWith(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),),
+              //     ),
+              //
+              //   ),
+              // ),
+
+              Positioned(
+                bottom: 5, right: 5,
+                child: Row(children: [
+
+                  AnimatedContainer(
+                    width: isInfoExpanded ? 160 : 0,
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                    duration: const Duration(milliseconds: 600),
+                    child: Text(
+                      '${'same_vehicle'.tr} ${3} ${'quantity_available'.tr}',
+                      maxLines: 1, overflow: TextOverflow.ellipsis,
+                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                    ),
+                  ),
+                  const SizedBox(width: 2),
+
+                  CustomInkWell(
+                    onTap: () {
+                      setState(() {
+                        isInfoExpanded = !isInfoExpanded;
+                      });
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                      child: Icon(Icons.info, size: 18, color: Colors.blue.shade200),
                     ),
                   ),
 
-                  Positioned(
-                    bottom: 5, right: 5,
-                    child: Row(children: [
-
-                      AnimatedContainer(
-                        width: isInfoExpanded ? 160 : 0,
-                        padding: const EdgeInsets.all(2),
-                        decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-                        duration: const Duration(milliseconds: 600),
-                        child: Text(
-                          '${'same_vehicle'.tr} ${widget.topRatedCarsModel.quantity} ${'quantity_available'.tr}',
-                          maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
-                        ),
-                      ),
-                      const SizedBox(width: 2),
-
-                      CustomInkWell(
-                        onTap: () {
-                          setState(() {
-                            isInfoExpanded = !isInfoExpanded;
-                          });
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-                          child: Icon(Icons.info, size: 18, color: Colors.blue.shade200),
-                        ),
-                      ),
-
-                    ]),
-                  ),
-
                 ]),
-              )],
-            ),
+              ),
+
+            ]),
             const SizedBox(height: 10),
 
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               SizedBox(
                 width: double.infinity,
-                child: Text('${widget.topRatedCarsModel.carName}', style: robotoRegular.copyWith(fontSize: 10, fontWeight: FontWeight.bold,), textAlign: TextAlign.left,),
+                child: Text('${widget.vehicleModel.name}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.left,),
               ),
 
               CustomInkWell(
@@ -106,7 +114,8 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                   padding: const EdgeInsets.only(top: 4, bottom: 4),
                   child: SizedBox(
                     width: double.infinity,
-                    child: Text('${widget.topRatedCarsModel.companyName}', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10,), textAlign: TextAlign.left,),
+                    child: Text('${widget.vehicleModel.provider!.name}', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: 10,), textAlign: TextAlign.left,),
+
                   ),
                 ),
               ),
@@ -120,20 +129,20 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(children: [
 
-                  FeatureItem(icon: Icons.star, text: '${widget.topRatedCarsModel.rating}', iconColor: Colors.amber),
+                  FeatureItem(icon: Icons.star, text: '${widget.vehicleModel.avgRating}', iconColor: Colors.amber),
                   const SizedBox(width: 16),
 
-                  FeatureItem(icon: Icons.ac_unit, text: '${widget.topRatedCarsModel.hasAC}', iconColor: Colors.grey),
+                  widget.vehicleModel.airCondition! ? const FeatureItem(icon: Icons.ac_unit, text: 'AC', iconColor: Colors.grey) : const SizedBox(),
+                  SizedBox(width: widget.vehicleModel.airCondition! ? Dimensions.paddingSizeDefault : 0),
+
+                  FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicleModel.type}', iconColor: Colors.grey),
                   const SizedBox(width: 16),
 
-                  FeatureItem(icon: Icons.time_to_leave, text: '${widget.topRatedCarsModel.carType}', iconColor: Colors.grey),
-                  const SizedBox(width: 16),
-
-                  FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.topRatedCarsModel.seats} seats', iconColor: Colors.grey)],
-                ),
+                  FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicleModel.seatingCapacity} ${"seats".tr}', iconColor: Colors.grey),
+                ]),
               ),
-            )],
-          ),
+            ),
+          ]),
         )
     );
   }

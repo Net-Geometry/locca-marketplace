@@ -1,4 +1,4 @@
-class TopRatedCarsModel {
+class VehicleModel {
   final String? image;
   final int? quantity;
   final String? carName;
@@ -9,7 +9,7 @@ class TopRatedCarsModel {
   final int? seats;
   final double? discountPercentage;
 
-  TopRatedCarsModel({
+  VehicleModel({
     required this.image,
     required this.quantity,
     required this.carName,

@@ -1,0 +1,46 @@
+import 'package:get/get.dart';
+import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/services/taxi_home_service_interface.dart';
+
+class TaxiHomeController extends GetxController implements GetxService {
+  final TaxiHomeServiceInterface taxiHomeServiceInterface;
+
+  TaxiHomeController({required this.taxiHomeServiceInterface});
+
+  TopRatedCarsModel? _topRatedCarsModel;
+  TopRatedCarsModel? get topRatedCarsModel => _topRatedCarsModel;
+
+
+  Future<void> getTopRatedCarList(int offset, bool reload, {DataSourceEnum source = DataSourceEnum.local}) async {
+    if(reload) {
+      _topRatedCarsModel = null;
+      update();
+    }
+    TopRatedCarsModel? carsModel;
+    if(source == DataSourceEnum.local && offset == 1) {
+      carsModel = await taxiHomeServiceInterface.getTopRatedCarList(offset, source: DataSourceEnum.local);
+      _prepareStoreModel(carsModel, offset);
+      getTopRatedCarList(offset, false, source: DataSourceEnum.client);
+    } else {
+      carsModel = await taxiHomeServiceInterface.getTopRatedCarList(offset, source: DataSourceEnum.client);
+      _prepareStoreModel(carsModel, offset);
+    }
+  }
+
+  _prepareStoreModel(TopRatedCarsModel? carsModel, int offset) {
+    if (carsModel != null) {
+      if (offset == 1) {
+        _topRatedCarsModel = carsModel;
+      }else {
+        _topRatedCarsModel!.totalSize = carsModel.totalSize;
+        _topRatedCarsModel!.offset = carsModel.offset;
+        _topRatedCarsModel!.vehicles!.addAll(carsModel.vehicles!);
+      }
+      update();
+    }
+  }
+
+
+
+}

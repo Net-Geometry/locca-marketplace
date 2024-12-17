@@ -10,7 +10,6 @@ import 'package:sixam_mart/util/dimensions.dart';
 import '../../../util/images.dart';
 import '../../../util/styles.dart';
 import '../widgets/trip_type_card.dart';
-import '../texi_module_repository/vehicle_repository.dart';
 
 class VehicleDetailsScreen extends StatelessWidget {
   const VehicleDetailsScreen({super.key});
@@ -77,12 +76,11 @@ class VehicleDetailsScreen extends StatelessWidget {
                           childAspectRatio: 3,
                         ),
                         physics: const NeverScrollableScrollPhysics(),
-                        itemCount: VehicleDetailsRepository.vehicle_list.length,
+                        itemCount: 5,
                         itemBuilder: (context, index) {
-                          final vehicle = VehicleDetailsRepository.vehicle_list[index];
                           return VehicleGridItem(
-                            label: vehicle.featureName ?? '',
-                            assetImage: vehicle.image,
+                            label: 'test',
+                            assetImage: Images.taxiEditIcon,
                           );},
                       ),
                     ])

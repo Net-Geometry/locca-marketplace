@@ -10,7 +10,7 @@ import '../../../../../util/styles.dart';
 import 'featured_item.dart';
 
 class VehicleCard extends StatefulWidget {
-  final TopRatedCarsModel topRatedCarsModel;
+  final VehicleModel topRatedCarsModel;
   const VehicleCard({super.key, required this.topRatedCarsModel});
 
   @override

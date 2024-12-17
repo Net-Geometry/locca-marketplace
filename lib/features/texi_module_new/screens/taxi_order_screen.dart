@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_swipe_button/flutter_swipe_button.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
@@ -17,8 +18,6 @@ import 'package:sixam_mart/features/texi_module_new/widgets/vendor_profile_card.
 import '../../../util/dimensions.dart';
 import '../../../util/images.dart';
 import '../../../util/styles.dart';
-import '../custom/custom_vertical_dotted_line.dart';
-import '../texi_module_repository/vehicle_repository.dart';
 import '../widgets/overflow_container_widget.dart';
 
 class TaxiOrderScreen extends StatelessWidget {
@@ -29,8 +28,6 @@ class TaxiOrderScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    final selectedCar = TopRatedCarRepository().getCarModel();
 
     final List<String> imagePaths = [
       'assets/image/car_toyota.jpeg',
@@ -310,7 +307,7 @@ class TaxiOrderScreen extends StatelessWidget {
 
             ListView.builder(
               scrollDirection: Axis.vertical,
-              itemCount: selectedCar.length,
+              itemCount: 3,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
@@ -324,7 +321,10 @@ class TaxiOrderScreen extends StatelessWidget {
                           border: Border.all(color: Theme.of(context).cardColor, width: 2),
                           boxShadow: [BoxShadow(color: Colors.grey.shade50.withOpacity(1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
                         ),
-                        child: ClipRRect(borderRadius: BorderRadius.circular(Dimensions.radiusDefault), child: Image.asset('${selectedCar[index].image}', fit: BoxFit.cover)),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          child: CustomImage(image: 'https://t4.ftcdn.net/jpg/05/37/32/57/360_F_537325726_GtgjRiyc37BLPn9OmisBVVZec9frLaL0.jpg'),
+                        ),
                       ),
                     ),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -332,14 +332,14 @@ class TaxiOrderScreen extends StatelessWidget {
                     Expanded( flex: 25, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                       Padding(padding: const EdgeInsets.only(bottom: 8),
-                        child: Text('${selectedCar[index].carName}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis,),
+                        child: Text('${'selected car Name'}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis,),
                       ),
 
                       RichText(text: TextSpan(children: <TextSpan>[
 
                         TextSpan(text: 'Quantity: ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey.shade800)),
 
-                        TextSpan(text: '${selectedCar[index].quantity}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.black))
+                        TextSpan(text: '${'selected Car quantity'}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.black))
                       ]))
 
                     ])),
