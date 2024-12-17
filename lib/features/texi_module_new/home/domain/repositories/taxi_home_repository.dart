@@ -7,6 +7,7 @@ import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/api/local_client.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/repositories/taxi_home_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -63,6 +64,36 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
 
     }
     return taxiBannerModel;
+  }
+
+  @override
+  Future<List<TaxiCouponModel>?> getTaxiCouponList({DataSourceEnum source = DataSourceEnum.local}) async {
+    List<TaxiCouponModel>? coupons;
+    String cacheId = AppConstants.getTaxiCouponUri;
+
+    switch(source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.getTaxiCouponUri);
+        if (response.statusCode == 200) {
+          coupons = [];
+          response.body.forEach((v) {
+            coupons!.add(TaxiCouponModel.fromJson(v));
+          });
+          LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+
+        String? cacheResponseData = await LocalClient.organize(DataSourceEnum.local, cacheId, null, null);
+        if(cacheResponseData != null) {
+          coupons = [];
+          jsonDecode(cacheResponseData).forEach((v) {
+            coupons!.add(TaxiCouponModel.fromJson(v));
+          });
+        }
+
+    }
+    return coupons;
   }
 
   @override

@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/models/coupons_model_new.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import '../../../util/images.dart';
 
 class CouponCard extends StatelessWidget {
-  final CouponsModelNew couponsModelNew;
+  final TaxiCouponModel couponModel;
 
-  const CouponCard({super.key, required this.couponsModelNew});
+  const CouponCard({super.key, required this.couponModel});
 
   @override
   Widget build(BuildContext context) {
@@ -39,11 +40,11 @@ class CouponCard extends StatelessWidget {
               child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   Text('Code: ', style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey)),
-                  Text(couponsModelNew.code, style: robotoMedium.copyWith(fontSize: 14, color: Colors.black,), overflow: TextOverflow.ellipsis)],
+                  Text(couponModel.code??'', style: robotoMedium.copyWith(fontSize: 14, color: Colors.black,), overflow: TextOverflow.ellipsis)],
                 ),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                Text('${couponsModelNew.discount} discount', style: robotoRegular.copyWith(fontSize: 12, color: Colors.black,), overflow: TextOverflow.ellipsis),
+                Text('${couponModel.discount} discount', style: robotoRegular.copyWith(fontSize: 12, color: Colors.black,), overflow: TextOverflow.ellipsis),
               ]),
             )),
             Expanded(flex: 3,child: Image.asset(Images.taxiCopyIcon, height: 20, width: 20)),

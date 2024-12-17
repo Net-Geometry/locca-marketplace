@@ -1,5 +1,6 @@
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/repositories/taxi_home_repository_interface.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/services/taxi_home_service_interface.dart';
@@ -16,5 +17,10 @@ class TaxiHomeService implements TaxiHomeServiceInterface {
   @override
   Future<TaxiBannerModel?> getTaxiBannerList({DataSourceEnum source = DataSourceEnum.local}) async {
     return await taxiHomeRepositoryInterface.getTaxiBannerList(source: source);
+  }
+
+  @override
+  Future<List<TaxiCouponModel>?> getTaxiCouponList({DataSourceEnum source = DataSourceEnum.local}) async {
+    return await taxiHomeRepositoryInterface.getTaxiCouponList(source: source);
   }
 }
