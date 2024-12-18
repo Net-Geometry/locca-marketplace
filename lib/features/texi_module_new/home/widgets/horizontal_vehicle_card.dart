@@ -75,7 +75,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                     decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
                     duration: const Duration(milliseconds: 600),
                     child: Text(
-                      '${'same_vehicle'.tr} ${3} ${'quantity_available'.tr}',
+                      '${'same_vehicle'.tr} ${widget.vehicleModel.vehicleIdentitiesCount??0} ${'quantity_available'.tr}',
                       maxLines: 1, overflow: TextOverflow.ellipsis,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                     ),

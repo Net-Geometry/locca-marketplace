@@ -24,6 +24,7 @@ import 'package:sixam_mart/features/home/screens/home_screen.dart';
 import 'package:sixam_mart/features/splash/domain/services/splash_service_interface.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/helper/splash_route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:universal_html/html.dart' as html;
 
 class SplashController extends GetxController implements GetxService {
@@ -192,7 +193,7 @@ class SplashController extends GetxController implements GetxService {
   Future<void> setModule(ModuleModel? module, {bool notify = true}) async {
     _module = module;
     splashServiceInterface.setModule(module);
-    if(module != null && module.id != -1) {
+    if(module != null /*&& module.id != -1*/) {
       if(_configModel != null) {
         _configModel!.moduleConfig!.module = Module.fromJson(_data!['module_config'][module.moduleType]);
       }
@@ -201,7 +202,7 @@ class SplashController extends GetxController implements GetxService {
         Get.find<CartController>().getCartDataOnline();
       }
     }
-    if(AuthHelper.isLoggedIn() && module?.id != -1) {
+    if(AuthHelper.isLoggedIn() && module?.moduleType.toString() != AppConstants.taxi) {
       if(Get.find<SplashController>().module != null) {
         Get.find<HomeController>().getCashBackOfferList();
         Get.find<FavouriteController>().getFavouriteList();
@@ -233,16 +234,16 @@ class SplashController extends GetxController implements GetxService {
   }
 
   _prepareModuleList(List<ModuleModel>? moduleList) {
-    ModuleModel taxiModule = ModuleModel(
-      id: -1,
-      moduleName: 'Taxi Module',
-      moduleType: 'taxi',
-      iconFullUrl: 'https://img.freepik.com/premium-vector/drawing-car-with-hood-open-front-windshield-open_1230457-34358.jpg'
-    );
+    // ModuleModel taxiModule = ModuleModel(
+    //   id: -1,
+    //   moduleName: 'Taxi Module',
+    //   moduleType: 'taxi',
+    //   iconFullUrl: 'https://img.freepik.com/premium-vector/drawing-car-with-hood-open-front-windshield-open_1230457-34358.jpg'
+    // );
     if (moduleList != null) {
       _moduleList = [];
       _moduleList!.addAll(moduleList);
-      _moduleList!.add(taxiModule);
+      // _moduleList!.add(taxiModule);
     }
     update();
   }
@@ -259,7 +260,7 @@ class SplashController extends GetxController implements GetxService {
     if(_module == null || _module!.id != _moduleList![index].id) {
       await Get.find<SplashController>().setModule(_moduleList![index]);
 
-      if(_module!.id != -1) {
+      if(_module!.moduleType.toString() != AppConstants.taxi) {
         Get.find<CartController>().getCartDataOnline();
         Get.find<ItemController>().clearItemLists();
         Get.find<BannerController>().clearBanner();

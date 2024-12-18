@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
-import 'package:sixam_mart/features/texi_module_new/domain/models/vehicle_model.dart';
+import 'package:sixam_mart/common/widgets/discount_tag.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/featured_item.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import '../../../../../util/styles.dart';
-import 'featured_item.dart';
+import 'package:sixam_mart/util/styles.dart';
 
 class VehicleCard extends StatefulWidget {
-  final VehicleModel topRatedCarsModel;
-  const VehicleCard({super.key, required this.topRatedCarsModel});
+  final Vehicle vehicle;
+  const VehicleCard({super.key, required this.vehicle});
 
   @override
   State<VehicleCard> createState() => _VehicleCardState();
@@ -22,7 +25,9 @@ class _VehicleCardState extends State<VehicleCard> {
 
   @override
   Widget build(BuildContext context) {
-    final vehicleListModel = VehicleListRepository().getVehicleList();
+    double discount = widget.vehicle.discountPrice ?? 0;
+    String discountType = widget.vehicle.discountType ?? 'percent';
+
     return Container(
       margin: const EdgeInsets.only(top: 12),
       height: 320,
@@ -31,7 +36,6 @@ class _VehicleCardState extends State<VehicleCard> {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5), width: 0.5),
       ),
-      // constraints: const BoxConstraints(minWidth: 50,),
       child: CustomInkWell(
         onTap: () {
           Get.to(() => const VehicleDetailsScreen());
@@ -40,59 +44,52 @@ class _VehicleCardState extends State<VehicleCard> {
         child: Padding(
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: Column(children: [
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Padding(padding: const EdgeInsets.only(bottom: 4),
-                  child: SizedBox(width: double.infinity,
-                    child: Text('${widget.topRatedCarsModel.companyName}', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10,), textAlign: TextAlign.left,),
-                  ),
+
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Padding(padding: const EdgeInsets.only(bottom: 4),
+                child: SizedBox(width: double.infinity,
+                  child: Text(widget.vehicle.provider?.name??'', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10,), textAlign: TextAlign.left,),
                 ),
-
-                SizedBox(width: double.infinity,
-                  child: Text('${widget.topRatedCarsModel.carName}', style: robotoMedium.copyWith(fontSize: 14, fontWeight: FontWeight.bold,), textAlign: TextAlign.left,),
-                )]
               ),
-            ),
-            const SizedBox(height: 5),
 
-            SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
-
-              FeatureItem(icon: Icons.star, text: '${widget.topRatedCarsModel.rating}', iconColor: Colors.amber),
-              const SizedBox(width: 16),
-
-              FeatureItem(icon: Icons.ac_unit, text: '${widget.topRatedCarsModel.hasAC}', iconColor: Colors.grey),
-              const SizedBox(width: 16),
-
-              FeatureItem(icon: Icons.time_to_leave, text: '${widget.topRatedCarsModel.carType}', iconColor: Colors.grey),
-              const SizedBox(width: 16),
-
-              FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.topRatedCarsModel.seats} seats', iconColor: Colors.grey),
-              const SizedBox(width: 16),
-
-              FeatureItem(icon: Icons.call_split_rounded, text: '${vehicleListModel[0].gear}', iconColor: Colors.grey),
-
+              Text(widget.vehicle.name??'', style: robotoMedium.copyWith(fontSize: 14, fontWeight: FontWeight.bold,), textAlign: TextAlign.left,),
             ]),
-            ),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            Container(
-              height: 145, margin: const EdgeInsets.only(top: 12),
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(5.00),
-                image: DecorationImage(image: AssetImage('${widget.topRatedCarsModel.image}'), fit: BoxFit.cover,),
-              ),
+            SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
+
+              FeatureItem(icon: Icons.star, text: '${widget.vehicle.avgRating}', iconColor: Colors.amber),
+              const SizedBox(width: 16),
+
+              widget.vehicle.airCondition! ? const FeatureItem(icon: Icons.ac_unit, text: 'AC', iconColor: Colors.grey) : const SizedBox(),
+              SizedBox(width: widget.vehicle.airCondition! ? 16 : 0),
+
+              FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicle.type}', iconColor: Colors.grey),
+              const SizedBox(width: 16),
+
+              FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicle.seatingCapacity??0} ${'seats'.tr}', iconColor: Colors.grey),
+              const SizedBox(width: 16),
+
+              FeatureItem(icon: Icons.local_gas_station_sharp, text: '${widget.vehicle.fuelType}', iconColor: Colors.grey),
+
+            ])),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+            Expanded(
               child: Stack(children: [
 
-                Positioned(
-                  top: 10, left: 0,
-                  child: Container(width: 47, height: 18,
-                    decoration: BoxDecoration(color: Colors.red[400], borderRadius: const BorderRadius.only(topRight:Radius.circular(5), bottomRight: Radius.circular(5)),),
-                    child: Center(
-                      child: Text('-${widget.topRatedCarsModel.discountPercentage} %', style: robotoBold.copyWith(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),),
-                    ),
-                  ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  child: CustomImage(image: widget.vehicle.thumbnailFullUrl??'', fit: BoxFit.cover, width: double.infinity,),
+                ),
+
+                DiscountTag(
+                  discount: discount, discountType: discountType,
+                  freeDelivery: false, isFloating: false,
                 ),
 
                 Positioned(
-                  bottom: 5, right: 5,
+                  bottom: 10, right: 10,
                   child: Row(children: [
 
                     AnimatedContainer(
@@ -101,7 +98,7 @@ class _VehicleCardState extends State<VehicleCard> {
                       decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
                       duration: const Duration(milliseconds: 600),
                       child: Text(
-                        '${'same_vehicle'.tr} ${widget.topRatedCarsModel.quantity} ${'quantity_available'.tr}',
+                        '${'same_vehicle'.tr} ${widget.vehicle.vehicleIdentitiesCount??0} ${'quantity_available'.tr}',
                         maxLines: 1, overflow: TextOverflow.ellipsis,
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                       ),
@@ -122,7 +119,6 @@ class _VehicleCardState extends State<VehicleCard> {
 
                   ]),
                 ),
-
               ]),
             ),
             const SizedBox(height: 10),
@@ -130,13 +126,19 @@ class _VehicleCardState extends State<VehicleCard> {
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                Text('\$ ${vehicleListModel[0].prev_price}', style: robotoRegular.copyWith (fontSize: 12, color: Colors.grey, decoration: TextDecoration.lineThrough,),),
-                const SizedBox(width: 2),
+                Text(
+                  PriceConverter.convertPrice(widget.vehicle.tripHourly! ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0),
+                  style: robotoRegular.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
+                ),
+                const SizedBox(height: 2),
 
                 Row(children: [
-                  Text('\$ ${vehicleListModel[0].current_price}', style: robotoBold.copyWith (fontSize: 16, color: const Color(0xFF039D55),),),
+                  Text(
+                    PriceConverter.convertPrice(widget.vehicle.tripHourly! ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0, discount: discount, discountType: discountType),
+                    style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
+                  ),
 
-                  Text(' /hr', style: robotoMedium.copyWith (fontSize: 12, color: const Color(0xFF039D55)))],
+                  Text(widget.vehicle.tripHourly! ? ' /hr' : ' /km', style: robotoMedium.copyWith (fontSize: 12, color: const Color(0xFF039D55)))],
                 )],
               ),
 

@@ -190,7 +190,8 @@ class _HomeScreenState extends State<HomeScreen> {
         splashController.switchModule(0, true);
       }
       bool showMobileModule = !ResponsiveHelper.isDesktop(context) && splashController.module == null && splashController.configModel!.module == null;
-      bool isParcel = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isParcel!;
+      // bool isParcel = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isParcel!;
+      bool isParcel = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.parcel;
       bool isPharmacy = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.pharmacy;
       bool isFood = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.food;
       bool isShop = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.ecommerce;

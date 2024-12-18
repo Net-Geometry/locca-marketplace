@@ -7,6 +7,7 @@ import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_rant_t
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_time_card.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/edit_trip_type.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_vehicle_list_dialog.dart';
@@ -73,7 +74,7 @@ class TaxiCartScreen extends StatelessWidget {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
-                      return VehicleCard(topRatedCarsModel: topCars[index]);
+                      return VehicleCard(vehicle: Vehicle());
                     },
                   ),
 

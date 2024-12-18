@@ -253,9 +253,10 @@ class AppConstants {
   ///modules..
   static const String pharmacy = 'pharmacy';
   static const String food = 'food';
+  static const String parcel = 'parcel';
   static const String ecommerce = 'ecommerce';
   static const String grocery = 'grocery';
-  static const String taxi = 'taxi';
+  static const String taxi = 'rental';
 
   static List<LanguageModel> languages = [
     LanguageModel(imageUrl: Images.english, languageName: 'English', countryCode: 'US', languageCode: 'en'),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/home/screens/all_vehicle_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/home/widgets/horizontal_vehicle_card.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import '../../widgets/headers_new.dart';
@@ -15,7 +16,9 @@ class TopRatedVehicleWidget extends StatelessWidget {
 
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-        child: HeadersNew(title: 'top_rated_cars'.tr, onSeeAllPressed: () {}),
+        child: HeadersNew(title: 'top_rated_cars'.tr, onSeeAllPressed: () {
+          Get.to(()=> const AllVehicleScreen());
+        }),
       ),
       const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -35,7 +38,7 @@ class TopRatedVehicleWidget extends StatelessWidget {
                 );
               },
             ),
-          ) : const SizedBox() : const CircularProgressIndicator();
+          ) : const SizedBox() : const Center(child: CircularProgressIndicator());
         }
       ),
       const SizedBox(height: 20),

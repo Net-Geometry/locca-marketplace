@@ -48,9 +48,9 @@ class Vehicle {
   String? fuelType;
   String? transmissionType;
   int? multipleVehicles;
-  int? tripHourly;
-  int? tripDistance;
-  String? hourlyPrice;
+  bool? tripHourly;
+  bool? tripDistance;
+  double? hourlyPrice;
   double? distancePrice;
   String? discountType;
   double? discountPrice;
@@ -68,6 +68,7 @@ class Vehicle {
   List<String>? imagesFullUrl;
   List<String>? documentsFullUrl;
   Provider? provider;
+  int? vehicleIdentitiesCount;
 
   Vehicle(
       {this.id,
@@ -107,6 +108,7 @@ class Vehicle {
         this.imagesFullUrl,
         this.documentsFullUrl,
         this.provider,
+        this.vehicleIdentitiesCount,
       });
 
   Vehicle.fromJson(Map<String, dynamic> json) {
@@ -127,9 +129,9 @@ class Vehicle {
     fuelType = json['fuel_type'];
     transmissionType = json['transmission_type'];
     multipleVehicles = json['multiple_vehicles'];
-    tripHourly = json['trip_hourly'];
-    tripDistance = json['trip_distance'];
-    hourlyPrice = json['hourly_price'];
+    tripHourly = json['trip_hourly'].toString() == '1';
+    tripDistance = json['trip_distance'].toString() == '1';
+    hourlyPrice = json['hourly_price'] != null ? double.parse(json['hourly_price'].toString()) : null;
     distancePrice = json['distance_price'] != null ? double.parse(json['distance_price'].toString()) : null;
     discountType = json['discount_type'];
     discountPrice = json['discount_price'] != null ? double.parse(json['discount_price'].toString()) : null;
@@ -149,6 +151,7 @@ class Vehicle {
     provider = json['provider'] != null
         ? Provider.fromJson(json['provider'])
         : null;
+    vehicleIdentitiesCount = json['vehicle_identities_count'];
   }
 
   Map<String, dynamic> toJson() {
@@ -192,6 +195,7 @@ class Vehicle {
     if (provider != null) {
       data['provider'] = provider!.toJson();
     }
+    data['vehicle_identities_count'] = vehicleIdentitiesCount;
     return data;
   }
 }
