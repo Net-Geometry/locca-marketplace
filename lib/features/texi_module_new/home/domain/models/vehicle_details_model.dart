@@ -243,7 +243,13 @@ class Provider {
     name = json['name'];
     logo = json['logo'];
     coverPhoto = json['cover_photo'];
-    rating = json['rating'];
+    // rating = json['rating'];
+    if(json['rating'] != null) {
+      rating = [];
+      json['rating'].forEach((v) {
+        rating!.add(v);
+      });
+    }
     avgRating = json['avg_rating'];
     ratingCount = json['rating_count'];
     gstStatus = json['gst_status'];
