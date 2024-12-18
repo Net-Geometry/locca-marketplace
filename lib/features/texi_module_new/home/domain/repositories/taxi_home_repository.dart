@@ -9,6 +9,7 @@ import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/repositories/taxi_home_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
@@ -94,6 +95,17 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
 
     }
     return coupons;
+  }
+
+  @override
+  Future<VehicleDetailsModel?> getVehicleDetails({required int id}) async {
+    VehicleDetailsModel? vehicleDetailsModel;
+
+    Response response = await apiClient.getData('${AppConstants.getVehicleDetailsUri}/$id');
+    if (response.statusCode == 200) {
+      vehicleDetailsModel = VehicleDetailsModel.fromJson(response.body);
+    }
+    return vehicleDetailsModel;
   }
 
   @override

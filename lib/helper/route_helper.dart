@@ -670,7 +670,7 @@ class RouteHelper {
     GetPage(name: cartVehicle, page: () => getRoute(const TaxiCartScreen())),
     GetPage(name: texiCheckout, page: () => getRoute(const TaxiCheckoutScreen())),
     GetPage(name: taxiOrderPage, page: () => getRoute(const TaxiOrderScreen(isOrderScreen: true,))),
-    GetPage(name: vehicleDetails, page: () => getRoute(const VehicleDetailsScreen())),
+    GetPage(name: vehicleDetails, page: () => getRoute(const VehicleDetailsScreen(vehicleId: null,))),
     GetPage(name: vehicleProviderDetails, page: () => getRoute(const VendorDetailScreen())),
     GetPage(name: reviewDetailsScreen, page: () => getRoute(const ReviewDetailsScreen())),
   ];

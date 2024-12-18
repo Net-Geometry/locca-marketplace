@@ -27,7 +27,7 @@ class VendorVehicleCard extends StatelessWidget {
       ),
       child: CustomInkWell(
         onTap: () {
-          Get.to(() => const VehicleDetailsScreen());
+          Get.to(() => const VehicleDetailsScreen(vehicleId: null,));
         },
         radius: Dimensions.radiusDefault,
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),

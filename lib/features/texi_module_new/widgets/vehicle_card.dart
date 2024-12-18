@@ -38,7 +38,7 @@ class _VehicleCardState extends State<VehicleCard> {
       ),
       child: CustomInkWell(
         onTap: () {
-          Get.to(() => const VehicleDetailsScreen());
+          Get.to(() => VehicleDetailsScreen(vehicleId: widget.vehicle.id!));
         },
         radius: Dimensions.radiusDefault,
         child: Padding(

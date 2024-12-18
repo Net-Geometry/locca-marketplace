@@ -105,7 +105,6 @@ class Images {
   static const String riderSeat = 'assets/image/rider_seat_icon.png';
   static const String riderCarHp = 'assets/image/rider_car_hp.png';
   static const String riderKm = 'assets/image/rider_km.png';
-  static const String petrolIcon = 'assets/image/petrol_icon.png';
   static const String acIcon = 'assets/image/ac_icon.png';
   static const String carFilter = 'assets/image/filter.png';
   static const String carHp = 'assets/image/rider_car_hp.png';
@@ -352,6 +351,14 @@ class Images {
   static const String taxiEditIcon = 'assets/image/taxi_edit.png';
   static const String undoIcon = 'assets/image/undo.png';
   static const String taxiCopyIcon = 'assets/image/copy_icon.png';
+  static const String taxiStarIcon = 'assets/image/star.png';
+  static const String taxiSeatIcon = 'assets/image/seat.png';
+  static const String taxiACIcon = 'assets/image/ac.png';
+  static const String taxiAutomaticIcon = 'assets/image/auto.png';
+  static const String taxiLiterIcon = 'assets/image/liter.png';
+  static const String taxiABSIcon = 'assets/image/abs.png';
+  static const String taxiPetrolIcon = 'assets/image/petrol_icon.png';
+  static const String taxiCarSideIcon = 'assets/image/car_side.png';
 
   static const String mapIconExtended = 'assets/json/map-picker-1.json';
   static const String mapIconMinimised = 'assets/json/map-picker-2.json';

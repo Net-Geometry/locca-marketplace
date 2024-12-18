@@ -2,179 +2,260 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/taxi_common_button.dart';
+import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_details_banner.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_grid_item.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
 
-import '../../../util/images.dart';
-import '../../../util/styles.dart';
-import '../widgets/trip_type_card.dart';
+class VehicleDetailsScreen extends StatefulWidget {
+  final int? vehicleId;
+  const VehicleDetailsScreen({super.key, required this.vehicleId});
 
-class VehicleDetailsScreen extends StatelessWidget {
-  const VehicleDetailsScreen({super.key});
+  @override
+  State<VehicleDetailsScreen> createState() => _VehicleDetailsScreenState();
+}
+
+class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
+
+  List<CategoryModel> _categoryList = [];
+
+  @override
+  void initState() {
+    super.initState();
+
+    Get.find<TaxiHomeController>().getVehicleDetails(widget.vehicleId!);
+
+  }
+
+  void generateCategories(VehicleDetailsModel? vehicle) {
+    _categoryList = [];
+    if(vehicle != null) {
+      if(vehicle.avgRating != '0') {
+        _categoryList.add(CategoryModel(icon: Images.taxiStarIcon, name: vehicle.avgRating!));
+      }
+      if(vehicle.type != null) {
+        _categoryList.add(CategoryModel(icon: Images.taxiCarSideIcon, name: vehicle.type!));
+      }
+      if(vehicle.seatingCapacity != null) {
+        _categoryList.add(CategoryModel(icon: Images.taxiSeatIcon, name: vehicle.seatingCapacity!));
+      }
+      if(vehicle.airCondition == 1) {
+        _categoryList.add(CategoryModel(icon: Images.taxiACIcon, name: 'AC'));
+      }
+      if(vehicle.transmissionType != null) {
+        _categoryList.add(CategoryModel(icon: Images.taxiAutomaticIcon, name: vehicle.transmissionType!));
+      }
+      if(vehicle.engineCapacity != null) {
+        _categoryList.add(CategoryModel(icon: Images.taxiLiterIcon, name: '${vehicle.engineCapacity!} L'));
+      }
+      if(vehicle.fuelType != null) {
+        _categoryList.add(CategoryModel(icon: Images.taxiPetrolIcon, name: vehicle.fuelType!));
+      }
+
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
 
     return Scaffold(
       appBar: CustomAppBar(title: 'vehicle_details'.tr),
+      body: GetBuilder<TaxiHomeController>(
+        builder: (taxiHomeController) {
+          VehicleDetailsModel? vehicle = taxiHomeController.vehicleDetailsModel;
+          generateCategories(vehicle);
 
-      body: Column(children: [
-        Expanded(
-          child: SingleChildScrollView(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-              const VehicleDetailsBanner(),
-              const SizedBox(height: 10),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+          return vehicle != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(
+              child: SingleChildScrollView(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Container(
-                    margin: const EdgeInsets.only(top: 12),
-                    padding: const EdgeInsets.all(15),
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.grey.shade200, width: 1)),
 
-                    child: Column(children: [
-
-                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-
-                        Text('Mercedes-Benz S500', style: robotoBold),
-
-                        Container(
-                          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(7), border: Border.all(color: Colors.grey.shade100, width: 1), color: Colors.grey.shade100),
-                          child: Row(children: [
-
-                            Text('similar_vehicle'.tr, style: robotoRegular.copyWith(fontSize: 10, color: Colors.grey.shade600)),
-                            const SizedBox(width: 5),
-
-                            Container(
-                              decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), border: Border.all(color: Colors.grey.shade100, width: 1), color: Colors.white),
-                              child: Padding(padding: const EdgeInsets.all(5.0),
-                                child: Text('05', style: robotoMedium.copyWith(fontSize: 14)),
-                              )
-                            ),
-                          ]),
-                        ),
-                      ]),
-
-                      Padding(
-                        padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall, bottom: Dimensions.paddingSizeDefault),
-                        child: Text('Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean ut sapien id ex pretium feugiat. Sed a orci accumsan, mollis eros vitae, porttitor ex.',
-                          style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey.shade700),
-                        ),
-                      ),
-
-                      GridView.builder(
-                        shrinkWrap: true,
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          mainAxisSpacing: 8,
-                          crossAxisSpacing: 8,
-                          childAspectRatio: 3,
-                        ),
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: 5,
-                        itemBuilder: (context, index) {
-                          return VehicleGridItem(
-                            label: 'test',
-                            assetImage: Images.taxiEditIcon,
-                          );},
-                      ),
-                    ])
-                  ),
+                  VehicleDetailsBanner(taxiHomeController: taxiHomeController),
+                  const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   Padding(
-                    padding: const EdgeInsets.only(top: 19, bottom: 10),
-                    child: Text("trip_type".tr, style: robotoBold.copyWith(fontSize: 14)),
-                  ),
-
-                  //Trip Type
-                  const Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-
-                    Expanded(child: TripTypeCard(
-                      tripType: 'hourly', amount: '345', fareType: ' /hr', indicatorIcon: Icons.radio_button_checked,
-                      isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
-                    )),
-                    SizedBox(width: Dimensions.paddingSizeDefault),
-
-                    Expanded(child: TripTypeCard(
-                      tripType: 'distance_wise', amount: '45', fareType: ' /km', indicatorIcon: Icons.radio_button_off,
-                      isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
-                    )),
-                  ]),
-
-
-                  Padding(padding: const EdgeInsets.only(top: 19, bottom: 10),
-                    child: Text("Vendor", style: robotoBold.copyWith(fontSize: 14)),
-                  ),
-
-                  //provider
-                  InkWell(
-                    onTap: () {Get.toNamed('/vehicle-provider-details');},
-                    child: Container(height: 85,
-                      padding: const EdgeInsets.symmetric(horizontal: 15),
-                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.grey.shade200, width: 1)),
-                      child: Row(children: [
-
-                        Container(height: 55,
-                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(50), border: Border.all(color: Colors.grey.shade200, width: 1)),
-                          child: ClipRRect(borderRadius: BorderRadius.circular(50), child: Image.asset(Images.bmwLogo)),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Container(
+                        margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5), width: 0.5),
                         ),
-                        const SizedBox(width: 10),
 
-                        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                          Padding(padding: const EdgeInsets.only(top:20),
-                            child: Text('ABC rent a car', style: robotoBold.copyWith(fontSize: 12, color: Colors.grey.shade800)),
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                            Text(vehicle.name??'', style: robotoBold),
+
+                            Container(
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                border: Border.all(color: Theme.of(context).disabledColor, width: 0.3),
+                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                              ),
+                              child: Row(children: [
+
+                                Text('similar_vehicle'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                    color: Theme.of(context).cardColor,
+                                  ),
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                  child: Text(
+                                    '${vehicle.vehicleIdentitiesCount??0}',
+                                    style: robotoMedium.copyWith(fontSize: 14),
+                                  ),
+                                ),
+                              ]),
+                            ),
+                          ]),
+
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                            child: Text(
+                              vehicle.description??'',
+                              textAlign: TextAlign.start,
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                            ),
                           ),
 
-                          Padding(padding: const EdgeInsets.symmetric(vertical: 7),
-                            child: RichText(text: TextSpan(children: <InlineSpan>[const WidgetSpan(child: Icon(Icons.star, color: Colors.amber, size: 12)),
+                          GridView.builder(
+                            shrinkWrap: true,
+                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              mainAxisSpacing: 8,
+                              crossAxisSpacing: 8,
+                              childAspectRatio: 3,
+                            ),
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: _categoryList.length,
+                            itemBuilder: (context, index) {
+                              return VehicleGridItem(
+                                label: _categoryList[index].name,
+                                assetImage: _categoryList[index].icon,
+                              );
+                            }),
+                        ]),
+                      ),
 
-                              TextSpan(text: ' 4.5 ', style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey.shade700)),
+                      //Trip Type
+                      (vehicle.tripHourly! || vehicle.tripDistance!) ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
 
-                              TextSpan(text: '(25+)', style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey.shade700))
-                            ])),
-                          )
-                        ])
+                          Padding(
+                            padding: const EdgeInsets.only(top: 19, bottom: 10),
+                            child: Text("trip_type".tr, style: robotoBold.copyWith(fontSize: 14)),
+                          ),
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                            Expanded(child: vehicle.tripHourly! ? TripTypeCard(
+                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked,
+                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
+                            ) : const SizedBox()),
+                            SizedBox(width: vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
+
+                            Expanded(child: vehicle.tripDistance! ? TripTypeCard(
+                              tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0), fareType: ' /km', indicatorIcon: Icons.radio_button_off,
+                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
+                            ) : const SizedBox()),
+                          ]),
+                        ],
+                      ) : const SizedBox(),
+
+                      //provider
+                      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 19, bottom: 10),
+                          child: Text("vendor".tr, style: robotoBold.copyWith(fontSize: 14)),
+                        ),
+
+                        vehicle.provider != null ? InkWell(
+                          onTap: () {Get.toNamed('/vehicle-provider-details');},
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).cardColor,
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10, )],
+                              border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
+                            ),
+                            child: Row(children: [
+
+                              Container(
+                                height: 55, width: 55,
+                                decoration: BoxDecoration(borderRadius: BorderRadius.circular(50), border: Border.all(color: Colors.grey.shade200, width: 1)),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(50),
+                                  child: CustomImage(image: vehicle.provider!.logoFullUrl??'', width: double.infinity, fit: BoxFit.cover),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+
+                              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                                Text(vehicle.provider!.name??'', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+
+                                Row(mainAxisAlignment: MainAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                                  const Icon(Icons.star, color: Colors.amber, size: 12),
+                                  Text('${vehicle.provider!.avgRating??0}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                  Text(' (${vehicle.provider!.ratingCount??0}+)', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                ]),
+                              ]),
+                            ]),
+                          ),
+                        ) : const SizedBox(),
                       ]),
-                    ),
+
+
+                      const SizedBox(height: 15),
+                    ]),
                   ),
 
-
-                  const SizedBox(height: 15),
                 ]),
               ),
+            ),
 
-            ]),
-          ),
-        ),
+            Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).cardColor,
+                boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10)],
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
+              child: Column(children: [
 
-        Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10)],
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
-          child: Column(children: [
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Text('Estimated 5 hrs', style: robotoRegular.copyWith(fontSize: 14),),
 
-              Text('Estimated 5 hrs', style: robotoRegular.copyWith(fontSize: 14),),
+                  Text('\$3,489.87', style: robotoBold.copyWith(fontSize: 18))
+                ]),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Text('\$3,489.87', style: robotoBold.copyWith(fontSize: 18))
-            ]),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
+                SafeArea(child: CustomButton(buttonText: 'rent_this_vehicle'.tr, onPressed: (){})),
 
-            SafeArea(child: CustomButton(buttonText: 'rent_this_vehicle'.tr, onPressed: (){})),
+              ]),
+            ),
 
-          ]),
-        ),
-
-      ]),
+          ]) : const Center(child: CircularProgressIndicator());
+        }
+      ),
 
       // bottomNavigationBar: BottomAppBar(height: 200,
       //   child: Container(padding: const EdgeInsets.only(right: 26, left: 26, top: 5),
@@ -227,4 +308,10 @@ class VehicleDetailsScreen extends StatelessWidget {
       // ),
     );
   }
+}
+
+class CategoryModel {
+  String icon;
+  String name;
+  CategoryModel({required this.icon, required this.name});
 }
