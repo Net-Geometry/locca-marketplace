@@ -34,7 +34,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
   }
 
-  void generateCategories(VehicleDetailsModel? vehicle) {
+  void generateCategories(VehicleModel? vehicle) {
     _categoryList = [];
     if(vehicle != null) {
       if(vehicle.avgRating != '0') {
@@ -70,7 +70,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
       appBar: CustomAppBar(title: 'vehicle_details'.tr),
       body: GetBuilder<TaxiHomeController>(
         builder: (taxiHomeController) {
-          VehicleDetailsModel? vehicle = taxiHomeController.vehicleDetailsModel;
+          VehicleModel? vehicle = taxiHomeController.vehicleDetailsModel;
           generateCategories(vehicle);
 
           return vehicle != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

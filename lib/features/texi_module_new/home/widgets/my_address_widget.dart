@@ -11,6 +11,7 @@ import 'package:sixam_mart/features/texi_module_new/widgets/add_address_widget_n
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
@@ -57,12 +58,7 @@ class MyAddressWidget extends StatelessWidget {
                         address: addressList[index],
                         fromAddress: false,
                         onTap: () {
-                          if(AddressHelper.getUserAddressFromSharedPref()!.id != addressList[index]!.id) {
-                            Get.dialog(const CustomLoaderWidget(), barrierDismissible: false);
-                            Get.find<LocationController>().saveAddressAndNavigate(
-                              addressList[index], false, null, false, ResponsiveHelper.isDesktop(context),
-                            );
-                          }
+                          Get.toNamed(RouteHelper.getTaxiModuleLocationRoute('initial', addressList[index]));
                         },
                       ),
                     );

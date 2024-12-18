@@ -41,7 +41,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
     Future.delayed(const Duration(milliseconds: 400), (){
       Get.find<TaxiLocationController>().selectLocationType(isForm: true);
       Get.find<TaxiLocationController>().initialSetup();
-      Get.find<TaxiLocationController>().getInitialLocation(AddressHelper.getUserAddressFromSharedPref(), _mapController);
+      Get.find<TaxiLocationController>().getInitialLocation(widget.address ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
     });
   }
 

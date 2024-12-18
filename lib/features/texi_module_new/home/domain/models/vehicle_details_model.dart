@@ -1,4 +1,4 @@
-class VehicleDetailsModel {
+class VehicleModel {
   int? id;
   String? name;
   String? description;
@@ -12,7 +12,7 @@ class VehicleDetailsModel {
   String? engineCapacity;
   String? enginePower;
   String? seatingCapacity;
-  int? airCondition;
+  bool? airCondition;
   String? fuelType;
   String? transmissionType;
   int? multipleVehicles;
@@ -21,7 +21,7 @@ class VehicleDetailsModel {
   double? hourlyPrice;
   double? distancePrice;
   String? discountType;
-  int? discountPrice;
+  double? discountPrice;
   String? tag;
   String? documents;
   int? status;
@@ -39,7 +39,7 @@ class VehicleDetailsModel {
   Brand? brand;
   Provider? provider;
 
-  VehicleDetailsModel(
+  VehicleModel(
       {this.id,
         this.name,
         this.description,
@@ -81,7 +81,7 @@ class VehicleDetailsModel {
         this.provider,
       });
 
-  VehicleDetailsModel.fromJson(Map<String, dynamic> json) {
+  VehicleModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
@@ -95,7 +95,7 @@ class VehicleDetailsModel {
     engineCapacity = json['engine_capacity'];
     enginePower = json['engine_power'];
     seatingCapacity = json['seating_capacity'];
-    airCondition = json['air_condition'];
+    airCondition = json['air_condition'].toString() == '1';
     fuelType = json['fuel_type'];
     transmissionType = json['transmission_type'];
     multipleVehicles = json['multiple_vehicles'];
@@ -104,7 +104,7 @@ class VehicleDetailsModel {
     hourlyPrice = json['hourly_price']?.toDouble();
     distancePrice = json['distance_price']?.toDouble();
     discountType = json['discount_type'];
-    discountPrice = json['discount_price'];
+    discountPrice = json['discount_price']?.toDouble();
     tag = json['tag'];
     documents = json['documents'];
     status = json['status'];
@@ -243,7 +243,7 @@ class Provider {
     name = json['name'];
     logo = json['logo'];
     coverPhoto = json['cover_photo'];
-    rating = json['rating'].cast<int>();
+    rating = json['rating'];
     avgRating = json['avg_rating'];
     ratingCount = json['rating_count'];
     gstStatus = json['gst_status'];

@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
@@ -20,9 +21,11 @@ class TaxiHomeController extends GetxController implements GetxService {
   List<TaxiCouponModel>? _taxiCouponList;
   List<TaxiCouponModel>? get taxiCouponList => _taxiCouponList;
 
-  VehicleDetailsModel? _vehicleDetailsModel;
-  VehicleDetailsModel? get vehicleDetailsModel => _vehicleDetailsModel;
+  VehicleModel? _vehicleDetailsModel;
+  VehicleModel? get vehicleDetailsModel => _vehicleDetailsModel;
 
+  SelectedCarsModel? _selectedCarsModel;
+  SelectedCarsModel? get selectedCarsModel => _selectedCarsModel;
 
   Future<void> getTopRatedCarList(int offset, bool reload, {DataSourceEnum source = DataSourceEnum.local}) async {
     if(reload) {
@@ -86,6 +89,27 @@ class TaxiHomeController extends GetxController implements GetxService {
   Future<void> getVehicleDetails(int vehicleId) async {
     _vehicleDetailsModel = null;
     _vehicleDetailsModel = await taxiHomeServiceInterface.getVehicleDetails(id: vehicleId);
+    update();
+  }
+
+  Future<void> getSelectedCars({String? name, required int offset, bool reload = false}) async {
+    _selectedCarsModel = null;
+    if(reload) {
+      _selectedCarsModel = null;
+      update();
+    }
+    SelectedCarsModel? carsModel;
+    carsModel = await taxiHomeServiceInterface.getSelectedCars(name: name, offset: offset);
+
+    if (carsModel != null) {
+      if (offset == 1) {
+        _selectedCarsModel = carsModel;
+      } else {
+        _selectedCarsModel!.totalSize = carsModel.totalSize;
+        _selectedCarsModel!.offset = carsModel.offset;
+        _selectedCarsModel!.vehicles!.addAll(carsModel.vehicles!);
+      }
+    }
     update();
   }
 

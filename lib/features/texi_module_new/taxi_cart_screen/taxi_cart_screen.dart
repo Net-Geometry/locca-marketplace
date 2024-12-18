@@ -2,22 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
-import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_rant_type_card.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
-import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_time_card.dart';
-import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/edit_trip_type.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
-import 'package:sixam_mart/features/texi_module_new/home/widgets/horizontal_vehicle_card.dart';
 import 'package:sixam_mart/util/images.dart';
 
 import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';
-import '../custom/custom_vertical_dotted_line.dart';
 import '../texi_module_repository/vehicle_repository.dart';
 
 class TaxiCartScreen extends StatelessWidget {
@@ -74,7 +69,7 @@ class TaxiCartScreen extends StatelessWidget {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
-                      return VehicleCard(vehicle: Vehicle());
+                      return VehicleCard(vehicle: VehicleModel());
                     },
                   ),
 

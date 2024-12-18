@@ -12,17 +12,17 @@ class CouponWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    return Container(
-      color: const Color(0xFFF6F6F6),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: HeadersNew(title: 'coupons'.tr, onSeeAllPressed: (){}),
-        ),
+    return GetBuilder<TaxiHomeController>(
+        builder: (taxiHomeController) {
+        return taxiHomeController.taxiCouponList != null && taxiHomeController.taxiCouponList!.isNotEmpty ? Container(
+          color: const Color(0xFFF6F6F6),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: HeadersNew(title: 'coupons'.tr, onSeeAllPressed: (){}),
+            ),
 
-        GetBuilder<TaxiHomeController>(
-          builder: (taxiHomeController) {
-            return taxiHomeController.taxiCouponList != null && taxiHomeController.taxiCouponList!.isNotEmpty ? SizedBox(
+            SizedBox(
               height: 110,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
@@ -33,10 +33,11 @@ class CouponWidget extends StatelessWidget {
                   return CouponCard(couponModel: taxiHomeController.taxiCouponList![index]);
                 },
               ),
-            ) : const SizedBox();
-          }
-        )],
-      ),
+            ),
+
+          ]),
+        ) : const SizedBox();
+      }
     );
   }
 }

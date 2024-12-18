@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/api/local_client.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
@@ -98,14 +99,25 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
   }
 
   @override
-  Future<VehicleDetailsModel?> getVehicleDetails({required int id}) async {
-    VehicleDetailsModel? vehicleDetailsModel;
+  Future<VehicleModel?> getVehicleDetails({required int id}) async {
+    VehicleModel? vehicleDetailsModel;
 
     Response response = await apiClient.getData('${AppConstants.getVehicleDetailsUri}/$id');
     if (response.statusCode == 200) {
-      vehicleDetailsModel = VehicleDetailsModel.fromJson(response.body);
+      vehicleDetailsModel = VehicleModel.fromJson(response.body);
     }
     return vehicleDetailsModel;
+  }
+
+  @override
+  Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name}) async {
+    SelectedCarsModel? selectedCarsModel;
+
+    Response response = await apiClient.getData('${AppConstants.getSelectVehiclesUri}?name=$name&offset=$offset&limit=10');
+    if (response.statusCode == 200) {
+      selectedCarsModel = SelectedCarsModel.fromJson(response.body);
+    }
+    return selectedCarsModel;
   }
 
   @override
