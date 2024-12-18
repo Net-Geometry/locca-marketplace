@@ -830,7 +830,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         }catch(_) {}
         Get.back(result: addressModel);
         showCustomSnackBar(response.message, isError: false);
-      }else {
+      } else if(widget.fromRide) {
+        Get.back();
+      } else {
         showCustomSnackBar(response.message);
       }
     });

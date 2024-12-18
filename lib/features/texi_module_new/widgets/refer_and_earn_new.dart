@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 import '../../../util/images.dart';
@@ -17,20 +22,29 @@ class ReferAndEarnCard extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                Text('Refer & Earn', style: robotoBold.copyWith(fontSize: 14),),
+                Text('refer_and_earn'.tr, style: robotoBold.copyWith(fontSize: 14),),
                 const SizedBox(height: 5),
 
-                Text('Invite friends and family to get the best offers & earn money', style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey.shade600)),
+                Text('invite_friends_and_family_to_get'.tr, style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey.shade600)),
                 const SizedBox(height: 15),
 
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
-                    backgroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8), side: const BorderSide(color: Colors.grey, width: 0.01))
-                  ),
-                  onPressed: () {},
-                  child: Text('Invite', style: TextStyle(color: Theme.of(context).primaryColor, fontWeight: FontWeight.bold)),
+                GetBuilder<ProfileController>(
+                  builder: (profileController) {
+                    return ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 7),
+                        backgroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8), side: const BorderSide(color: Colors.grey, width: 0.01))
+                      ),
+                      onPressed: () {
+                        Share.share(
+                          Get.find<SplashController>().configModel?.appUrlAndroid != null ? '${AppConstants.appName} ${'referral_code'.tr}: ${profileController.userInfoModel!.refCode} \n${'download_app_from_this_link'.tr}: ${Get.find<SplashController>().configModel?.appUrlAndroid}'
+                              : '${AppConstants.appName} ${'referral_code'.tr}: ${profileController.userInfoModel!.refCode}',
+                        );
+                      },
+                      child: Text('Invite', style: TextStyle(color: Theme.of(context).primaryColor, fontWeight: FontWeight.bold)),
+                    );
+                  }
                 )],
               ),
             ),

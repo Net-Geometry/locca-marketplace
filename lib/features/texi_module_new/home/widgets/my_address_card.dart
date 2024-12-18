@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import '../../../../../util/styles.dart';
-import '../domain/models/my_address_model_new.dart';
+import '../../../../../../util/styles.dart';
+import '../../domain/models/my_address_model_new.dart';
 
 class MyAddressCard extends StatelessWidget {
 
@@ -14,7 +14,7 @@ class MyAddressCard extends StatelessWidget {
     return Container(width: 196, height: 55,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).cardColor,
         border: Border.all(color: Colors.grey.shade200),
         borderRadius: BorderRadius.circular(10),
         boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 4, offset: const Offset(0, 2))],
@@ -34,10 +34,9 @@ class MyAddressCard extends StatelessWidget {
                 style: robotoRegular.copyWith(fontSize: 10, color: Colors.grey.shade800),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-              )],
-            ),
-          ),
-        ],
+              ),
+            ]),
+          )],
       ),
     );
   }
