@@ -16,7 +16,8 @@ import 'package:sixam_mart/util/app_constants.dart';
 
 class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
   final ApiClient apiClient;
-  TaxiHomeRepository({required this.apiClient});
+  final SharedPreferences sharedPreferences;
+  TaxiHomeRepository({required this.sharedPreferences, required this.apiClient});
 
   @override
   Future<TopRatedCarsModel?> getTopRatedCarList(int offset, {required DataSourceEnum source}) async {
@@ -118,6 +119,36 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
       selectedCarsModel = SelectedCarsModel.fromJson(response.body);
     }
     return selectedCarsModel;
+  }
+
+  @override
+  Future<List<String>?> getSearchSuggestions({required String? name}) async {
+    List<String>? vehicles;
+
+    Response response = await apiClient.getData('${AppConstants.getSearchVehicleSuggestionUri}?name=$name');
+    if (response.statusCode == 200) {
+      vehicles = [];
+      response.body.forEach((v) {
+        vehicles!.add(v);
+      });
+    }
+
+    return vehicles;
+  }
+
+  @override
+  Future<bool> saveSearchHistory(List<String> searchHistories) async {
+    return await sharedPreferences.setStringList(AppConstants.taxiSearchHistory, searchHistories);
+  }
+
+  @override
+  List<String> getSearchHistory() {
+    return sharedPreferences.getStringList(AppConstants.taxiSearchHistory) ?? [];
+  }
+
+  @override
+  Future<bool> clearSearchHistory() async {
+    return sharedPreferences.setStringList(AppConstants.taxiSearchHistory, []);
   }
 
   @override

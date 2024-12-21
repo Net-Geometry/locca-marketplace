@@ -27,6 +27,9 @@ class TaxiHomeController extends GetxController implements GetxService {
   SelectedCarsModel? _selectedCarsModel;
   SelectedCarsModel? get selectedCarsModel => _selectedCarsModel;
 
+  List<String> _searchHistoryList = [];
+  List<String> get searchHistoryList => _searchHistoryList;
+
   Future<void> getTopRatedCarList(int offset, bool reload, {DataSourceEnum source = DataSourceEnum.local}) async {
     if(reload) {
       _topRatedCarsModel = null;
@@ -98,6 +101,12 @@ class TaxiHomeController extends GetxController implements GetxService {
       _selectedCarsModel = null;
       update();
     }
+    if(name != null && name.isNotEmpty) {
+      if (!_searchHistoryList.contains(name)) {
+        _searchHistoryList.insert(0, name);
+      }
+      taxiHomeServiceInterface.saveSearchHistory(_searchHistoryList);
+    }
     SelectedCarsModel? carsModel;
     carsModel = await taxiHomeServiceInterface.getSelectedCars(name: name, offset: offset);
 
@@ -110,6 +119,29 @@ class TaxiHomeController extends GetxController implements GetxService {
         _selectedCarsModel!.vehicles!.addAll(carsModel.vehicles!);
       }
     }
+    update();
+  }
+
+  Future<List<String>?> getSearchSuggestions(String searchText) async {
+    List<String>? vehicles = <String>[];
+    vehicles = await taxiHomeServiceInterface.getSearchSuggestions(name: searchText);
+    return vehicles;
+  }
+
+  void getSearchHistoryList() {
+    _searchHistoryList = [];
+    _searchHistoryList.addAll(taxiHomeServiceInterface.getSearchHistory());
+  }
+
+  void removeSearchHistory(int index) {
+    _searchHistoryList.removeAt(index);
+    taxiHomeServiceInterface.saveSearchHistory(_searchHistoryList);
+    update();
+  }
+
+  void clearSearchHistory() async {
+    taxiHomeServiceInterface.clearSearchHistory();
+    _searchHistoryList = [];
     update();
   }
 

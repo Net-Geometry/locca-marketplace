@@ -35,4 +35,24 @@ class TaxiHomeService implements TaxiHomeServiceInterface {
   Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name}) async {
     return await taxiHomeRepositoryInterface.getSelectedCars(name: name, offset: offset);
   }
+
+  @override
+  Future<List<String>?> getSearchSuggestions({required String? name}) async {
+    return await taxiHomeRepositoryInterface.getSearchSuggestions(name: name);
+  }
+
+  @override
+  Future<bool> saveSearchHistory(List<String> searchHistories) async {
+    return await taxiHomeRepositoryInterface.saveSearchHistory(searchHistories);
+  }
+
+  @override
+  List<String> getSearchHistory() {
+    return taxiHomeRepositoryInterface.getSearchHistory();
+  }
+
+  @override
+  Future<bool> clearSearchHistory() async {
+    return await taxiHomeRepositoryInterface.clearSearchHistory();
+  }
 }

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
+import 'package:sixam_mart/common/widgets/custom_debounce_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/widgets/search_text_field.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
@@ -16,12 +19,37 @@ class SearchVehicleScreen extends StatefulWidget {
 }
 
 class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
-  TextEditingController searchController = TextEditingController();
+  TextEditingController textSearchController = TextEditingController();
+  final CustomDebounceWidget customDebounceWidget = CustomDebounceWidget(milliseconds: 500);
+  List<String> _vehicles = <String>[];
+  bool _showSuggestion = false;
+
+  final lastSearch = LastSearchRepository().getLastSearch();
+  final popularSearch = PopularSearchRepository().getPopularSearch();
+
+
+
+  Future<void> _searchSuggestions(String query) async {
+    _vehicles = [];
+    if (query == '') {
+      _showSuggestion = false;
+      _vehicles = [];
+    } else {
+      _showSuggestion = true;
+      _vehicles = await Get.find<TaxiHomeController>().getSearchSuggestions(query)??[];
+    }
+    setState(() {});
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    Get.find<TaxiHomeController>().getSearchHistoryList();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final lastSearch = LastSearchRepository().getLastSearch();
-    final popularSearch = PopularSearchRepository().getPopularSearch();
 
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
@@ -32,7 +60,24 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
 
           Padding(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
-            child: TextField(
+            child: SearchTextField(
+              textEditingController: textSearchController,
+              hintText: "type_here_to_search_vehicle".tr,
+              onIconPressed: () {
+                Get.back(result: textSearchController.text);
+                },
+              onSubmit: (value) {
+
+              },
+              onChange: (value) {
+                customDebounceWidget.run((){
+                  print('=======api call=====');
+                  _searchSuggestions(value);
+                  // counterController.getCounterList(1, searchText: value);
+                });
+              },
+            ),
+            /*child: TextField(
               cursorHeight: Dimensions.paddingSizeLarge,
               autofocus: false,
               controller: searchController,
@@ -53,18 +98,75 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
               onChanged: (v) {
                 setState(() {});
               },
-            ),
+            ),*/
           ),
 
-          //last search
-          searchController.text.isEmpty ? Container(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
-            ),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _showSuggestion ? searchSuggestionsView() : defaultSuggestionsView(),
+
+        ]),
+      ),
+    );
+  }
+
+  Widget searchSuggestionsView() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+        boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const SizedBox(height: Dimensions.paddingSizeLarge),
+
+        Text('search_suggestions'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+
+        _vehicles.isNotEmpty ? ListView.builder(
+          itemCount: _vehicles.length,
+          shrinkWrap: true,
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+          itemBuilder: (context, index) {
+            return CustomInkWell(
+              onTap: () {
+                setState(() {
+                  textSearchController.text = _vehicles[index];
+                });
+              },
+              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Row(children: [
+
+                  Icon(Icons.search, size: Dimensions.fontSizeLarge, color: Colors.grey),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                  Text(_vehicles[index], style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall))
+                ]),
+
+                Icon(Icons.arrow_forward, size: Dimensions.fontSizeLarge),
+              ]),
+            );
+          },
+        ) : Center(child: Padding(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+          child: Text('no_suggestions_found'.tr),
+        )),
+      ]),
+    );
+  }
+
+  Widget defaultSuggestionsView() {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+        boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
+      ),
+      child: GetBuilder<TaxiHomeController>(
+          builder: (taxiHomeController) {
+          return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+            taxiHomeController.searchHistoryList.isNotEmpty ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
@@ -77,99 +179,78 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
               ]),
 
               ListView.builder(
-                itemCount: lastSearch.length,
+                itemCount: taxiHomeController.searchHistoryList.length,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Row(children: [
-
-                    Icon(Icons.search, size: Dimensions.fontSizeLarge, color: Colors.grey),
-                    const SizedBox(width: 7),
-
-                    InkWell(
-                      onTap: () {
-                        setState(() {
-                          searchController.text = lastSearch[index].carName;
-                        });
-                      },
-                      child: Text(lastSearch[index].carName, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                    )
-                  ]),
-
-                  IconButton(onPressed: () {}, icon: Icon(Icons.close, size: Dimensions.fontSizeLarge),)
-                ]);
-                },
-              ),
-              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-              Align(alignment: Alignment.topLeft,
-                child: Text('popular_search'.tr, style: robotoBold.copyWith(fontSize: 14)),
-              ),
-              const SizedBox(height: Dimensions.paddingSizeDefault),
-
-              Wrap(
-                spacing: 8, runSpacing: Dimensions.paddingSizeSmall,
-                direction: Axis.horizontal,
-                children: List.generate(popularSearch.length, (index) => CustomInkWell(
-                  onTap: () {
-                    setState(() {
-                      searchController.text = popularSearch[index].carName;
-                    });
-                  },
-                  radius: Dimensions.radiusExtraLarge,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                      color: Theme.of(context).disabledColor.withOpacity(0.3),
-                    ),
-                    child: Text(popularSearch[index].carName,
-                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFF313F38)),
-                    ),
-                  ),
-                )),
-              ),
-
-              const SizedBox(height: Dimensions.paddingSizeLarge),
-
-            ]),
-          ) : const SizedBox(),
-
-          //Search Suggestion
-          searchController.text.isNotEmpty ? Container(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('search_suggestions'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-
-              ListView.builder(
-                itemCount: lastSearch.length,
-                shrinkWrap: true,
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                 itemBuilder: (context, index) {
                   return CustomInkWell(
                     onTap: () {
                       setState(() {
-                        searchController.text = lastSearch[index].carName;
+                        textSearchController.text = taxiHomeController.searchHistoryList[index];
                       });
                     },
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Row(children: [
+                      Expanded(
+                        child: Row(children: [
 
-                        Icon(Icons.search, size: Dimensions.fontSizeLarge, color: Colors.grey),
-                        const SizedBox(width: 7),
+                          Icon(Icons.search, size: Dimensions.fontSizeLarge, color: Colors.grey),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                        Text(lastSearch[index].carName, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall))
-                      ]),
+                          Flexible(
+                            child: Text(
+                              taxiHomeController.searchHistoryList[index], overflow: TextOverflow.ellipsis,
+                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            ),
+                          ),
+                        ]),
+                      ),
 
-                      IconButton(onPressed: () {}, icon: Icon(Icons.arrow_forward, size: Dimensions.fontSizeLarge))
+                      IconButton(
+                        onPressed: () => taxiHomeController.removeSearchHistory(index),
+                        icon: Icon(Icons.close, size: Dimensions.fontSizeLarge),
+                      )
                     ]),
                   );
                 },
               ),
-            ]),
-          ) : const SizedBox(),
 
-        ]),
+            ]) : const SizedBox(),
+
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+            Align(alignment: Alignment.topLeft,
+              child: Text('popular_search'.tr, style: robotoBold.copyWith(fontSize: 14)),
+            ),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
+
+            Wrap(
+              spacing: 8, runSpacing: Dimensions.paddingSizeSmall,
+              direction: Axis.horizontal,
+              children: List.generate(popularSearch.length, (index) => CustomInkWell(
+                onTap: () {
+                  setState(() {
+                    textSearchController.text = popularSearch[index].carName;
+                  });
+                },
+                radius: Dimensions.radiusExtraLarge,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                    color: Theme.of(context).disabledColor.withOpacity(0.3),
+                  ),
+                  child: Text(popularSearch[index].carName,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFF313F38)),
+                  ),
+                ),
+              )),
+            ),
+
+            const SizedBox(height: Dimensions.paddingSizeLarge),
+
+          ]);
+        }
       ),
     );
   }

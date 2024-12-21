@@ -173,6 +173,7 @@ class AppConstants {
   static const String getTaxiCouponUri = '/api/v1/rental/coupon/list';
   static const String getVehicleDetailsUri = '/api/v1/rental/vehicle/get-vehicle-details';
   static const String getSelectVehiclesUri = '/api/v1/rental/vehicle/search/';
+  static const String getSearchVehicleSuggestionUri = '/api/v1/rental/vehicle/search/suggestion';
 
   /// Shared Key
   static const String theme = '6ammart_theme';
@@ -201,6 +202,9 @@ class AppConstants {
   static const String referBottomSheet = '6ammart_reffer_bottomsheet_show';
   static const String dmRegisterSuccess = '6ammart_dm_registration_success';
   static const String isRestaurantRegister = '6ammart_store_registration';
+
+  ///taxi
+  static const String taxiSearchHistory = '6ammart_taxi_search_history';
 
   static const String topic = 'all_zone_customer';
   static const String zoneId = 'zoneId';

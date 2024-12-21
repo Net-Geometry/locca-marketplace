@@ -299,7 +299,7 @@ Future<Map<String, Map<String, String>>> init() async {
   TaxiRepositoryInterface taxiRepositoryInterface = TaxiRepository(apiClient: Get.find());
   Get.lazyPut(() => taxiRepositoryInterface);
   
-  TaxiHomeRepositoryInterface taxiHomeRepositoryInterface = TaxiHomeRepository(apiClient: Get.find());
+  TaxiHomeRepositoryInterface taxiHomeRepositoryInterface = TaxiHomeRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => taxiHomeRepositoryInterface);
 
   /// Service Interface

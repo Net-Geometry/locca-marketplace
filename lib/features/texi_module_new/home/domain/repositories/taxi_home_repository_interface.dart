@@ -12,4 +12,8 @@ abstract class TaxiHomeRepositoryInterface extends RepositoryInterface {
   Future<List<TaxiCouponModel>?> getTaxiCouponList({DataSourceEnum source = DataSourceEnum.local});
   Future<VehicleModel?> getVehicleDetails({required int id});
   Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name});
+  Future<List<String>?> getSearchSuggestions({required String? name});
+  Future<bool> saveSearchHistory(List<String> searchHistories);
+  List<String> getSearchHistory();
+  Future<bool> clearSearchHistory();
 }
