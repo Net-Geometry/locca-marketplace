@@ -172,6 +172,7 @@ class AppConstants {
   static const String getTaxiBannerUri = '/api/v1/rental/banners';
   static const String getTaxiCouponUri = '/api/v1/rental/coupon/list';
   static const String getVehicleDetailsUri = '/api/v1/rental/vehicle/get-vehicle-details';
+  static const String getVehicleCategoriesUri = '/api/v1/rental/vehicle/category-list';
   static const String getSelectVehiclesUri = '/api/v1/rental/vehicle/search/';
   static const String getSearchVehicleSuggestionUri = '/api/v1/rental/vehicle/search/suggestion';
 
@@ -249,13 +250,6 @@ class AppConstants {
   static const String pickedUp = 'picked_up';
   static const String delivered = 'delivered';
 
-  // ///user type..
-  // static const String user = 'user';
-  // static const String customer = 'customer';
-  // static const String admin = 'admin';
-  // static const String deliveryMan = 'delivery_man';
-  // static const String vendor = 'vendor';
-
   ///modules..
   static const String pharmacy = 'pharmacy';
   static const String food = 'food';
@@ -303,4 +297,8 @@ class AppConstants {
       'value' : 'CashBack'
     },
   ];
+
+  //taxi seats..
+  static List<int> seats = [2, 4, 6, 10, 15];
+
 }

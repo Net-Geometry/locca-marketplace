@@ -4,6 +4,7 @@ import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_category_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/services/taxi_home_service_interface.dart';
 
@@ -29,6 +30,33 @@ class TaxiHomeController extends GetxController implements GetxService {
 
   List<String> _searchHistoryList = [];
   List<String> get searchHistoryList => _searchHistoryList;
+
+  VehicleCategoryModel? _vehicleCategoryModel;
+  VehicleCategoryModel? get vehicleCategoryModel => _vehicleCategoryModel;
+
+  String? _tripType = 'hourly';
+  String? get tripType => _tripType;
+
+  double? _minPrice = 0;
+  double? get minPrice => _minPrice;
+
+  double? _maxPrice = 0;
+  double? get maxPrice => _maxPrice;
+
+  List<int> _brandIds = [];
+  List<int> get brandIds => _brandIds;
+
+  List<int> _selectedSeatingCapacity = [];
+  List<int> get selectedSeatingCapacity => _selectedSeatingCapacity;
+
+  List<int> _selectedCategoryIds = [];
+  List<int> get selectedCategoryIds => _selectedCategoryIds;
+
+  bool _airCondition = false;
+  bool get airCondition => _airCondition;
+
+  bool _nonAirCondition = false;
+  bool get nonAirCondition => _nonAirCondition;
 
   Future<void> getTopRatedCarList(int offset, bool reload, {DataSourceEnum source = DataSourceEnum.local}) async {
     if(reload) {
@@ -142,6 +170,69 @@ class TaxiHomeController extends GetxController implements GetxService {
   void clearSearchHistory() async {
     taxiHomeServiceInterface.clearSearchHistory();
     _searchHistoryList = [];
+    update();
+  }
+
+  //Filter
+
+  Future<void> getVehicleCategoryList() async {
+    VehicleCategoryModel? categoryModel;
+    categoryModel = await taxiHomeServiceInterface.getVehicleCategories(offset: 1);
+    if(categoryModel != null) {
+      _vehicleCategoryModel = categoryModel;
+    }
+    update();
+  }
+
+  void selectTripFilter(String type) {
+    _tripType = type;
+    update();
+  }
+
+  void setMinPrice(double price) {
+    _minPrice = price;
+    update();
+  }
+
+  void setMaxPrice(double price) {
+    _maxPrice = price;
+    update();
+  }
+
+  void addBrand(int id, {bool isRemove = false}) {
+    if(isRemove) {
+      _brandIds.removeWhere((i)=> (i==id));
+    } else {
+      _brandIds.add(id);
+    }
+    update();
+  }
+
+  void addOrRemoveSeatingCapacity(int count, {bool isRemove = false}) {
+    if(isRemove) {
+      _selectedSeatingCapacity.removeWhere((i)=> (i==count));
+    } else {
+      _selectedSeatingCapacity.add(count);
+    }
+    update();
+  }
+
+  void addOrRemoveCategory(int id, {bool isRemove = false}) {
+    if(isRemove) {
+      _selectedCategoryIds.removeWhere((i)=> (i==id));
+    } else {
+      _selectedCategoryIds.add(id);
+    }
+    update();
+  }
+
+  void toggleAirCondition() {
+    _airCondition = !_airCondition;
+    update();
+  }
+
+  void toggleNonAirCondition() {
+    _nonAirCondition = !_nonAirCondition;
     update();
   }
 

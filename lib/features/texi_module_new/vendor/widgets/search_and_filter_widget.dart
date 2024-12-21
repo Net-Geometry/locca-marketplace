@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/search_vehicle_screen.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_filter_widget.dart';
+import 'package:sixam_mart/features/texi_module_new/common/widgets/vehicle_filter_widget.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 class SearchAndFilterWidget extends StatefulWidget {

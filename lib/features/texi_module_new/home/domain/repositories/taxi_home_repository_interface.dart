@@ -3,6 +3,7 @@ import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_category_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/interfaces/repository_interface.dart';
 
@@ -11,7 +12,10 @@ abstract class TaxiHomeRepositoryInterface extends RepositoryInterface {
   Future<TaxiBannerModel?> getTaxiBannerList({DataSourceEnum source = DataSourceEnum.local});
   Future<List<TaxiCouponModel>?> getTaxiCouponList({DataSourceEnum source = DataSourceEnum.local});
   Future<VehicleModel?> getVehicleDetails({required int id});
-  Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name});
+  Future<VehicleCategoryModel?> getVehicleCategories({required int offset});
+  Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name, String? tripType,
+    double? minPrice, double? maxPrice, List<int>? brandIds, List<int>? seatingCapacity,
+    bool? airCondition, bool? nonAirCondition, List<int>? categoryIds});
   Future<List<String>?> getSearchSuggestions({required String? name});
   Future<bool> saveSearchHistory(List<String> searchHistories);
   List<String> getSearchHistory();

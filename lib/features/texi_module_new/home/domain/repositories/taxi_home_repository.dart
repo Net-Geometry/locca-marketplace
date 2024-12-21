@@ -10,6 +10,7 @@ import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_category_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/repositories/taxi_home_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -111,10 +112,14 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
   }
 
   @override
-  Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name}) async {
+  Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name, String? tripType,
+    double? minPrice, double? maxPrice, List<int>? brandIds, List<int>? seatingCapacity,
+    bool? airCondition, bool? nonAirCondition, List<int>? categoryIds}) async {
+
     SelectedCarsModel? selectedCarsModel;
 
-    Response response = await apiClient.getData('${AppConstants.getSelectVehiclesUri}?name=$name&offset=$offset&limit=10');
+    Response response = await apiClient.getData('${AppConstants.getSelectVehiclesUri}?name=$name&offset=$offset&limit=10'
+        '&trip_typ=$tripType&min_price=$minPrice&max_price=$maxPrice&brand_ids=$brandIds&seating_capacity=$seatingCapacity&air_condition=$airCondition&no_air_condition=$nonAirCondition&category_ids=$categoryIds');
     if (response.statusCode == 200) {
       selectedCarsModel = SelectedCarsModel.fromJson(response.body);
     }
@@ -134,6 +139,17 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
     }
 
     return vehicles;
+  }
+
+  @override
+  Future<VehicleCategoryModel?> getVehicleCategories({required int offset}) async {
+    VehicleCategoryModel? vehicleCategoryModel;
+
+    Response response = await apiClient.getData('${AppConstants.getVehicleCategoriesUri}?offset=$offset&limit=25');
+    if (response.statusCode == 200) {
+      vehicleCategoryModel = VehicleCategoryModel.fromJson(response.body);
+    }
+    return vehicleCategoryModel;
   }
 
   @override

@@ -9,7 +9,7 @@ import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/search
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/taxi_cart_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_filter_widget.dart';
+import 'package:sixam_mart/features/texi_module_new/common/widgets/vehicle_filter_widget.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 

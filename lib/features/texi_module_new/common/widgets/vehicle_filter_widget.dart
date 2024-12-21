@@ -4,24 +4,37 @@ import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/taxi_common_button.dart';
+import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 
-class VehicleFilterWidget extends StatelessWidget {
+class VehicleFilterWidget extends StatefulWidget {
 
   const VehicleFilterWidget({super.key});
+
+  @override
+  State<VehicleFilterWidget> createState() => _VehicleFilterWidgetState();
+}
+
+class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    if(Get.find<TaxiHomeController>().vehicleCategoryModel == null) {
+      Get.find<TaxiHomeController>().getVehicleCategoryList();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
 
     final carBrands = VehicleListRepository().getVehicleList();
-
-    List<String> vehicleType = ['zip', 'Luxury', 'Suv', 'Sedan', 'Limousine'];
-    List<String> totalSeats = ['2 Seats', '4 Seats', '3 Seats', '2 Seats', '1 Seats'];
-    List<String> colling = ['Air Conditioned','Non Air Conditioned'];
 
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.7),
@@ -51,8 +64,8 @@ class VehicleFilterWidget extends StatelessWidget {
           ]),
 
           Flexible(child: SingleChildScrollView(
-            child: GetBuilder<TaxiLocationController>(
-              builder: (taxiLocationController) {
+            child: GetBuilder<TaxiHomeController>(
+              builder: (taxiHomeController) {
                 return Column(mainAxisSize: MainAxisSize.min, children: [
 
                   Padding(padding: const EdgeInsets.only(bottom: 10, top: 20),
@@ -115,12 +128,12 @@ class VehicleFilterWidget extends StatelessWidget {
                             itemCount: carBrands.length,
                             padding: const EdgeInsets.only(bottom: 2),
                             itemBuilder: (context, index) {
-                              bool selected = index == taxiLocationController.filterBrandIndex;
+                              bool selected = false /*index == taxiLocationController.filterBrandIndex*/;
                               return Padding(
                                 padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                                 child: CustomInkWell(
                                   onTap: () {
-                                    taxiLocationController.selectFilterBrand(index);
+                                    // taxiLocationController.selectFilterBrand(index);
                                   },
                                   radius: Dimensions.radiusDefault,
                                   child: Stack(children: [
@@ -143,49 +156,60 @@ class VehicleFilterWidget extends StatelessWidget {
                       ),
                       const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: Text('vehicle_type'.tr, style: robotoBold.copyWith(fontSize: 14)),
-                      ),
+                     taxiHomeController.vehicleCategoryModel != null && taxiHomeController.vehicleCategoryModel!.vehicles!.isNotEmpty ? Column(children: [
 
-                      SizedBox(
-                        height: 30,
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: vehicleType.length,
-
-                          itemBuilder: (context, index) {
-                            bool selected = index == taxiLocationController.filterVehicleTypeIndex;
-                            return Padding(
-                              padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                              child: CustomInkWell(
-                                onTap: (){
-                                  taxiLocationController.selectVehicleType(index);
-                                },
-                                radius: 5,
-                                child: Stack(children: [
-
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                      border: Border.all(color: Colors.grey.shade400, width: selected ? 0.7 : 0.2),
-                                    ),
-                                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-                                    child: Text(vehicleType[index], style: robotoRegular.copyWith(fontSize: 12, fontWeight: selected ? FontWeight.bold : FontWeight.normal)),
-                                  ),
-
-                                  if (selected)
-                                    Positioned(
-                                      right: 0.1, top: 0.1,
-                                      child: Image.asset(Images.checkMark, height: 14, width: 14),
-                                    ),
-                                ]),
-                              ),
-                            );
-                          },
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Text('vehicle_type'.tr, style: robotoBold.copyWith(fontSize: 14)),
                         ),
-                      ),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                        SizedBox(
+                          height: 30,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: taxiHomeController.vehicleCategoryModel!.vehicles!.length,
+                            itemBuilder: (context, index) {
+                              int id = taxiHomeController.vehicleCategoryModel!.vehicles![index].id!;
+                              bool selected = taxiHomeController.selectedCategoryIds.contains(id);
+                              return Padding(
+                                padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                child: CustomInkWell(
+                                  onTap: (){
+                                    taxiHomeController.addOrRemoveCategory(id);
+                                  },
+                                  radius: 5,
+                                  child: Stack(children: [
+
+                                    Container(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(5),
+                                        border: Border.all(color: Colors.grey.shade400, width: selected ? 0.7 : 0.2),
+                                      ),
+                                      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                                      child: Text(
+                                        taxiHomeController.vehicleCategoryModel!.vehicles![index].name??'',
+                                        style: robotoRegular.copyWith(fontSize: 12, fontWeight: selected ? FontWeight.bold : FontWeight.normal),
+                                      ),
+                                    ),
+
+                                    if (selected)
+                                      Positioned(
+                                        right: 0.1, top: 0.1,
+                                        child: InkWell(
+                                          onTap: ()=> taxiHomeController.addOrRemoveCategory(id, isRemove: true),
+                                          child: Image.asset(Images.checkMark, height: 14, width: 14),
+                                        ),
+                                      ),
+                                  ]),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+
+                       const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                      ]) : const SizedBox(),
 
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -196,14 +220,14 @@ class VehicleFilterWidget extends StatelessWidget {
                         height: 30,
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
-                          itemCount: totalSeats.length,
+                          itemCount: AppConstants.seats.length,
                           itemBuilder: (context, index) {
-                            bool selected = index == taxiLocationController.filterSeatIndex;
+                            bool selected = taxiHomeController.selectedSeatingCapacity.contains(AppConstants.seats[index]);
                             return Padding(
                               padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                               child: CustomInkWell(
                                 onTap: (){
-                                  taxiLocationController.selectSeat(index);
+                                  taxiHomeController.addOrRemoveSeatingCapacity(AppConstants.seats[index]);
                                 },
                                 radius: 5,
                                 child: Stack(children: [
@@ -214,13 +238,16 @@ class VehicleFilterWidget extends StatelessWidget {
                                       border: Border.all(color: Colors.grey.shade400, width: selected ? 0.7 : 0.2),
                                     ),
                                     padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-                                    child: Text(totalSeats[index], style: robotoRegular.copyWith(fontSize: 12, fontWeight: selected ? FontWeight.bold : FontWeight.normal)),
+                                    child: Text('${AppConstants.seats[index]} ${'seats'.tr}', style: robotoRegular.copyWith(fontSize: 12, fontWeight: selected ? FontWeight.bold : FontWeight.normal)),
                                   ),
 
                                   if (selected)
                                     Positioned(
                                       right: 0.1, top: 0.1,
-                                      child: Image.asset(Images.checkMark, height: 14, width: 14),
+                                      child: InkWell(
+                                        onTap: ()=> taxiHomeController.addOrRemoveSeatingCapacity(AppConstants.seats[index], isRemove: true),
+                                        child: Image.asset(Images.checkMark, height: 14, width: 14),
+                                      ),
                                     ),
                                 ]),
                               ),
@@ -236,44 +263,55 @@ class VehicleFilterWidget extends StatelessWidget {
                         child: Text('colling'.tr, style: robotoBold.copyWith(fontSize: 14)),
                       ),
 
-                      SizedBox(
-                        height: 30,
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: colling.length,
-                          itemBuilder: (context, index) {
-                            bool selected = index == taxiLocationController.filterColling;
-                            return Padding(
-                              padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                              child: CustomInkWell(
-                                onTap: (){
-                                  taxiLocationController.selectColling(index);
-                                },
-                                radius: 5,
-                                child: Stack(children: [
+                      Row(children: [
+                        Stack(children: [
 
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(5),
-                                      border: Border.all(color: Colors.grey.shade400, width: selected ? 0.7 : 0.2),
-                                    ),
-                                    padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
-                                    child: Text(colling[index], style: robotoRegular.copyWith(fontSize: 12, fontWeight: selected ? FontWeight.bold : FontWeight.normal)),
-                                  ),
-
-                                  if (selected)
-                                    Positioned(
-                                      right: 0.1, top: 0.1,
-                                      child: Image.asset(Images.checkMark, height: 14, width: 14),
-                                    ),
-                                ]),
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(5),
+                              border: Border.all(color: Colors.grey.shade400, width: taxiHomeController.airCondition ? 0.7 : 0.2),
+                            ),
+                            child: CustomInkWell(
+                              onTap: ()=> taxiHomeController.toggleAirCondition(),
+                              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                              child: Text('air_conditioned'.tr,
+                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, fontWeight: taxiHomeController.airCondition ? FontWeight.bold : FontWeight.normal),
                               ),
-                            );
+                            ),
+                          ),
 
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: Dimensions.paddingSizeLarge),
+                          if(taxiHomeController.airCondition)
+                            Positioned(
+                              right: 0.1, top: 0.1,
+                              child: Image.asset(Images.checkMark, height: 14, width: 14),
+                            ),
+                        ]),
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                        Stack(children: [
+
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(5),
+                              border: Border.all(color: Colors.grey.shade400, width: taxiHomeController.nonAirCondition ? 0.7 : 0.2),
+                            ),
+                            child: CustomInkWell(
+                              onTap: ()=> taxiHomeController.toggleNonAirCondition(),
+                              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                              child: Text('no_air_conditioned'.tr,
+                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, fontWeight: taxiHomeController.nonAirCondition ? FontWeight.bold : FontWeight.normal),
+                              ),
+                            ),
+                          ),
+
+                          if(taxiHomeController.nonAirCondition)
+                            Positioned(
+                              right: 0.1, top: 0.1,
+                              child: Image.asset(Images.checkMark, height: 14, width: 14),
+                            ),
+                        ]),
+                      ]),
+                      const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
 
                     ]),
                   ),

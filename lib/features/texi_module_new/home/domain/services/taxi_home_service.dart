@@ -3,6 +3,7 @@ import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_category_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/repositories/taxi_home_repository_interface.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/services/taxi_home_service_interface.dart';
@@ -32,8 +33,17 @@ class TaxiHomeService implements TaxiHomeServiceInterface {
   }
 
   @override
-  Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name}) async {
-    return await taxiHomeRepositoryInterface.getSelectedCars(name: name, offset: offset);
+  Future<VehicleCategoryModel?> getVehicleCategories({required int offset}) async {
+    return await taxiHomeRepositoryInterface.getVehicleCategories(offset: offset);
+  }
+
+  @override
+  Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name, String? tripType,
+    double? minPrice, double? maxPrice, List<int>? brandIds, List<int>? seatingCapacity,
+    bool? airCondition, bool? nonAirCondition, List<int>? categoryIds}) async {
+    return await taxiHomeRepositoryInterface.getSelectedCars(name: name, offset: offset, tripType: tripType,
+    minPrice: minPrice, maxPrice: maxPrice, brandIds: brandIds, seatingCapacity: seatingCapacity,
+    airCondition: airCondition, nonAirCondition: nonAirCondition, categoryIds: categoryIds);
   }
 
   @override
