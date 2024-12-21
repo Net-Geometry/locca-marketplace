@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
+import 'package:sixam_mart/features/texi_module_new/common/widgets/rant_cart_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/search_vehicle_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/taxi_cart_screen.dart';
@@ -44,19 +45,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
         ),
         title: Text('select_vehicle'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
         centerTitle: true,
-        actions: [Stack(children: [
-
-          IconButton(icon: const Icon(Icons.car_crash, size: 20), onPressed: () {Get.toNamed('/cart-vehicle');}),
-
-          Positioned(right: 7, top: 7,
-            child: Container(
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(50)),
-              constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
-              child: Text('2', style: robotoMedium.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeExtraSmall), textAlign: TextAlign.center,),
-            ),
-          ),
-        ])],
+        actions: const [RantCartWidget(), SizedBox(width: Dimensions.paddingSizeSmall)],
       ),
 
       body: GetBuilder<TaxiHomeController>(
@@ -207,27 +196,6 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
           ]);
         }
       ),
-
-      // bottomNavigationBar: BottomAppBar(height: 72,
-      //   child: Container(
-      //     decoration: BoxDecoration(
-      //       color: Theme.of(context).cardColor,
-      //       boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10)],
-      //     ),
-      //     padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraLarge, left: Dimensions.paddingSizeExtraLarge, top: Dimensions.paddingSizeExtraSmall),
-      //     child: SafeArea(
-      //       child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      //         Text('2 Vehicle Selected', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: const Color(0xFF313F38))),
-      //
-      //         CustomButton(
-      //           buttonText: 'view_cart'.tr,
-      //           width: 100,
-      //           onPressed: ()=> Get.to(()=> const TaxiCartScreen()),
-      //         ),
-      //       ]),
-      //     ),
-      //   ),
-      // ),
     );
   }
 }
