@@ -30,6 +30,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
   void initState() {
     super.initState();
 
+    Get.find<TaxiHomeController>().initFilterSetup();
     Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: null);
   }
 
@@ -99,7 +100,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                         child: InkWell(
                           onTap: () {
                             Get.bottomSheet(
-                              const VehicleFilterWidget(),
+                              VehicleFilterWidget(searchCarName: searchName),
                               backgroundColor: Colors.transparent, isScrollControlled: true,
                             );
                           },
@@ -158,7 +159,10 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                         return VehicleCard(vehicle: taxiHomeController.selectedCarsModel!.vehicles![index]);
                       },
                     ),
-                  ) : const SizedBox() : const Center(child: CircularProgressIndicator()),
+                  ) : Padding(
+                    padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraOverLarge),
+                    child: Text('no_vehicle_available'.tr, style: robotoMedium),
+                  ) : const Center(child: CircularProgressIndicator()),
 
                   // taxiHomeController.selectedCarsModel != null ? taxiHomeController.selectedCarsModel!.vehicles!.isNotEmpty ? ListView.builder(
                   //   scrollDirection: Axis.vertical,

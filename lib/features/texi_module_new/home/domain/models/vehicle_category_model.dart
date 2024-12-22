@@ -8,8 +8,8 @@ class VehicleCategoryModel {
 
   VehicleCategoryModel.fromJson(Map<String, dynamic> json) {
     totalSize = json['total_size'];
-    limit = json['limit'];
-    offset = json['offset'];
+    limit = json['limit'] != null ? int.parse(json['limit'].toString()) : null;
+    offset = json['offset'] != null ? int.parse(json['offset'].toString()) : null;
     if (json['vehicles'] != null) {
       vehicles = <Vehicles>[];
       json['vehicles'].forEach((v) {

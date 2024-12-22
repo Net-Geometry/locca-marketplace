@@ -6,6 +6,7 @@ import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_con
 import 'package:sixam_mart/features/texi_module_new/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -13,8 +14,8 @@ import 'package:sixam_mart/util/styles.dart';
 
 
 class VehicleFilterWidget extends StatefulWidget {
-
-  const VehicleFilterWidget({super.key});
+  final String searchCarName;
+  const VehicleFilterWidget({super.key, required this.searchCarName});
 
   @override
   State<VehicleFilterWidget> createState() => _VehicleFilterWidgetState();
@@ -88,14 +89,14 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                         child: Row( mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
 
                           RichText(text: TextSpan(children: <TextSpan>[
-                            TextSpan(text: '\$50', style: robotoRegular.copyWith(color: Colors.black, fontSize: 14)),
+                            TextSpan(text: PriceConverter.convertPrice(taxiHomeController.minPrice), style: robotoRegular.copyWith(color: Colors.black, fontSize: 14)),
                             TextSpan(text: '/hr', style: robotoRegular.copyWith(color: Colors.grey.shade600, fontSize: 14))])
                           ),
 
                           Container(width: 1, height: 23, color: const Color(0xFFCFD6E4),),
 
                           RichText(text: TextSpan(children: <TextSpan>[
-                            TextSpan(text: '\$150', style: robotoRegular.copyWith(color: Colors.black, fontSize: 14)),
+                            TextSpan(text: PriceConverter.convertPrice(taxiHomeController.maxPrice), style: robotoRegular.copyWith(color: Colors.black, fontSize: 14)),
                             TextSpan(text: '/hr', style: robotoRegular.copyWith(color: Colors.grey.shade600, fontSize: 14))])
                           )],
                         ),
@@ -105,18 +106,31 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                       // const CustomSlider(),
 
                       RangeSlider(
-                        values: RangeValues(40, 100),
-                        max: 200,
+                        values: RangeValues(taxiHomeController.minPrice, taxiHomeController.maxPrice),
+                        max: 10000,
                         min: 0,
-                        divisions: 200,
+                        divisions: 10000,
                         activeColor: Theme.of(context).primaryColor,
                         inactiveColor: Theme.of(context).primaryColor.withOpacity(0.3),
-                        // labels: RangeLabels(searchController.lowerValue.toString(), searchController.upperValue.toString()),
+                        labels: RangeLabels(taxiHomeController.minPrice.toString(), taxiHomeController.maxPrice.toString()),
                         onChanged: (RangeValues rangeValues) {
-                          print('=======range: $rangeValues');
-                          // searchController.setLowerAndUpperValue(rangeValues.start, rangeValues.end);
+                          taxiHomeController.setMinAndMaxPrice(rangeValues.start, rangeValues.end);
                         },
                       ),
+
+                      // RangeSlider(
+                      //   values: RangeValues(40, 100),
+                      //   max: 200,
+                      //   min: 0,
+                      //   divisions: 200,
+                      //   activeColor: Theme.of(context).primaryColor,
+                      //   inactiveColor: Theme.of(context).primaryColor.withOpacity(0.3),
+                      //   // labels: RangeLabels(searchController.lowerValue.toString(), searchController.upperValue.toString()),
+                      //   onChanged: (RangeValues rangeValues) {
+                      //     print('=======range: $rangeValues');
+                      //     // searchController.setLowerAndUpperValue(rangeValues.start, rangeValues.end);
+                      //   },
+                      // ),
 
                       Text('brands'.tr, style: robotoBold.copyWith(fontSize: 14),),
                       const SizedBox(height: 10),
@@ -156,7 +170,8 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                       ),
                       const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                     taxiHomeController.vehicleCategoryModel != null && taxiHomeController.vehicleCategoryModel!.vehicles!.isNotEmpty ? Column(children: [
+                     taxiHomeController.vehicleCategoryModel != null && taxiHomeController.vehicleCategoryModel!.vehicles!.isNotEmpty ? Column(
+                         crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 10),
@@ -195,10 +210,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                                     if (selected)
                                       Positioned(
                                         right: 0.1, top: 0.1,
-                                        child: InkWell(
-                                          onTap: ()=> taxiHomeController.addOrRemoveCategory(id, isRemove: true),
-                                          child: Image.asset(Images.checkMark, height: 14, width: 14),
-                                        ),
+                                        child: Image.asset(Images.checkMark, height: 14, width: 14),
                                       ),
                                   ]),
                                 ),
@@ -244,10 +256,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                                   if (selected)
                                     Positioned(
                                       right: 0.1, top: 0.1,
-                                      child: InkWell(
-                                        onTap: ()=> taxiHomeController.addOrRemoveSeatingCapacity(AppConstants.seats[index], isRemove: true),
-                                        child: Image.asset(Images.checkMark, height: 14, width: 14),
-                                      ),
+                                      child: Image.asset(Images.checkMark, height: 14, width: 14),
                                     ),
                                 ]),
                               ),
@@ -330,7 +339,10 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
             child: SafeArea(
               child: CustomButton(
                 buttonText: 'apply_filter'.tr, height: 40,
-                onPressed: () => Get.back(),
+                onPressed: () {
+                  Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: widget.searchCarName, reload: true);
+                  Get.back();
+                },
               ),
             ),
           )

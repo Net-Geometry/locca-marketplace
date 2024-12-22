@@ -59,7 +59,7 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
                 child: InkWell(
                   onTap: () {
                     Get.bottomSheet(
-                      const VehicleFilterWidget(),
+                      const VehicleFilterWidget(searchCarName: '',),
                       backgroundColor: Colors.transparent, isScrollControlled: true,
                     );
                   },

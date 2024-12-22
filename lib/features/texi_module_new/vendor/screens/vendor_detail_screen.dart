@@ -264,7 +264,7 @@ class VendorDetailScreen extends StatelessWidget {
                         isScrollControlled: true,
                         context: context,
                         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(15), topRight: Radius.circular(15))),
-                        builder: (BuildContext context) => const VehicleFilterWidget(),
+                        builder: (BuildContext context) => const VehicleFilterWidget(searchCarName: '',),
                       );},
                     child: Icon(Icons.filter_list_outlined, size: 18, color: Theme.of(context).primaryColor),
                   ),

@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
@@ -37,11 +38,11 @@ class TaxiHomeController extends GetxController implements GetxService {
   String? _tripType = 'hourly';
   String? get tripType => _tripType;
 
-  double? _minPrice = 0;
-  double? get minPrice => _minPrice;
+  double _minPrice = 0;
+  double get minPrice => _minPrice;
 
-  double? _maxPrice = 0;
-  double? get maxPrice => _maxPrice;
+  double _maxPrice = 1000;
+  double get maxPrice => _maxPrice;
 
   List<int> _brandIds = [];
   List<int> get brandIds => _brandIds;
@@ -57,6 +58,16 @@ class TaxiHomeController extends GetxController implements GetxService {
 
   bool _nonAirCondition = false;
   bool get nonAirCondition => _nonAirCondition;
+
+  void initFilterSetup() {
+    _tripType = 'hourly';
+    _minPrice = 0;
+    _brandIds = [];
+    _selectedSeatingCapacity = [];
+    _selectedCategoryIds = [];
+    _airCondition = false;
+    _nonAirCondition = false;
+  }
 
   Future<void> getTopRatedCarList(int offset, bool reload, {DataSourceEnum source = DataSourceEnum.local}) async {
     if(reload) {
@@ -126,7 +137,6 @@ class TaxiHomeController extends GetxController implements GetxService {
   Future<void> getSelectedCars({String? name, required int offset, bool reload = false}) async {
     _selectedCarsModel = null;
     if(reload) {
-      _selectedCarsModel = null;
       update();
     }
     if(name != null && name.isNotEmpty) {
@@ -135,8 +145,13 @@ class TaxiHomeController extends GetxController implements GetxService {
       }
       taxiHomeServiceInterface.saveSearchHistory(_searchHistoryList);
     }
+    _tripType = Get.find<TaxiLocationController>().tripType;
+
     SelectedCarsModel? carsModel;
-    carsModel = await taxiHomeServiceInterface.getSelectedCars(name: name, offset: offset);
+    carsModel = await taxiHomeServiceInterface.getSelectedCars(
+      name: name, offset: offset, tripType: _tripType, minPrice: _minPrice, maxPrice: _maxPrice,
+      brandIds: _brandIds, seatingCapacity: _selectedSeatingCapacity, airCondition: _airCondition, nonAirCondition: _nonAirCondition, categoryIds: _selectedCategoryIds,
+    );
 
     if (carsModel != null) {
       if (offset == 1) {
@@ -189,13 +204,9 @@ class TaxiHomeController extends GetxController implements GetxService {
     update();
   }
 
-  void setMinPrice(double price) {
-    _minPrice = price;
-    update();
-  }
-
-  void setMaxPrice(double price) {
-    _maxPrice = price;
+  void setMinAndMaxPrice(double lower, double upper) {
+    _minPrice = lower;
+    _maxPrice = upper;
     update();
   }
 
@@ -208,8 +219,8 @@ class TaxiHomeController extends GetxController implements GetxService {
     update();
   }
 
-  void addOrRemoveSeatingCapacity(int count, {bool isRemove = false}) {
-    if(isRemove) {
+  void addOrRemoveSeatingCapacity(int count) {
+    if(_selectedSeatingCapacity.contains(count)) {
       _selectedSeatingCapacity.removeWhere((i)=> (i==count));
     } else {
       _selectedSeatingCapacity.add(count);
@@ -217,8 +228,8 @@ class TaxiHomeController extends GetxController implements GetxService {
     update();
   }
 
-  void addOrRemoveCategory(int id, {bool isRemove = false}) {
-    if(isRemove) {
+  void addOrRemoveCategory(int id) {
+    if(_selectedCategoryIds.contains(id)) {
       _selectedCategoryIds.removeWhere((i)=> (i==id));
     } else {
       _selectedCategoryIds.add(id);
