@@ -366,35 +366,13 @@ class TaxiLocationController extends GetxController implements GetxService {
       update();
 
       print('=========check : isFrom: $fromAddress');
-      // if (fromAddress) {
-      // Position _position = Position(
-      //   latitude: position!.target.latitude,
-      //   longitude: position.target.longitude,
-      //   timestamp: DateTime.now(),
-      //   heading: 1,
-      //   accuracy: 1,
-      //   altitude: 1,
-      //   speedAccuracy: 1,
-      //   speed: 1,
-      //   altitudeAccuracy: 1,
-      //   headingAccuracy: 1,
-      // );
-      // } else {
-      //   _pickPosition = Position(
-      //     latitude: position!.target.latitude, longitude: position.target.longitude, timestamp: DateTime.now(),
-      //     heading: 1, accuracy: 1, altitude: 1, speedAccuracy: 1, speed: 1, altitudeAccuracy: 1, headingAccuracy: 1,
-      //   );
-      // }
+
       ZoneResponseModel response0 = await Get.find<LocationController>().getZone(
           positionLatLng.latitude.toString(), positionLatLng.longitude.toString(), false);
-      // _buttonDisabled = !responseModel.isSuccess;
-      // if (_changeAddress) {
+
       String addressFromGeocode = await Get.find<LocationController>().getAddressFromGeocode(
           LatLng(positionLatLng.latitude, positionLatLng.longitude));
-      //   fromAddress ? _address = addressFromGeo-code : _pickAddress = addressFromGeocode;
-      // } else {
-      //   _changeAddress = true;
-      // }
+
       AddressModel address0 = AddressModel(
         address: addressFromGeocode,
         addressType: 'others',

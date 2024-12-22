@@ -124,10 +124,10 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                     ),
 
                     Expanded(child: Column(children: [
-                      RiderAddressInputField(isFormAddress: true, mapController: _mapController),
+                      RiderAddressInputField(isFormAddress: true, showInMapView: true, mapController: _mapController),
 
                       const Divider(endIndent: 10),
-                      RiderAddressInputField(isFormAddress: false, mapController: _mapController),
+                      RiderAddressInputField(isFormAddress: false, showInMapView: true, mapController: _mapController),
                     ])),
 
                   ],

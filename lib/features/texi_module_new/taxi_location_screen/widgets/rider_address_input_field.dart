@@ -7,10 +7,12 @@ import 'package:sixam_mart/features/location/domain/models/prediction_model.dart
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
 class RiderAddressInputField extends StatelessWidget {
   final bool isFormAddress;
+  final bool? showInMapView;
   final GoogleMapController? mapController;
-  const RiderAddressInputField({super.key, required this.isFormAddress, required this.mapController});
+  const RiderAddressInputField({super.key, required this.isFormAddress, required this.mapController, this.showInMapView = true});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,16 @@ class RiderAddressInputField extends StatelessWidget {
             children: [
 
               Expanded(
-                child: TypeAheadField(
+                child: showInMapView! ? InkWell(
+                  onTap: ()=> taxiLocationController.selectLocationType(isForm: isFormAddress),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                    child: Text(
+                        isFormAddress ? taxiLocationController.formTextEditingController.text : taxiLocationController.toTextEditingController.text,
+                      style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.left,
+                    ),
+                  ),
+                ) : TypeAheadField(
                   textFieldConfiguration: TextFieldConfiguration(
                     controller: isFormAddress ? taxiLocationController.formTextEditingController : taxiLocationController.toTextEditingController,
                     textInputAction: TextInputAction.search,
