@@ -24,8 +24,6 @@ import 'package:sixam_mart/util/app_constants.dart';
       }else {
         _handleUserRouting();
       }
-    } else if (GetPlatform.isWeb) {
-      Get.offNamed(RouteHelper.getInitialRoute());
     }
   }
 
