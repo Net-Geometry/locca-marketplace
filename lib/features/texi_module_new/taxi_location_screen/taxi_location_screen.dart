@@ -185,10 +185,10 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 child: SafeArea(
                   child: Builder(
                     builder: (context) {
-                      print('======from to addedss: ${taxiLocationController.fromAddress} // ${taxiLocationController.toAddress}');
+                      print('======from to addedss: ${taxiLocationController.fromAddress} // ${taxiLocationController.toAddress} // ${taxiLocationController.buttonDisabled} || ${taxiLocationController.isLoading}');
                       return CustomButton(
                         buttonText: 'confirm'.tr,
-                        onPressed: (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null) || (taxiLocationController.buttonDisabled || taxiLocationController.isLoading)
+                        onPressed: (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null) || (/*taxiLocationController.buttonDisabled ||*/ taxiLocationController.isLoading)
                             ? null : () {
                             taxiLocationController.setFromToMarker(
                               _mapController,

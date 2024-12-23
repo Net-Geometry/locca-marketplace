@@ -1,5 +1,6 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/repository/taxi_repository_interface.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/services/taxi_location_service_interface.dart';
 
@@ -16,4 +17,16 @@ class TaxiLocationService implements TaxiLocationServiceInterface{
   Future<Response> getRouteBetweenCoordinates(LatLng origin, LatLng destination) async {
     return await taxiRepositoryInterface.getRouteBetweenCoordinates(origin, destination);
   }
+
+  @override
+  Future<List<AddressModel>> getSearchAddresses() {
+    return taxiRepositoryInterface.getSearchAddresses();
+  }
+
+  @override
+  Future<void> saveSearchAddress(List<AddressModel> addresses) async {
+    await taxiRepositoryInterface.saveSearchAddress(addresses);
+  }
+
+
 }

@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/common/widgets/custom_debounce_widget.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/location/domain/models/prediction_model.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/taxi_location_suggestion_screen.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -28,7 +30,10 @@ class RiderAddressInputField extends StatelessWidget {
 
               Expanded(
                 child: showInMapView! ? InkWell(
-                  onTap: ()=> taxiLocationController.selectLocationType(isForm: isFormAddress),
+                  onTap: () {
+                    taxiLocationController.selectLocationType(isForm: isFormAddress);
+                    Get.to(()=> TaxiLocationSuggestionScreen(mapController: mapController));
+                  },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                     child: Text(
@@ -80,6 +85,7 @@ class RiderAddressInputField extends StatelessWidget {
                   },
                   onSuggestionSelected: (PredictionModel suggestion) {
                     taxiLocationController.setLocationFromPlace(suggestion.placeId, suggestion.description, isFormAddress, mapController);
+                    Get.back();
                   },
                 ),
               ),

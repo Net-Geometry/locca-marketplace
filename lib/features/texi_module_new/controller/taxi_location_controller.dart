@@ -45,6 +45,9 @@ class TaxiLocationController extends GetxController implements GetxService {
   AddressModel? _toAddress;
   AddressModel? get toAddress => _toAddress;
 
+  List<AddressModel>? _historyAddress;
+  List<AddressModel>? get historyAddress => _historyAddress;
+
   final MarkerId _myMarkerId = const MarkerId('my_marker');
   final MarkerId _fromMarkerId = const MarkerId('from_marker');
   final MarkerId _toMarkerId = const MarkerId('to_marker');
@@ -278,11 +281,28 @@ class TaxiLocationController extends GetxController implements GetxService {
     update();
   }
 
+  Future<void> getHistoryAddresses() async {
+    _historyAddress = await taxiLocationServiceInterface.getSearchAddresses();
+    print('=======history: $_historyAddress');
+    update();
+  }
+
+  void setSuggestionAddress(AddressModel address, GoogleMapController? mapController) {
+    if(_isFormSelected) {
+      _formTextEditingController.text = address.address!;
+      setFromAddress(address, mapController);
+    }else {
+      _toTextEditingController.text = address.address!;
+      setToAddress(address, mapController);
+    }
+  }
+
   void setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to}) async {
     // _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
     final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 100);
     final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 100);
 
+    _markers = {};
     Marker fromMarker = Marker(
       markerId: _fromMarkerId, position: from, visible: true,
       icon: BitmapDescriptor.fromBytes(fromMarkerIcon),
@@ -296,7 +316,7 @@ class TaxiLocationController extends GetxController implements GetxService {
     _showFromToMarker = true;
     mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 150));
 
-    // generatePolyLines(from: from, to: to);
+    generatePolyLines(from: from, to: to);
     // _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
     // _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
     if (kDebugMode) {
@@ -305,14 +325,23 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
     update();
 
-    Future.delayed(const Duration(milliseconds: 500)).then((value) async{
+    Future.delayed(const Duration(milliseconds: 1000)).then((value) async{
       Uint8List? mapImage = await mapController!.takeSnapshot();
       if(mapImage!= null) {
         _mapScreenshot = mapImage;
-
+        await _setAddressesInSharedPref(_fromAddress!);
         Get.toNamed(RouteHelper.getTaxiLocationResultRoute());
       }
     });
+  }
+
+  Future<void> _setAddressesInSharedPref(AddressModel address) async {
+    List<AddressModel> localAddressList = [];
+    _historyAddress!.add(address);
+    for(int i=0; i < (_historyAddress!.length > 5 ? 5 : _historyAddress!.length); i++) {
+      localAddressList.add(_historyAddress![i]);
+    }
+    await taxiLocationServiceInterface.saveSearchAddress(localAddressList);
   }
 
   Future<List<LatLng>> generatePolyLines({required LatLng from, required LatLng to}) async {
@@ -382,6 +411,7 @@ class TaxiLocationController extends GetxController implements GetxService {
         contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
       );
       if (response0.isSuccess) {
+        print('===sone ids: ${AddressHelper.getUserAddressFromSharedPref()!.zoneIds!} ==> ${response0.zoneIds}');
         if (AddressHelper.getUserAddressFromSharedPref()!.zoneIds!.contains(response0.zoneIds[0])) {
           address0.zoneId = response0.zoneIds[0];
           address0.zoneIds = [];
