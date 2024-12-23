@@ -99,8 +99,9 @@ class MapRecentSavedAddress extends StatelessWidget {
 
             CustomInkWell(
               onTap: () {
-                _checkPermission(() {
-                  // locationController.getCurrentLocation(true, mapController: locationController.mapController);
+                _checkPermission(() async {
+                  await taxiLocationController.getCurrentLocation(mapController);
+                  Get.back();
                 });
               },
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),

@@ -1,10 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
+import 'package:sixam_mart/features/location/widgets/permission_dialog_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/animated_map_icon_extended.dart';
@@ -160,13 +163,9 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                   ),
                   child: FloatingActionButton(backgroundColor: Colors.white,
                     onPressed: () {
-                    taxiLocationController.getInitialLocation(null, _mapController);
-                      // showModalBottomSheet(
-                      //   isScrollControlled: true,
-                      //   context: context,
-                      //   shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.zero),),
-                      //   builder: (BuildContext context) => const MapBottomSheetTripConfirmation(),
-                      // );
+                      _checkPermission(() {
+                        taxiLocationController.getCurrentLocation(_mapController);
+                      });
                     },
                     child: Icon(Icons.my_location, size: 35, color: Theme.of(context).primaryColor),
                   ),
@@ -411,5 +410,19 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
         }
       )),*/
     );
+  }
+
+  void _checkPermission(Function onTap) async {
+    LocationPermission permission = await Geolocator.checkPermission();
+    if(permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+    if(permission == LocationPermission.denied) {
+      showCustomSnackBar('you_have_to_allow'.tr);
+    }else if(permission == LocationPermission.deniedForever) {
+      Get.dialog(const PermissionDialogWidget());
+    }else {
+      onTap();
+    }
   }
 }
