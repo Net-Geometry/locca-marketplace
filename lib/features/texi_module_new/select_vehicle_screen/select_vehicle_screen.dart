@@ -6,6 +6,7 @@ import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/rant_cart_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/search_vehicle_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/taxi_cart_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
@@ -31,6 +32,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
     super.initState();
 
     Get.find<TaxiHomeController>().initFilterSetup();
+    Get.find<TaxiCartController>().getCarCartList();
     Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: null);
   }
 
@@ -156,7 +158,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return VehicleCard(vehicle: taxiHomeController.selectedCarsModel!.vehicles![index]);
+                        return VehicleCard(vehicle: taxiHomeController.selectedCarsModel!.vehicles![index], index: index);
                       },
                     ),
                   ) : Padding(

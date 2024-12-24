@@ -23,7 +23,6 @@ class TaxiLocationResultScreen extends StatefulWidget {
 }
 
 class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
-  TextEditingController estimateTimeController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +127,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                         CustomTextField(
-                          controller: estimateTimeController,
+                          controller: taxiLocationController.estimateTimeController,
                           hintText: 'Ex: 5',
                           labelText: 'estimate_time'.tr,
                         ),
@@ -151,6 +150,8 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                     onPressed: () {
                       if(taxiLocationController.finalTripDateTime == null) {
                         showCustomSnackBar('please_select_pickup_time'.tr);
+                      } else if(taxiLocationController.estimateTimeController.text.isEmpty) {
+                        showCustomSnackBar('please_enter_estimate_time'.tr);
                       } else {
                         Get.to(() => SelectVehicleScreen(fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress));
                       }

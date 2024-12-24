@@ -11,7 +11,8 @@ import '../../widgets/date_time_picker_sheet.dart';
 
 class PickupTimeCard extends StatelessWidget {
   final TaxiLocationController taxiLocationController;
-  const PickupTimeCard({super.key, required this.taxiLocationController});
+  final String? onlinePickupTime;
+  const PickupTimeCard({super.key, required this.taxiLocationController, this.onlinePickupTime});
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +34,9 @@ class PickupTimeCard extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text(
-                taxiLocationController.finalTripDateTime != null ? DateConverter.formatDate(taxiLocationController.finalTripDateTime!) : 'not_set_yet'.tr,
+              onlinePickupTime != null ? DateConverter.isoStringToReadableString(onlinePickupTime!)
+                  : taxiLocationController.finalTripDateTime != null
+                  ? DateConverter.formatDate(taxiLocationController.finalTripDateTime!) : 'not_set_yet'.tr,
               // '22 Aug 2024, 6:30 pm',
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
             ),

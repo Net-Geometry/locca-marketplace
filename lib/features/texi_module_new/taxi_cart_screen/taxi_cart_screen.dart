@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_rant_type_card.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
@@ -15,8 +17,21 @@ import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';
 import '../texi_module_repository/vehicle_repository.dart';
 
-class TaxiCartScreen extends StatelessWidget {
+class TaxiCartScreen extends StatefulWidget {
   const TaxiCartScreen({super.key});
+
+  @override
+  State<TaxiCartScreen> createState() => _TaxiCartScreenState();
+}
+
+class _TaxiCartScreenState extends State<TaxiCartScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    Get.find<TaxiCartController>().getCarCartList();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,8 +45,9 @@ class TaxiCartScreen extends StatelessWidget {
         Expanded(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge),
-            child: GetBuilder<TaxiLocationController>(
-              builder: (taxiLocationController) {
+            child: GetBuilder<TaxiCartController>(
+              builder: (taxiCartController) {
+
                 return Column(children: [
 
                   //Trip Details
@@ -48,30 +64,34 @@ class TaxiCartScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 8),
 
-                  TripFromToCard(fromAddress: taxiLocationController.fromAddress!, toAddress: taxiLocationController.toAddress!),
+                  TripFromToCard(
+                    fromAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.pickupLocation?.locationName??''),
+                    toAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.destinationLocation?.locationName??''),
+                  ),
                   const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                  PickupTimeCard(taxiLocationController: taxiLocationController),
+                  PickupTimeCard(taxiLocationController: Get.find<TaxiLocationController>(), onlinePickupTime: taxiCartController.carCartModel?.userData?.pickupTime),
                   const SizedBox(height: Dimensions.paddingSizeDefault),
 
                   //Rent type
-                  PickupRantTypeCard(taxiLocationController: taxiLocationController),
+                  PickupRantTypeCard(taxiLocationController: Get.find<TaxiLocationController>(), onlineTripType: taxiCartController.carCartModel?.userData?.rentalType, estimatedTime: taxiCartController.carCartModel?.userData?.estimatedHours),
                   const SizedBox(height: Dimensions.paddingSizeDefault),
 
                   Align(alignment: Alignment.topLeft,
                       child: Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault))
                   ),
 
-                  ListView.builder(
+                  taxiCartController.cartList.isNotEmpty ? ListView.builder(
                     scrollDirection: Axis.vertical,
-                    itemCount: TopRatedCarRepository.topCar.length,
+                    itemCount: taxiCartController.cartList.length,
                     padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
-                      return VehicleCard(vehicle: VehicleModel());
+                      return VehicleCard(vehicle: taxiCartController.cartList[index].vehicle!,
+                        index: index, carts: taxiCartController.cartList[index]);
                     },
-                  ),
+                  ) : Center(child: Text('cart_is_empty'.tr)),
 
                   InkWell(
                     onTap: (){

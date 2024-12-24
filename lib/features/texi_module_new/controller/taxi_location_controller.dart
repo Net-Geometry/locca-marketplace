@@ -58,6 +58,8 @@ class TaxiLocationController extends GetxController implements GetxService {
   TextEditingController _toTextEditingController = TextEditingController();
   TextEditingController get toTextEditingController => _toTextEditingController;
 
+  TextEditingController estimateTimeController = TextEditingController();
+
   double? _distance = -1;
   double? get distance => _distance;
 
@@ -328,8 +330,13 @@ class TaxiLocationController extends GetxController implements GetxService {
     mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 150));
 
     generatePolyLines(from: from, to: to);
-    // _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
-    // _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
+    if(_tripType == 'hourly') {
+      _distance = -1;
+      _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
+    } else {
+      _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
+      _duration = -1;
+    }
     if (kDebugMode) {
       print('--------------distance------ : $_distance');
       print('--------------duration------ : $_duration');

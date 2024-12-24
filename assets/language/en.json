@@ -1357,5 +1357,8 @@
   "air_conditioned": "Air Conditioned",
   "no_air_conditioned": "Non Air Conditioned",
   "colling": "Colling",
-  "recent_address": "Recent Address"
+  "recent_address": "Recent Address",
+  "estimated": "Estimated",
+  "selected_vehicle": "Selected Vehicle",
+  "please_enter_estimate_time": "Please enter estimate time"
 }

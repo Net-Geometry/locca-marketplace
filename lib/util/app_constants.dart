@@ -175,6 +175,10 @@ class AppConstants {
   static const String getVehicleCategoriesUri = '/api/v1/rental/vehicle/category-list';
   static const String getSelectVehiclesUri = '/api/v1/rental/vehicle/search/';
   static const String getSearchVehicleSuggestionUri = '/api/v1/rental/vehicle/search/suggestion';
+  static const String addToCarCartUri = '/api/v1/rental/user/cart/add-to-cart';
+  static const String updateCarCartUri = '/api/v1/rental/user/cart/update-cart';
+  static const String removeCarCartUri = '/api/v1/rental/user/cart/remove-vehicle';
+  static const String getCarCartListUri = '/api/v1/rental/user/cart/get-cart';
 
   /// Shared Key
   static const String theme = '6ammart_theme';

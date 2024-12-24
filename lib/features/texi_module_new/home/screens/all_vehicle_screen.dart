@@ -42,9 +42,9 @@ class _AllVehicleScreenState extends State<AllVehicleScreen> {
                   itemCount: taxiHomeController.topRatedCarsModel!.vehicles!.length,
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                   itemBuilder: (context, index) {
-                return VehicleCard(vehicle: taxiHomeController.topRatedCarsModel!.vehicles![index]);
-                            },
-                          )),
+                    return VehicleCard(vehicle: taxiHomeController.topRatedCarsModel!.vehicles![index], index: index);
+                    },
+                )),
               ) : const SizedBox() : const Center(child: CircularProgressIndicator());
         }
       ),

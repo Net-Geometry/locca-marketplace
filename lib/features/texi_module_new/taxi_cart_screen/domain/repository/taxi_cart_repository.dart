@@ -1,0 +1,67 @@
+import 'package:get/get_connect/http/src/response/response.dart';
+import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/repository/taxi_cart_repository_interface.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+
+class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
+  final ApiClient apiClient;
+  TaxiCartRepository({required this.apiClient});
+
+  @override
+  Future add(CarCart cart) async {
+    return await _addToCart(cart);
+  }
+
+  Future<CarCartModel?> _addToCart(CarCart cart) async {
+    CarCartModel? cartModel;
+    Response response = await apiClient.postData('${AppConstants.addToCarCartUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', cart.toJson());
+    if(response.statusCode == 200) {
+      cartModel = CarCartModel.fromJson(response.body);
+    }
+    return cartModel;
+  }
+
+  @override
+  Future delete(int? id) async {
+    CarCartModel? cartModel;
+    Response response = await apiClient.deleteData('${AppConstants.removeCarCartUri}/$id${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}');
+    if(response.statusCode == 200) {
+      cartModel = CarCartModel.fromJson(response.body);
+    }
+    return cartModel;
+  }
+
+  @override
+  Future get(String? id) {
+    // TODO: implement get
+    throw UnimplementedError();
+  }
+
+  @override
+  Future getList({int? offset}) {
+    return _getCartList();
+  }
+
+  Future<CarCartModel?> _getCartList() async {
+    CarCartModel? cartModel;
+    Response response = await apiClient.getData('${AppConstants.getCarCartListUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}');
+    if(response.statusCode == 200) {
+      cartModel = CarCartModel.fromJson(response.body);
+    }
+    return cartModel;
+  }
+
+  @override
+  Future update(Map<String, dynamic> body, int? id) async {
+    CarCartModel? cartModel;
+    Response response = await apiClient.postData('${AppConstants.updateCarCartUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', body);
+    if(response.statusCode == 200) {
+      cartModel = CarCartModel.fromJson(response.body);
+    }
+    return cartModel;
+  }
+  
+}

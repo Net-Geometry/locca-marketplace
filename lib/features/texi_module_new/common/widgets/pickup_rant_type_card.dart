@@ -9,7 +9,9 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 class PickupRantTypeCard extends StatelessWidget {
   final TaxiLocationController taxiLocationController;
-  const PickupRantTypeCard({super.key, required this.taxiLocationController});
+  final String? onlineTripType;
+  final int? estimatedTime;
+  const PickupRantTypeCard({super.key, required this.taxiLocationController, this.onlineTripType, this.estimatedTime});
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,7 @@ class PickupRantTypeCard extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text(
-              '${taxiLocationController.tripType.tr} (Estimated 5hr)',
+              '${onlineTripType != null ? onlineTripType!.tr : taxiLocationController.tripType.tr} (${'estimated'.tr} ${estimatedTime ?? taxiLocationController.estimateTimeController.text} ${'hour'.tr})',
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
             ),
           ]),

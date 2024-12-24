@@ -1,0 +1,100 @@
+
+import 'package:get/get.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/services/taxi_cart_service_interface.dart';
+
+class TaxiCartController extends GetxController implements GetxService {
+  final TaxiCartServiceInterface taxiCartServiceInterface;
+
+  TaxiCartController({required this.taxiCartServiceInterface});
+
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
+  CarCartModel? _carCartModel;
+  CarCartModel? get carCartModel => _carCartModel;
+
+  List<Carts> _cartList = [];
+  List<Carts> get cartList => _cartList;
+
+  Future<bool> addToCart(CarCart cart) async {
+    _isLoading = true;
+    bool success = false;
+    update();
+    CarCartModel? cartModel = await taxiCartServiceInterface.addToCart(cart);
+    if(cartModel != null) {
+      _cartList = [];
+      _cartList.addAll(cartModel.carts??[]);
+      _carCartModel = cartModel;
+      success = true;
+    }
+    _isLoading = false;
+    update();
+
+    return success;
+  }
+
+  Future<bool> getCarCartList() async {
+    _isLoading = true;
+    bool success = false;
+    // update();
+    CarCartModel? cartModel = await taxiCartServiceInterface.getCartList();
+    if(cartModel != null) {
+      _cartList = [];
+      _cartList!.addAll(cartModel.carts??[]);
+      _carCartModel = cartModel;
+      success = true;
+    }
+    _isLoading = false;
+    update();
+
+    return success;
+  }
+
+  int? getCartId(int cartIndex) {
+    return taxiCartServiceInterface.getCartId(cartIndex, _cartList);
+  }
+
+  int isExistInCart(int? vehicleId, int? cartIndex) {
+    return taxiCartServiceInterface.isExistInCart(_cartList, vehicleId, cartIndex);
+  }
+
+  int getCartQuantity(int cartIndex) {
+    return _cartList[cartIndex].quantity??1;
+  }
+
+
+  Future<void> setQuantity(bool isIncrement, int cartIndex, int? stock) async {
+    _isLoading = true;
+    update();
+
+    _cartList[cartIndex].quantity = await taxiCartServiceInterface.decideCarQuantity(isIncrement, _cartList, cartIndex, stock);
+
+    CarCartModel? cartModel = await taxiCartServiceInterface.updateToCart(_cartList[cartIndex].id!, _cartList[cartIndex].quantity!);
+    if(cartModel != null) {
+      _cartList = [];
+      _cartList.addAll(cartModel.carts??[]);
+      _carCartModel = cartModel;
+    }
+    _isLoading = false;
+    update();
+  }
+
+  Future<void> removeFromCart(int cartId) async {
+    _isLoading = true;
+    update();
+
+    CarCartModel? cartModel = await taxiCartServiceInterface.removeFromCart(cartId);
+    if(cartModel != null) {
+      _cartList = [];
+      _cartList.addAll(cartModel.carts??[]);
+      _carCartModel = cartModel;
+    }
+    _isLoading = false;
+    update();
+
+  }
+
+
+}

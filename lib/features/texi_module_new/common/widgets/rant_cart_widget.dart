@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/taxi_cart_screen.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -12,26 +13,30 @@ class RantCartWidget extends StatelessWidget {
     return CustomInkWell(
       onTap: ()=> Get.to(()=> const TaxiCartScreen()),
       radius: 50,
-      child: Stack(clipBehavior: Clip.none, children: [
+      child: GetBuilder<TaxiCartController>(
+        builder: (taxiCartController) {
+          return Stack(clipBehavior: Clip.none, children: [
 
-        Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).disabledColor.withOpacity(0.3),
-            shape: BoxShape.circle,
-          ),
-          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          child: Icon(Icons.directions_car, size: 20, color: Theme.of(context).primaryColor),
-        ),
+            Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).disabledColor.withOpacity(0.3),
+                shape: BoxShape.circle,
+              ),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              child: Icon(Icons.directions_car, size: 20, color: Theme.of(context).primaryColor),
+            ),
 
-        Positioned(
-          right: -5, top: -5,
-          child: Container(
-            padding: const EdgeInsets.all(5),
-            decoration: const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
-            child: Text('3', style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeExtraSmall)),
-          ),
-        ),
-      ]),
+            Positioned(
+              right: -5, top: -5,
+              child: Container(
+                padding: const EdgeInsets.all(5),
+                decoration: const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
+                child: Text("${taxiCartController.cartList.length}", style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeExtraSmall)),
+              ),
+            ),
+          ]);
+        }
+      ),
     );
   }
 }

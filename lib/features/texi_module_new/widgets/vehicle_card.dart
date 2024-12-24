@@ -4,18 +4,27 @@ import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/discount_tag.dart';
+import 'package:sixam_mart/common/widgets/quantity_button.dart';
+import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/featured_item.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class VehicleCard extends StatefulWidget {
   final VehicleModel vehicle;
-  const VehicleCard({super.key, required this.vehicle});
+  final Carts? carts;
+  final int index;
+  const VehicleCard({super.key, required this.vehicle, this.carts, required this.index});
 
   @override
   State<VehicleCard> createState() => _VehicleCardState();
@@ -143,10 +152,51 @@ class _VehicleCardState extends State<VehicleCard> {
                 )],
               ),
 
-              /*isCartPage ? */CustomButton(
-                buttonText: 'rent_this'.tr,
-                width: 100, height: 40,
-                onPressed: (){},
+              GetBuilder<TaxiCartController>(
+                builder: (taxiCartController) {
+                  int isExistInCartPosition = taxiCartController.isExistInCart(widget.vehicle.id, 0);
+                  int quantity = 1;
+                  int cartId = 0;
+                  if(isExistInCartPosition != -1) {
+                    quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
+                    cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
+                  }
+                  return isExistInCartPosition == -1 ? CustomButton(
+                    buttonText: 'rent_this'.tr,
+                    width: 100, height: 40,
+                    onPressed: (){
+                      _addToCart(taxiCartController);
+                    },
+                  ) : Padding(
+                    padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault+2),
+                    child: Row(children: [
+                      QuantityButton(
+                        onTap: taxiCartController.isLoading ? null : () {
+                          if (quantity > 1) {
+                            taxiCartController.setQuantity(false, isExistInCartPosition, 5);
+                          }else {
+                            taxiCartController.removeFromCart(cartId);
+                          }
+                        },
+                        isIncrement: false,
+                        showRemoveIcon: quantity == 1,
+                      ),
+
+                      Text(
+                        quantity.toString(),
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                      ),
+
+                      QuantityButton(
+                        onTap: taxiCartController.isLoading ? null : () {
+                          taxiCartController.setQuantity(true, isExistInCartPosition, 5);
+                        },
+                        isIncrement: true,
+                        color: taxiCartController.isLoading ? Theme.of(context).disabledColor : null,
+                      ),
+                    ]),
+                  );
+                }
               )
                  /* : SizedBox(height: 30, child: Row(children: [
 
@@ -168,5 +218,18 @@ class _VehicleCardState extends State<VehicleCard> {
         ),
       ),
     );
+  }
+
+  void _addToCart(TaxiCartController taxiCartController) {
+    TaxiLocationController locationController = Get.find<TaxiLocationController>();
+    Location pick = Location(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
+    Location destination = Location(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
+
+    String durationOrTime = locationController.tripType == 'hourly' ? locationController.duration.toString() : locationController.distance.toString();
+
+    CarCart cart = CarCart(vehicleId: widget.vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination, pickupTime: DateConverter.formatDate(locationController.finalTripDateTime!),
+        rentalType: locationController.tripType, estimatedHour: locationController.estimateTimeController.text, destinationTime: durationOrTime);
+
+    taxiCartController.addToCart(cart);
   }
 }
