@@ -8,6 +8,7 @@ import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_con
 import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_checkout_screen/taxi_checkout_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
@@ -118,11 +119,15 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
               Text('Estimated 5 hrs', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
               Text('\$3,489.87', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
             ]),
-            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            CustomButton(
-              buttonText: 'proceed_to_checkout'.tr,
-              onPressed: () {},
+            SafeArea(
+              child: CustomButton(
+                buttonText: 'proceed_to_checkout'.tr,
+                onPressed: () {
+                  Get.to(()=> const TaxiCheckoutScreen());
+                },
+              ),
             ),
           ]),
         ),

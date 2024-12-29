@@ -412,6 +412,7 @@ class UserData {
   String? rentalType;
   int? estimatedHours;
   int? distance;
+  double? totalCartPrice;
   int? isGuest;
   String? createdAt;
   String? updatedAt;
@@ -425,6 +426,7 @@ class UserData {
         this.rentalType,
         this.estimatedHours,
         this.distance,
+        this.totalCartPrice,
         this.isGuest,
         this.createdAt,
         this.updatedAt});
@@ -442,6 +444,7 @@ class UserData {
     rentalType = json['rental_type'];
     estimatedHours = json['estimated_hours'];
     distance = json['distance'];
+    totalCartPrice = json['total_cart_price']?.toDouble();
     isGuest = json['is_guest'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];

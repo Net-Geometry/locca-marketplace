@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/taxi_common_button.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_checkout_screen/widgets/checkout_vehicle_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/checkout_terms_and_condition.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/confirm_booking_request_bottom_sheet.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -15,64 +20,38 @@ class TaxiCheckoutScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(icon: Icon(Icons.arrow_back_ios, size: Dimensions.fontSizeLarge), onPressed: () {},),
-        title: Text('Checkout', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-        centerTitle: true,
-      ),
-
+      appBar: CustomAppBar(title: 'checkout'.tr),
       body: SingleChildScrollView(scrollDirection: Axis.vertical,
         child: Column(children: [
 
           //Selected Vehicle
-          Padding(padding: const EdgeInsets.only(right: Dimensions.paddingSizeLarge, left: Dimensions.paddingSizeLarge, bottom: 7),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(children: [
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                Text('Selected Vehicle', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
-                GestureDetector(
-                    onTap: () {},
-                    child: Icon(Icons.edit, size: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor,),
+                CustomInkWell(
+                  onTap: ()=> Get.back(),
+                  radius: Dimensions.radiusSmall,
+                  child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
                 ),
               ]),
 
-              SizedBox(height: 95,
-                child: Row(children: [
-
-                  Expanded(flex: 7,
-                    child: Container(height: 75,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        border: Border.all(color: Theme.of(context).cardColor, width: 2),
-                        boxShadow: [BoxShadow(color: Colors.grey.shade50.withOpacity(1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
-                      ),
-                      child: ClipRRect(borderRadius: BorderRadius.circular(Dimensions.radiusDefault), child: Image.asset(Images.carToyota, fit: BoxFit.cover),),
-                    ),
-                  ),
-                  const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                  Expanded(flex: 25, 
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                      Padding(padding: const EdgeInsets.only(top:Dimensions.paddingSizeSmall),
-                        child: Text('Mahindra XUV700 AX7', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis,),
-                      ),
-  
-                      Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
-                        child: Text('ABC rent a car', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.grey.shade700)),
-                      ),
-  
-                      Row(children: [
-
-                          Text('Quantity: ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                          Text('01 ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-
-                      ]),
-                    ])
-                  ),
-                ]),
+              GetBuilder<TaxiCartController>(
+                builder: (taxiCartController) {
+                  return ListView.builder(
+                    itemCount: taxiCartController.cartList.length,
+                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return CheckoutVehicleCard(cart: taxiCartController.cartList[index]);
+                    },
+                  );
+                }
               ),
             ]),
           ),
@@ -130,7 +109,8 @@ class TaxiCheckoutScreen extends StatelessWidget {
             )
           ]),
 
-          Container(height: Dimensions.paddingSizeExtraSmall,
+          Container(
+            height: Dimensions.paddingSizeExtraSmall,
             margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
             color: Theme.of(context).primaryColor.withOpacity(0.08),
           ),
@@ -170,8 +150,9 @@ class TaxiCheckoutScreen extends StatelessWidget {
           ),
 
           //Bill Details
-          const Padding(padding: EdgeInsets.only(right: Dimensions.paddingSizeLarge, left: Dimensions.paddingSizeLarge, top: Dimensions.paddingSizeExtraSmall, bottom: Dimensions.paddingSizeDefault),
-              child: BillDetailsWidget()
+          const Padding(
+            padding: EdgeInsets.only(right: Dimensions.paddingSizeLarge, left: Dimensions.paddingSizeLarge, top: Dimensions.paddingSizeExtraSmall, bottom: Dimensions.paddingSizeDefault),
+            child: BillDetailsWidget(),
           ),
 
           //Terms & Condition
@@ -229,20 +210,22 @@ class TaxiCheckoutScreen extends StatelessWidget {
               Text('\$28.55', style: robotoBold.copyWith(fontSize: 18),),
             ]),
 
-            Container(padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
-                child: TaxiCommonButton(
-                  label: 'Confirm Booking',
-                  color: const Color(0xFF93A2AE),
-                  onPressed: () {
-                    showModalBottomSheet(
-                      context: context,
-                      builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: false),
-                    );
-                  },
-                  minHeight: 45,
-                  minWidth: double.infinity,
-                )
+            Container(
+              padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+              child: TaxiCommonButton(
+                label: 'Confirm Booking',
+                color: const Color(0xFF93A2AE),
+                onPressed: () {
+                  // showModalBottomSheet(
+                  //   context: context,
+                  //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: false),
+                  // );
+                },
+                minHeight: 45,
+                minWidth: double.infinity,
               ),
+            ),
+
           ]),
         ),
       ),

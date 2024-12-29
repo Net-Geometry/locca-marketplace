@@ -119,7 +119,7 @@ class Store {
   String? storeBusinessModel;
   int? packageId;
   int? flatDeliveryFee;
-  int? pickupZoneId;
+  // int? pickupZoneId;
   String? comment;
   bool? isRecommended;
   int? minimumStockForWarning;
@@ -193,7 +193,7 @@ class Store {
         this.storeBusinessModel,
         this.packageId,
         this.flatDeliveryFee,
-        this.pickupZoneId,
+        // this.pickupZoneId,
         this.comment,
         this.isRecommended,
         this.minimumStockForWarning,
@@ -268,7 +268,7 @@ class Store {
     storeBusinessModel = json['store_business_model'];
     packageId = json['package_id'];
     flatDeliveryFee = json['flat_delivery_fee'];
-    pickupZoneId = json['pickup_zone_id'];
+    // pickupZoneId = json['pickup_zone_id'] != null ? int.parse(json['pickup_zone_id'].toString()) : null;
     comment = json['comment'];
     isRecommended = json['is_recommended'];
     minimumStockForWarning = json['minimum_stock_for_warning'];
@@ -356,7 +356,7 @@ class Store {
     data['store_business_model'] = this.storeBusinessModel;
     data['package_id'] = this.packageId;
     data['flat_delivery_fee'] = this.flatDeliveryFee;
-    data['pickup_zone_id'] = this.pickupZoneId;
+    // data['pickup_zone_id'] = pickupZoneId;
     data['comment'] = this.comment;
     data['is_recommended'] = this.isRecommended;
     data['minimum_stock_for_warning'] = this.minimumStockForWarning;

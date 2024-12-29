@@ -33,7 +33,7 @@ import 'package:sixam_mart/features/texi_module_new/screens/review_details_scree
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/search_vehicle_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/select_vehicle_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/taxi_cart_screen.dart';
-import 'package:sixam_mart/features/texi_module_new/screens/taxi_checkout_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_checkout_screen/taxi_checkout_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/taxi_order_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/screens/vendor_detail_screen.dart';

@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 
 import '../../../util/styles.dart';
 
 class BillDetailsWidget extends StatelessWidget {
-  const BillDetailsWidget({super.key});
+  final UserData? user;
+  const BillDetailsWidget({super.key, this.user});
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +17,7 @@ class BillDetailsWidget extends StatelessWidget {
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-            Text('Bill Details', style: robotoBold.copyWith(fontSize: 14)),
+            Text('bill_details'.tr, style: robotoBold.copyWith(fontSize: 14)),
 
             GestureDetector(
               onTap: () {},
@@ -23,16 +28,21 @@ class BillDetailsWidget extends StatelessWidget {
           const SizedBox(height: 12),
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('trip_cost'.tr, style: robotoRegular),
+            Text(PriceConverter.convertPrice(user?.totalCartPrice??0), style: robotoRegular, textDirection: TextDirection.ltr),
+          ]),
+
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-              Text('Trip Cost', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700)),
+              Text('trip_cost'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey.shade700)),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Padding(padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Text('Trip Discount', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700)),
-              ),
+              Text('trip_discount'.tr, style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700)),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Text('Coupon Discount', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
+              Text('coupon_discount'.tr, style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
 
             ]),
 
