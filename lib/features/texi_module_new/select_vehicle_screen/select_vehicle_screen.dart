@@ -180,23 +180,27 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
               ),
             ),
 
-            Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10)],
-              ),
-              padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraLarge, left: Dimensions.paddingSizeExtraLarge, top: Dimensions.paddingSizeExtraSmall),
-              child: SafeArea(
-                child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('2 Vehicle Selected', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: const Color(0xFF313F38))),
-
-                  CustomButton(
-                    buttonText: 'view_cart'.tr,
-                    width: 100, height: 40,
-                    onPressed: ()=> Get.to(()=> const TaxiCartScreen()),
+            GetBuilder<TaxiCartController>(
+              builder: (taxiCartController) {
+                return taxiCartController.cartList.isNotEmpty ? Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10)],
                   ),
-                ]),
-              ),
+                  padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraLarge, left: Dimensions.paddingSizeExtraLarge, top: Dimensions.paddingSizeExtraSmall),
+                  child: SafeArea(
+                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('${taxiCartController.cartList.length} ${'vehicle_selected'.tr}', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
+
+                      CustomButton(
+                        buttonText: 'view_cart'.tr,
+                        width: 100, height: 40,
+                        onPressed: ()=> Get.to(()=> const TaxiCartScreen()),
+                      ),
+                    ]),
+                  ),
+                ) : const SizedBox();
+              }
             ),
 
           ]);

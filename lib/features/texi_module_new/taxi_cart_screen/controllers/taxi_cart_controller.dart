@@ -42,7 +42,7 @@ class TaxiCartController extends GetxController implements GetxService {
     CarCartModel? cartModel = await taxiCartServiceInterface.getCartList();
     if(cartModel != null) {
       _cartList = [];
-      _cartList!.addAll(cartModel.carts??[]);
+      _cartList.addAll(cartModel.carts??[]);
       _carCartModel = cartModel;
       success = true;
     }

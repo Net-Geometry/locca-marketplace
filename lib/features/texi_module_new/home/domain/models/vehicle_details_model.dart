@@ -115,7 +115,7 @@ class VehicleModel {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     zoneId = json['zone_id'];
-    vehicleIdentitiesCount = json['vehicle_identities_count'];
+    vehicleIdentitiesCount = json['total_vehicle_count'];
     thumbnailFullUrl = json['thumbnail_full_url'];
     imagesFullUrl = json['images_full_url'].cast<String>();
     if (json['documents_full_url'] != null) {
@@ -165,7 +165,7 @@ class VehicleModel {
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     data['zone_id'] = this.zoneId;
-    data['vehicle_identities_count'] = this.vehicleIdentitiesCount;
+    data['total_vehicle_count'] = this.vehicleIdentitiesCount;
     data['thumbnail_full_url'] = this.thumbnailFullUrl;
     data['images_full_url'] = this.imagesFullUrl;
     if (this.documentsFullUrl != null) {

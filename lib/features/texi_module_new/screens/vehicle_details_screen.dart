@@ -3,9 +3,11 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_details_banner.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_grid_item.dart';
@@ -46,7 +48,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
       if(vehicle.seatingCapacity != null) {
         _categoryList.add(CategoryModel(icon: Images.taxiSeatIcon, name: vehicle.seatingCapacity!));
       }
-      if(vehicle.airCondition == 1) {
+      if(vehicle.airCondition!) {
         _categoryList.add(CategoryModel(icon: Images.taxiACIcon, name: 'AC'));
       }
       if(vehicle.transmissionType != null) {
@@ -232,26 +234,32 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
               ),
             ),
 
-            Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10)],
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
-              child: Column(children: [
+            GetBuilder<TaxiCartController>(builder: (taxiCartController) {
+              return GetBuilder<TaxiLocationController>(builder: (locationController) {
+                double durationOrTime = locationController.tripType == 'hourly' ? locationController.duration??0 : locationController.distance??0;
 
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                return Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10)],
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
+                  child: Column(children: [
 
-                  Text('Estimated 5 hrs', style: robotoRegular.copyWith(fontSize: 14),),
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                  Text('\$3,489.87', style: robotoBold.copyWith(fontSize: 18))
-                ]),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
+                      Text('${'estimated'.tr} ${durationOrTime.toStringAsFixed(2)} ${locationController.tripType == 'hourly' ? 'hr'.tr : 'min'.tr}', style: robotoRegular.copyWith(fontSize: 14),),
 
-                SafeArea(child: CustomButton(buttonText: 'rent_this_vehicle'.tr, onPressed: (){})),
+                      Text(PriceConverter.convertPrice((locationController.tripType == 'hourly' ? vehicle.hourlyPrice??0 : vehicle.distancePrice??0) * durationOrTime), style: robotoBold.copyWith(fontSize: 18))
+                    ]),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              ]),
-            ),
+                    SafeArea(child: CustomButton(buttonText: 'rent_this_vehicle'.tr, onPressed: () {})),
+
+                  ]),
+                );
+              });
+            }),
 
           ]) : const Center(child: CircularProgressIndicator());
         }

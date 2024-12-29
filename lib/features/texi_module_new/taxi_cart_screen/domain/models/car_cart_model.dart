@@ -13,7 +13,8 @@ class CarCartModel {
         carts!.add(new Carts.fromJson(v));
       });
     }
-    userData = json['user_data'] != null
+    print('======www===> ${json['user_data']}');
+    userData = json['user_data'] != null && json['user_data'] != '[]'
         ? UserData.fromJson(json['user_data'])
         : null;
   }
