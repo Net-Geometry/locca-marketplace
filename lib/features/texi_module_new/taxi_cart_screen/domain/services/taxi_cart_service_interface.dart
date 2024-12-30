@@ -4,7 +4,7 @@ import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/mode
 
 abstract class TaxiCartServiceInterface{
   Future<CarCartModel?> addToCart(CarCart cart);
-  Future<Response?> tripBook({required double tripAmount, required String tripType, required int providerId});
+  Future<Response> tripBook({required double tripAmount, required String tripType, required int providerId});
   Future<CarCartModel?> updateToCart(int cartId, int quantity);
   Future<CarCartModel?> removeFromCart(int cartId);
   Future<CarCartModel?> getCartList();

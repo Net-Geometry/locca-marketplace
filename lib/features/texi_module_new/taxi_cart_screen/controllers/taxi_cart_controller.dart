@@ -100,8 +100,10 @@ class TaxiCartController extends GetxController implements GetxService {
     _isLoading = true;
     bool success = false;
     update();
-    Response? response = await taxiCartServiceInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId);
-
+    Response response = await taxiCartServiceInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId);
+    if(response.statusCode == 200) {
+      success = true;
+    }
     _isLoading = false;
     update();
 

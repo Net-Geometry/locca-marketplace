@@ -2,5 +2,5 @@ import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:sixam_mart/interfaces/repository_interface.dart';
 
 abstract class TaxiCartRepositoryInterface<CarCart> implements RepositoryInterface<CarCart>{
-  Future<Response?> tripBook({required double tripAmount, required String tripType, required int providerId});
+  Future<Response> tripBook({required double tripAmount, required String tripType, required int providerId});
 }

@@ -16,7 +16,7 @@ class TaxiCartService implements TaxiCartServiceInterface {
   }
 
   @override
-  Future<Response?> tripBook({required double tripAmount, required String tripType, required int providerId}) async {
+  Future<Response> tripBook({required double tripAmount, required String tripType, required int providerId}) async {
     return await taxiCartRepositoryInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId);
   }
 

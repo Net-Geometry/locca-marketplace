@@ -230,8 +230,14 @@ class TaxiCheckoutScreen extends StatelessWidget {
                   child: CustomButton(
                     buttonText: 'confirm_booking'.tr,
                     onPressed: () {
-                      taxiCartController.tripBook(tripAmount: total, tripType: rentalType, providerId: providerId);
-                      // Get.to(()=> const TaxiCheckoutScreen());
+                      taxiCartController.tripBook(tripAmount: total, tripType: rentalType, providerId: providerId).then((success) {
+                        if(success) {
+                          showModalBottomSheet(
+                            context: context,
+                            builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: false),
+                          );
+                        }
+                      });
                     },
                   ),
                 ),
