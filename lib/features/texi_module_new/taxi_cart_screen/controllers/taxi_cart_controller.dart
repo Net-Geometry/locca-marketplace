@@ -96,5 +96,17 @@ class TaxiCartController extends GetxController implements GetxService {
 
   }
 
+  Future<bool> tripBook({required double tripAmount, required String tripType, required int providerId}) async {
+    _isLoading = true;
+    bool success = false;
+    update();
+    Response? response = await taxiCartServiceInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId);
+
+    _isLoading = false;
+    update();
+
+    return success;
+  }
+
 
 }

@@ -1,8 +1,10 @@
+import 'package:get/get_connect.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 
 abstract class TaxiCartServiceInterface{
   Future<CarCartModel?> addToCart(CarCart cart);
+  Future<Response?> tripBook({required double tripAmount, required String tripType, required int providerId});
   Future<CarCartModel?> updateToCart(int cartId, int quantity);
   Future<CarCartModel?> removeFromCart(int cartId);
   Future<CarCartModel?> getCartList();

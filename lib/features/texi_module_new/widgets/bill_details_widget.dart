@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -60,16 +61,25 @@ class BillDetailsWidget extends StatelessWidget {
               Text(' (5%)', style: robotoRegular),
             ]),
 
-            Text(PriceConverter.convertPrice(vat), style: robotoRegular, textDirection: TextDirection.ltr),
+            Text('+ ${PriceConverter.convertPrice(vat)}', style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Row(mainAxisSize: MainAxisSize.min, spacing: Dimensions.paddingSizeExtraSmall, children: [
-              Text('service_fee'.tr, style: robotoRegular),
-              const Icon(Icons.info_outline, size: 14),
-            ]),
+          // Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          //   Row(mainAxisSize: MainAxisSize.min, spacing: Dimensions.paddingSizeExtraSmall, children: [
+          //     Text('service_fee'.tr, style: robotoRegular),
+          //     const Icon(Icons.info_outline, size: 14),
+          //   ]),
+          //
+          //   Text(PriceConverter.convertPrice(serviceFee), style: robotoRegular, textDirection: TextDirection.ltr),
+          // ]),
 
-            Text(PriceConverter.convertPrice(serviceFee), style: robotoRegular, textDirection: TextDirection.ltr),
+          if(Get.find<SplashController>().configModel!.additionalChargeStatus!)
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
+            Text(
+              '+ ${PriceConverter.convertPrice(serviceFee)}',
+              style: robotoRegular, textDirection: TextDirection.ltr,
+            ),
           ]),
 
 

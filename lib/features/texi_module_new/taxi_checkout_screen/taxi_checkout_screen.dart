@@ -36,11 +36,9 @@ class TaxiCheckoutScreen extends StatelessWidget {
           double couponDiscount = 0;
           double subtotal = tripCost - tripDiscount - couponDiscount;
           double vat = _calculateTax(taxIncluded: taxIncluded, orderAmount: subtotal, taxPercent: taxiCartController.cartList[0].provider!.tax);
-          double serviceFee = 0;
+          double serviceFee = Get.find<SplashController>().configModel!.additionCharge??0;
           double total = subtotal + vat + serviceFee;
-
-          print('======s=s=s=s=s=trip cost> $tripCost');
-          print('======s=s=s=s=s= trip discount> $tripDiscount');
+          int providerId = taxiCartController.cartList[0].provider!.id!;
 
           return Column(children: [
             Expanded(
@@ -232,7 +230,8 @@ class TaxiCheckoutScreen extends StatelessWidget {
                   child: CustomButton(
                     buttonText: 'confirm_booking'.tr,
                     onPressed: () {
-                      Get.to(()=> const TaxiCheckoutScreen());
+                      taxiCartController.tripBook(tripAmount: total, tripType: rentalType, providerId: providerId);
+                      // Get.to(()=> const TaxiCheckoutScreen());
                     },
                   ),
                 ),
