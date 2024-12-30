@@ -7,12 +7,18 @@ import 'package:sixam_mart/util/dimensions.dart';
 import '../../../util/styles.dart';
 
 class BillDetailsWidget extends StatelessWidget {
-  final UserData? user;
-  const BillDetailsWidget({super.key, this.user});
+  final double tripCost;
+  final double tripDiscountCost;
+  final double couponDiscountCost;
+  final double subtotal;
+  final double vat;
+  final double serviceFee;
+  const BillDetailsWidget({super.key, required this.tripCost, required this.tripDiscountCost, required this.couponDiscountCost, required this.subtotal, required this.vat, required this.serviceFee,});
 
   @override
   Widget build(BuildContext context) {
     return Column(
+      spacing: Dimensions.paddingSizeSmall,
         children: [
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -25,84 +31,47 @@ class BillDetailsWidget extends StatelessWidget {
             ),
 
           ]),
-          const SizedBox(height: 12),
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('trip_cost'.tr, style: robotoRegular),
-            Text(PriceConverter.convertPrice(user?.totalCartPrice??0), style: robotoRegular, textDirection: TextDirection.ltr),
+            Text(PriceConverter.convertPrice(tripCost), style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-              Text('trip_cost'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey.shade700)),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-
-              Text('trip_discount'.tr, style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700)),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-
-              Text('coupon_discount'.tr, style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-
-            ]),
-
-            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-
-              Text('\$552.00', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-
-              Padding(padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Text('-\$12', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-              ),
-
-              Text('-\$40', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-
-            ]),
+            Text('trip_discount'.tr, style: robotoRegular),
+            Text('- ${PriceConverter.convertPrice(tripDiscountCost)}', style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
-          Padding(padding: const EdgeInsets.only(top: 10),
-            child: Container(height: 1,
-              margin: const EdgeInsets.only(bottom: 10),
-              color: Theme.of(context).primaryColor.withOpacity(0.08),
-            ),
-          ),
-
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,children: [
-
-            Column(crossAxisAlignment: CrossAxisAlignment.start,children: [
-
-              Text('Subtotal', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-
-              Padding(padding: const EdgeInsets.symmetric(vertical: 10),
-                child: RichText(text: TextSpan(children: <TextSpan>[
-
-                  TextSpan(text: 'VAT',style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-
-                  TextSpan(text: ' (5%)',style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade500),)])
-
-                ),
-              ),
-
-              RichText(text: TextSpan(children: <InlineSpan>[
-
-                TextSpan(text: 'Service Fee',style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-
-                const WidgetSpan(child: Padding(padding: EdgeInsets.only(left: 5), child: Icon(Icons.info_outline, size: 14))),
-
-              ])),
-
-            ]),
-
-            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-
-              Text('\$500.00', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-
-              Padding(padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Text('+\$8.25', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-              ),
-
-              Text('+\$5.00', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-            ]),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('coupon_discount'.tr, style: robotoRegular),
+            Text('- ${PriceConverter.convertPrice(couponDiscountCost)}', style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
+
+          const Divider(),
+
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('subtotal'.tr, style: robotoRegular),
+            Text(PriceConverter.convertPrice(subtotal), style: robotoRegular, textDirection: TextDirection.ltr),
+          ]),
+
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Text('vat'.tr, style: robotoRegular),
+              Text(' (5%)', style: robotoRegular),
+            ]),
+
+            Text(PriceConverter.convertPrice(vat), style: robotoRegular, textDirection: TextDirection.ltr),
+          ]),
+
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Row(mainAxisSize: MainAxisSize.min, spacing: Dimensions.paddingSizeExtraSmall, children: [
+              Text('service_fee'.tr, style: robotoRegular),
+              const Icon(Icons.info_outline, size: 14),
+            ]),
+
+            Text(PriceConverter.convertPrice(serviceFee), style: robotoRegular, textDirection: TextDirection.ltr),
+          ]),
+
 
     ]);
   }

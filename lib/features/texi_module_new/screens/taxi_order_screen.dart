@@ -548,7 +548,7 @@ class TaxiOrderScreen extends StatelessWidget {
         Padding(padding: const EdgeInsets.only(right: 20, left: 20, top: 5, bottom: 15),
           child: Column(children: [
 
-            const BillDetailsWidget(),
+            BillDetailsWidget(tripCost: 200, tripDiscountCost: 10, couponDiscountCost: 0, serviceFee: 0, subtotal: 0, vat: 0),
 
             Padding(padding: const EdgeInsets.only(top: 10),
               child: Container(height: 1,

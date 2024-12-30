@@ -12,6 +12,7 @@ import 'package:sixam_mart/features/texi_module_new/taxi_checkout_screen/taxi_ch
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/images.dart';
 
 import '../../../util/dimensions.dart';
@@ -42,97 +43,95 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
 
     return Scaffold(
       appBar: CustomAppBar(title: 'cart'.tr),
-      body: Column(children: [
-        Expanded(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge),
-            child: GetBuilder<TaxiCartController>(
-              builder: (taxiCartController) {
+      body: GetBuilder<TaxiCartController>(builder: (taxiCartController) {
 
-                return Column(children: [
+        return Column(children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+              child: Column(children: [
 
-                  //Trip Details
-                  Padding(padding: const EdgeInsets.only(top: 12, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                      Text('trip_details'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                      InkWell(
-                        onTap: () {},
-                        child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
-                      ),
-                    ]),
-                  ),
-                  const SizedBox(height: 8),
-
-                  TripFromToCard(
-                    fromAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.pickupLocation?.locationName??''),
-                    toAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.destinationLocation?.locationName??''),
-                  ),
-                  const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                  PickupTimeCard(taxiLocationController: Get.find<TaxiLocationController>(), onlinePickupTime: taxiCartController.carCartModel?.userData?.pickupTime),
-                  const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                  //Rent type
-                  PickupRantTypeCard(taxiLocationController: Get.find<TaxiLocationController>(), onlineTripType: taxiCartController.carCartModel?.userData?.rentalType, estimatedTime: taxiCartController.carCartModel?.userData?.estimatedHours),
-                  const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                  Align(alignment: Alignment.topLeft,
-                      child: Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault))
-                  ),
-
-                  taxiCartController.cartList.isNotEmpty ? ListView.builder(
-                    scrollDirection: Axis.vertical,
-                    itemCount: taxiCartController.cartList.length,
-                    padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      return VehicleCard(vehicle: taxiCartController.cartList[index].vehicle!,
-                        index: index, carts: taxiCartController.cartList[index]);
-                    },
-                  ) : Center(child: Text('cart_is_empty'.tr)),
+                  Text('trip_details'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
                   InkWell(
-                    onTap: (){
-                      Get.dialog(const TripVehicleListDialog());
-                    },
-                    child: Text('add_more_vehicle'.tr, style: robotoBold.copyWith(fontSize: 14, color: Theme.of(context).primaryColor)),
+                    onTap: () {},
+                    child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
                   ),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
-                ]);
-              }
+                ]),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                TripFromToCard(
+                  fromAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.pickupLocation?.locationName??''),
+                  toAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.destinationLocation?.locationName??''),
+                ),
+                const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                PickupTimeCard(taxiLocationController: Get.find<TaxiLocationController>(), onlinePickupTime: taxiCartController.carCartModel?.userData?.pickupTime),
+                const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                //Rent type
+                PickupRantTypeCard(taxiLocationController: Get.find<TaxiLocationController>(), onlineTripType: taxiCartController.carCartModel?.userData?.rentalType, estimatedTime: taxiCartController.carCartModel?.userData?.estimatedHours),
+                const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                Align(alignment: Alignment.topLeft,
+                    child: Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault))
+                ),
+
+                taxiCartController.cartList.isNotEmpty ? ListView.builder(
+                  scrollDirection: Axis.vertical,
+                  itemCount: taxiCartController.cartList.length,
+                  padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return VehicleCard(vehicle: taxiCartController.cartList[index].vehicle!,
+                        index: index, carts: taxiCartController.cartList[index]);
+                  },
+                ) : Center(child: Text('cart_is_empty'.tr)),
+
+                InkWell(
+                  onTap: (){
+                    Get.back();
+                    // Get.dialog(const TripVehicleListDialog());
+                  },
+                  child: Text('add_more_vehicle'.tr, style: robotoBold.copyWith(fontSize: 14, color: Theme.of(context).primaryColor)),
+                ),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
+              ]),
             ),
           ),
-        ),
 
-        Container(
-          decoration: BoxDecoration(
-            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
-            color: Theme.of(context).cardColor,
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-          child: Column(children: [
+          Container(
+            decoration: BoxDecoration(
+              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
+              color: Theme.of(context).cardColor,
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+            child: Column(children: [
 
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('Estimated 5 hrs', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
-              Text('\$3,489.87', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
-            ]),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text('${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.estimatedHours??0} hrs', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                Text(PriceConverter.convertPrice(taxiCartController.carCartModel?.userData?.totalCartPrice), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+              ]),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            SafeArea(
-              child: CustomButton(
-                buttonText: 'proceed_to_checkout'.tr,
-                onPressed: () {
-                  Get.to(()=> const TaxiCheckoutScreen());
-                },
+              SafeArea(
+                child: CustomButton(
+                  buttonText: 'proceed_to_checkout'.tr,
+                  onPressed: () {
+                    Get.to(()=> const TaxiCheckoutScreen());
+                  },
+                ),
               ),
-            ),
-          ]),
-        ),
+            ]),
+          ),
 
-      ]),
+        ]);
+      }),
     );
   }
 }

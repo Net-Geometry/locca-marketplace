@@ -1360,5 +1360,9 @@
   "recent_address": "Recent Address",
   "estimated": "Estimated",
   "selected_vehicle": "Selected Vehicle",
-  "please_enter_estimate_time": "Please enter estimate time"
+  "please_enter_estimate_time": "Please enter estimate time",
+  "vehicle_selected": "vehicle selected",
+  "trip_cost": "Trip Cost",
+  "trip_discount": "Trip Discount",
+  "confirm_booking": "Confirm Booking"
 }

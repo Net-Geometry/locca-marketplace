@@ -53,7 +53,7 @@ class PriceConverter {
 
   static double calculation(double amount, double? discount, String type, int quantity) {
     double calculatedAmount = 0;
-    if(type == 'amount') {
+    if(type == 'amount' || type == 'fixed') {
       calculatedAmount = discount! * quantity;
     }else if(type == 'percent') {
       calculatedAmount = (discount! / 100) * (amount * quantity);

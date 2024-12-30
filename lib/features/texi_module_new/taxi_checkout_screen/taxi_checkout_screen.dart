@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
+import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_checkout_screen/widgets/checkout_vehicle_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/checkout_terms_and_condition.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/confirm_booking_request_bottom_sheet.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/images.dart';
 
 import '../../../util/dimensions.dart';
@@ -21,214 +26,276 @@ class TaxiCheckoutScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout'.tr),
-      body: SingleChildScrollView(scrollDirection: Axis.vertical,
-        child: Column(children: [
+      body: GetBuilder<TaxiCartController>(builder: (taxiCartController) {
+        return GetBuilder<TaxiLocationController>(builder: (taxiLocationController) {
 
-          //Selected Vehicle
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-            child: Column(children: [
+          bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
+          String rentalType = taxiCartController.carCartModel!.userData!.rentalType!;
+          double tripCost = _calculateTripCost(taxiCartController.cartList, rentalType);
+          double tripDiscount = _calculateDiscountCost(taxiCartController.cartList, rentalType);
+          double couponDiscount = 0;
+          double subtotal = tripCost - tripDiscount - couponDiscount;
+          double vat = _calculateTax(taxIncluded: taxIncluded, orderAmount: subtotal, taxPercent: taxiCartController.cartList[0].provider!.tax);
+          double serviceFee = 0;
+          double total = subtotal + vat + serviceFee;
 
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          print('======s=s=s=s=s=trip cost> $tripCost');
+          print('======s=s=s=s=s= trip discount> $tripDiscount');
 
-                Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+          return Column(children: [
+            Expanded(
+              child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                  child: Column(children: [
 
-                CustomInkWell(
-                  onTap: ()=> Get.back(),
-                  radius: Dimensions.radiusSmall,
-                  child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
-                ),
-              ]),
+                    //Selected Vehicle
+                    Column(children: [
 
-              GetBuilder<TaxiCartController>(
-                builder: (taxiCartController) {
-                  return ListView.builder(
-                    itemCount: taxiCartController.cartList.length,
-                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      return CheckoutVehicleCard(cart: taxiCartController.cartList[index]);
-                    },
-                  );
-                }
-              ),
-            ]),
-          ),
+                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-          Container(height: Dimensions.paddingSizeExtraSmall,
-            margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-            color: Theme.of(context).primaryColor.withOpacity(0.08),
-          ),
+                        Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
-          //promo code
-          Column(children: [
-            Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        CustomInkWell(
+                          onTap: ()=> Get.back(),
+                          radius: Dimensions.radiusSmall,
+                          child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
+                        ),
+                      ]),
 
-                Text('Promo Code', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-
-                Text('Add Voucher +', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey),),
-              ]),
-            ),
-
-            Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
-              child: SizedBox(height: 46,
-                child: TextField(
-                  decoration: InputDecoration(
-                    prefixIcon: Icon(Icons.discount_outlined, size: Dimensions.fontSizeLarge,),
-                    hintText: 'Enter Coupon',
-                    hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault),
-                    filled: true,
-                    suffixIcon: Padding(padding: const EdgeInsets.only(right: 6, top: 6, bottom: 6),
-                      child: TaxiCommonButton(
-                        label: 'Apply',
-                        color: Theme.of(context).primaryColor,
-                        onPressed: () {
-                          showModalBottomSheet(
-                            context: context,
-                            builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: true, isBooking: true,),
-                          );
+                      ListView.builder(
+                        itemCount: taxiCartController.cartList.length,
+                        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          return CheckoutVehicleCard(cart: taxiCartController.cartList[index]);
                         },
-                        minWidth: 77, minHeight: 34,
-                      )
-                    ),
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      borderSide: const BorderSide(color: Color(0xff039d5533), width: 1,),
-                    ),
-                    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      borderSide: BorderSide(color: Colors.grey[300]!, width: 1,),
-                    ),
-                    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      borderSide: BorderSide(color: Colors.grey[400]!, width: 1.5,),
-                    ),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 13),
-                  ),
-                ),
-              ),
-            )
-          ]),
-
-          Container(
-            height: Dimensions.paddingSizeExtraSmall,
-            margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-            color: Theme.of(context).primaryColor.withOpacity(0.08),
-          ),
-
-          //Additional Notes
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-            Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-              child: Text('Additional Notes', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-            ),
-
-            Padding(padding: const EdgeInsets.only(right: Dimensions.paddingSizeLarge, left: Dimensions.paddingSizeLarge, top: Dimensions.paddingSizeSmall, bottom: Dimensions.paddingSizeLarge),
-              child: TextField(
-                maxLines: 3,
-                decoration: InputDecoration(
-                  hintText: 'Ex: Please provide good conditioned vehicle',
-                  hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault,),
-                  filled: true,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                    borderSide: const BorderSide(color: Color(0xff039d5533), width: 1,),
-                  ),
-                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                    borderSide: BorderSide(color: Colors.grey[300]!, width: 1,),
-                  ),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                    borderSide: BorderSide(color: Colors.grey[400]!, width: 1.5,),
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-                ),
-              ),
-            )
-          ]),
-
-          Container(height: Dimensions.paddingSizeExtraSmall,
-            margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-            color: Theme.of(context).primaryColor.withOpacity(0.08),
-          ),
-
-          //Bill Details
-          const Padding(
-            padding: EdgeInsets.only(right: Dimensions.paddingSizeLarge, left: Dimensions.paddingSizeLarge, top: Dimensions.paddingSizeExtraSmall, bottom: Dimensions.paddingSizeDefault),
-            child: BillDetailsWidget(),
-          ),
-
-          //Terms & Condition
-          Container(height: 65,
-            margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-            color: Theme.of(context).primaryColor.withOpacity(0.02),
-            child: Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('*', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                  Text('By placing the booking you are agreed to the', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),),
-
-                  InkWell(
-                    onTap: (){
-                      showModalBottomSheet(
-                        context: context,
-                        builder: (BuildContext context) => const CheckoutTermsAndCondition(),
-                      );
-                    },
-                    child: Row(children: [
-                      Text('Terms & Conditions', style: robotoRegular.copyWith(
-                        fontSize: Dimensions.fontSizeSmall,
-                        color: Theme.of(context).primaryColor,
-                        decoration: TextDecoration.underline,
-                        decorationColor: Theme.of(context).primaryColor,
-                        decorationThickness: 1.5, // Adjust thickness
-                        height: 1.5,
-                      )),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                      Icon(Icons.info_outline, color: Theme.of(context).primaryColor, size: Dimensions.fontSizeSmall,)
+                      ),
                     ]),
-                  )
-                ])
-              ]),
+
+                    Container(height: Dimensions.paddingSizeExtraSmall,
+                      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                      color: Theme.of(context).primaryColor.withOpacity(0.08),
+                    ),
+
+                    //promo code
+                    Column(children: [
+                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                        Text('Promo Code', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+
+                        Text('Add Voucher +', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey),),
+                      ]),
+
+                      Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                        child: SizedBox(height: 46,
+                          child: TextField(
+                            decoration: InputDecoration(
+                              prefixIcon: Icon(Icons.discount_outlined, size: Dimensions.fontSizeLarge,),
+                              hintText: 'Enter Coupon',
+                              hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault),
+                              filled: true,
+                              suffixIcon: Padding(padding: const EdgeInsets.only(right: 6, top: 6, bottom: 6),
+                                child: TaxiCommonButton(
+                                  label: 'Apply',
+                                  color: Theme.of(context).primaryColor,
+                                  onPressed: () {
+                                    showModalBottomSheet(
+                                      context: context,
+                                      builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: true, isBooking: true,),
+                                    );
+                                  },
+                                  minWidth: 77, minHeight: 34,
+                                )
+                              ),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                borderSide: const BorderSide(color: Color(0xff039d5533), width: 1,),
+                              ),
+                              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                borderSide: BorderSide(color: Colors.grey[300]!, width: 1,),
+                              ),
+                              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                borderSide: BorderSide(color: Colors.grey[400]!, width: 1.5,),
+                              ),
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 13),
+                            ),
+                          ),
+                        ),
+                      )
+                    ]),
+
+                    Container(
+                      height: Dimensions.paddingSizeExtraSmall,
+                      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                      color: Theme.of(context).primaryColor.withOpacity(0.08),
+                    ),
+
+                    //Additional Notes
+                    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                      Text('Additional Notes', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+
+                      Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                        child: TextField(
+                          maxLines: 3,
+                          decoration: InputDecoration(
+                            hintText: 'Ex: Please provide good conditioned vehicle',
+                            hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault,),
+                            filled: true,
+                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              borderSide: const BorderSide(color: Color(0xff039d5533), width: 1,),
+                            ),
+                            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              borderSide: BorderSide(color: Colors.grey[300]!, width: 1,),
+                            ),
+                            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              borderSide: BorderSide(color: Colors.grey[400]!, width: 1.5,),
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                          ),
+                        ),
+                      )
+                    ]),
+
+                    Container(
+                      height: Dimensions.paddingSizeExtraSmall,
+                      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                      color: Theme.of(context).primaryColor.withOpacity(0.08),
+                    ),
+
+                    //Bill Details
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                      child: BillDetailsWidget(
+                        tripCost: tripCost, tripDiscountCost: tripDiscount, couponDiscountCost: couponDiscount,
+                        subtotal: subtotal, vat: vat, serviceFee: serviceFee,
+                      ),
+                    ),
+
+                    //Terms & Condition
+                    Container(height: 65,
+                      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                      color: Theme.of(context).primaryColor.withOpacity(0.02),
+                      child: Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('*', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                            Text('By placing the booking you are agreed to the', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),),
+
+                            InkWell(
+                              onTap: (){
+                                showModalBottomSheet(
+                                  context: context,
+                                  builder: (BuildContext context) => const CheckoutTermsAndCondition(),
+                                );
+                              },
+                              child: Row(children: [
+                                Text('Terms & Conditions', style: robotoRegular.copyWith(
+                                  fontSize: Dimensions.fontSizeSmall,
+                                  color: Theme.of(context).primaryColor,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: Theme.of(context).primaryColor,
+                                  decorationThickness: 1.5, // Adjust thickness
+                                  height: 1.5,
+                                )),
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                Icon(Icons.info_outline, color: Theme.of(context).primaryColor, size: Dimensions.fontSizeSmall,)
+                              ]),
+                            )
+                          ])
+                        ]),
+                      ),
+                    ),
+                  ]),
+                ),
             ),
-          ),
-        ]),
-      ),
-
-      bottomNavigationBar: BottomAppBar(height: 103,
-        child: Container(padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraLarge, left: Dimensions.paddingSizeExtraLarge, top: Dimensions.paddingSizeExtraSmall),
-          child: Column(children: [
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-
-              Row(children: [
-                Text('Estimated ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                Text('5 hrs ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                Text('(inc. VAT/TAX)', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
-              ]),
-
-              Text('\$28.55', style: robotoBold.copyWith(fontSize: 18),),
-            ]),
 
             Container(
-              padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
-              child: TaxiCommonButton(
-                label: 'Confirm Booking',
-                color: const Color(0xFF93A2AE),
-                onPressed: () {
-                  // showModalBottomSheet(
-                  //   context: context,
-                  //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: false),
-                  // );
-                },
-                minHeight: 45,
-                minWidth: double.infinity,
+              decoration: BoxDecoration(
+                boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
+                color: Theme.of(context).cardColor,
               ),
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+              child: Column(children: [
+
+                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Text('${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.estimatedHours} hrs', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                  Text(PriceConverter.convertPrice(total), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+                ]),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                SafeArea(
+                  child: CustomButton(
+                    buttonText: 'confirm_booking'.tr,
+                    onPressed: () {
+                      Get.to(()=> const TaxiCheckoutScreen());
+                    },
+                  ),
+                ),
+              ]),
             ),
 
-          ]),
-        ),
-      ),
+          ]);
+        });
+      }),
     );
   }
+
+  double _calculateTripCost(List<Carts> cartList, String rentalType) {
+    double tripCost = 0;
+    for (Carts cart in cartList) {
+      double p = 0;
+      if(rentalType == 'hourly') {
+        p = cart.vehicle!.hourlyPrice! * cart.quantity!;
+      } else {
+        p = cart.vehicle!.hourlyPrice! * cart.quantity!;
+      }
+      tripCost = tripCost + p;
+    }
+    return tripCost;
+  }
+
+  double _calculateDiscountCost(List<Carts> cartList, String rentalType) {
+    double tripDiscountCost = 0;
+    double discountPrice = 0;
+    String discountType = '';
+    for (Carts cart in cartList) {
+      double p = 0;
+      if(cart.provider!.discount != null) {
+        discountPrice = cart.provider!.discount!.discount!;
+        discountType = cart.provider!.discount!.discountType!;
+      } else {
+        discountPrice = cart.vehicle!.discountPrice!;
+        discountType = cart.vehicle!.discountType!;
+      }
+      if(rentalType == 'hourly') {
+        p = PriceConverter.calculation(cart.vehicle!.hourlyPrice!, discountPrice, discountType, cart.quantity!);
+      } else {
+        p = PriceConverter.calculation(cart.vehicle!.distancePrice!, discountPrice, discountType, cart.quantity!);
+      }
+      tripDiscountCost = tripDiscountCost + p;
+    }
+
+    print('===final=> $tripDiscountCost /// ${cartList[0].provider!.discount!.maxDiscount!}');
+
+    if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
+      tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
+    }
+    return tripDiscountCost;
+  }
+
+  double _calculateTax({required bool taxIncluded, required double orderAmount, required double? taxPercent}) {
+    double tax = 0;
+    if(taxIncluded){
+      tax = orderAmount * taxPercent! /(100 + taxPercent);
+    }else{
+      tax = PriceConverter.calculation(orderAmount, taxPercent, 'percent', 1);
+    }
+    return PriceConverter.toFixed(tax);
+  }
+
 }

@@ -257,33 +257,42 @@ class Carts {
 class Provider {
   int? id;
   String? name;
+  double? tax;
   bool? gstStatus;
   String? gstCode;
   String? logoFullUrl;
   String? coverPhotoFullUrl;
   String? metaImageFullUrl;
+  Discount? discount;
   List<Translations>? translations;
   List<Storage>? storage;
 
-  Provider(
-      {this.id,
-        this.name,
-        this.gstStatus,
-        this.gstCode,
-        this.logoFullUrl,
-        this.coverPhotoFullUrl,
-        this.metaImageFullUrl,
-        this.translations,
-        this.storage});
+  Provider({
+    this.id,
+    this.name,
+    this.tax,
+    this.gstStatus,
+    this.gstCode,
+    this.logoFullUrl,
+    this.coverPhotoFullUrl,
+    this.metaImageFullUrl,
+    this.discount,
+    this.translations,
+    this.storage,
+  });
 
   Provider.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
+    tax = json['tax']?.toDouble();
     gstStatus = json['gst_status'];
     gstCode = json['gst_code'];
     logoFullUrl = json['logo_full_url'];
     coverPhotoFullUrl = json['cover_photo_full_url'];
     metaImageFullUrl = json['meta_image_full_url'];
+    discount = json['discount'] != null
+        ? Discount.fromJson(json['discount'])
+        : null;
     if (json['translations'] != null) {
       translations = <Translations>[];
       json['translations'].forEach((v) {
@@ -302,17 +311,83 @@ class Provider {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
     data['name'] = this.name;
+    data['tax'] = this.tax;
     data['gst_status'] = this.gstStatus;
     data['gst_code'] = this.gstCode;
     data['logo_full_url'] = this.logoFullUrl;
     data['cover_photo_full_url'] = this.coverPhotoFullUrl;
     data['meta_image_full_url'] = this.metaImageFullUrl;
+    if (this.discount != null) {
+      data['discount'] = this.discount!.toJson();
+    }
     if (this.translations != null) {
       data['translations'] = this.translations!.map((v) => v.toJson()).toList();
     }
     if (this.storage != null) {
       data['storage'] = this.storage!.map((v) => v.toJson()).toList();
     }
+    return data;
+  }
+}
+
+class Discount {
+  int? id;
+  String? startDate;
+  String? endDate;
+  String? startTime;
+  String? endTime;
+  double? minPurchase;
+  double? maxDiscount;
+  double? discount;
+  String? discountType;
+  int? storeId;
+  String? createdAt;
+  String? updatedAt;
+
+  Discount({
+    this.id,
+    this.startDate,
+    this.endDate,
+    this.startTime,
+    this.endTime,
+    this.minPurchase,
+    this.maxDiscount,
+    this.discount,
+    this.discountType,
+    this.storeId,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  Discount.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    startDate = json['start_date'];
+    endDate = json['end_date'];
+    startTime = json['start_time'];
+    endTime = json['end_time'];
+    minPurchase = json['min_purchase']?.toDouble();
+    maxDiscount = json['max_discount']?.toDouble();
+    discount = json['discount']?.toDouble();
+    discountType = json['discount_type'];
+    storeId = json['store_id'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['start_date'] = this.startDate;
+    data['end_date'] = this.endDate;
+    data['start_time'] = this.startTime;
+    data['end_time'] = this.endTime;
+    data['min_purchase'] = this.minPurchase;
+    data['max_discount'] = this.maxDiscount;
+    data['discount'] = this.discount;
+    data['discount_type'] = this.discountType;
+    data['store_id'] = this.storeId;
+    data['created_at'] = this.createdAt;
+    data['updated_at'] = this.updatedAt;
     return data;
   }
 }

@@ -53,14 +53,11 @@ class _VehicleCardState extends State<VehicleCard> {
         radius: Dimensions.radiusDefault,
         child: Padding(
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          child: Column(children: [
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Padding(padding: const EdgeInsets.only(bottom: 4),
-                child: SizedBox(width: double.infinity,
-                  child: Text(widget.vehicle.provider?.name??'', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10,), textAlign: TextAlign.left,),
-                ),
-              ),
+              Text(widget.carts != null ? widget.carts?.provider?.name??'' : widget.vehicle.provider?.name??'', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10,), textAlign: TextAlign.left,),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
               Text(widget.vehicle.name??'', style: robotoMedium.copyWith(fontSize: 14, fontWeight: FontWeight.bold,), textAlign: TextAlign.left,),
             ]),
