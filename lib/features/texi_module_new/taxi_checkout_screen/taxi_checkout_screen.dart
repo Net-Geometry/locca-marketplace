@@ -285,7 +285,7 @@ class TaxiCheckoutScreen extends StatelessWidget {
       tripDiscountCost = tripDiscountCost + p;
     }
 
-    print('===final=> $tripDiscountCost /// ${cartList[0].provider!.discount!.maxDiscount!}');
+    // print('===final=> $tripDiscountCost /// ${cartList[0].provider!.discount!.maxDiscount!}');
 
     if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
       tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;

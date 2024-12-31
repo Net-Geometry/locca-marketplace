@@ -3,6 +3,7 @@ import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/repository/taxi_cart_repository_interface.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
@@ -31,6 +32,8 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
       "trip_type": tripType,
       "provider_id": providerId,
       "coupon_code": '',
+      "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude??0,
+      "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude??0,
     };
     Response response = await apiClient.postData('${AppConstants.tripBookingUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', data);
     return response;
