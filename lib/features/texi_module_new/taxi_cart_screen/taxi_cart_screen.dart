@@ -10,6 +10,7 @@ import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_time_c
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_checkout_screen/taxi_checkout_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/taxi_location_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
@@ -60,7 +61,19 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
 
                   InkWell(
                     onTap: () {
-
+                      Get.to(()=> TaxiLocationScreen(
+                        fromAddress: AddressModel(
+                          address: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName,
+                          latitude: taxiCartController.carCartModel!.userData!.pickupLocation!.lat,
+                          longitude: taxiCartController.carCartModel!.userData!.pickupLocation!.lng,
+                        ),
+                        toAddress: AddressModel(
+                          address: taxiCartController.carCartModel!.userData!.destinationLocation!.locationName,
+                          latitude: taxiCartController.carCartModel!.userData!.destinationLocation!.lat,
+                          longitude: taxiCartController.carCartModel!.userData!.destinationLocation!.lng,
+                        ),
+                        userData: taxiCartController.carCartModel!.userData,
+                      ));
                     },
                     child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
                   ),

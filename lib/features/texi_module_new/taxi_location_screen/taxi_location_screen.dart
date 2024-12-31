@@ -10,6 +10,9 @@ import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/location/widgets/permission_dialog_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/animated_map_icon_extended.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/animated_map_icon_minimized.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/widgets/rider_address_input_field.dart';
@@ -23,8 +26,10 @@ import '../custom/custom_vertical_dotted_line.dart';
 
 class TaxiLocationScreen extends StatefulWidget {
   final String? riderType;
-  final AddressModel? address;
-  const TaxiLocationScreen({super.key, this.riderType, this.address});
+  final AddressModel? fromAddress;
+  final AddressModel? toAddress;
+  final UserData? userData;
+  const TaxiLocationScreen({super.key, this.riderType, this.fromAddress, this.toAddress, this.userData});
 
   @override
   State<TaxiLocationScreen> createState() => _TaxiLocationScreenState();
@@ -42,9 +47,18 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
     super.initState();
 
     Future.delayed(const Duration(milliseconds: 400), (){
-      Get.find<TaxiLocationController>().selectLocationType(isForm: true);
-      Get.find<TaxiLocationController>().initialSetup();
-      Get.find<TaxiLocationController>().getInitialLocation(widget.address ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
+      if(widget.toAddress == null) {
+        Get.find<TaxiLocationController>().selectLocationType(isForm: true);
+        Get.find<TaxiLocationController>().initialSetup();
+        Get.find<TaxiLocationController>().getInitialLocation(widget.fromAddress ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
+      } else {
+        Get.find<TaxiLocationController>().setFromToMarker(
+          _mapController,
+          from: LatLng(double.parse(widget.fromAddress!.latitude!), double.parse(widget.fromAddress!.longitude!)),
+          to: LatLng(double.parse(widget.toAddress!.latitude!), double.parse(widget.toAddress!.longitude!)),
+          canUpdateProfile: false,
+        );
+      }
     });
   }
 
@@ -70,7 +84,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
               initialCameraPosition: CameraPosition(target: Get.find<TaxiLocationController>().initialPosition, zoom: _currentZoomLevel),
               onMapCreated: (controller) {
                 _mapController = controller;
-                taxiLocationController.getInitialLocation(widget.address, _mapController);
+                taxiLocationController.getInitialLocation(widget.fromAddress, _mapController);
               },
               onCameraMove: (CameraPosition cameraPosition) {
                 _cameraPosition = cameraPosition;
@@ -189,11 +203,25 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                         buttonText: 'confirm'.tr,
                         onPressed: (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null) || (/*taxiLocationController.buttonDisabled ||*/ taxiLocationController.isLoading)
                             ? null : () {
+                          if(widget.toAddress == null) {
                             taxiLocationController.setFromToMarker(
                               _mapController,
-                            from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
-                            to: LatLng(double.parse(taxiLocationController.toAddress!.latitude!), double.parse(taxiLocationController.toAddress!.longitude!)),
-                          );
+                              from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
+                              to: LatLng(double.parse(taxiLocationController.toAddress!.latitude!), double.parse(taxiLocationController.toAddress!.longitude!)),
+                            );
+                          } else {
+                            ///TODO: need work from here..
+                            Location pick = Location(lat: taxiLocationController.fromAddress!.latitude, lng: taxiLocationController.fromAddress!.longitude, locationName: taxiLocationController.fromAddress!.address);
+                            Location destination = Location(lat: taxiLocationController.toAddress!.latitude, lng: taxiLocationController.toAddress!.longitude, locationName: taxiLocationController.toAddress!.address);
+                            CarCart cart = CarCart(
+                              applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
+                              rentalType: Get.find<TaxiLocationController>().tripType, estimatedHour: '${widget.userData!.estimatedHours??0}',
+                              pickupLocation: pick, destinationLocation: destination,
+                            );
+                            Get.find<TaxiCartController>().updateUserData(cart: cart, userId: widget.userData!.id!);
+                          }
+
+
                         },
                       );
                     }

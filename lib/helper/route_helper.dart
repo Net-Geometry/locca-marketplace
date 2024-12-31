@@ -650,7 +650,7 @@ class RouteHelper {
       }
       return getRoute(TaxiLocationScreen(
         riderType: jsonDecode(utf8.decode(base64Url.decode(Get.parameters['rider_type']!.replaceAll(' ', '+')))),
-        address: addressModel,
+        fromAddress: addressModel,
       ));
     }),
     GetPage(name: taxiLocationResult, page: () => getRoute(const TaxiLocationResultScreen())),

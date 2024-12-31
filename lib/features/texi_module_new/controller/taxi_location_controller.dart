@@ -15,9 +15,11 @@ import 'package:sixam_mart/features/location/domain/models/zone_response_model.d
 import 'package:sixam_mart/features/parcel/domain/models/place_details_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/services/taxi_location_service_interface.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart' as carLocation;
 
 class TaxiLocationController extends GetxController implements GetxService {
   final TaxiLocationServiceInterface taxiLocationServiceInterface;
@@ -312,7 +314,7 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
   }
 
-  void setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to}) async {
+  void setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to, bool canUpdateProfile = false, UserData? userData}) async {
     // _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
     final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 100);
     final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 100);
@@ -332,32 +334,35 @@ class TaxiLocationController extends GetxController implements GetxService {
     mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 150));
 
     generatePolyLines(from: from, to: to);
-    _distance = -1;
-    _duration = -1;
-    _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
-    _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
+    if(!canUpdateProfile) {
+      _distance = -1;
+      _duration = -1;
+      _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
+      _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
 
-    // if(_tripType == 'hourly') {
-    //   _distance = -1;
-    //   _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
-    // } else {
-    //   _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
-    //   _duration = -1;
-    // }
-    if (kDebugMode) {
-      print('--------------distance------ : $_distance');
-      // print('--------------duration------ : $_duration');
-    }
-    update();
-
-    Future.delayed(const Duration(milliseconds: 1000)).then((value) async{
-      Uint8List? mapImage = await mapController!.takeSnapshot();
-      if(mapImage!= null) {
-        _mapScreenshot = mapImage;
-        await _setAddressesInSharedPref(_fromAddress!);
-        Get.toNamed(RouteHelper.getTaxiLocationResultRoute());
+      if (kDebugMode) {
+        print('--------------distance------ : $_distance');
       }
-    });
+      update();
+
+      Future.delayed(const Duration(milliseconds: 1000)).then((value) async{
+        Uint8List? mapImage = await mapController!.takeSnapshot();
+        if(mapImage!= null) {
+          _mapScreenshot = mapImage;
+          await _setAddressesInSharedPref(_fromAddress!);
+          Get.toNamed(RouteHelper.getTaxiLocationResultRoute());
+        }
+      });
+    } else {
+      // Location pick = Location(lat: double.parse(_fromAddress!.latitude!), lng: double.parse(_fromAddress!.longitude!), locationName: taxiLocationController.fromAddress!.address));
+      // Location destination = Location(lat: taxiLocationController.toAddress!.latitude, lng: taxiLocationController.toAddress!.longitude, locationName: taxiLocationController.toAddress!.address);
+      // CarCart cart = CarCart(
+      //   applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
+      //   rentalType: Get.find<TaxiLocationController>().tripType, estimatedHour: '${widget.userData!.estimatedHours??0}',
+      //   pickupLocation: pick, destinationLocation: destination,
+      // );
+      // Get.find<TaxiCartController>().updateUserData(cart: cart, userId: widget.userData!.id!);
+    }
   }
 
   Future<void> _setAddressesInSharedPref(AddressModel address) async {
