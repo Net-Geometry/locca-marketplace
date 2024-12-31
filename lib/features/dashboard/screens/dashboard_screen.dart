@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
+import 'package:sixam_mart/common/widgets/taxi_cart_widget.dart';
 import 'package:sixam_mart/features/dashboard/widgets/store_registration_success_bottom_sheet.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
@@ -17,6 +18,7 @@ import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/common/widgets/cart_widget.dart';
@@ -187,7 +189,10 @@ class DashboardScreenState extends State<DashboardScreen> {
                         child: GetBuilder<SplashController>(
                           builder: (splashController) {
                             bool isParcel = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isParcel!;
+                            bool isTaxi = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi;
+                            isParcel = isParcel && !isTaxi;
 
+                            print('=====is taxi : $isTaxi , is parcel: $isParcel // ${splashController.module?.moduleType}');
                             _screens = [
                               const HomeScreen(),
                               isParcel ? const AddressScreen(fromDashboard: true) : const FavouriteScreen(),
@@ -222,12 +227,14 @@ class DashboardScreenState extends State<DashboardScreen> {
                                               context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
                                               builder: (con) => ParcelBottomSheetWidget(parcelCategoryList: Get.find<ParcelController>().parcelCategoryList),
                                             );
+                                          } else if(isTaxi) {
+
                                           } else {
                                             Get.toNamed(RouteHelper.getCartRoute());
                                           }
                                         },
                                         elevation: 0,
-                                        child: isParcel ? Icon(CupertinoIcons.add, size: 34, color: Theme.of(context).cardColor) : CartWidget(color: Theme.of(context).cardColor, size: 22),
+                                        child: isTaxi ? TaxiCartWidget(color: Theme.of(context).cardColor, size: 22) : isParcel ? Icon(CupertinoIcons.add, size: 34, color: Theme.of(context).cardColor) : CartWidget(color: Theme.of(context).cardColor, size: 22),
                                       ),
                                   ),
                                 ),
@@ -243,7 +250,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                                           onTap: () => _setPage(0),
                                         ),
                                         BottomNavItemWidget(
-                                          title: isParcel ? 'address'.tr : 'favourite'.tr,
+                                          title: isParcel ? 'address'.tr : isTaxi ? 'wishlist'.tr : 'favourite'.tr,
                                           selectedIcon: isParcel ? Images.addressSelect : Images.favouriteSelect,
                                           unSelectedIcon: isParcel ? Images.addressUnselect : Images.favouriteUnselect,
                                           isSelected: _pageIndex == 1, onTap: () => _setPage(1),

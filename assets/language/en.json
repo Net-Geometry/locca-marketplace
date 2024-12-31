@@ -1364,5 +1364,6 @@
   "vehicle_selected": "vehicle selected",
   "trip_cost": "Trip Cost",
   "trip_discount": "Trip Discount",
-  "confirm_booking": "Confirm Booking"
+  "confirm_booking": "Confirm Booking",
+  "wishlist": "Wishlist"
 }

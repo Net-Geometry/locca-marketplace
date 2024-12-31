@@ -18,6 +18,7 @@ import 'package:sixam_mart/common/models/config_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';
@@ -273,6 +274,8 @@ class SplashController extends GetxController implements GetxService {
           await _showInterestPage();
         }
         HomeScreen.loadData(true, fromModule: true);
+      } else {
+        Get.find<TaxiCartController>().getCarCartList();
       }
     }
   }

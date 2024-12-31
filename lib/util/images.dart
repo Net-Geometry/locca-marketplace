@@ -359,6 +359,7 @@ class Images {
   static const String taxiABSIcon = 'assets/image/abs.png';
   static const String taxiPetrolIcon = 'assets/image/petrol_icon.png';
   static const String taxiCarSideIcon = 'assets/image/car_side.png';
+  static const String taxiCartIcon = 'assets/image/taxi_cart.png';
 
   static const String mapIconExtended = 'assets/json/map-picker-1.json';
   static const String mapIconMinimised = 'assets/json/map-picker-2.json';
