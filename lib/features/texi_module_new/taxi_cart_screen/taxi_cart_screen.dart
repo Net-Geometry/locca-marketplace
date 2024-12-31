@@ -79,9 +79,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                 //Rent type
                 PickupRantTypeCard(
                   taxiLocationController: Get.find<TaxiLocationController>(),
-                  onlineTripType: taxiCartController.carCartModel?.userData?.rentalType,
-                  estimatedTime: taxiCartController.carCartModel?.userData?.estimatedHours,
-                  fromCart: true, userId: taxiCartController.carCartModel?.userData?.id,
+                  userData: taxiCartController.carCartModel!.userData,
                 ),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 

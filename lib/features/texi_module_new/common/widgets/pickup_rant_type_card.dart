@@ -3,17 +3,15 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/widgets/trip_type_bottom_sheet_widget.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 class PickupRantTypeCard extends StatelessWidget {
   final TaxiLocationController taxiLocationController;
-  final String? onlineTripType;
-  final double? estimatedTime;
-  final bool fromCart;
-  final int? userId;
-  const PickupRantTypeCard({super.key, required this.taxiLocationController, this.onlineTripType, this.estimatedTime, required this.fromCart, this.userId});
+  final UserData? userData;
+  const PickupRantTypeCard({super.key, required this.taxiLocationController, this.userData});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +33,7 @@ class PickupRantTypeCard extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text(
-              '${onlineTripType != null ? onlineTripType!.tr : taxiLocationController.tripType.tr} (${'estimated'.tr} ${estimatedTime ?? taxiLocationController.estimateTimeController.text} ${'hour'.tr})',
+              '${userData != null ? userData!.rentalType!.tr : taxiLocationController.tripType.tr} ${userData!.estimatedHours! > 0 ? '(${'estimated'.tr} ${userData?.estimatedHours} ${'hour'.tr})' : ''}',
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
             ),
           ]),
@@ -44,7 +42,7 @@ class PickupRantTypeCard extends StatelessWidget {
         CustomInkWell(
           onTap: () {
             Get.bottomSheet(
-              TripTypeBottomSheetWidget(onlineTripType: onlineTripType, estimatedTime: estimatedTime, fromCart: fromCart, userId: userId),
+              TripTypeBottomSheetWidget(userData: userData),
               backgroundColor: Colors.transparent, isScrollControlled: true,
             );
           },

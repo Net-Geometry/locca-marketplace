@@ -6,8 +6,9 @@ class CarCart {
   String? pickupTime;
   String? rentalType;
   String? estimatedHour;
-  String? destinationTime;
+  double? destinationTime;
   double? distance;
+  bool? applyMethod;
 
   CarCart({
     this.vehicleId,
@@ -19,6 +20,7 @@ class CarCart {
     this.estimatedHour,
     this.destinationTime,
     this.distance,
+    this.applyMethod = false,
   });
 
   CarCart.fromJson(Map<String, dynamic> json) {
@@ -31,10 +33,14 @@ class CarCart {
     estimatedHour = json['estimated_hours'];
     destinationTime = json['destination_time'];
     distance = json['distance'];
+    applyMethod = json['method'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    if(applyMethod!) {
+      data['_method'] = 'PUT';
+    }
     if(vehicleId != null) {
       data['vehicle_id'] = vehicleId;
     }

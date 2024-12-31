@@ -63,8 +63,8 @@ class TaxiLocationController extends GetxController implements GetxService {
   double? _distance = -1;
   double? get distance => _distance;
 
-  // double? _duration = -1;
-  // double? get duration => _duration;
+  double? _duration = -1;
+  double? get duration => _duration;
 
   bool _isFormSelected = true;
   bool get isFormSelected => _isFormSelected;
@@ -333,8 +333,8 @@ class TaxiLocationController extends GetxController implements GetxService {
 
     generatePolyLines(from: from, to: to);
     _distance = -1;
-    // _duration = -1;
-    // _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
+    _duration = -1;
+    _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
     _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
 
     // if(_tripType == 'hourly') {

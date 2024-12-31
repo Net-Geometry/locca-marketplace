@@ -222,13 +222,11 @@ class _VehicleCardState extends State<VehicleCard> {
     Location pick = Location(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
     Location destination = Location(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
 
-    String durationOrTime = locationController.tripType == 'hourly' ? locationController.estimateTimeController.text : locationController.distance.toString();
-
     CarCart cart = CarCart(
       vehicleId: widget.vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
       pickupTime: DateConverter.formatDate(locationController.finalTripDateTime!),
       rentalType: locationController.tripType, estimatedHour: locationController.estimateTimeController.text,
-      destinationTime: durationOrTime, distance: locationController.distance,
+      destinationTime: locationController.duration, distance: locationController.distance,
     );
 
     taxiCartController.addToCart(cart);

@@ -1,5 +1,7 @@
 
 import 'package:get/get.dart';
+import 'package:sixam_mart/api/api_checker.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/services/taxi_cart_service_interface.dart';
@@ -96,14 +98,17 @@ class TaxiCartController extends GetxController implements GetxService {
 
   }
 
-  Future<void> updateUserData({required CarCart cart, required int userId}) async {
+  Future<bool> updateUserData({required CarCart cart, required int userId}) async {
     _isLoading = true;
     update();
 
     Response response = await taxiCartServiceInterface.updateUserData(cart: cart, userId: userId);
-    print('====response $response');
+    if(response.statusCode != 200) {
+      ApiChecker.checkApi(response, getXSnackBar: true);
+    }
     _isLoading = false;
     update();
+    return (response.statusCode == 200);
   }
 
 

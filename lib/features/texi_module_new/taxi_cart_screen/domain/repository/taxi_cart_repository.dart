@@ -49,7 +49,6 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
     //   "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude??0,
     //   "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude??0,
     // };
-    cart.toJson().addAll({'_method': 'PUT'});
     Response response = await apiClient.postData('${AppConstants.tripUpdateUserDataUri}/$userId', cart.toJson());
     return response;
   }

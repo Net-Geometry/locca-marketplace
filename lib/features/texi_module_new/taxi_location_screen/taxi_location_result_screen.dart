@@ -130,6 +130,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                           controller: taxiLocationController.estimateTimeController,
                           hintText: 'Ex: 5',
                           labelText: 'estimate_time'.tr,
+                          isNumber: true,
                         ) : const SizedBox(),
                         const SizedBox(height: 70),
                       ]),
