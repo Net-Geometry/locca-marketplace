@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/common/widgets/no_data_screen.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_rant_type_card.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
@@ -45,7 +46,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
       appBar: CustomAppBar(title: 'cart'.tr),
       body: GetBuilder<TaxiCartController>(builder: (taxiCartController) {
 
-        return Column(children: [
+        return taxiCartController.cartList.isNotEmpty ? Column(children: [
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
@@ -58,7 +59,9 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                   Text('trip_details'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
                   InkWell(
-                    onTap: () {},
+                    onTap: () {
+
+                    },
                     child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
                   ),
                 ]),
@@ -70,11 +73,16 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                PickupTimeCard(taxiLocationController: Get.find<TaxiLocationController>(), onlinePickupTime: taxiCartController.carCartModel?.userData?.pickupTime),
+                PickupTimeCard(taxiLocationController: Get.find<TaxiLocationController>(), onlinePickupTime: taxiCartController.carCartModel?.userData?.pickupTime, fromCart: true),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 
                 //Rent type
-                PickupRantTypeCard(taxiLocationController: Get.find<TaxiLocationController>(), onlineTripType: taxiCartController.carCartModel?.userData?.rentalType, estimatedTime: taxiCartController.carCartModel?.userData?.estimatedHours),
+                PickupRantTypeCard(
+                  taxiLocationController: Get.find<TaxiLocationController>(),
+                  onlineTripType: taxiCartController.carCartModel?.userData?.rentalType,
+                  estimatedTime: taxiCartController.carCartModel?.userData?.estimatedHours,
+                  fromCart: true, userId: taxiCartController.carCartModel?.userData?.id,
+                ),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 
                 Align(alignment: Alignment.topLeft,
@@ -130,7 +138,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
             ]),
           ),
 
-        ]);
+        ]) : const NoDataScreen(isCart: true, text: '', showFooter: true);
       }),
     );
   }

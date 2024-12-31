@@ -21,7 +21,7 @@ class CustomImage extends StatelessWidget {
       duration: const Duration(milliseconds: 300), // Animation duration
       curve: Curves.easeInOut,
       child: CachedNetworkImage(
-        imageRenderMethodForWeb: ImageRenderMethodForWeb.HttpGet,
+        // imageRenderMethodForWeb: ImageRenderMethodForWeb.HttpGet,
         imageUrl: image, height: height, width: width, fit: fit,
         placeholder: (context, url) => Image.asset(placeholder.isNotEmpty ? placeholder : isNotification ? Images.notificationPlaceholder : Images.placeholder, height: height, width: width, fit: fit),
         errorWidget: (context, url, error) => Image.asset(placeholder.isNotEmpty ? placeholder : isNotification ? Images.notificationPlaceholder : Images.placeholder, height: height, width: width, fit: fit),

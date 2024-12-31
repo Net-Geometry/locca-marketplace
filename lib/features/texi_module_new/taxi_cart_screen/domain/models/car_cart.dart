@@ -7,6 +7,7 @@ class CarCart {
   String? rentalType;
   String? estimatedHour;
   String? destinationTime;
+  double? distance;
 
   CarCart({
     this.vehicleId,
@@ -17,6 +18,7 @@ class CarCart {
     this.rentalType,
     this.estimatedHour,
     this.destinationTime,
+    this.distance,
   });
 
   CarCart.fromJson(Map<String, dynamic> json) {
@@ -28,22 +30,38 @@ class CarCart {
     rentalType = json['rental_type'];
     estimatedHour = json['estimated_hours'];
     destinationTime = json['destination_time'];
+    distance = json['distance'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['vehicle_id'] = vehicleId;
+    if(vehicleId != null) {
+      data['vehicle_id'] = vehicleId;
+    }
+    if(quantity != null) {
     data['quantity'] = quantity;
+    }
     if(pickupLocation != null) {
       data['pickup_location'] = pickupLocation!.toJson();
     }
     if(destinationLocation != null) {
       data['destination_location'] = destinationLocation!.toJson();
     }
-    data['pickup_time'] = pickupTime;
-    data['rental_type'] = rentalType;
-    data['estimated_hours'] = estimatedHour;
-    data['destination_time'] = destinationTime;
+    if(pickupTime != null) {
+      data['pickup_time'] = pickupTime;
+    }
+    if(rentalType != null) {
+      data['rental_type'] = rentalType;
+    }
+    if(estimatedHour != null) {
+      data['estimated_hours'] = estimatedHour;
+    }
+    if(destinationTime != null) {
+      data['destination_time'] = destinationTime;
+    }
+    if(distance != null) {
+      data['distance'] = distance;
+    }
     return data;
   }
 }

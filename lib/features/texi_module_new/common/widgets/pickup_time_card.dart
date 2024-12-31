@@ -12,7 +12,8 @@ import '../../widgets/date_time_picker_sheet.dart';
 class PickupTimeCard extends StatelessWidget {
   final TaxiLocationController taxiLocationController;
   final String? onlinePickupTime;
-  const PickupTimeCard({super.key, required this.taxiLocationController, this.onlinePickupTime});
+  final bool fromCart;
+  const PickupTimeCard({super.key, required this.taxiLocationController, this.onlinePickupTime, this.fromCart = false});
 
   @override
   Widget build(BuildContext context) {
@@ -46,9 +47,13 @@ class PickupTimeCard extends StatelessWidget {
         CustomInkWell(
           onTap: () {
             Get.bottomSheet(
-              const DateTimePickerSheet(),
+              DateTimePickerSheet(fromCart: fromCart),
               backgroundColor: Colors.transparent, isScrollControlled: true,
-            );
+            ).then((date) {
+              if(fromCart) {
+                print('======delected date is: $date');
+              }
+            });
           },
           radius: Dimensions.radiusSmall,
           child: Padding(

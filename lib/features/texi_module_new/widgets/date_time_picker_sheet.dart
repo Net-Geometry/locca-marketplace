@@ -12,7 +12,8 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class DateTimePickerSheet extends StatefulWidget {
-  const DateTimePickerSheet({super.key});
+  final bool fromCart;
+  const DateTimePickerSheet({super.key, required this.fromCart});
 
   @override
   State<DateTimePickerSheet> createState() => _DateTimePickerSheetState();
@@ -139,12 +140,21 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
               ),
               const SizedBox(width: 9),
 
-              CustomButton(buttonText: 'okay'.tr, onPressed: (){
-                DateTime date = DateConverter.formattingTripDateTime(Get.find<TaxiLocationController>().selectedTripTime!, Get.find<TaxiLocationController>().selectedTripDate!);
-                print('====date> $date');
-                Get.find<TaxiLocationController>().setFinalTripDateTime(date);
-                Get.back();
-              }, height: 35, width: 80, )
+              CustomButton(
+                buttonText: 'okay'.tr,
+                height: 35, width: 80,
+                onPressed: (){
+                  DateTime date = DateConverter.formattingTripDateTime(Get.find<TaxiLocationController>().selectedTripTime!, Get.find<TaxiLocationController>().selectedTripDate!);
+                  print('====date> $date');
+                  if(widget.fromCart) {
+                    Get.back(result: date);
+                  } else {
+                    Get.find<TaxiLocationController>().setFinalTripDateTime(date);
+                    Get.back();
+                  }
+                  },
+              ),
+
             ]),
           ),
         ),

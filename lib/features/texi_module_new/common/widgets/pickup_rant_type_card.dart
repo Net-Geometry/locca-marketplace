@@ -10,8 +10,10 @@ import 'package:sixam_mart/util/styles.dart';
 class PickupRantTypeCard extends StatelessWidget {
   final TaxiLocationController taxiLocationController;
   final String? onlineTripType;
-  final int? estimatedTime;
-  const PickupRantTypeCard({super.key, required this.taxiLocationController, this.onlineTripType, this.estimatedTime});
+  final double? estimatedTime;
+  final bool fromCart;
+  final int? userId;
+  const PickupRantTypeCard({super.key, required this.taxiLocationController, this.onlineTripType, this.estimatedTime, required this.fromCart, this.userId});
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +44,7 @@ class PickupRantTypeCard extends StatelessWidget {
         CustomInkWell(
           onTap: () {
             Get.bottomSheet(
-              const TripTypeBottomSheetWidget(),
+              TripTypeBottomSheetWidget(onlineTripType: onlineTripType, estimatedTime: estimatedTime, fromCart: fromCart, userId: userId),
               backgroundColor: Colors.transparent, isScrollControlled: true,
             );
           },

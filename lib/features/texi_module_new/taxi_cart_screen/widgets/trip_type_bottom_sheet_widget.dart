@@ -2,11 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 class TripTypeBottomSheetWidget extends StatefulWidget {
-  const TripTypeBottomSheetWidget({super.key});
+  final String? onlineTripType;
+  final double? estimatedTime;
+  final bool fromCart;
+  final int? userId;
+  const TripTypeBottomSheetWidget({super.key, this.onlineTripType, this.estimatedTime, required this.fromCart, this.userId});
 
   @override
   State<TripTypeBottomSheetWidget> createState() => _TripTypeBottomSheetWidgetState();
@@ -14,6 +21,14 @@ class TripTypeBottomSheetWidget extends StatefulWidget {
 
 class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
   TextEditingController estimateTimeController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+
+    estimateTimeController.text = '${widget.estimatedTime??0}';
+    Get.find<TaxiLocationController>().selectTripType(widget.onlineTripType??'hourly', willUpdate: false);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +96,14 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
               Expanded(
                 child: CustomButton(
                   buttonText: 'update'.tr,
-                  onPressed: ()=> Get.back(),
+                  onPressed: () {
+                    if(widget.fromCart) {
+                      CarCart cart = CarCart(rentalType: Get.find<TaxiLocationController>().tripType, estimatedHour: estimateTimeController.text);
+                      Get.find<TaxiCartController>().updateUserData(cart: cart, userId: widget.userId!);
+                    } else {
+                      Get.back();
+                    }
+                  },
                 ),
               ),
 

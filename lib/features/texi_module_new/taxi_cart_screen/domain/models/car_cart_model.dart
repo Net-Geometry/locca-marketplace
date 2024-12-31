@@ -14,7 +14,7 @@ class CarCartModel {
       });
     }
     print('======www===> ${json['user_data']}');
-    userData = json['user_data'] != null && json['user_data'] != '[]'
+    userData = json['user_data'] != null && json['user_data'] != '[]' && json['user_data']?.isNotEmpty
         ? UserData.fromJson(json['user_data'])
         : null;
   }
@@ -485,8 +485,8 @@ class UserData {
   PickupLocation? destinationLocation;
   String? pickupTime;
   String? rentalType;
-  int? estimatedHours;
-  int? distance;
+  double? estimatedHours;
+  double? distance;
   double? totalCartPrice;
   int? isGuest;
   String? createdAt;
@@ -517,8 +517,8 @@ class UserData {
         : null;
     pickupTime = json['pickup_time'];
     rentalType = json['rental_type'];
-    estimatedHours = json['estimated_hours'];
-    distance = json['distance'];
+    estimatedHours = json['estimated_hours']?.toDouble();
+    distance = json['distance']?.toDouble();
     totalCartPrice = json['total_cart_price']?.toDouble();
     isGuest = json['is_guest'];
     createdAt = json['created_at'];

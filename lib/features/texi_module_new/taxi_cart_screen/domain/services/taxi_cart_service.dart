@@ -70,4 +70,9 @@ class TaxiCartService implements TaxiCartServiceInterface {
     return quantity;
   }
 
+  @override
+  Future<Response> updateUserData({required CarCart cart, required int userId}) async {
+    return await taxiCartRepositoryInterface.updateUserData(cart: cart, userId: userId);
+  }
+
 }

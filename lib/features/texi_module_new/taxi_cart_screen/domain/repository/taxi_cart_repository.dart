@@ -40,6 +40,21 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
   }
 
   @override
+  Future<Response> updateUserData({required CarCart cart, required int userId}) async {
+    // Map<String, dynamic> data = {
+    //   "trip_amount": tripAmount,
+    //   "trip_type": tripType,
+    //   "provider_id": providerId,
+    //   "coupon_code": '',
+    //   "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude??0,
+    //   "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude??0,
+    // };
+    cart.toJson().addAll({'_method': 'PUT'});
+    Response response = await apiClient.postData('${AppConstants.tripUpdateUserDataUri}/$userId', cart.toJson());
+    return response;
+  }
+
+  @override
   Future delete(int? id) async {
     CarCartModel? cartModel;
     Response response = await apiClient.deleteData('${AppConstants.removeCarCartUri}/$id${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}');

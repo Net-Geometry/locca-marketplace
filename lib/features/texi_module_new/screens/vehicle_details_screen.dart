@@ -239,7 +239,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
             GetBuilder<TaxiCartController>(builder: (taxiCartController) {
               return GetBuilder<TaxiLocationController>(builder: (locationController) {
-                double durationOrTime = locationController.tripType == 'hourly' ? locationController.duration??0 : locationController.distance??0;
+                double durationOrTime = locationController.tripType == 'hourly' ? double.tryParse(locationController.estimateTimeController.text)??0 : locationController.distance??0;
                 int isExistInCartPosition = taxiCartController.isExistInCart(vehicle.id, 0);
                 int quantity = 1;
                 int cartId = 0;
@@ -366,7 +366,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
     Location pick = Location(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
     Location destination = Location(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
 
-    String durationOrTime = locationController.tripType == 'hourly' ? locationController.duration.toString() : locationController.distance.toString();
+    String durationOrTime = locationController.tripType == 'hourly' ? locationController.estimateTimeController.text : locationController.distance.toString();
 
     CarCart cart = CarCart(vehicleId: vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination, pickupTime: DateConverter.formatDate(locationController.finalTripDateTime!),
         rentalType: locationController.tripType, estimatedHour: locationController.estimateTimeController.text, destinationTime: durationOrTime);

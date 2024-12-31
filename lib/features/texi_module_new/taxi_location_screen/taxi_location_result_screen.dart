@@ -126,11 +126,11 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                         ]),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                        CustomTextField(
+                        taxiLocationController.tripType == 'hourly' ? CustomTextField(
                           controller: taxiLocationController.estimateTimeController,
                           hintText: 'Ex: 5',
                           labelText: 'estimate_time'.tr,
-                        ),
+                        ) : const SizedBox(),
                         const SizedBox(height: 70),
                       ]),
                     ),
@@ -150,7 +150,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                     onPressed: () {
                       if(taxiLocationController.finalTripDateTime == null) {
                         showCustomSnackBar('please_select_pickup_time'.tr);
-                      } else if(taxiLocationController.estimateTimeController.text.isEmpty) {
+                      } else if(taxiLocationController.tripType == 'hourly' && taxiLocationController.estimateTimeController.text.isEmpty) {
                         showCustomSnackBar('please_enter_estimate_time'.tr);
                       } else {
                         Get.to(() => SelectVehicleScreen(fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress));

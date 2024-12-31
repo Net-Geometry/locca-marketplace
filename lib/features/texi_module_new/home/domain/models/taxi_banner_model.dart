@@ -127,7 +127,7 @@ class Store {
   bool? extraPackagingStatus;
   int? extraPackagingAmount;
   List<int>? ratings;
-  int? avgRating;
+  double? avgRating;
   int? ratingCount;
   int? positiveRating;
   int? totalItems;
@@ -276,7 +276,7 @@ class Store {
     extraPackagingStatus = json['extra_packaging_status'];
     extraPackagingAmount = json['extra_packaging_amount'];
     ratings = json['ratings'].cast<int>();
-    avgRating = json['avg_rating'];
+    avgRating = json['avg_rating']?.toDouble();
     ratingCount = json['rating_count'];
     positiveRating = json['positive_rating'];
     totalItems = json['total_items'];

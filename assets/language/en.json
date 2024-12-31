@@ -1365,5 +1365,6 @@
   "trip_cost": "Trip Cost",
   "trip_discount": "Trip Discount",
   "confirm_booking": "Confirm Booking",
-  "wishlist": "Wishlist"
+  "wishlist": "Wishlist",
+  "please_select_pickup_time": "Please select pickup time"
 }

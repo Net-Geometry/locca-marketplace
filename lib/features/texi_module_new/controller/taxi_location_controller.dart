@@ -63,8 +63,8 @@ class TaxiLocationController extends GetxController implements GetxService {
   double? _distance = -1;
   double? get distance => _distance;
 
-  double? _duration = -1;
-  double? get duration => _duration;
+  // double? _duration = -1;
+  // double? get duration => _duration;
 
   bool _isFormSelected = true;
   bool get isFormSelected => _isFormSelected;
@@ -112,9 +112,11 @@ class TaxiLocationController extends GetxController implements GetxService {
     update();
   }
 
-  void selectTripType(String type) {
+  void selectTripType(String type, {bool willUpdate = true}) {
     _tripType = type;
-    update();
+    if(willUpdate) {
+      update();
+    }
   }
 
   void updateCameraMovingStatus(bool status){
@@ -330,16 +332,21 @@ class TaxiLocationController extends GetxController implements GetxService {
     mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 150));
 
     generatePolyLines(from: from, to: to);
-    if(_tripType == 'hourly') {
-      _distance = -1;
-      _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
-    } else {
-      _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
-      _duration = -1;
-    }
+    _distance = -1;
+    // _duration = -1;
+    // _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
+    _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
+
+    // if(_tripType == 'hourly') {
+    //   _distance = -1;
+    //   _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
+    // } else {
+    //   _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
+    //   _duration = -1;
+    // }
     if (kDebugMode) {
       print('--------------distance------ : $_distance');
-      print('--------------duration------ : $_duration');
+      // print('--------------duration------ : $_duration');
     }
     update();
 
