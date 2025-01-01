@@ -36,6 +36,11 @@ class TaxiCartService implements TaxiCartServiceInterface {
   }
 
   @override
+  Future<bool> clearTaxiCart() async {
+    return await taxiCartRepositoryInterface.clearTaxiCart();
+  }
+
+  @override
   int? getCartId(int cartIndex, List<Carts> cartList) {
     if(cartIndex != -1) {
       return cartList.isNotEmpty ? cartList[cartIndex].id : null;

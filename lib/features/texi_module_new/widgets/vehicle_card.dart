@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
@@ -18,6 +19,7 @@ import 'package:sixam_mart/features/texi_module_new/widgets/featured_item.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class VehicleCard extends StatefulWidget {
@@ -162,7 +164,28 @@ class _VehicleCardState extends State<VehicleCard> {
                     buttonText: 'rent_this'.tr,
                     width: 100, height: 40,
                     onPressed: (){
-                      _addToCart(taxiCartController);
+                      if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != widget.vehicle.providerId) {
+                        print('==Not same provider==');
+
+                        Get.dialog(ConfirmationDialog(
+                          icon: Images.warning,
+                          title: 'are_you_sure_to_reset'.tr,
+                          description: 'another_vendors_car_exist_in_your_cart'.tr,
+                          onYesPressed: () {
+                            Get.back();
+                            Get.find<TaxiCartController>().clearTaxiCart().then((success) async {
+                              if(success) {
+                                await _addToCart(taxiCartController);
+                                // Get.back();
+                              }
+                            });
+
+                          },
+                        ), barrierDismissible: false);
+
+                      } else {
+                        _addToCart(taxiCartController);
+                      }
                     },
                   ) : Padding(
                     padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault+2),
@@ -217,7 +240,7 @@ class _VehicleCardState extends State<VehicleCard> {
     );
   }
 
-  void _addToCart(TaxiCartController taxiCartController) {
+  Future<void> _addToCart(TaxiCartController taxiCartController) async {
     TaxiLocationController locationController = Get.find<TaxiLocationController>();
     CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
     CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
@@ -229,6 +252,6 @@ class _VehicleCardState extends State<VehicleCard> {
       destinationTime: locationController.duration, distance: locationController.distance,
     );
 
-    taxiCartController.addToCart(cart);
+    await taxiCartController.addToCart(cart);
   }
 }

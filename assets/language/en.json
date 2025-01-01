@@ -1366,5 +1366,6 @@
   "trip_discount": "Trip Discount",
   "confirm_booking": "Confirm Booking",
   "wishlist": "Wishlist",
-  "please_select_pickup_time": "Please select pickup time"
+  "please_select_pickup_time": "Please select pickup time",
+  "another_vendors_car_exist_in_your_cart": "Another vendor's car exist in your cart"
 }

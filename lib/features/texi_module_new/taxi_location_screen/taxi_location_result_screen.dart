@@ -154,7 +154,11 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                       } else if(taxiLocationController.tripType == 'hourly' && taxiLocationController.estimateTimeController.text.isEmpty) {
                         showCustomSnackBar('please_enter_estimate_time'.tr);
                       } else {
-                        Get.to(() => SelectVehicleScreen(fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress));
+                        if(widget.fromBottomSheet!) {
+                          Get.back();
+                        } else {
+                          Get.to(() => SelectVehicleScreen(fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress));
+                        }
                       }
                     }
                   ),

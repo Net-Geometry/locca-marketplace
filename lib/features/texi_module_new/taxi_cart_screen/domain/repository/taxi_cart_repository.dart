@@ -54,6 +54,12 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
   }
 
   @override
+  Future<bool> clearTaxiCart() async {
+    Response response = await apiClient.deleteData(AppConstants.removeAllCarCartUri);
+    return (response.statusCode == 200);
+  }
+
+  @override
   Future delete(int? id) async {
     CarCartModel? cartModel;
     Response response = await apiClient.deleteData('${AppConstants.removeCarCartUri}/$id${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}');

@@ -63,7 +63,7 @@ class TripFromToCard extends StatelessWidget {
 
               Text(
                 fromAddress.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,/* color: Theme.of(context).disabledColor*/),
               ),
             ]),
           ),
@@ -88,7 +88,7 @@ class TripFromToCard extends StatelessWidget {
 
               Text(
                 toAddress.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall/*, color: Theme.of(context).disabledColor*/),
               ),
             ]),
           ),
