@@ -3,8 +3,8 @@ import 'package:sixam_mart/features/texi_module_new/domain/models/vehicle_model.
 import '../../../util/images.dart';
 
 class TopRatedCarRepository {
-  static final List<VehicleModel> topCar = [
-    VehicleModel(image: 'assets/image/car_toyota.jpeg',
+  static final List<VehicleModelRemove> topCar = [
+    VehicleModelRemove(image: 'assets/image/car_toyota.jpeg',
       quantity: 1,
       carName: 'Toyota Urban Cruiser Hyryder',
       companyName: 'ABC rent a car',
@@ -14,7 +14,7 @@ class TopRatedCarRepository {
       seats: 5,
       discountPercentage: 23,
     ),
-    VehicleModel(image: 'assets/image/car_mahindra.jpg',
+    VehicleModelRemove(image: 'assets/image/car_mahindra.jpg',
       quantity: 2,
       carName: '2023 Mahindra XUV700 AX7 7Str Diesel',
       companyName: 'DEF rent a car',
@@ -24,7 +24,7 @@ class TopRatedCarRepository {
       seats: 5,
       discountPercentage: 20,
     ),
-    VehicleModel(image: 'assets/image/car_audi.jpg',
+    VehicleModelRemove(image: 'assets/image/car_audi.jpg',
       quantity: 1,
       carName: 'Audi Q7 – Luxury SUV',
       companyName: 'ABC rent a car',
@@ -34,7 +34,7 @@ class TopRatedCarRepository {
       seats: 5,
       discountPercentage: 23,
     ),
-    VehicleModel(image: 'assets/image/car_mustang.jpeg',
+    VehicleModelRemove(image: 'assets/image/car_mustang.jpeg',
       quantity: 3,
       carName: 'Mustang Mach-E – Electric Innovation',
       companyName: 'ABC rent a car',
@@ -44,7 +44,7 @@ class TopRatedCarRepository {
       seats: 5,
       discountPercentage: 23,
     ),
-    VehicleModel(image: 'assets/image/car_audi.jpg',
+    VehicleModelRemove(image: 'assets/image/car_audi.jpg',
       quantity: 2,
       carName: 'Mercedes AMG GT – Ultimate Speed',
       companyName: 'ABC rent a car',
@@ -57,7 +57,7 @@ class TopRatedCarRepository {
 
   ];
 
-  List<VehicleModel> getCarModel(){
+  List<VehicleModelRemove> getCarModel(){
     return topCar;
   }
 }

@@ -58,8 +58,8 @@ class TaxiCartController extends GetxController implements GetxService {
     return taxiCartServiceInterface.getCartId(cartIndex, _cartList);
   }
 
-  int isExistInCart(int? vehicleId, int? cartIndex) {
-    return taxiCartServiceInterface.isExistInCart(_cartList, vehicleId, cartIndex);
+  int isExistInCart(int? vehicleId) {
+    return taxiCartServiceInterface.isExistInCart(_cartList, vehicleId);
   }
 
   int getCartQuantity(int cartIndex) {
@@ -67,11 +67,15 @@ class TaxiCartController extends GetxController implements GetxService {
   }
 
 
-  Future<void> setQuantity(bool isIncrement, int cartIndex, int? stock) async {
+  Future<void> setQuantity(bool isIncrement, int cartIndex, {int? count}) async {
     _isLoading = true;
     update();
 
-    _cartList[cartIndex].quantity = await taxiCartServiceInterface.decideCarQuantity(isIncrement, _cartList, cartIndex, stock);
+    if(count != null) {
+      _cartList[cartIndex].quantity = count;
+    } else {
+      _cartList[cartIndex].quantity = await taxiCartServiceInterface.decideCarQuantity(isIncrement, _cartList, cartIndex, null);
+    }
 
     CarCartModel? cartModel = await taxiCartServiceInterface.updateToCart(_cartList[cartIndex].id!, _cartList[cartIndex].quantity!);
     if(cartModel != null) {

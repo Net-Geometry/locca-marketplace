@@ -15,8 +15,10 @@ import 'package:sixam_mart/features/location/domain/models/zone_response_model.d
 import 'package:sixam_mart/features/parcel/domain/models/place_details_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/services/taxi_location_service_interface.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/taxi_location_result_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -322,7 +324,7 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
   }
 
-  void setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to, bool canUpdateProfile = false, UserData? userData, clickFromButton = true}) async {
+  void setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to, bool canUpdateProfile = false, UserData? userData, clickFromButton = true, VehicleModel? vehicle}) async {
     // _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
     final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 100);
     final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 100);
@@ -343,6 +345,7 @@ class TaxiLocationController extends GetxController implements GetxService {
 
     generatePolyLines(from: from, to: to);
     print('=======faka : $userData // can update: $canUpdateProfile');
+    /// Normal flow for address select.
     if(!canUpdateProfile && clickFromButton) {
       _distance = -1;
       _duration = -1;
@@ -359,10 +362,11 @@ class TaxiLocationController extends GetxController implements GetxService {
         if(mapImage!= null) {
           _mapScreenshot = mapImage;
           await _setAddressesInSharedPref(_fromAddress!);
-          Get.toNamed(RouteHelper.getTaxiLocationResultRoute());
+          Get.to(()=> TaxiLocationResultScreen(vehicle: vehicle));
+          // Get.toNamed(RouteHelper.getTaxiLocationResultRoute());
         }
       });
-    } else if(userData != null && clickFromButton) {
+    } else if(userData != null && clickFromButton) { /// User details update..
       CartLocation pick = CartLocation(lat: _fromAddress!.latitude, lng: _fromAddress!.longitude, locationName: _fromAddress!.address);
       CartLocation destination = CartLocation(lat: _toAddress!.latitude, lng: _toAddress!.longitude, locationName: _toAddress!.address);
       CarCart cart = CarCart(

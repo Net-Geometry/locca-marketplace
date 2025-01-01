@@ -11,6 +11,6 @@ abstract class TaxiCartServiceInterface{
   Future<CarCartModel?> getCartList();
   int? getCartId(int cartIndex, List<Carts> cartList);
   Future<int> decideCarQuantity(bool isIncrement, List<Carts> cartList, int cartIndex, int? stock);
-  int isExistInCart(List<Carts> cartList, int? vehicleID, int? cartIndex);
+  int isExistInCart(List<Carts> cartList, int? vehicleID);
   Future<Response> updateUserData({required CarCart cart, required int userId});
 }

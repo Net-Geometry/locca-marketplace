@@ -153,7 +153,7 @@ class _VehicleCardState extends State<VehicleCard> {
 
               GetBuilder<TaxiCartController>(
                 builder: (taxiCartController) {
-                  int isExistInCartPosition = taxiCartController.isExistInCart(widget.vehicle.id, 0);
+                  int isExistInCartPosition = taxiCartController.isExistInCart(widget.vehicle.id);
                   int quantity = 1;
                   int cartId = 0;
                   if(isExistInCartPosition != -1) {
@@ -193,7 +193,7 @@ class _VehicleCardState extends State<VehicleCard> {
                       QuantityButton(
                         onTap: taxiCartController.isLoading ? null : () {
                           if (quantity > 1) {
-                            taxiCartController.setQuantity(false, isExistInCartPosition, 5);
+                            taxiCartController.setQuantity(false, isExistInCartPosition);
                           }else {
                             taxiCartController.removeFromCart(cartId);
                           }
@@ -209,7 +209,7 @@ class _VehicleCardState extends State<VehicleCard> {
 
                       QuantityButton(
                         onTap: taxiCartController.isLoading ? null : () {
-                          taxiCartController.setQuantity(true, isExistInCartPosition, 5);
+                          taxiCartController.setQuantity(true, isExistInCartPosition);
                         },
                         isIncrement: true,
                         color: taxiCartController.isLoading ? Theme.of(context).disabledColor : null,

@@ -10,7 +10,7 @@ import '../../../../util/styles.dart';
 import '../../widgets/featured_item.dart';
 
 class VendorVehicleCard extends StatelessWidget {
-  final VehicleModel topRatedCarsModel;
+  final VehicleModelRemove topRatedCarsModel;
   final VehicleListModel vehicleListModel;
 
   const VendorVehicleCard({super.key, required this.topRatedCarsModel, required this.vehicleListModel});

@@ -50,7 +50,7 @@ class TaxiCartService implements TaxiCartServiceInterface {
   }
 
   @override
-  int isExistInCart(List<Carts> cartList, int? vehicleID, int? cartIndex) {
+  int isExistInCart(List<Carts> cartList, int? vehicleID) {
     for(int index=0; index<cartList.length; index++) {
       if(cartList[index].vehicle!.id == vehicleID ) {
         return index;
@@ -64,7 +64,7 @@ class TaxiCartService implements TaxiCartServiceInterface {
   Future<int> decideCarQuantity(bool isIncrement, List<Carts> cartList, int cartIndex, int? stock) async{
     int quantity = cartList[cartIndex].quantity!;
     if (isIncrement) {
-      if(cartList[cartIndex].quantity! >= stock!) {
+      if(stock != null && cartList[cartIndex].quantity! >= stock) {
         showCustomSnackBar('out_of_stock'.tr);
       }else {
         quantity = quantity + 1;
