@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -11,9 +12,9 @@ import '../../widgets/date_time_picker_sheet.dart';
 
 class PickupTimeCard extends StatelessWidget {
   final TaxiLocationController taxiLocationController;
-  final String? onlinePickupTime;
+  final UserData? userData;
   final bool fromCart;
-  const PickupTimeCard({super.key, required this.taxiLocationController, this.onlinePickupTime, this.fromCart = false});
+  const PickupTimeCard({super.key, required this.taxiLocationController, this.userData, this.fromCart = false});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +36,7 @@ class PickupTimeCard extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text(
-              onlinePickupTime != null ? DateConverter.isoStringToReadableString(onlinePickupTime!)
+              userData != null ? DateConverter.isoStringToReadableString(userData!.pickupTime!)
                   : taxiLocationController.finalTripDateTime != null
                   ? DateConverter.formatDate(taxiLocationController.finalTripDateTime!) : 'not_set_yet'.tr,
               // '22 Aug 2024, 6:30 pm',
@@ -47,7 +48,7 @@ class PickupTimeCard extends StatelessWidget {
         CustomInkWell(
           onTap: () {
             Get.bottomSheet(
-              DateTimePickerSheet(fromCart: fromCart),
+              DateTimePickerSheet(fromCart: fromCart, userData: userData),
               backgroundColor: Colors.transparent, isScrollControlled: true,
             ).then((date) {
               if(fromCart) {

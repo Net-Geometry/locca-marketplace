@@ -45,18 +45,21 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
   @override
   void initState() {
     super.initState();
+    print('========user data : ${widget.userData}');
 
     Future.delayed(const Duration(milliseconds: 400), (){
+      Get.find<TaxiLocationController>().initialSetup();
+
       if(widget.toAddress == null) {
         Get.find<TaxiLocationController>().selectLocationType(isForm: true);
-        Get.find<TaxiLocationController>().initialSetup();
         Get.find<TaxiLocationController>().getInitialLocation(widget.fromAddress ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
       } else {
+        Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
         Get.find<TaxiLocationController>().setFromToMarker(
           _mapController,
           from: LatLng(double.parse(widget.fromAddress!.latitude!), double.parse(widget.fromAddress!.longitude!)),
           to: LatLng(double.parse(widget.toAddress!.latitude!), double.parse(widget.toAddress!.longitude!)),
-          canUpdateProfile: false,
+          userData: widget.userData, canUpdateProfile: true, clickFromButton: false,
         );
       }
     });
@@ -198,30 +201,18 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 child: SafeArea(
                   child: Builder(
                     builder: (context) {
-                      print('======from to addedss: ${taxiLocationController.fromAddress} // ${taxiLocationController.toAddress} // ${taxiLocationController.buttonDisabled} || ${taxiLocationController.isLoading}');
+                      print('======from to addedss: ${taxiLocationController.fromAddress} // ${taxiLocationController.toAddress} // user data : ${widget.userData}');
                       return CustomButton(
                         buttonText: 'confirm'.tr,
                         onPressed: (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null) || (/*taxiLocationController.buttonDisabled ||*/ taxiLocationController.isLoading)
                             ? null : () {
-                          if(widget.toAddress == null) {
+                          print('=========uuuuu===> ${widget.userData}');
                             taxiLocationController.setFromToMarker(
                               _mapController,
                               from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
                               to: LatLng(double.parse(taxiLocationController.toAddress!.latitude!), double.parse(taxiLocationController.toAddress!.longitude!)),
+                              userData: widget.userData, canUpdateProfile: widget.toAddress != null,
                             );
-                          } else {
-                            ///TODO: need work from here..
-                            Location pick = Location(lat: taxiLocationController.fromAddress!.latitude, lng: taxiLocationController.fromAddress!.longitude, locationName: taxiLocationController.fromAddress!.address);
-                            Location destination = Location(lat: taxiLocationController.toAddress!.latitude, lng: taxiLocationController.toAddress!.longitude, locationName: taxiLocationController.toAddress!.address);
-                            CarCart cart = CarCart(
-                              applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
-                              rentalType: Get.find<TaxiLocationController>().tripType, estimatedHour: '${widget.userData!.estimatedHours??0}',
-                              pickupLocation: pick, destinationLocation: destination,
-                            );
-                            Get.find<TaxiCartController>().updateUserData(cart: cart, userId: widget.userData!.id!);
-                          }
-
-
                         },
                       );
                     }

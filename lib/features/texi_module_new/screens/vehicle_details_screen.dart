@@ -363,8 +363,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
   void _addToCart(TaxiCartController taxiCartController, VehicleModel vehicle) {
     TaxiLocationController locationController = Get.find<TaxiLocationController>();
-    Location pick = Location(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
-    Location destination = Location(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
+    CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
+    CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
 
     CarCart cart = CarCart(
         vehicleId: vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,

@@ -40,9 +40,6 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
   @override
   Widget build(BuildContext context) {
 
-    final topCars = TopRatedCarRepository().getCarModel() ?? [];
-    final vehicleList = VehicleListRepository().getVehicleList() ?? [];
-
     return Scaffold(
       appBar: CustomAppBar(title: 'cart'.tr),
       body: GetBuilder<TaxiCartController>(builder: (taxiCartController) {
@@ -86,7 +83,11 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                PickupTimeCard(taxiLocationController: Get.find<TaxiLocationController>(), onlinePickupTime: taxiCartController.carCartModel?.userData?.pickupTime, fromCart: true),
+                PickupTimeCard(
+                  taxiLocationController: Get.find<TaxiLocationController>(),
+                  userData: taxiCartController.carCartModel?.userData,
+                  fromCart: true,
+                ),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 
                 //Rent type
@@ -94,10 +95,11 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                   taxiLocationController: Get.find<TaxiLocationController>(),
                   userData: taxiCartController.carCartModel!.userData,
                 ),
-                const SizedBox(height: Dimensions.paddingSizeDefault),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                Align(alignment: Alignment.topLeft,
-                    child: Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault))
+                Align(
+                  alignment: Alignment.topLeft,
+                  child: Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                 ),
 
                 taxiCartController.cartList.isNotEmpty ? ListView.builder(

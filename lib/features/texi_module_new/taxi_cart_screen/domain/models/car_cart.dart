@@ -1,8 +1,8 @@
 class CarCart {
   int? vehicleId;
   int? quantity;
-  Location? pickupLocation;
-  Location? destinationLocation;
+  CartLocation? pickupLocation;
+  CartLocation? destinationLocation;
   String? pickupTime;
   String? rentalType;
   String? estimatedHour;
@@ -26,8 +26,8 @@ class CarCart {
   CarCart.fromJson(Map<String, dynamic> json) {
     vehicleId = json['vehicle_id'];
     quantity = json['quantity'];
-    pickupLocation = json['pickup_location'] != null ? Location.fromJson(json['pickup_location']) : null;
-    destinationLocation = json['destination_location'] != null ? Location.fromJson(json['destination_location']) : null;
+    pickupLocation = json['pickup_location'] != null ? CartLocation.fromJson(json['pickup_location']) : null;
+    destinationLocation = json['destination_location'] != null ? CartLocation.fromJson(json['destination_location']) : null;
     pickupTime = json['pickup_time'];
     rentalType = json['rental_type'];
     estimatedHour = json['estimated_hours'];
@@ -72,18 +72,18 @@ class CarCart {
   }
 }
 
-class Location {
+class CartLocation {
   String? lat;
   String? lng;
   String? locationName;
 
-  Location({
+  CartLocation({
     this.lat,
     this.lng,
     this.locationName,
   });
 
-  Location.fromJson(Map<String, dynamic> json) {
+  CartLocation.fromJson(Map<String, dynamic> json) {
     lat = json['lat'];
     lng = json['lng'];
     locationName = json['location_name'];

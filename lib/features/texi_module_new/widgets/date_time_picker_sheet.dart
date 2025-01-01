@@ -6,6 +6,9 @@ import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/custom_time_picker.dart';
 import 'package:sixam_mart/features/texi_module_new/custom/taxi_common_button.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -13,7 +16,8 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 class DateTimePickerSheet extends StatefulWidget {
   final bool fromCart;
-  const DateTimePickerSheet({super.key, required this.fromCart});
+  final UserData? userData;
+  const DateTimePickerSheet({super.key, required this.fromCart, this.userData});
 
   @override
   State<DateTimePickerSheet> createState() => _DateTimePickerSheetState();
@@ -28,8 +32,8 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
   void initState() {
     super.initState();
 
-    selectTripDate = Get.find<TaxiLocationController>().selectedTripDate;
-    selectTripTime = Get.find<TaxiLocationController>().selectedTripTime;
+    selectTripDate = widget.userData != null ? DateConverter.dateTimeStringToDate(widget.userData!.pickupTime!) : Get.find<TaxiLocationController>().selectedTripDate;
+    selectTripTime = widget.userData != null ? DateConverter.dateTimeStringToDate(widget.userData!.pickupTime!) :Get.find<TaxiLocationController>().selectedTripTime;
   }
 
   @override
@@ -120,7 +124,12 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
                   Get.find<TaxiLocationController>().setTripTime(DateTime.now());
                   Get.find<TaxiLocationController>().setTripDate(DateTime.now());
                   Get.find<TaxiLocationController>().setFinalTripDateTime(DateTime.now());
-                  Get.back();
+
+                  if(widget.fromCart) {
+                    _updateUserData(Get.find<TaxiLocationController>().finalTripDateTime!);
+                  } else {
+                    Get.back();
+                  }
                 },
                 style: TextButton.styleFrom(
                   side: BorderSide(color: Theme.of(context).primaryColor),
@@ -146,8 +155,9 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
                 onPressed: (){
                   DateTime date = DateConverter.formattingTripDateTime(Get.find<TaxiLocationController>().selectedTripTime!, Get.find<TaxiLocationController>().selectedTripDate!);
                   print('====date> $date');
-                  if(widget.fromCart) {
-                    Get.back(result: date);
+
+                  if(widget.fromCart && widget.userData != null) {
+                    _updateUserData(date);
                   } else {
                     Get.find<TaxiLocationController>().setFinalTripDateTime(date);
                     Get.back();
@@ -161,5 +171,21 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
 
       ]),
     );
+  }
+
+  void _updateUserData(DateTime date) {
+    CartLocation pick = CartLocation(lat: widget.userData!.pickupLocation!.lat, lng: widget.userData!.pickupLocation!.lng, locationName: widget.userData!.pickupLocation!.locationName);
+    CartLocation destination = CartLocation(lat: widget.userData!.destinationLocation!.lat, lng: widget.userData!.destinationLocation!.lng, locationName: widget.userData!.destinationLocation!.locationName);
+    CarCart cart = CarCart(
+      applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
+      rentalType: widget.userData!.rentalType, estimatedHour: '${widget.userData!.estimatedHours??0}',
+      pickupLocation: pick, destinationLocation: destination, pickupTime: DateConverter.formatDate(date),
+    );
+    Get.find<TaxiCartController>().updateUserData(cart: cart, userId: widget.userData!.id!).then((success) {
+      if(success) {
+        Get.back();
+        Get.find<TaxiCartController>().getCarCartList();
+      }
+    });
   }
 }
