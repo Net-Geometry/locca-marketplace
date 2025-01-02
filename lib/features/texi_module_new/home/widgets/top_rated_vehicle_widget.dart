@@ -4,7 +4,7 @@ import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_c
 import 'package:sixam_mart/features/texi_module_new/home/screens/all_vehicle_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/home/widgets/horizontal_vehicle_card.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import '../../widgets/headers_new.dart';
+import '../../common/widgets/headers_title_widget.dart';
 
 class TopRatedVehicleWidget extends StatelessWidget {
   const TopRatedVehicleWidget({super.key});
@@ -16,7 +16,7 @@ class TopRatedVehicleWidget extends StatelessWidget {
 
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-        child: HeadersNew(title: 'top_rated_cars'.tr, onSeeAllPressed: () {
+        child: HeadersTitleWidget(title: 'top_rated_cars'.tr, onSeeAllPressed: () {
           Get.to(()=> const AllVehicleScreen());
         }),
       ),
