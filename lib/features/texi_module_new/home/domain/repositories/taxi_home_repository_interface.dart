@@ -1,4 +1,5 @@
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/trip_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
@@ -20,4 +21,5 @@ abstract class TaxiHomeRepositoryInterface extends RepositoryInterface {
   Future<bool> saveSearchHistory(List<String> searchHistories);
   List<String> getSearchHistory();
   Future<bool> clearSearchHistory();
+  Future<TripModel?> getHistoryTripList({required int offset, required String type});
 }

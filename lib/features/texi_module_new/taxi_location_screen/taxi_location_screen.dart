@@ -51,6 +51,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
 
     Future.delayed(const Duration(milliseconds: 400), (){
       Get.find<TaxiLocationController>().initialSetup();
+      Get.find<TaxiLocationController>().getHistoryAddresses();
 
       if(widget.toAddress == null) {
         Get.find<TaxiLocationController>().selectLocationType(isForm: true);
@@ -61,7 +62,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
           _mapController,
           from: LatLng(double.parse(widget.fromAddress!.latitude!), double.parse(widget.fromAddress!.longitude!)),
           to: LatLng(double.parse(widget.toAddress!.latitude!), double.parse(widget.toAddress!.longitude!)),
-          userData: widget.userData, canUpdateProfile: true, clickFromButton: false,
+          userData: widget.userData, canUpdateProfile: widget.userData != null, clickFromButton: false,
         );
       }
     });
@@ -213,7 +214,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                               _mapController,
                               from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
                               to: LatLng(double.parse(taxiLocationController.toAddress!.latitude!), double.parse(taxiLocationController.toAddress!.longitude!)),
-                              userData: widget.userData, canUpdateProfile: widget.toAddress != null, vehicle: widget.vehicle,
+                              userData: widget.userData, canUpdateProfile: widget.toAddress != null && widget.userData != null, vehicle: widget.vehicle,
                             );
                         },
                       );

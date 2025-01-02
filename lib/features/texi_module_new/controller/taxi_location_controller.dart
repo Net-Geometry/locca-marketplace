@@ -326,6 +326,10 @@ class TaxiLocationController extends GetxController implements GetxService {
 
   void setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to, bool canUpdateProfile = false, UserData? userData, clickFromButton = true, VehicleModel? vehicle}) async {
     // _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
+    _isLoading = true;
+    if(clickFromButton) {
+      update();
+    }
     final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 100);
     final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 100);
 
@@ -381,6 +385,8 @@ class TaxiLocationController extends GetxController implements GetxService {
         }
       });
     }
+    _isLoading = false;
+    update();
   }
 
   Future<void> _setAddressesInSharedPref(AddressModel address) async {

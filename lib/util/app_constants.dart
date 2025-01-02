@@ -183,6 +183,7 @@ class AppConstants {
   static const String tripUpdateUserDataUri = '/api/v1/rental/user/cart/update-user-data';
   static const String removeAllCarCartUri = '/api/v1/rental/user/cart/remove-cart';
   static const String removeMultipleCarCartUri = '/api/v1/rental/user/cart/remove-multiple-cart';
+  static const String tripListUri = '/api/v1/rental/user/trip/get-trip-list';
 
   /// Shared Key
   static const String theme = '6ammart_theme';

@@ -31,6 +31,7 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
     if (AuthHelper.isLoggedIn()) {
       Get.find<AddressController>().getAddressList();
       Get.find<TaxiHomeController>().getTaxiCouponList(false);
+      Get.find<TaxiHomeController>().getHistoryTripList(1, false);
     }
   }
 

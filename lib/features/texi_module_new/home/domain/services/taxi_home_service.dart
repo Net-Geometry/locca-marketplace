@@ -1,4 +1,5 @@
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/trip_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
@@ -64,5 +65,10 @@ class TaxiHomeService implements TaxiHomeServiceInterface {
   @override
   Future<bool> clearSearchHistory() async {
     return await taxiHomeRepositoryInterface.clearSearchHistory();
+  }
+
+  @override
+  Future<TripModel?> getHistoryTripList({required int offset, required String type}) async {
+    return await taxiHomeRepositoryInterface.getHistoryTripList(offset: offset, type: type);
   }
 }
