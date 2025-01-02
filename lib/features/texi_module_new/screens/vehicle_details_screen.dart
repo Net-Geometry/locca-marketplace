@@ -205,7 +205,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Padding(
                           padding: const EdgeInsets.only(top: 19, bottom: 10),
-                          child: Text("vendor".tr, style: robotoBold.copyWith(fontSize: 14)),
+                          child: Text("vendor1".tr, style: robotoBold.copyWith(fontSize: 14)),
                         ),
 
                         vehicle.provider != null ? InkWell(
