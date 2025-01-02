@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/api/local_client.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
@@ -29,7 +30,6 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
       case DataSourceEnum.client:
         Response response = await apiClient.getData('${AppConstants.getTopRatedCarsUri}?offset=$offset&limit=10');
         if (response.statusCode == 200) {
-
           carsModel = TopRatedCarsModel.fromJson(response.body);
           LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
         }
@@ -168,10 +168,22 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
   }
 
   @override
-  Future add(value) {
-    // TODO: implement add
-    throw UnimplementedError();
+  Future<ResponseModel> add(dynamic a, {int? id}) async {
+    ResponseModel responseModel;
+    Response response = await apiClient.postData('${AppConstants.addTaxiWishListUri}/$id', null);
+    if (response.statusCode == 200) {
+      responseModel = ResponseModel(true, response.body['message']);
+    } else {
+      responseModel = ResponseModel(false, response.statusText);
+    }
+    return responseModel;
   }
+
+  // @override
+  // Future add(value) {
+  //   // TODO: implement add
+  //   throw UnimplementedError();
+  // }
 
   @override
   Future delete(int? id) {

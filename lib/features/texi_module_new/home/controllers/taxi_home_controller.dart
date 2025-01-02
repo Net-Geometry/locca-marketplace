@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
@@ -58,6 +60,15 @@ class TaxiHomeController extends GetxController implements GetxService {
 
   bool _nonAirCondition = false;
   bool get nonAirCondition => _nonAirCondition;
+
+  List<VehicleModel?>? _wishVehicleList;
+  List<VehicleModel?>? get wishVehicleList => _wishVehicleList;
+
+  List<int?> _wishVehicleIdList = [];
+  List<int?> get wishVehicleIdList => _wishVehicleIdList;
+
+  bool _isRemoving = false;
+  bool get isRemoving => _isRemoving;
 
   void initFilterSetup() {
     _tripType = 'hourly';
@@ -244,6 +255,28 @@ class TaxiHomeController extends GetxController implements GetxService {
 
   void toggleNonAirCondition() {
     _nonAirCondition = !_nonAirCondition;
+    update();
+  }
+
+  void addToFavouriteList(VehicleModel? vehicle, {bool getXSnackBar = false}) async {
+    _isRemoving = true;
+    update();
+    _wishVehicleList ??= [];
+    _wishVehicleList!.add(vehicle);
+    _wishVehicleIdList.add(vehicle!.id);
+
+    ResponseModel responseModel = await taxiHomeServiceInterface.addFavouriteList(vehicle.id);
+    if (responseModel.isSuccess) {
+      showCustomSnackBar(responseModel.message, isError: false, getXSnackBar: getXSnackBar);
+    } else {
+      for (var id in _wishVehicleIdList) {
+        if(id == vehicle.id){
+          _wishVehicleIdList.removeAt(_wishVehicleIdList.indexOf(id));
+        }
+      }
+      showCustomSnackBar(responseModel.message, isError: true, getXSnackBar: getXSnackBar);
+    }
+    _isRemoving = false;
     update();
   }
 

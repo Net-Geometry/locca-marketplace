@@ -34,7 +34,7 @@ class TopRatedVehicleWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 return Padding(
                   padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
-                  child: HorizontalVehicleCard(vehicleModel: taxiHomeController.topRatedCarsModel!.vehicles![index]),
+                  child: HorizontalVehicleCard(vehicleModel: taxiHomeController.topRatedCarsModel!.vehicles![index], taxiHomeController: taxiHomeController,),
                 );
               },
             ),
