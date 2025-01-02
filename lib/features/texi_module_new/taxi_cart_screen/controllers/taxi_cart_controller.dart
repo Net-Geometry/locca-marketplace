@@ -54,6 +54,23 @@ class TaxiCartController extends GetxController implements GetxService {
     return success;
   }
 
+  Future<bool> clearMultipleCart(List<int> ids) async {
+    _isLoading = true;
+    bool success = false;
+    update();
+    CarCartModel? cartModel = await taxiCartServiceInterface.clearMultipleTaxiCart(ids);
+    if(cartModel != null) {
+      _cartList = [];
+      _cartList.addAll(cartModel.carts??[]);
+      _carCartModel = cartModel;
+      success = true;
+    }
+    _isLoading = false;
+    update();
+
+    return success;
+  }
+
   int? getCartId(int cartIndex) {
     return taxiCartServiceInterface.getCartId(cartIndex, _cartList);
   }

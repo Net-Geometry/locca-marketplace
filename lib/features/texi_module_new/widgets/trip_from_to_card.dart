@@ -58,8 +58,8 @@ class TripFromToCard extends StatelessWidget {
 
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              if(fromAddress.addressType != null)
-              Text(fromAddress.addressType??'', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+              // if(fromAddress.addressType != null)
+              Text(fromAddress.addressType?.tr??'other'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
               Text(
                 fromAddress.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
@@ -83,8 +83,8 @@ class TripFromToCard extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-              if(toAddress.addressType != null)
-              Text(toAddress.addressType??'', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+              // if(toAddress.addressType != null)
+              Text(toAddress.addressType?.tr??'other'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
               Text(
                 toAddress.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,

@@ -8,6 +8,7 @@ abstract class TaxiCartServiceInterface{
   Future<CarCartModel?> updateToCart(int cartId, int quantity);
   Future<CarCartModel?> removeFromCart(int cartId);
   Future<bool> clearTaxiCart();
+  Future<CarCartModel?> clearMultipleTaxiCart(List<int> ids);
   Future<CarCartModel?> getCartList();
   int? getCartId(int cartIndex, List<Carts> cartList);
   Future<int> decideCarQuantity(bool isIncrement, List<Carts> cartList, int cartIndex, int? stock);

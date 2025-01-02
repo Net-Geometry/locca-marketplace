@@ -73,7 +73,10 @@ class MapRecentSavedAddress extends StatelessWidget {
                     itemCount: addressController.addressList!.length,
                     itemBuilder: (context, index) {
                       return CustomInkWell(
-                        onTap: (){},
+                        onTap: (){
+                          taxiLocationController.setSuggestionAddress(addressController.addressList![index], mapController);
+                          Get.back();
+                        },
                         padding: const EdgeInsets.symmetric(vertical: 8.0),
                         child: Row(children: [
 

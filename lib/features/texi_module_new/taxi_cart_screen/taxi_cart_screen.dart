@@ -135,7 +135,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
             child: Column(children: [
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.estimatedHours??0} hrs', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                Text('${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.estimatedHours??0} ${'hrs'.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
                 Text(PriceConverter.convertPrice(taxiCartController.carCartModel?.userData?.totalCartPrice), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),

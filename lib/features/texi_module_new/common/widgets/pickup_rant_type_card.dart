@@ -33,7 +33,9 @@ class PickupRantTypeCard extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text(
-              '${userData != null ? userData!.rentalType!.tr : taxiLocationController.tripType.tr} ${userData!.estimatedHours! > 0 ? '(${'estimated'.tr} ${userData?.estimatedHours} ${'hour'.tr})' : ''}',
+              '${userData != null ? userData!.rentalType!.tr
+                  : taxiLocationController.tripType.tr} '
+                  '${(userData!.estimatedHours! > 0 && userData!.rentalType == 'hourly') ? '(${'estimated'.tr} ${userData?.estimatedHours} ${'hour'.tr})' : ''}',
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
             ),
           ]),

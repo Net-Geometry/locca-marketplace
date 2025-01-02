@@ -70,6 +70,16 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
   }
 
   @override
+  Future<CarCartModel?> clearMultipleTaxiCart(List<int> ids) async {
+    CarCartModel? cartModel;
+    Response response = await apiClient.deleteData('${AppConstants.removeMultipleCarCartUri}?cart_ids=$ids${!AuthHelper.isLoggedIn() ? '&guest_id=${AuthHelper.getGuestId()}' : ''}');
+    if(response.statusCode == 200) {
+      cartModel = CarCartModel.fromJson(response.body);
+    }
+    return cartModel;
+  }
+
+  @override
   Future get(String? id) {
     // TODO: implement get
     throw UnimplementedError();

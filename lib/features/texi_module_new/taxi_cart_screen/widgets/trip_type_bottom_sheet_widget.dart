@@ -146,13 +146,14 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
   }
 
   bool checkTypeInCart(List<Carts> cartList, String rentalType) {
+    bool status = false;
     for (var cart in cartList) {
       if(rentalType == 'hourly') {
-       return cart.vehicle!.tripHourly!;
+       status = cart.vehicle!.tripHourly!;
       } else {
-        return cart.vehicle!.tripDistance!;
+        status = cart.vehicle!.tripDistance!;
       }
     }
-    return false;
+    return status;
   }
 }
