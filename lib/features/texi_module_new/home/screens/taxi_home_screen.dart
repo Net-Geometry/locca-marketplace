@@ -26,12 +26,12 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
   void initState() {
     super.initState();
 
-    Get.find<TaxiHomeController>().getTopRatedCarList(1, false);
     Get.find<TaxiHomeController>().getTaxiBannerList(false);
+    Get.find<TaxiHomeController>().getTopRatedCarList(1, false);
     if (AuthHelper.isLoggedIn()) {
       Get.find<AddressController>().getAddressList();
+      Get.find<TaxiHomeController>().getTaxiCouponList(false);
     }
-    Get.find<TaxiHomeController>().getTaxiCouponList(false);
   }
 
   @override
@@ -45,26 +45,17 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
             BannerWidget(),
             SizedBox(height: Dimensions.paddingSizeLarge),
 
-            // Search Bar
             SearchbarWidget(),
             SizedBox(height: Dimensions.paddingSizeLarge),
 
-            // Add Address Section
-            // AddAddressWidgetNew(),
-
-            //My Address Section
             MyAddressWidget(),
 
-            //Trip History Section
             TripHistoryWidget(),
 
-            // Top Rated Cars Section
             TopRatedVehicleWidget(),
 
-            //Coupon Section
             CouponWidget(),
 
-            //Refer&Earn
             ReferAndEarnCard(),
             SizedBox(height: 60)
 

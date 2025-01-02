@@ -121,7 +121,7 @@ class TaxiHomeController extends GetxController implements GetxService {
     if(source == DataSourceEnum.local) {
       _taxiCouponList = await taxiHomeServiceInterface.getTaxiCouponList(source: DataSourceEnum.local);
       update();
-      getTaxiBannerList(false, source: DataSourceEnum.client);
+      getTaxiCouponList(false, source: DataSourceEnum.client);
     } else {
       _taxiCouponList = await taxiHomeServiceInterface.getTaxiCouponList(source: DataSourceEnum.client);
       update();
