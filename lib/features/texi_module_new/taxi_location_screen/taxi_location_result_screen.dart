@@ -31,8 +31,16 @@ class TaxiLocationResultScreen extends StatefulWidget {
 
 class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
+  bool showTripTypeHourly = true;
+  bool showTripTypeDistance = true;
+
   @override
   Widget build(BuildContext context) {
+    if(widget.vehicle != null) {
+      showTripTypeHourly = widget.vehicle!.tripHourly!;
+      showTripTypeDistance = widget.vehicle!.tripDistance!;
+    }
+
     return Scaffold(
       appBar: widget.fromBottomSheet! ? null : CustomAppBar(title: 'location'.tr),
       body: GetBuilder<TaxiLocationController>(
@@ -126,10 +134,10 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                          Expanded(child: TripTypeCard(tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)),
-                          const SizedBox(width: Dimensions.paddingSizeDefault),
+                          showTripTypeHourly ? Expanded(child: TripTypeCard(tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)) : const SizedBox(),
+                          SizedBox(width: showTripTypeHourly ? Dimensions.paddingSizeDefault : 0),
 
-                          Expanded(child: TripTypeCard(tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), fareType: ' /km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,)),
+                          showTripTypeDistance ? Expanded(child: TripTypeCard(tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), fareType: ' /km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,)) : const SizedBox(),
                         ]),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
