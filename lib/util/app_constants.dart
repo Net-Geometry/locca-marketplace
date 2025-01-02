@@ -106,7 +106,7 @@ class AppConstants {
   static const String taxiBannerUri = '/api/v1/banners/taxi';
   static const String topRatedVehiclesListUri = '/api/v1/vehicles/top-rated/list';
   static const String bandListUri = '/api/v1/vehicles/brand/list';
-  static const String taxiCouponApplyUri = '/api/v1/coupon/apply/taxi?code=';
+  // static const String taxiCouponApplyUri = '/api/v1/coupon/apply/taxi?code=';
   static const String tripPlaceUri = '/api/v1/trip/place';
   static const String runningTripUri = '/api/v1/trip/list';
   static const String vehicleChargeUri = '/api/v1/vehicle/extra_charge';
@@ -171,6 +171,7 @@ class AppConstants {
   static const String getTopRatedCarsUri = '/api/v1/rental/vehicle/top-rated';
   static const String getTaxiBannerUri = '/api/v1/rental/banners';
   static const String getTaxiCouponUri = '/api/v1/rental/coupon/list';
+  static const String taxiCouponApplyUri = '/api/v1/rental/coupon/apply';
   static const String getVehicleDetailsUri = '/api/v1/rental/vehicle/get-vehicle-details';
   static const String getVehicleCategoriesUri = '/api/v1/rental/vehicle/category-list';
   static const String getSelectVehiclesUri = '/api/v1/rental/vehicle/search/';

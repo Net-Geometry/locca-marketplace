@@ -348,15 +348,15 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
       Get.to(()=> TaxiLocationScreen(riderType: 'initial', vehicle: vehicle));
     } else {
 
-      TaxiLocationController locationController = Get.find<TaxiLocationController>();
-      CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
-      CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
+      // TaxiLocationController locationController = Get.find<TaxiLocationController>();
+      CartLocation pick = CartLocation(lat: taxiCartController.carCartModel!.userData!.pickupLocation!.lat, lng: taxiCartController.carCartModel!.userData!.pickupLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName);
+      CartLocation destination = CartLocation(lat: taxiCartController.carCartModel!.userData!.destinationLocation!.lat, lng: taxiCartController.carCartModel!.userData!.destinationLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.destinationLocation!.locationName);
 
       CarCart cart = CarCart(
         vehicleId: vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
-        pickupTime: DateConverter.formatDate(locationController.finalTripDateTime!),
-        rentalType: locationController.tripType, estimatedHour: locationController.estimateTimeController.text,
-        destinationTime: locationController.duration, distance: locationController.distance,
+        pickupTime: taxiCartController.carCartModel!.userData!.pickupTime,
+        rentalType: taxiCartController.carCartModel!.userData!.rentalType, estimatedHour: taxiCartController.carCartModel!.userData!.estimatedHours.toString(),
+        destinationTime: taxiCartController.carCartModel!.userData!.destinationTime, distance: taxiCartController.carCartModel!.userData!.distance,
       );
 
       if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != vehicle.providerId) {

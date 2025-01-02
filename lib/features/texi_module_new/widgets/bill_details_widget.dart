@@ -43,6 +43,7 @@ class BillDetailsWidget extends StatelessWidget {
             Text('- ${PriceConverter.convertPrice(tripDiscountCost)}', style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
+          if(couponDiscountCost > 0)
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('coupon_discount'.tr, style: robotoRegular),
             Text('- ${PriceConverter.convertPrice(couponDiscountCost)}', style: robotoRegular, textDirection: TextDirection.ltr),

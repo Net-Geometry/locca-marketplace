@@ -1368,5 +1368,6 @@
   "wishlist": "Wishlist",
   "please_select_pickup_time": "Please select pickup time",
   "another_vendors_car_exist_in_your_cart": "Another vendor's car exist in your cart",
-  "pick_time": "Pick time"
+  "pick_time": "Pick time",
+  "need_minimum_purchase_is": "Need minimum purchase is"
 }

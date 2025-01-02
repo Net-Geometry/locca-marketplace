@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/models/coupons_model_new.dart';
-import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import '../../../util/images.dart';

@@ -1,5 +1,6 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/repository/taxi_cart_repository_interface.dart';
@@ -107,6 +108,16 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
       cartModel = CarCartModel.fromJson(response.body);
     }
     return cartModel;
+  }
+
+  @override
+  Future<TaxiCouponModel?> applyTaxiCoupon(String couponCode, int? providerId) async {
+    TaxiCouponModel? taxiCouponModel;
+    Response response = await apiClient.getData('${AppConstants.taxiCouponApplyUri}?code=$couponCode&provider_id=$providerId');
+    if (response.statusCode == 200) {
+      taxiCouponModel = TaxiCouponModel.fromJson(response.body);
+    }
+    return taxiCouponModel;
   }
   
 }

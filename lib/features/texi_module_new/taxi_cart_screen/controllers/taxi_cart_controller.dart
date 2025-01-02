@@ -2,9 +2,11 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/api/api_checker.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/services/taxi_cart_service_interface.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 
 class TaxiCartController extends GetxController implements GetxService {
   final TaxiCartServiceInterface taxiCartServiceInterface;
@@ -19,6 +21,13 @@ class TaxiCartController extends GetxController implements GetxService {
 
   List<Carts> _cartList = [];
   List<Carts> get cartList => _cartList;
+
+  double _couponDiscount = 0;
+  double get couponDiscount => _couponDiscount;
+
+  void initSetup() {
+    _couponDiscount = 0;
+  }
 
   Future<bool> addToCart(CarCart cart) async {
     _isLoading = true;
@@ -142,6 +151,33 @@ class TaxiCartController extends GetxController implements GetxService {
     _isLoading = false;
     update();
     return (response.statusCode == 200);
+  }
+
+  Future<double?> applyTaxiCoupon(String coupon, double orderAmount, int? providerId) async {
+    _isLoading = true;
+    _couponDiscount = 0;
+    update();
+    TaxiCouponModel? taxiCouponModel = await taxiCartServiceInterface.applyTaxiCoupon(coupon, providerId);
+    if (taxiCouponModel != null) {
+      if (taxiCouponModel.minPurchase != null && taxiCouponModel.minPurchase! < orderAmount) {
+        if (taxiCouponModel.discountType == 'percent') {
+          if (taxiCouponModel.maxDiscount != null && taxiCouponModel.maxDiscount! > 0) {
+            _couponDiscount = (taxiCouponModel.discount! * orderAmount / 100) < taxiCouponModel.maxDiscount! ? (taxiCouponModel
+                .discount! * orderAmount / 100) : taxiCouponModel.maxDiscount!;
+          } else {
+            _couponDiscount = taxiCouponModel.discount! * orderAmount / 100;
+          }
+        } else {
+          _couponDiscount = taxiCouponModel.discount!;
+        }
+      } else {
+        showCustomSnackBar('${'need_minimum_purchase_is'.tr} ${PriceConverter.convertPrice(taxiCouponModel.minPurchase)}');
+        _couponDiscount = 0.0;
+      }
+    }
+    _isLoading = false;
+    update();
+    return _couponDiscount;
   }
 
 

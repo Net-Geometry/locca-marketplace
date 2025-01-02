@@ -15,6 +15,7 @@ import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.da
 import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -123,12 +124,12 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                        const Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                          Expanded(child: TripTypeCard(tripType: 'hourly', amount: '345', fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)),
-                          SizedBox(width: Dimensions.paddingSizeDefault),
+                          Expanded(child: TripTypeCard(tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)),
+                          const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                          Expanded(child: TripTypeCard(tripType: 'distance_wise', amount: '45', fareType: ' /km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,)),
+                          Expanded(child: TripTypeCard(tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), fareType: ' /km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,)),
                         ]),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 

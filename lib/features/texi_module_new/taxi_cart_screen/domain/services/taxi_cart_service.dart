@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/repository/taxi_cart_repository_interface.dart';
@@ -83,6 +84,11 @@ class TaxiCartService implements TaxiCartServiceInterface {
   @override
   Future<Response> updateUserData({required CarCart cart, required int userId}) async {
     return await taxiCartRepositoryInterface.updateUserData(cart: cart, userId: userId);
+  }
+
+  @override
+  Future<TaxiCouponModel?> applyTaxiCoupon(String couponCode, int? providerId) async {
+    return await taxiCartRepositoryInterface.applyTaxiCoupon(couponCode, providerId);
   }
 
 }

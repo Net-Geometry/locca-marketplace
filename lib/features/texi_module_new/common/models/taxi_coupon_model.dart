@@ -4,9 +4,9 @@ class TaxiCouponModel {
   String? code;
   String? startDate;
   String? expireDate;
-  int? minPurchase;
-  int? maxDiscount;
-  int? discount;
+  double? minPurchase;
+  double? maxDiscount;
+  double? discount;
   String? discountType;
   String? couponType;
   int? limit;
@@ -18,9 +18,9 @@ class TaxiCouponModel {
   int? moduleId;
   String? createdBy;
   String? customerId;
-  Null? slug;
+  String? slug;
   int? storeId;
-  Null? zoneId;
+  int? zoneId;
   Store? store;
   List<Translations>? translations;
 
@@ -56,9 +56,9 @@ class TaxiCouponModel {
     code = json['code'];
     startDate = json['start_date'];
     expireDate = json['expire_date'];
-    minPurchase = json['min_purchase'];
-    maxDiscount = json['max_discount'];
-    discount = json['discount'];
+    minPurchase = json['min_purchase']?.toDouble();
+    maxDiscount = json['max_discount']?.toDouble();
+    discount = json['discount']?.toDouble();
     discountType = json['discount_type'];
     couponType = json['coupon_type'];
     limit = json['limit'];
