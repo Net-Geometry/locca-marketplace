@@ -68,7 +68,12 @@ class TaxiHomeService implements TaxiHomeServiceInterface {
   }
 
   @override
-  Future<ResponseModel> addFavouriteList(int? id) async{
-    return await taxiHomeRepositoryInterface.add(null, id: id);
+  Future<ResponseModel> addVehicleFavouriteList(int? id, bool isProvider) async{
+    return await taxiHomeRepositoryInterface.add(null,isProvider: isProvider, id: id);
+  }
+
+  @override
+  Future<ResponseModel> removeVehicleFavouriteList(int? id, bool isProvider) async{
+    return await taxiHomeRepositoryInterface.delete(id, isProvider: isProvider);
   }
 }

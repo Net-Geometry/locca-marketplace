@@ -21,5 +21,6 @@ abstract class TaxiHomeServiceInterface {
   Future<bool> saveSearchHistory(List<String> searchHistories);
   List<String> getSearchHistory();
   Future<bool> clearSearchHistory();
-  Future<ResponseModel> addFavouriteList(int? id);
+  Future<ResponseModel> addVehicleFavouriteList(int? id, bool isProvider);
+  Future<ResponseModel> removeVehicleFavouriteList(int? id, bool isProvider);
 }
