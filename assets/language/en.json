@@ -1375,5 +1375,8 @@
   "vehicles": "Vehicles",
   "vehicle": "Vehicle",
   "trip_orders": "Trip Orders",
-  "track_trip": "Track Trip"
+  "track_trip": "Track Trip",
+  "order": "Order",
+  "your_booking_is": "Your Booking is",
+  "please_wait_for_vendor_confirmation": "Please Wait for Vendor Confirmation"
 }

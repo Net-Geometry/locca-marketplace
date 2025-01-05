@@ -73,8 +73,8 @@ class TripHistoryCard extends StatelessWidget {
               ),
               child: CustomInkWell(
                 onTap: () {
-                  AddressModel from = AddressModel(address: trip.pickupLocation!.locationName, latitude: trip.pickupLocation!.lat, longitude: trip.pickupLocation!.lng);
-                  AddressModel to = AddressModel(address: trip.destinationLocation!.locationName, latitude: trip.destinationLocation!.lat, longitude: trip.destinationLocation!.lng);
+                  AddressModel from = AddressModel(address: trip.pickupLocation!.locationName, latitude: trip.pickupLocation!.lat.toString(), longitude: trip.pickupLocation!.lng.toString());
+                  AddressModel to = AddressModel(address: trip.destinationLocation!.locationName, latitude: trip.destinationLocation!.lat.toString(), longitude: trip.destinationLocation!.lng.toString());
                   Get.to(()=> TaxiLocationScreen(fromAddress: from, toAddress: to));
                 },
                 child: Image.asset(Images.undoIcon, height: 20, width: 20),

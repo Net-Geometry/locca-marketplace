@@ -8,7 +8,7 @@ class TripDetailsModel {
   double? tripAmount;
   double? discountOnTrip;
   String? discountOnTripBy;
-  int? couponDiscountAmount;
+  double? couponDiscountAmount;
   String? couponDiscountBy;
   String? couponCode;
   String? tripStatus;
@@ -37,11 +37,11 @@ class TripDetailsModel {
   int? scheduled;
   String? scheduleAt;
   String? pending;
-  bool? confirmed;
-  bool? ongoing;
-  bool? completed;
-  bool? canceled;
-  bool? paymentFailed;
+  String? confirmed;
+  String? ongoing;
+  String? completed;
+  String? canceled;
+  String? paymentFailed;
   int? quantity;
   String? estimatedTripEndTime;
   String? createdAt;
@@ -116,14 +116,14 @@ class TripDetailsModel {
     tripAmount = json['trip_amount']?.toDouble();
     discountOnTrip = json['discount_on_trip']?.toDouble();
     discountOnTripBy = json['discount_on_trip_by'];
-    couponDiscountAmount = json['coupon_discount_amount'];
+    couponDiscountAmount = json['coupon_discount_amount']?.toDouble();
     couponDiscountBy = json['coupon_discount_by'];
     couponCode = json['coupon_code'];
     tripStatus = json['trip_status'];
     paymentStatus = json['payment_status'];
     paymentMethod = json['payment_method'];
     transactionReference = json['transaction_reference'];
-    taxAmount = json['tax_amount'];
+    taxAmount = json['tax_amount']?.toDouble();
     taxStatus = json['tax_status'];
     taxPercentage = json['tax_percentage'];
     tripType = json['trip_type'];
@@ -250,8 +250,8 @@ class PickupLocation {
   PickupLocation({this.lat, this.lng, this.locationName});
 
   PickupLocation.fromJson(Map<String, dynamic> json) {
-    lat = json['lat'];
-    lng = json['lng'];
+    lat = json['lat']?.toString();
+    lng = json['lng']?.toString();
     locationName = json['location_name'];
   }
 

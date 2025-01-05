@@ -363,6 +363,7 @@ class Images {
   static const String taxiHomeAddressIcon = 'assets/image/taxi_home_address.png';
   static const String taxiOfficeAddressIcon = 'assets/image/taxi_office_address.png';
   static const String taxiOtherAddressIcon = 'assets/image/taxi_other_address.png';
+  static const String taxiPending = 'assets/image/taxi_panding.png';
 
   static const String mapIconExtended = 'assets/json/map-picker-1.json';
   static const String mapIconMinimised = 'assets/json/map-picker-2.json';
