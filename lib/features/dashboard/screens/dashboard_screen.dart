@@ -16,6 +16,7 @@ import 'package:sixam_mart/features/dashboard/widgets/bottom_nav_item_widget.dar
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/taxi_cart_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/screens/taxi_order_screen.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -198,7 +199,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                               const HomeScreen(),
                               isParcel ? const AddressScreen(fromDashboard: true) : const FavouriteScreen(),
                               const SizedBox(),
-                              const OrderScreen(),
+                              isTaxi ? const TaxiOrderScreen() : const OrderScreen(),
                               const MenuScreen()
                             ];
                             return Container(

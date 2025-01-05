@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/trip_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_model.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/models/trip_history_model_new.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/taxi_location_screen.dart';
@@ -13,7 +14,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class TripHistoryCard extends StatelessWidget {
-  final Trips trip;
+  final TripDetailsModel trip;
   const TripHistoryCard({super.key, required this.trip});
 
   @override

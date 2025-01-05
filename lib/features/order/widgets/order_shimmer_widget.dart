@@ -1,12 +1,14 @@
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/controllers/taxi_order_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 
 class OrderShimmerWidget extends StatelessWidget {
-  final OrderController orderController;
-  const OrderShimmerWidget({super.key, required this.orderController});
+  final OrderController? orderController;
+  final TaxiOrderController? taxiOrderController;
+  const OrderShimmerWidget({super.key, this.orderController, this.taxiOrderController});
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +39,7 @@ class OrderShimmerWidget extends StatelessWidget {
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Shimmer(
                     duration: const Duration(seconds: 2),
-                    enabled: orderController.runningOrderModel == null,
+                    enabled: orderController?.runningOrderModel == null || taxiOrderController?.tripModel == null,
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                       Row(children: [

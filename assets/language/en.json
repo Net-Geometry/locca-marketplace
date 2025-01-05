@@ -1370,5 +1370,10 @@
   "another_vendors_car_exist_in_your_cart": "Another vendor's car exist in your cart",
   "pick_time": "Pick time",
   "need_minimum_purchase_is": "Need minimum purchase is",
-  "based_on": "Based on"
+  "based_on": "Based on",
+  "trip_id": "Trip ID",
+  "vehicles": "Vehicles",
+  "vehicle": "Vehicle",
+  "trip_orders": "Trip Orders",
+  "track_trip": "Track Trip"
 }

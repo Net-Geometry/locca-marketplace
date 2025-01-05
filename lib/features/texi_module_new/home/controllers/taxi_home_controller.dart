@@ -251,32 +251,32 @@ class TaxiHomeController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getHistoryTripList(int offset, bool reload) async {
-    if(reload) {
-      _tripHistory = null;
-      update();
-    }
-    TripModel? tripModel;
-    // if(source == DataSourceEnum.local && offset == 1) {
-    //   tripModel = await taxiHomeServiceInterface.getHistoryTripList(offset: offset, type: , source: DataSourceEnum.local);
-    //   _prepareStoreModel(storeModel, offset);
-    //   getHistoryTripList(offset, false, source: DataSourceEnum.client);
-    // } else {
-      tripModel = await taxiHomeServiceInterface.getHistoryTripList(offset: offset, type: 'completed');
-    _prepareTripModel(tripModel, offset);
-    // }
-  }
-  _prepareTripModel(TripModel? tripModel, int offset) {
-    if (tripModel != null) {
-      if (offset == 1) {
-        _tripHistory = tripModel;
-      }else {
-        _tripHistory!.totalSize = tripModel.totalSize;
-        _tripHistory!.offset = tripModel.offset;
-        _tripHistory!.trips!.addAll(tripModel.trips!);
-      }
-      update();
-    }
-  }
+  // Future<void> getHistoryTripList(int offset, bool reload) async {
+  //   if(reload) {
+  //     _tripHistory = null;
+  //     update();
+  //   }
+  //   TripModel? tripModel;
+  //   // if(source == DataSourceEnum.local && offset == 1) {
+  //   //   tripModel = await taxiHomeServiceInterface.getHistoryTripList(offset: offset, type: , source: DataSourceEnum.local);
+  //   //   _prepareStoreModel(storeModel, offset);
+  //   //   getHistoryTripList(offset, false, source: DataSourceEnum.client);
+  //   // } else {
+  //     tripModel = await taxiHomeServiceInterface.getHistoryTripList(offset: offset, type: 'completed');
+  //   _prepareTripModel(tripModel, offset);
+  //   // }
+  // }
+  // _prepareTripModel(TripModel? tripModel, int offset) {
+  //   if (tripModel != null) {
+  //     if (offset == 1) {
+  //       _tripHistory = tripModel;
+  //     }else {
+  //       _tripHistory!.totalSize = tripModel.totalSize;
+  //       _tripHistory!.offset = tripModel.offset;
+  //       _tripHistory!.trips!.addAll(tripModel.trips!);
+  //     }
+  //     update();
+  //   }
+  // }
 
 }

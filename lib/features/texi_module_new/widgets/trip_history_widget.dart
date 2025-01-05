@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_common/get_reset.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/controllers/taxi_order_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
 import '../common/widgets/headers_title_widget.dart';
@@ -14,9 +15,9 @@ class TripHistoryWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    return GetBuilder<TaxiHomeController>(
-      builder: (taxiHomeController) {
-        return taxiHomeController.tripHistory != null && taxiHomeController.tripHistory!.trips != null && taxiHomeController.tripHistory!.trips!.isNotEmpty ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return GetBuilder<TaxiOrderController>(
+      builder: (taxiOrderController) {
+        return taxiOrderController.tripModel != null && taxiOrderController.tripModel!.trips != null && taxiOrderController.tripModel!.trips!.isNotEmpty ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
@@ -27,9 +28,9 @@ class TripHistoryWidget extends StatelessWidget {
             ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              itemCount: taxiHomeController.tripHistory!.trips!.length,
+              itemCount: taxiOrderController.tripModel!.trips!.length,
               itemBuilder: (context, index) {
-                return TripHistoryCard(trip: taxiHomeController.tripHistory!.trips![index]);
+                return TripHistoryCard(trip: taxiOrderController.tripModel!.trips![index]);
               },
             )]
         ) : const SizedBox();

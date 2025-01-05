@@ -13,7 +13,7 @@ class AppConstants {
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'http://192.168.50.177/mart';
+  static const String baseUrl = 'http://192.168.50.168/mart';
   // static const String baseUrl = 'https://6ammart-test.6amdev.xyz';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
@@ -185,6 +185,7 @@ class AppConstants {
   static const String removeAllCarCartUri = '/api/v1/rental/user/cart/remove-cart';
   static const String removeMultipleCarCartUri = '/api/v1/rental/user/cart/remove-multiple-cart';
   static const String tripListUri = '/api/v1/rental/user/trip/get-trip-list';
+  static const String tripDetailsUri = 'api/v1/rental/user/trip/get-trip-details';
   static const String getProviderDetailsUri = '/api/v1/rental/provider/get-provider-details';
   static const String getProviderVehicleListUri = '/api/v1/rental/vehicle/get-provider-vehicles';
   static const String getProviderVehicleCategoryListUri = '/api/v1/rental/vehicle/category-list';

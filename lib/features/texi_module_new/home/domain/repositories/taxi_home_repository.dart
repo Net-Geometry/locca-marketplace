@@ -168,16 +168,16 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
     return sharedPreferences.setStringList(AppConstants.taxiSearchHistory, []);
   }
 
-  @override
-  Future<TripModel?> getHistoryTripList({required int offset, required String type}) async {
-    TripModel? tripModel;
-
-    Response response = await apiClient.getData('${AppConstants.tripListUri}/$type?offset=$offset&limit=10');
-    if (response.statusCode == 200) {
-      tripModel = TripModel.fromJson(response.body);
-    }
-    return tripModel;
-  }
+  // @override
+  // Future<TripModel?> getHistoryTripList({required int offset, required String type}) async {
+  //   TripModel? tripModel;
+  //
+  //   Response response = await apiClient.getData('${AppConstants.tripListUri}/$type?offset=$offset&limit=10');
+  //   if (response.statusCode == 200) {
+  //     tripModel = TripModel.fromJson(response.body);
+  //   }
+  //   return tripModel;
+  // }
 
   @override
   Future add(value) {

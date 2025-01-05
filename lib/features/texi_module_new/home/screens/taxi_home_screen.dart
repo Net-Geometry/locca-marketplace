@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/controllers/taxi_order_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/add_address_widget_new.dart';
 import 'package:sixam_mart/features/texi_module_new/home/widgets/banner_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/coupons_widget.dart';
@@ -31,7 +32,8 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
     if (AuthHelper.isLoggedIn()) {
       Get.find<AddressController>().getAddressList();
       Get.find<TaxiHomeController>().getTaxiCouponList(false);
-      Get.find<TaxiHomeController>().getHistoryTripList(1, false);
+      // Get.find<TaxiHomeController>().getHistoryTripList(1, false);
+      Get.find<TaxiOrderController>().getTripList(1, isRunning: false);
     }
   }
 

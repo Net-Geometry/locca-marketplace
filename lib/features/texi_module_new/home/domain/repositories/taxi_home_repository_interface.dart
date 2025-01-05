@@ -21,5 +21,5 @@ abstract class TaxiHomeRepositoryInterface extends RepositoryInterface {
   Future<bool> saveSearchHistory(List<String> searchHistories);
   List<String> getSearchHistory();
   Future<bool> clearSearchHistory();
-  Future<TripModel?> getHistoryTripList({required int offset, required String type});
+  // Future<TripModel?> getHistoryTripList({required int offset, required String type});
 }

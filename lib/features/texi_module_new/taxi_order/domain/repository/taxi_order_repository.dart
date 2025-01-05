@@ -1,0 +1,66 @@
+
+import 'package:get/get_connect/http/src/response/response.dart';
+import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/trip_details_model.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/trip_model.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/domain/repository/taxi_order_repository_interface.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+
+class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
+  final ApiClient apiClient;
+
+  TaxiOrderRepository({required this.apiClient});
+
+  @override
+  Future add(value) {
+    // TODO: implement add
+    throw UnimplementedError();
+  }
+
+  @override
+  Future delete(int? id) {
+    // TODO: implement delete
+    throw UnimplementedError();
+  }
+
+  @override
+  Future get(String? id) {
+    // TODO: implement get
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<TripModel?> getTripList({required int offset, required String type}) async {
+    TripModel? tripModel;
+
+    Response response = await apiClient.getData('${AppConstants.tripListUri}/$type?offset=$offset&limit=10');
+    if (response.statusCode == 200) {
+      tripModel = TripModel.fromJson(response.body);
+    }
+    return tripModel;
+  }
+
+  @override
+  Future<TripDetailsModel?> getTripDetails({required int id}) async {
+    TripDetailsModel? tripDetailsModel;
+
+    Response response = await apiClient.getData('${AppConstants.tripDetailsUri}?trip_id=$id');
+    if (response.statusCode == 200) {
+      tripDetailsModel = TripDetailsModel.fromJson(response.body);
+    }
+    return tripDetailsModel;
+  }
+
+  @override
+  Future getList({int? offset}) {
+    // TODO: implement getList
+    throw UnimplementedError();
+  }
+
+  @override
+  Future update(Map<String, dynamic> body, int? id) {
+    // TODO: implement update
+    throw UnimplementedError();
+  }
+  
+}

@@ -81,14 +81,19 @@ class MapRecentSavedAddress extends StatelessWidget {
                         child: Row(children: [
 
                           Image.asset(
-                            addressController.addressList![index].addressType == 'home' ? Images.homeIcon : addressController.addressList![index].addressType == 'office' ? Images.workIcon : Images.otherIcon,
-                            color: Theme.of(context).primaryColor, height: 20, width: 20,
+                            addressController.addressList![index].addressType == 'home' ? Images.taxiHomeAddressIcon : addressController.addressList![index].addressType == 'office' ? Images.taxiOfficeAddressIcon : Images.taxiOtherAddressIcon,
+                            color: Theme.of(context).textTheme.bodyLarge!.color, height: 20, width: 20,
                           ),
                           const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                          Text('${addressController.addressList![index].addressType}'' - ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                          Text('${addressController.addressList![index].addressType?.tr}'' - ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
 
-                          Text(addressController.addressList![index].address??'', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor))
+                          Flexible(
+                            child: Text(
+                              addressController.addressList![index].address??'', maxLines: 1, overflow: TextOverflow.ellipsis,
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                            ),
+                          )
 
                         ]),
                       );

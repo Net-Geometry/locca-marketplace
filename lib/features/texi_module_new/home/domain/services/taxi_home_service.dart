@@ -67,8 +67,8 @@ class TaxiHomeService implements TaxiHomeServiceInterface {
     return await taxiHomeRepositoryInterface.clearSearchHistory();
   }
 
-  @override
-  Future<TripModel?> getHistoryTripList({required int offset, required String type}) async {
-    return await taxiHomeRepositoryInterface.getHistoryTripList(offset: offset, type: type);
-  }
+  // @override
+  // Future<TripModel?> getHistoryTripList({required int offset, required String type}) async {
+  //   return await taxiHomeRepositoryInterface.getHistoryTripList(offset: offset, type: type);
+  // }
 }

@@ -15,16 +15,27 @@ import 'package:sixam_mart/features/texi_module_new/widgets/review_bottom_sheet.
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vendor_profile_card.dart';
 
-import '../../../util/dimensions.dart';
-import '../../../util/images.dart';
-import '../../../util/styles.dart';
-import '../widgets/overflow_container_widget.dart';
+import '../../../../util/dimensions.dart';
+import '../../../../util/images.dart';
+import '../../../../util/styles.dart';
+import '../../widgets/overflow_container_widget.dart';
 
-class TaxiOrderScreen extends StatelessWidget {
+class TaxiOrderDetailsScreen extends StatefulWidget {
+  final int tripId;
+  const TaxiOrderDetailsScreen({super.key, required this.tripId});
 
-  final bool isOrderScreen;
+  @override
+  State<TaxiOrderDetailsScreen> createState() => _TaxiOrderDetailsScreenState();
+}
 
-  const TaxiOrderScreen({super.key, required this.isOrderScreen});
+class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -176,7 +187,7 @@ class TaxiOrderScreen extends StatelessWidget {
                   child: Text('13 Aug, 2022, 11:30 pm - 14 Aug, 2022, 05:30 am', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black),),
                 ),
               ),
-                  
+
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                 Icon(Icons.hourglass_empty_outlined, size: Dimensions.fontSizeExtraLarge, color: Colors.grey.shade600),
