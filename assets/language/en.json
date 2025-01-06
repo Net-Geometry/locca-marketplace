@@ -1380,5 +1380,6 @@
   "your_booking_is": "Your Booking is",
   "please_wait_for_vendor_confirmation": "Please Wait for Vendor Confirmation",
   "driver_will_arrive_soon_to_the_pickup_location": "Driver will arrive soon to the pickup location",
-  "vehicle_license_number": "Vehicle License Number"
+  "vehicle_license_number": "Vehicle License Number",
+  "assigned_driver": "Assigned Driver"
 }

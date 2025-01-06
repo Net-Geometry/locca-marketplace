@@ -11,6 +11,7 @@ import 'package:sixam_mart/features/texi_module_new/custom/custom_icon_layout.da
 import 'package:sixam_mart/features/texi_module_new/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/controllers/taxi_order_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/additional_note.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/deliveryman_view.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/provider_view.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/selected_vehicles_view.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/trip_details_widget.dart';
@@ -86,11 +87,19 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
 
                 TripDetailsWidget(tripDetailsModel: tripDetailsModel),
 
+                if(tripDetailsModel.tripNote != null)
                 AdditionalNote(note: tripDetailsModel.tripNote),
 
+                if(tripDetailsModel.vehicleIdentity != null && tripDetailsModel.vehicleIdentity!.isNotEmpty)
+                DeliverymanView(vehicleIdentity: tripDetailsModel.vehicleIdentity),
 
                 //Bill Details
-                Padding(padding: const EdgeInsets.only(right: 20, left: 20, top: 5, bottom: 15),
+                Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withValues(alpha: 0.1), blurRadius: 10)],
+                  ),
+                  padding: const EdgeInsets.only(right: 20, left: 20, top: 5, bottom: 15),
                   child: Column(children: [
 
                     BillDetailsWidget(tripCost: 200, tripDiscountCost: 10, couponDiscountCost: 0, serviceFee: 0, subtotal: 0, vat: 0),
