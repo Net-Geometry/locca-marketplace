@@ -107,7 +107,7 @@ class TripOrderViewWidget extends StatelessWidget {
 
                             Text(
                               // 'date',
-                              DateConverter.containTAndZToUTCFormat(tripModel.trips![index].createdAt!),
+                              DateConverter.dateTimeStringToUTCTime(tripModel.trips![index].createdAt!),
                               style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                             ),
                           ]),
@@ -127,7 +127,7 @@ class TripOrderViewWidget extends StatelessWidget {
                           ) : const SizedBox(),
                           const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                          isRunning ? InkWell(
+                          /*isRunning ? InkWell(
                             // onTap: () => Get.toNamed(RouteHelper.getOrderTrackingRoute(tripModel!.orders![index].id, null)),
                             child: Container(
                               padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.paddingSizeExtraSmall),
@@ -146,7 +146,7 @@ class TripOrderViewWidget extends StatelessWidget {
                                 )),
                               ]),
                             ),
-                          ) : Text(
+                          ) :*/ Text(
                             '${tripModel.trips![index].quantity} ${tripModel.trips![index].quantity! > 1 ? 'vehicles'.tr : 'vehicle'.tr}',
                             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                           ),

@@ -10,12 +10,12 @@ class TripStatusView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return status == TripStatusEnum.pending.name ? Column(spacing: Dimensions.paddingSizeLarge, children: [
+    return Column(spacing: Dimensions.paddingSizeLarge, children: [
       const SizedBox(),
 
       Image.asset(Images.taxiPending, height: 80),
 
-      RichText(text: TextSpan(children: <TextSpan>[
+      status == TripStatusEnum.pending.name ? RichText(textAlign: TextAlign.center, text: TextSpan(children: <TextSpan>[
 
         TextSpan(text: 'your_booking_is'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
 
@@ -23,7 +23,15 @@ class TripStatusView extends StatelessWidget {
 
         TextSpan(text: 'please_wait_for_vendor_confirmation'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor))
 
-      ]),textAlign: TextAlign.center),
-    ]) : const SizedBox();
+      ])) : status == TripStatusEnum.confirmed.name ? RichText(textAlign: TextAlign.center, text: TextSpan(children: <TextSpan>[
+
+        TextSpan(text: 'your_booking_is'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
+
+        TextSpan(text: ' ${'confirmed'.tr},\n', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color)),
+
+        TextSpan(text: 'driver_will_arrive_soon_to_the_pickup_location'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor))
+
+      ])) : const SizedBox(),
+    ]);
   }
 }

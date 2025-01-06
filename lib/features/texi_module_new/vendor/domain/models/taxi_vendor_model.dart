@@ -18,7 +18,7 @@ class TaxiVendorModel {
   bool? delivery;
   bool? takeAway;
   bool? itemSection;
-  int? tax;
+  double? tax;
   int? zoneId;
   bool? reviewsSection;
   bool? active;
@@ -164,7 +164,7 @@ class TaxiVendorModel {
     delivery = json['delivery'];
     takeAway = json['take_away'];
     itemSection = json['item_section'];
-    tax = json['tax'];
+    tax = json['tax']?.toDouble();
     zoneId = json['zone_id'];
     reviewsSection = json['reviews_section'];
     active = json['active'];

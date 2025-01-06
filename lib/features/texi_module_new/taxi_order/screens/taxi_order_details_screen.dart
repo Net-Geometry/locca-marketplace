@@ -48,16 +48,6 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-
-    final List<String> imagePaths = [
-      'assets/image/car_toyota.jpeg',
-      'assets/image/car_audi.jpg',
-      'assets/image/car_mahindra.jpg',
-      'assets/image/car_mustang.jpeg',
-      'assets/image/car_toyota.jpeg',
-      'assets/image/car_audi.jpg',
-    ];
-
     return GetBuilder<TaxiOrderController>(
       builder: (taxiOrderController) {
         TripDetailsModel? tripDetailsModel = taxiOrderController.tripDetailsModel;
@@ -88,6 +78,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               child: Column(spacing: Dimensions.paddingSizeSmall, children: [
 
                 TripStatusView(status: tripDetailsModel.tripStatus!),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 SelectedVehiclesView(tripDetailsList: tripDetailsModel.tripDetails!),
 
@@ -797,34 +788,36 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
         boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.3), blurRadius: 10)],
       ),
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
-      child: Column(spacing: Dimensions.paddingSizeSmall, children: [
-        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+      child: SafeArea(
+        child: Column(spacing: Dimensions.paddingSizeSmall, children: [
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-          RichText(text: TextSpan(children: <TextSpan>[
-            TextSpan(text: 'estimated'.tr, style: robotoMedium.copyWith(fontSize: 14, color: Colors.black)),
-            TextSpan(text: '(inc. VAT/TAX)', style: robotoMedium.copyWith(fontSize: 10, color: Colors.grey.shade600))
-          ])),
+            RichText(text: TextSpan(children: <TextSpan>[
+              TextSpan(text: 'estimated'.tr, style: robotoMedium.copyWith(fontSize: 14, color: Colors.black)),
+              TextSpan(text: '(inc. VAT/TAX)', style: robotoMedium.copyWith(fontSize: 10, color: Colors.grey.shade600))
+            ])),
 
-          Text('\$28.55', style: robotoBold.copyWith(fontSize: 18)),
-        ]),
+            Text('\$28.55', style: robotoBold.copyWith(fontSize: 18)),
+          ]),
 
-        //Cancel Booking Button
-        ElevatedButton(
-          onPressed: () {
-            showModalBottomSheet(
-              context: context,
-              builder: (BuildContext context) => const BookingCancelBottomSheet(),
-            );
-          },
-          style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFF4F4F4),
-            minimumSize: const Size(double.infinity, 45),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-            elevation: 0,
+          //Cancel Booking Button
+          ElevatedButton(
+            onPressed: () {
+              showModalBottomSheet(
+                context: context,
+                builder: (BuildContext context) => const BookingCancelBottomSheet(),
+              );
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFF4F4F4),
+              minimumSize: const Size(double.infinity, 45),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
+              elevation: 0,
+            ),
+            child: Text('cancel_booking'.tr, style: robotoBold.copyWith(color: Colors.grey.shade700)),
           ),
-          child: Text('cancel_booking'.tr, style: robotoBold.copyWith(color: Colors.grey.shade700)),
-        ),
-      ]),
+        ]),
+      ),
     );
   }
 }

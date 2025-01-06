@@ -50,6 +50,7 @@ class TripDetailsModel {
   String? attachment;
   UserInfo? userInfo;
   List<TripDetails>? tripDetails;
+  List<VehicleIdentity>? vehicleIdentity;
   Provider? provider;
 
   TripDetailsModel(
@@ -104,6 +105,7 @@ class TripDetailsModel {
         this.attachment,
         this.userInfo,
         this.tripDetails,
+        this.vehicleIdentity,
         this.provider});
 
   TripDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -167,6 +169,12 @@ class TripDetailsModel {
       tripDetails = <TripDetails>[];
       json['trip_details'].forEach((v) {
         tripDetails!.add(new TripDetails.fromJson(v));
+      });
+    }
+    if (json['vehicle_identity'] != null) {
+      vehicleIdentity = <VehicleIdentity>[];
+      json['vehicle_identity'].forEach((v) {
+        vehicleIdentity!.add(new VehicleIdentity.fromJson(v));
       });
     }
     provider = json['provider'] != null
@@ -235,6 +243,10 @@ class TripDetailsModel {
     if (this.tripDetails != null) {
       data['trip_details'] = this.tripDetails!.map((v) => v.toJson()).toList();
     }
+    if (this.vehicleIdentity != null) {
+      data['vehicle_identity'] =
+          this.vehicleIdentity!.map((v) => v.toJson()).toList();
+    }
     if (this.provider != null) {
       data['provider'] = this.provider!.toJson();
     }
@@ -294,8 +306,9 @@ class TripDetails {
   int? tripId;
   int? quantity;
   VehicleDetails? vehicleDetails;
+  List<String>? licensePlateNumber;
 
-  TripDetails({this.id, this.tripId, this.quantity, this.vehicleDetails});
+  TripDetails({this.id, this.tripId, this.quantity, this.vehicleDetails, this.licensePlateNumber});
 
   TripDetails.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -304,6 +317,7 @@ class TripDetails {
     vehicleDetails = json['vehicle_details'] != null
         ? new VehicleDetails.fromJson(json['vehicle_details'])
         : null;
+    licensePlateNumber = json['license_plate_number'].cast<String>();
   }
 
   Map<String, dynamic> toJson() {
@@ -314,6 +328,7 @@ class TripDetails {
     if (this.vehicleDetails != null) {
       data['vehicle_details'] = this.vehicleDetails!.toJson();
     }
+    data['license_plate_number'] = this.licensePlateNumber;
     return data;
   }
 }
@@ -476,6 +491,105 @@ class VehicleDetails {
     data['thumbnail_full_url'] = this.thumbnailFullUrl;
     data['images_full_url'] = this.imagesFullUrl;
     data['documents_full_url'] = this.documentsFullUrl;
+    return data;
+  }
+}
+
+class VehicleIdentity {
+  int? id;
+  int? tripId;
+  int? vehicleId;
+  int? vehicleIdentityId;
+  int? vehicleDriverId;
+  String? createdAt;
+  String? updatedAt;
+  String? estimatedTripEndTime;
+  int? tripDetailsId;
+  DriverData? driverData;
+
+  VehicleIdentity(
+      {this.id,
+        this.tripId,
+        this.vehicleId,
+        this.vehicleIdentityId,
+        this.vehicleDriverId,
+        this.createdAt,
+        this.updatedAt,
+        this.estimatedTripEndTime,
+        this.tripDetailsId,
+        this.driverData});
+
+  VehicleIdentity.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    tripId = json['trip_id'];
+    vehicleId = json['vehicle_id'];
+    vehicleIdentityId = json['vehicle_identity_id'];
+    vehicleDriverId = json['vehicle_driver_id'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+    estimatedTripEndTime = json['estimated_trip_end_time'];
+    tripDetailsId = json['trip_details_id'];
+    driverData = json['driver_data'] != null
+        ? new DriverData.fromJson(json['driver_data'])
+        : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['trip_id'] = this.tripId;
+    data['vehicle_id'] = this.vehicleId;
+    data['vehicle_identity_id'] = this.vehicleIdentityId;
+    data['vehicle_driver_id'] = this.vehicleDriverId;
+    data['created_at'] = this.createdAt;
+    data['updated_at'] = this.updatedAt;
+    data['estimated_trip_end_time'] = this.estimatedTripEndTime;
+    data['trip_details_id'] = this.tripDetailsId;
+    if (this.driverData != null) {
+      data['driver_data'] = this.driverData!.toJson();
+    }
+    return data;
+  }
+}
+
+class DriverData {
+  int? id;
+  String? firstName;
+  String? lastName;
+  String? email;
+  String? phone;
+  String? image;
+  String? imageFullUrl;
+
+  DriverData(
+      {this.id,
+        this.firstName,
+        this.lastName,
+        this.email,
+        this.phone,
+        this.image,
+        this.imageFullUrl,
+        });
+
+  DriverData.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    firstName = json['first_name'];
+    lastName = json['last_name'];
+    email = json['email'];
+    phone = json['phone'];
+    image = json['image'];
+    imageFullUrl = json['image_full_url'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['first_name'] = this.firstName;
+    data['last_name'] = this.lastName;
+    data['email'] = this.email;
+    data['phone'] = this.phone;
+    data['image'] = this.image;
+    data['image_full_url'] = this.imageFullUrl;
     return data;
   }
 }
