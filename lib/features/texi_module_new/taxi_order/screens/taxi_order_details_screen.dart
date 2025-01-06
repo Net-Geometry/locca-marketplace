@@ -78,7 +78,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
             Expanded(child: SingleChildScrollView(
               child: Column(spacing: Dimensions.paddingSizeSmall, children: [
 
-                TripStatusView(status: tripDetailsModel.tripStatus!),
+                TripStatusView(tripDetailsModel: tripDetailsModel),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 SelectedVehiclesView(tripDetailsList: tripDetailsModel.tripDetails!),
@@ -140,7 +140,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               ]),
             )),
 
-            bottomView(),
+            bottomView(tripDetailsModel),
           ]),
 
 
@@ -790,7 +790,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
     );
   }
 
-  Widget bottomView() {
+  Widget bottomView(TripDetailsModel tripDetailsModel) {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -810,7 +810,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
           ]),
 
           //Cancel Booking Button
-          ElevatedButton(
+          tripDetailsModel.tripStatus == TripStatusEnum.pending.name ? ElevatedButton(
             onPressed: () {
               showModalBottomSheet(
                 context: context,
@@ -824,7 +824,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               elevation: 0,
             ),
             child: Text('cancel_booking'.tr, style: robotoBold.copyWith(color: Colors.grey.shade700)),
-          ),
+          ) : const SizedBox(),
         ]),
       ),
     );

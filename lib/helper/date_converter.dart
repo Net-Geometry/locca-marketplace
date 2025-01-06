@@ -217,4 +217,9 @@ class DateConverter {
     return pickedTime.isAtSameMomentAs(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, DateTime.now().hour));
   }
 
+  static int durationFromNow(String time) {
+    DateTime parsedTime = DateTime.parse(time);
+    return parsedTime.difference(DateTime.now()).inMinutes;
+  }
+
 }

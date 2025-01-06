@@ -1381,5 +1381,6 @@
   "please_wait_for_vendor_confirmation": "Please Wait for Vendor Confirmation",
   "driver_will_arrive_soon_to_the_pickup_location": "Driver will arrive soon to the pickup location",
   "vehicle_license_number": "Vehicle License Number",
-  "assigned_driver": "Assigned Driver"
+  "assigned_driver": "Assigned Driver",
+  "you_will_be_reached_your_destination_approximately": "You’ll be reached your destination approximately"
 }
