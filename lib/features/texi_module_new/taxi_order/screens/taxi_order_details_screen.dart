@@ -24,6 +24,7 @@ import 'package:sixam_mart/features/texi_module_new/widgets/rent_type_card.dart'
 import 'package:sixam_mart/features/texi_module_new/widgets/review_bottom_sheet.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vendor_profile_card.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 
 import '../../../../util/dimensions.dart';
 import '../../../../util/images.dart';
@@ -52,16 +53,19 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
     return GetBuilder<TaxiOrderController>(
       builder: (taxiOrderController) {
         TripDetailsModel? tripDetailsModel = taxiOrderController.tripDetailsModel;
-        bool isPending = tripDetailsModel?.tripStatus == TripStatusEnum.pending.name;
         double discount = 0;
         double couponDiscount = 0;
         double tax = 0;
+        double tripCost = 0;
+        double subTotal = 0;
         double total = 0;
         if(tripDetailsModel != null) {
           discount = tripDetailsModel.discountOnTrip??0;
           couponDiscount = tripDetailsModel.couponDiscountAmount??0;
-          total = tripDetailsModel.tripAmount??0;
           tax = tripDetailsModel.taxAmount??0;
+          total = tripDetailsModel.tripAmount??0;
+          tripCost = total + discount;
+          subTotal = tripCost - discount;
         }
 
         return tripDetailsModel != null ? Scaffold(
@@ -102,45 +106,46 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                   padding: const EdgeInsets.only(right: 20, left: 20, top: 5, bottom: 15),
                   child: Column(children: [
 
-                    BillDetailsWidget(tripCost: 200, tripDiscountCost: 10, couponDiscountCost: 0, serviceFee: 0, subtotal: 0, vat: 0),
-
-                    Padding(padding: const EdgeInsets.only(top: 10),
-                      child: Container(height: 1,
-                        margin: const EdgeInsets.only(bottom: 10),
-                        color: Theme.of(context).primaryColor.withOpacity(0.08),
-                      ),
+                    BillDetailsWidget(
+                      tripCost: tripCost,
+                      tripDiscountCost: discount,
+                      couponDiscountCost: couponDiscount,
+                      serviceFee: 0,
+                      subtotal: subTotal,
+                      vat: tax,
                     ),
 
+                    const Divider(),
+                    // Padding(padding: const EdgeInsets.only(top: 10),
+                    //   child: Container(height: 1,
+                    //     margin: const EdgeInsets.only(bottom: 10),
+                    //     color: Theme.of(context).primaryColor.withOpacity(0.08),
+                    //   ),
+                    // ),
+
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                        Text('Total', style: robotoBold.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-
-                        Padding(padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Text('Wallet Payment', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-                        ),
-
-                        Text('Due Payment', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700))],
-
-                      ),
-
-                      Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-
-                        Text('\$500.00', style: robotoBold.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-
-                        Padding(padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Text('-\$100.00', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),
-                        ),
-
-                        Text('\$400.00', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade700),),]
-                      )
+                      Text('total'.tr, style: robotoRegular),
+                      Text('- ${PriceConverter.convertPrice(total)}', style: robotoRegular, textDirection: TextDirection.ltr),
                     ]),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('wallet_payment'.tr, style: robotoRegular),
+                      Text('- ${PriceConverter.convertPrice(0)}', style: robotoRegular, textDirection: TextDirection.ltr),
+                    ]),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('due_payment'.tr, style: robotoRegular),
+                      Text('- ${PriceConverter.convertPrice(0)}', style: robotoRegular, textDirection: TextDirection.ltr),
+                    ]),
+
                   ]),
                 ),
               ]),
             )),
 
-            bottomView(tripDetailsModel),
+            bottomView(tripDetailsModel, total),
           ]),
 
 
@@ -790,7 +795,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
     );
   }
 
-  Widget bottomView(TripDetailsModel tripDetailsModel) {
+  Widget bottomView(TripDetailsModel tripDetailsModel, double total) {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -806,15 +811,14 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               TextSpan(text: '(inc. VAT/TAX)', style: robotoMedium.copyWith(fontSize: 10, color: Colors.grey.shade600))
             ])),
 
-            Text('\$28.55', style: robotoBold.copyWith(fontSize: 18)),
+            Text(PriceConverter.convertPrice(total), style: robotoBold.copyWith(fontSize: 18)),
           ]),
 
           //Cancel Booking Button
           tripDetailsModel.tripStatus == TripStatusEnum.pending.name ? ElevatedButton(
             onPressed: () {
-              showModalBottomSheet(
-                context: context,
-                builder: (BuildContext context) => const BookingCancelBottomSheet(),
+              showModalBottomSheet(context: context,
+                builder: (BuildContext context) => BookingCancelBottomSheet(tripId: tripDetailsModel.id!),
               );
             },
             style: ElevatedButton.styleFrom(
@@ -829,4 +833,5 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
       ),
     );
   }
+
 }

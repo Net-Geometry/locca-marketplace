@@ -8,6 +8,9 @@ class TaxiOrderController extends GetxController implements GetxService {
 
   TaxiOrderController({required this.taxiOrderServiceInterface});
 
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
   TripModel? _tripModel;
   TripModel? get tripModel => _tripModel;
 
@@ -59,6 +62,15 @@ class TaxiOrderController extends GetxController implements GetxService {
     _tripDetailsModel = await taxiOrderServiceInterface.getTripDetails(id: id);
 
     update();
+  }
+
+  Future<bool> cancelTrip({required int id}) async {
+    _isLoading = true;
+    update();
+    bool success = await taxiOrderServiceInterface.cancelTrip(id: id);
+    _isLoading = false;
+    update();
+    return success;
   }
 
 }

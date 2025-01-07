@@ -18,9 +18,9 @@ class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
   }
 
   @override
-  Future delete(int? id) {
-    // TODO: implement delete
-    throw UnimplementedError();
+  Future delete(int? id) async {
+    Response response = await apiClient.putData('${AppConstants.tripCancelUri}?trip_id=$id', {'_method': 'put'});
+    return response.statusCode == 200;
   }
 
   @override

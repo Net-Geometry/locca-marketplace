@@ -18,4 +18,9 @@ class TaxiOrderService implements TaxiOrderServiceInterface {
     return await taxiOrderRepositoryInterface.getTripDetails(id: id);
   }
 
+  @override
+  Future<bool> cancelTrip({required int id}) async {
+    return await taxiOrderRepositoryInterface.delete(id);
+  }
+
 }
