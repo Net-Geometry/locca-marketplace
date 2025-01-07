@@ -1,7 +1,13 @@
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart/features/payment/screens/payment_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/domain/services/taxi_order_service_interface.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/screens/taxi_payment_screen.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:universal_html/html.dart' as html;
 
 class TaxiOrderController extends GetxController implements GetxService {
   final TaxiOrderServiceInterface taxiOrderServiceInterface;
@@ -19,6 +25,36 @@ class TaxiOrderController extends GetxController implements GetxService {
 
   TripDetailsModel? _tripDetailsModel;
   TripDetailsModel? get tripDetailsModel => _tripDetailsModel;
+
+  int _paymentMethodIndex = -1;
+  int get paymentMethodIndex => _paymentMethodIndex;
+
+  String? _digitalPaymentName;
+  String? get digitalPaymentName => _digitalPaymentName;
+
+  bool _isPartialPay = false;
+  bool get isPartialPay => _isPartialPay;
+
+  void setPaymentMethod(int index, {bool isUpdate = true}) {
+    _paymentMethodIndex = index;
+    if(isUpdate){
+      update();
+    }
+  }
+
+  void changeDigitalPaymentName(String name, {bool willUpdate = true}){
+    _digitalPaymentName = name;
+    if(willUpdate) {
+      update();
+    }
+  }
+
+  void changePartialPayment({bool isUpdate = true}){
+    _isPartialPay = !_isPartialPay;
+    if(isUpdate) {
+      update();
+    }
+  }
 
   Future<void> getTripList(int offset, {bool isUpdate = false, bool isRunning = true}) async {
     if(offset == 1) {
@@ -71,6 +107,20 @@ class TaxiOrderController extends GetxController implements GetxService {
     _isLoading = false;
     update();
     return success;
+  }
+
+  Future<bool> makePayment({required int id, required String paymentMethod}) async {
+    _isLoading = true;
+    update();
+
+    Response response = await taxiOrderServiceInterface.makeTripPayment(id: id, paymentMethod: paymentMethod, paymentGateWayName: _digitalPaymentName);
+    if(response.statusCode == 200 && _paymentMethodIndex == 2) {
+      Get.back();
+      Get.to(()=> TaxiPaymentScreen(paymentUrl: response.body));
+    }
+    _isLoading = false;
+    update();
+    return response.statusCode != 200;
   }
 
 }

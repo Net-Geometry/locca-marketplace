@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_details_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 class DeliverymanView extends StatelessWidget {
   final List<VehicleIdentity>? vehicleIdentity;
   const DeliverymanView({super.key, required this.vehicleIdentity});
@@ -65,9 +68,16 @@ class DeliverymanView extends StatelessWidget {
         ]),
       ),
 
-      // Image.asset(Images.chatOrderDetails, height: 30, width: 30),
-
-      Image.asset(Images.phoneOrderDetails, height: 30, width: 30),
+      CustomInkWell(
+        onTap: () async {
+          if(await canLaunchUrlString('tel:${data.phoneNumber}')) {
+            launchUrlString('tel:${data.phoneNumber}', mode: LaunchMode.externalApplication);
+          }else {
+            showCustomSnackBar('${'can_not_launch'.tr} ${data.phoneNumber}');
+          }
+        },
+        child: Image.asset(Images.phoneOrderDetails, height: 30, width: 30),
+      ),
     ]);
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_swipe_button/flutter_swipe_button.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
+import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/enums/trip_status_enum.dart';
@@ -14,11 +15,12 @@ import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/additiona
 import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/deliveryman_view.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/provider_view.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/selected_vehicles_view.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/trip_calculation_view.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/trip_details_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/trip_status_view.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/bill_details_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/booking_cancel_bottomsheet.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/payment_method_bottomsheet.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/taxi_payment_bottom_sheet.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/rent_type_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/review_bottom_sheet.dart';
@@ -53,6 +55,9 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
     return GetBuilder<TaxiOrderController>(
       builder: (taxiOrderController) {
         TripDetailsModel? tripDetailsModel = taxiOrderController.tripDetailsModel;
+        bool tripCompleted = false;
+        bool halfCompleted = false;
+        bool tripCanceled = tripDetailsModel?.tripStatus == TripStatusEnum.canceled.name;
         double discount = 0;
         double couponDiscount = 0;
         double tax = 0;
@@ -60,6 +65,8 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
         double subTotal = 0;
         double total = 0;
         if(tripDetailsModel != null) {
+          halfCompleted = tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus != 'paid';
+          tripCompleted = tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid';
           discount = tripDetailsModel.discountOnTrip??0;
           couponDiscount = tripDetailsModel.couponDiscountAmount??0;
           tax = tripDetailsModel.taxAmount??0;
@@ -73,7 +80,11 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
             leading: IconButton(icon: const Icon(Icons.arrow_back_ios), onPressed: () => Navigator.pop(context)),
             title: Column(children: [
               Text('${'order'.tr} # ${widget.tripId}', style: robotoMedium),
-              Text(tripDetailsModel.tripStatus!.tr, style: robotoMedium),
+              Text(
+                tripDetailsModel.tripStatus == TripStatusEnum.completed.name
+                  ? tripDetailsModel.paymentStatus != 'paid' ? 'trip_cost'.tr : tripDetailsModel.tripStatus!.tr
+                  : tripDetailsModel.tripStatus!.tr, style: robotoMedium,
+              ),
             ]),
             centerTitle: true,
           ),
@@ -83,65 +94,34 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               child: Column(spacing: Dimensions.paddingSizeSmall, children: [
 
                 TripStatusView(tripDetailsModel: tripDetailsModel),
-                const SizedBox(height: Dimensions.paddingSizeLarge),
+                SizedBox(height: tripCanceled ? 0 : Dimensions.paddingSizeLarge),
 
-                SelectedVehiclesView(tripDetailsList: tripDetailsModel.tripDetails!),
+                if(halfCompleted)
+                  TripCalculationView(
+                    tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
+                    subTotal: subTotal, tax: tax, total: total, isCompleted: halfCompleted,
+                  ),
 
-                ProviderView(provider: tripDetailsModel.provider!),
+                if(!halfCompleted)
+                  SelectedVehiclesView(tripDetailsList: tripDetailsModel.tripDetails!),
+
+                if(!halfCompleted)
+                  ProviderView(provider: tripDetailsModel.provider!),
 
                 TripDetailsWidget(tripDetailsModel: tripDetailsModel),
 
                 if(tripDetailsModel.tripNote != null)
-                AdditionalNote(note: tripDetailsModel.tripNote),
+                  AdditionalNote(note: tripDetailsModel.tripNote),
 
-                if(tripDetailsModel.vehicleIdentity != null && tripDetailsModel.vehicleIdentity!.isNotEmpty)
-                DeliverymanView(vehicleIdentity: tripDetailsModel.vehicleIdentity),
+                if(!halfCompleted && tripDetailsModel.vehicleIdentity != null && tripDetailsModel.vehicleIdentity!.isNotEmpty)
+                  DeliverymanView(vehicleIdentity: tripDetailsModel.vehicleIdentity),
 
-                //Bill Details
-                Container(
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
-                    boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withValues(alpha: 0.1), blurRadius: 10)],
+                if(!halfCompleted)
+                  TripCalculationView(
+                    tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
+                    subTotal: subTotal, tax: tax, total: total,
                   ),
-                  padding: const EdgeInsets.only(right: 20, left: 20, top: 5, bottom: 15),
-                  child: Column(children: [
 
-                    BillDetailsWidget(
-                      tripCost: tripCost,
-                      tripDiscountCost: discount,
-                      couponDiscountCost: couponDiscount,
-                      serviceFee: 0,
-                      subtotal: subTotal,
-                      vat: tax,
-                    ),
-
-                    const Divider(),
-                    // Padding(padding: const EdgeInsets.only(top: 10),
-                    //   child: Container(height: 1,
-                    //     margin: const EdgeInsets.only(bottom: 10),
-                    //     color: Theme.of(context).primaryColor.withOpacity(0.08),
-                    //   ),
-                    // ),
-
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('total'.tr, style: robotoRegular),
-                      Text('- ${PriceConverter.convertPrice(total)}', style: robotoRegular, textDirection: TextDirection.ltr),
-                    ]),
-                    const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('wallet_payment'.tr, style: robotoRegular),
-                      Text('- ${PriceConverter.convertPrice(0)}', style: robotoRegular, textDirection: TextDirection.ltr),
-                    ]),
-                    const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('due_payment'.tr, style: robotoRegular),
-                      Text('- ${PriceConverter.convertPrice(0)}', style: robotoRegular, textDirection: TextDirection.ltr),
-                    ]),
-
-                  ]),
-                ),
               ]),
             )),
 
@@ -803,7 +783,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
       ),
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
       child: SafeArea(
-        child: Column(spacing: Dimensions.paddingSizeSmall, children: [
+        child: tripDetailsModel.tripStatus == TripStatusEnum.pending.name ? Column(spacing: Dimensions.paddingSizeSmall, children: [
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
             RichText(text: TextSpan(children: <TextSpan>[
@@ -815,7 +795,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
           ]),
 
           //Cancel Booking Button
-          tripDetailsModel.tripStatus == TripStatusEnum.pending.name ? ElevatedButton(
+          ElevatedButton(
             onPressed: () {
               showModalBottomSheet(context: context,
                 builder: (BuildContext context) => BookingCancelBottomSheet(tripId: tripDetailsModel.id!),
@@ -828,8 +808,43 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               elevation: 0,
             ),
             child: Text('cancel_booking'.tr, style: robotoBold.copyWith(color: Colors.grey.shade700)),
-          ) : const SizedBox(),
-        ]),
+          ),
+        ]) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus != 'paid' ? CustomButton(
+          buttonText: 'pay_now'.tr,
+          onPressed: (){
+            showModalBottomSheet(
+              isScrollControlled: true,
+              context: context,
+              builder: (BuildContext context) => TaxiPaymentBottomSheet(id: tripDetailsModel.id!, totalPrice: total),
+            );
+          },
+        ) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid'? Row(children: [
+          Expanded(
+            child: ElevatedButton(
+              onPressed: () {
+                showModalBottomSheet(
+                  isScrollControlled: true,
+                  context: context,
+                  builder: (BuildContext context) => const ReviewBottomSheet(),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(174, 45),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5), side: BorderSide(color: Theme.of(context).primaryColor, width: 1.0),),
+              ),
+              child: Text('give_review'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: 16)),
+            ),
+          ),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+          Expanded(
+            child: CustomButton(
+              height: 45, radius: Dimensions.radiusSmall,
+              buttonText: 'book_again'.tr,
+              onPressed: (){},
+            ),
+          )
+        ]) : const SizedBox(width: double.infinity),
       ),
     );
   }

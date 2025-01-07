@@ -1385,5 +1385,15 @@
   "you_will_be_reached_your_destination_approximately": "You’ll be reached your destination approximately",
   "are_you_sure_want_to_cancel_the_booking": "Are you sure, want to cancel the booking?",
   "once_you_cancel_the_booking_vendor_will_no_longer_get_the_booking_request_for_this_trip": "Once you cancel the booking, Vendor will no longer get the booking request for this trip.",
-  "yes_cancel": "Yes, Cancel"
+  "yes_cancel": "Yes, Cancel",
+  "your_trip_has_been": "Your Trip has been",
+  "total_trip_cost": "Total trip cost",
+  "total_hour": "Total Hour",
+  "total_distance": "Total Distance",
+  "pay_now": "Pay Now",
+  "trip_cost_info": "Trip Cost Info",
+  "cash_payment": "Cash Payment",
+  "online_payment": "Online Payment",
+  "your_payment": "Your Payment",
+  "completed_successfully": "Completed Successfully"
 }

@@ -52,6 +52,23 @@ class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
   }
 
   @override
+  Future<Response> makeTripPayment({required int id, required String paymentMethod, String? paymentGateWayName}) async {
+    Map<String, dynamic> body = {};
+    if(paymentGateWayName == null) {
+      body.addAll({"trip_id": id, "payment_method": paymentMethod});
+    } else {
+      body.addAll({
+        "trip_id": id,
+        "payment_method": paymentMethod,
+        "payment_gateway": paymentGateWayName,
+        "callback_url": AppConstants.baseUrl,
+        "payment_platform": 'app'
+      });
+    }
+    return await apiClient.postData(AppConstants.tripPaymentUri, body);
+  }
+
+  @override
   Future getList({int? offset}) {
     // TODO: implement getList
     throw UnimplementedError();

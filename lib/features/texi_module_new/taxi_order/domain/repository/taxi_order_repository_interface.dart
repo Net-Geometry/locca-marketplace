@@ -1,3 +1,4 @@
+import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_model.dart';
 import 'package:sixam_mart/interfaces/repository_interface.dart';
@@ -5,4 +6,5 @@ import 'package:sixam_mart/interfaces/repository_interface.dart';
 abstract class TaxiOrderRepositoryInterface extends RepositoryInterface {
   Future<TripModel?> getTripList({required int offset, required String type});
   Future<TripDetailsModel?> getTripDetails({required int id});
+  Future<Response> makeTripPayment({required int id, required String paymentMethod, String? paymentGateWayName});
 }
