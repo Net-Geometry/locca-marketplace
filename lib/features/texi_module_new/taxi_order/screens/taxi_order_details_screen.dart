@@ -22,6 +22,7 @@ import 'package:sixam_mart/features/texi_module_new/widgets/bill_details_widget.
 import 'package:sixam_mart/features/texi_module_new/widgets/booking_cancel_bottomsheet.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/widgets/taxi_payment_bottom_sheet.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_time_card.dart';
+import 'package:sixam_mart/features/texi_module_new/widgets/confirm_booking_request_bottom_sheet.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/rent_type_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/review_bottom_sheet.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
@@ -35,7 +36,8 @@ import '../../widgets/overflow_container_widget.dart';
 
 class TaxiOrderDetailsScreen extends StatefulWidget {
   final int tripId;
-  const TaxiOrderDetailsScreen({super.key, required this.tripId});
+  final bool? fromCheckout;
+  const TaxiOrderDetailsScreen({super.key, required this.tripId, this.fromCheckout = false});
 
   @override
   State<TaxiOrderDetailsScreen> createState() => _TaxiOrderDetailsScreenState();
@@ -48,6 +50,14 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
     super.initState();
 
     Get.find<TaxiOrderController>().getTripDetails(widget.tripId, willUpdate: false);
+    if(widget.fromCheckout!) {
+      Future.delayed(const Duration(microseconds: 600), () {
+        showModalBottomSheet(
+          context: Get.context!,
+          builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: true),
+        );
+      });
+    }
   }
 
   @override

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_button.dart';
 
 import '../../../util/images.dart';
 import '../../../util/styles.dart';
@@ -32,17 +33,16 @@ class ConfirmBookingRequestBottomSheet extends StatelessWidget {
               ),
             ),
 
-            Image.asset(Images.success,height: 60, width: 60),
+            Image.asset(Images.success, height: 60, width: 60),
 
-            Padding(padding: const EdgeInsets.only(bottom: 17, top: 30),
-              child: isBooking? Text('Booking Request Successful!', style: robotoBold.copyWith(fontSize: 16, color: Colors.black)):
-              Text('Schedule Booking Request Successful!', style: robotoBold.copyWith(fontSize: 16, color: Colors.black)),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 17, top: 30),
+              child: Text(isBooking ? 'booking_request_successful'.tr : 'schedule_booking_request_successful'.tr, style: robotoBold),
             ),
 
             Padding(padding: const EdgeInsets.symmetric(horizontal: 45,vertical: 10),
               child:
-              isBooking? Text('Your Vehicle will arrive soon. Please stay close to your pickup point for avoiding trip delay.\n\n'
-                  'To know others information you may contact with provider from order details',
+              isBooking? Text('${'your_vehicle_will_arrive_soon'.tr}\n${'to_know_other_info'.tr}',
                 style: robotoRegular.copyWith(fontSize: 12),
                 textAlign: TextAlign.center,
               )
@@ -53,12 +53,12 @@ class ConfirmBookingRequestBottomSheet extends StatelessWidget {
               ),
             ),
 
-            //Okay Button
-            Container(
-                padding: const EdgeInsets.only(bottom: 20, right: 100, left: 100, top: 20),
-                child:
-                TaxiCommonButton(label: 'Okay', color: Theme.of(context).primaryColor, onPressed: () {Get.toNamed('/taxi-order-page');},minHeight: 45)
+            CustomButton(
+              buttonText: 'okay'.tr,
+              width: 100,
+              onPressed: () => Get.back(),
             ),
+
           ]),
         ),
       ),

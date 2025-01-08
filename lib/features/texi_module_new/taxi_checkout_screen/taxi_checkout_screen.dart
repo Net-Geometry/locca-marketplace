@@ -111,7 +111,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                               hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault),
                               filled: true,
                               suffixIcon: Padding(padding: const EdgeInsets.only(right: 6, top: 6, bottom: 6),
-                                child: !taxiCartController.isLoading ? TaxiCommonButton(
+                                child: !taxiCartController.isCouponLoading ? TaxiCommonButton(
                                   label: 'apply'.tr,
                                   color: Theme.of(context).primaryColor,
                                   onPressed: () {
@@ -251,11 +251,11 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                     onPressed: () {
                       taxiCartController.tripBook(tripAmount: total, tripType: rentalType, providerId: providerId).then((success) {
                         if(success) {
-                          Get.offAllNamed(RouteHelper.getInitialRoute());
-                          showModalBottomSheet(
-                            context: Get.context!,
-                            builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: false),
-                          );
+                          // Get.offAllNamed(RouteHelper.getInitialRoute());
+                          // showModalBottomSheet(
+                          //   context: Get.context!,
+                          //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: false),
+                          // );
                         }
                       });
                     },

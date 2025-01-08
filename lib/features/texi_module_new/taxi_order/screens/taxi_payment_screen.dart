@@ -231,8 +231,10 @@ class MyInAppBrowser extends InAppBrowser {
      if (isSuccess || isFailed || isCancel) {
        _canRedirect = false;
        close();
+       Future.delayed(const Duration(milliseconds: 400), () {
+         Get.back();
+       });
      }
-     // Get.back();
 
    }
  }

@@ -6,6 +6,7 @@ import 'package:sixam_mart/features/texi_module_new/common/models/taxi_coupon_mo
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/services/taxi_cart_service_interface.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/screens/taxi_order_details_screen.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 
 class TaxiCartController extends GetxController implements GetxService {
@@ -15,6 +16,9 @@ class TaxiCartController extends GetxController implements GetxService {
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
+
+  bool _isCouponLoading = false;
+  bool get isCouponLoading => _isCouponLoading;
 
   CarCartModel? _carCartModel;
   CarCartModel? get carCartModel => _carCartModel;
@@ -154,7 +158,7 @@ class TaxiCartController extends GetxController implements GetxService {
   }
 
   Future<double?> applyTaxiCoupon(String coupon, double orderAmount, int? providerId) async {
-    _isLoading = true;
+    _isCouponLoading = true;
     _couponDiscount = 0;
     update();
     TaxiCouponModel? taxiCouponModel = await taxiCartServiceInterface.applyTaxiCoupon(coupon, providerId);
@@ -175,7 +179,7 @@ class TaxiCartController extends GetxController implements GetxService {
         _couponDiscount = 0.0;
       }
     }
-    _isLoading = false;
+    _isCouponLoading = false;
     update();
     return _couponDiscount;
   }
@@ -188,6 +192,10 @@ class TaxiCartController extends GetxController implements GetxService {
     Response response = await taxiCartServiceInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId);
     if(response.statusCode == 200) {
       success = true;
+      if(response.body != null) {
+        Get.off(() => TaxiOrderDetailsScreen(tripId: int.parse(response.body.toString()), fromCheckout: true));
+      }
+      getCarCartList();
     }
     _isLoading = false;
     update();

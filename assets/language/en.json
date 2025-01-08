@@ -1395,5 +1395,9 @@
   "cash_payment": "Cash Payment",
   "online_payment": "Online Payment",
   "your_payment": "Your Payment",
-  "completed_successfully": "Completed Successfully"
+  "completed_successfully": "Completed Successfully",
+  "booking_request_successful": "Booking Request Successful!",
+  "schedule_booking_request_successful": "Schedule Booking Request Successful!",
+  "your_vehicle_will_arrive_soon": "Your Vehicle will arrive soon. Please stay close to your pickup point for avoiding trip delay.",
+  "to_know_other_info": "To know others information you may contact with provider from order details"
 }
