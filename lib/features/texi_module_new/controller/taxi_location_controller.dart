@@ -280,6 +280,7 @@ class TaxiLocationController extends GetxController implements GetxService {
         ///create polygon
         await _createPolygon(isFrom ? inZone : true);
 
+        ///Data setup
         if (response0.isSuccess && inZone && isFrom) {
           address0.zoneId =  response0.zoneIds[0];
           address0.zoneIds = [];
@@ -495,6 +496,7 @@ class TaxiLocationController extends GetxController implements GetxService {
       ///create polygon
       await _createPolygon(fromAddress ? inZone : true);
 
+      ///Data setup
       if (response0.isSuccess && inZone && fromAddress) {
         address0.zoneId = response0.zoneIds[0];
         address0.zoneIds = [];

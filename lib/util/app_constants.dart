@@ -191,6 +191,9 @@ class AppConstants {
   static const String getProviderVehicleListUri = '/api/v1/rental/vehicle/get-provider-vehicles';
   static const String getProviderVehicleCategoryListUri = '/api/v1/rental/vehicle/category-list';
   static const String tripPaymentUri = '/api/v1/rental/user/trip/payment';
+  static const String addTaxiWishListUri = '/api/v1/rental/user/wish-list/add';
+  static const String removeTaxiWishListUri = '/api/v1/rental/user/wish-list/remove';
+  static const String getTaxiWishListUri = '/api/v1/rental/user/wish-list';
 
   /// Shared Key
   static const String theme = '6ammart_theme';

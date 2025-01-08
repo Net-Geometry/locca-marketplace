@@ -176,6 +176,11 @@ import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/repo
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/repository/taxi_cart_repository_interface.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/services/taxi_cart_service.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/services/taxi_cart_service_interface.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_favourite/controllers/taxi_favourite_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_favourite/domain/repositories/taxi_favourite_repository.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_favourite/domain/repositories/taxi_favourite_repository_interface.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_favourite/domain/services/taxi_favourite_service.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_favourite/domain/services/taxi_favourite_service_interface.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/controllers/taxi_order_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/domain/repository/taxi_order_repository.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/domain/repository/taxi_order_repository_interface.dart';
@@ -326,6 +331,9 @@ Future<Map<String, Map<String, String>>> init() async {
   TaxiOrderRepositoryInterface taxiOrderRepositoryInterface = TaxiOrderRepository(apiClient: Get.find());
   Get.lazyPut(() => taxiOrderRepositoryInterface);
 
+  TaxiFavouriteRepositoryInterface taxiFavouriteRepositoryInterface = TaxiFavouriteRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => taxiFavouriteRepositoryInterface);
+
   /// Service Interface
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
   Get.lazyPut(() => checkoutServiceInterface);
@@ -443,6 +451,9 @@ Future<Map<String, Map<String, String>>> init() async {
   TaxiOrderServiceInterface taxiOrderServiceInterface = TaxiOrderService(taxiOrderRepositoryInterface: Get.find());
   Get.lazyPut(() => taxiOrderServiceInterface);
 
+  TaxiFavouriteServiceInterface taxiFavouriteServiceInterface = TaxiFavouriteService(taxiFavouriteRepositoryInterface: Get.find());
+  Get.lazyPut(() => taxiFavouriteServiceInterface);
+
 
   /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
@@ -486,6 +497,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => TaxiCartController(taxiCartServiceInterface: Get.find()));
   Get.lazyPut(() => TaxiVendorController(taxiVendorServiceInterface: Get.find()));
   Get.lazyPut(() => TaxiOrderController(taxiOrderServiceInterface: Get.find()));
+  Get.lazyPut(() => TaxiFavouriteController(taxiFavouriteServiceInterface: Get.find()));
 
   /// Retrieving localized data
   Map<String, Map<String, String>> languages = {};
