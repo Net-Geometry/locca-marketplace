@@ -1366,5 +1366,8 @@
   "trip_discount": "Trip Discount",
   "confirm_booking": "Confirm Booking",
   "wishlist": "Wishlist",
-  "please_select_pickup_time": "Please select pickup time"
+  "please_select_pickup_time": "Please select pickup time",
+
+  "providers": "Providers",
+  "vehicle": "Vehicle"
 }

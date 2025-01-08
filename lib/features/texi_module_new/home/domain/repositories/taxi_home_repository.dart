@@ -168,50 +168,8 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
   }
 
   @override
-  Future<ResponseModel> add(dynamic a, {bool isProvider = false, int? id}) async {
-    ResponseModel responseModel;
-    Response response = await apiClient.postData('${AppConstants.addTaxiWishListUri}${isProvider ? 'provider_id=' : 'id='}$id', null, handleError: false);
-    if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, response.body['message']);
-    } else {
-      responseModel = ResponseModel(false, response.statusText);
-    }
-    return responseModel;
-  }
-
-  @override
-  Future<ResponseModel> delete(int? id, {bool isProvider = false}) async {
-    ResponseModel responseModel;
-    Response response = await apiClient.deleteData('${AppConstants.removeTaxiWishListUri}${isProvider ? 'provider_id=' : 'id='}$id', handleError: false);
-    if (response.statusCode == 200) {
-      responseModel = ResponseModel(true, response.body['message']);
-    } else {
-      responseModel = ResponseModel(false, response.statusText);
-    }
-    return responseModel;
-  }
-
-  // @override
-  // Future add(value) {
-  //   // TODO: implement add
-  //   throw UnimplementedError();
-  // }
-
-  // @override
-  // Future delete(int? id) {
-  //   // TODO: implement delete
-  //   throw UnimplementedError();
-  // }
-
-  @override
   Future get(String? id) {
     // TODO: implement get
-    throw UnimplementedError();
-  }
-
-  @override
-  Future getList({int? offset}) {
-    // TODO: implement getList
     throw UnimplementedError();
   }
 
@@ -221,5 +179,21 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
     throw UnimplementedError();
   }
 
-  
+  @override
+  Future add(value) {
+    // TODO: implement add
+    throw UnimplementedError();
+  }
+
+  @override
+  Future delete(int? id) {
+    // TODO: implement delete
+    throw UnimplementedError();
+  }
+
+  @override
+  Future getList({int? offset}) {
+    // TODO: implement getList
+    throw UnimplementedError();
+  }
 }

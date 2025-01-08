@@ -5,6 +5,7 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/discount_tag.dart';
 import 'package:sixam_mart/common/widgets/quantity_button.dart';
+import 'package:sixam_mart/features/texi_module_new/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
@@ -93,6 +94,12 @@ class _VehicleCardState extends State<VehicleCard> {
                 DiscountTag(
                   discount: discount, discountType: discountType,
                   freeDelivery: false, isFloating: false,
+                ),
+
+                TaxiAddFavouriteView(
+                  favIconSize: 24,
+                  right: 8, top: 8,
+                  vehicle: widget.vehicle,
                 ),
 
                 Positioned(

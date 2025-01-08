@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_favourite/screens/vehicle_favourite_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_favourite/widgets/favourite_vendor_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/add_address_widget_new.dart';
 import 'package:sixam_mart/features/texi_module_new/home/widgets/banner_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/coupons_widget.dart';
@@ -37,36 +40,55 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(color: Theme.of(context).cardColor,
-      child: const SingleChildScrollView(
+      child: SingleChildScrollView(
         child: SafeArea(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             // Banner Image
-            BannerWidget(),
-            SizedBox(height: Dimensions.paddingSizeLarge),
+            const BannerWidget(),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
             // Search Bar
-            SearchbarWidget(),
-            SizedBox(height: Dimensions.paddingSizeLarge),
+            const SearchbarWidget(),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
             // Add Address Section
             // AddAddressWidgetNew(),
 
             //My Address Section
-            MyAddressWidget(),
+            const MyAddressWidget(),
 
             //Trip History Section
-            TripHistoryWidget(),
+            const TripHistoryWidget(),
 
             // Top Rated Cars Section
-            TopRatedVehicleWidget(),
+            const TopRatedVehicleWidget(),
+
+            Padding(padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: CustomButton(
+                  buttonText: 'Favourite',
+                onPressed: (){
+                    Get.to(() => VehicleFavouriteScreen());
+                },
+              ),
+            ),
+            SizedBox(height: 10,),
+
+            // Padding(padding: const EdgeInsets.symmetric(horizontal: 20),
+            //   child: CustomButton(
+            //     buttonText: 'Favourite Vendor',
+            //     onPressed: (){
+            //       Get.to(() => FavouriteVendorCard());
+            //     },
+            //   ),
+            // ),
 
             //Coupon Section
-            CouponWidget(),
+            const CouponWidget(),
 
             //Refer&Earn
-            ReferAndEarnCard(),
-            SizedBox(height: 60)
+            const ReferAndEarnCard(),
+            const SizedBox(height: 60)
 
           ],),
         ),

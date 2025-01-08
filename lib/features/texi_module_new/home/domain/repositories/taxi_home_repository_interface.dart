@@ -21,8 +21,4 @@ abstract class TaxiHomeRepositoryInterface extends RepositoryInterface {
   Future<bool> saveSearchHistory(List<String> searchHistories);
   List<String> getSearchHistory();
   Future<bool> clearSearchHistory();
-  @override
-  Future<ResponseModel> add(dynamic a, {bool isProvider = false, int? id});
-  @override
-  Future<ResponseModel> delete(int? id, {bool isProvider = false});
 }

@@ -4,17 +4,22 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/models/vehicle_model.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicles_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
 import '../../../../util/styles.dart';
 import '../../widgets/featured_item.dart';
 
-class VendorVehicleCard extends StatelessWidget {
-  final VehicleModel topRatedCarsModel;
-  final VehicleListModel vehicleListModel;
+class VendorVehicleCard extends StatefulWidget {
+  final Vehicles vehicle;
 
-  const VendorVehicleCard({super.key, required this.topRatedCarsModel, required this.vehicleListModel});
+  const VendorVehicleCard({super.key, required this.vehicle});
 
+  @override
+  State<VendorVehicleCard> createState() => _VendorVehicleCardState();
+}
+
+class _VendorVehicleCardState extends State<VendorVehicleCard> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -27,7 +32,7 @@ class VendorVehicleCard extends StatelessWidget {
       ),
       child: CustomInkWell(
         onTap: () {
-          Get.to(() => const VehicleDetailsScreen(vehicleId: null,));
+          Get.to(() => VehicleDetailsScreen(vehicleId: widget.vehicle.id));
         },
         radius: Dimensions.radiusDefault,
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
@@ -36,50 +41,47 @@ class VendorVehicleCard extends StatelessWidget {
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(
-                  topRatedCarsModel.carName ?? '', overflow: TextOverflow.ellipsis,
+                Text(widget.vehicle.name ?? '', overflow: TextOverflow.ellipsis,
                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
                 ),
 
                 Padding(
                   padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
-                  child: Text(
-                    topRatedCarsModel.companyName ?? '',
+                  child: Text(widget.vehicle.provider?.name ?? '',
                     style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                   ),
                 )],
               ),
             ),
 
-            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Text('\$400.00', style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey.shade700)),
+            if ((widget.vehicle.tripDistance == 1 && widget.vehicle.tripHourly == 0) ||
+                (widget.vehicle.tripDistance == 1 && widget.vehicle.tripHourly == 1 &&
+                    (widget.vehicle.distancePrice ?? 0) > (widget.vehicle.hourlyPrice ?? 0)))
+              Text('\$${widget.vehicle.distancePrice}', style: robotoRegular.copyWith(fontSize: 16, color: const Color(0xFF039D55))),
 
+            if ((widget.vehicle.tripHourly == 1 && widget.vehicle.tripDistance == 0) ||
+                (widget.vehicle.tripDistance == 1 && widget.vehicle.tripHourly == 1 &&
+                    (widget.vehicle.hourlyPrice ?? 0) > (widget.vehicle.distancePrice ?? 0)))
               RichText(text: TextSpan(children: <TextSpan>[
-                TextSpan(text: '\$45.00', style: robotoBold.copyWith(fontSize: 16, color: const Color(0xFF039D55))),
-                TextSpan(text: ' /hr', style: robotoRegular.copyWith(fontSize: 12, color: const Color(0xFF039D55)))]),
-              ),
-            ]),
+                TextSpan(text: '\$${widget.vehicle.hourlyPrice}.00', style: robotoBold.copyWith(fontSize: 16, color: const Color(0xFF039D55))),
+                TextSpan(text: ' /hr', style: robotoRegular.copyWith(fontSize: 12, color: const Color(0xFF039D55)))
+              ])),
 
           ]),
 
           Expanded(
             child: Container(
               margin: const EdgeInsets.only(top: 12),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              child: ClipRRect(borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 child: Stack(children: [
 
-                  const CustomImage(
-                    fit: BoxFit.cover, width: double.infinity,
-                    image: 'https://media.istockphoto.com/id/1435226078/photo/front-of-a-white-bmw-m4-parked-on-a-street-with-trees-in-the-background.jpg?s=2048x2048&w=is&k=20&c=2EjnlSoH_zXvWqreBkeqG7jVmyHzjOfoRa59rks39FU=',
-                  ),
+                  CustomImage(fit: BoxFit.cover, width: double.infinity, image: widget.vehicle.thumbnailFullUrl ?? ''),
 
-                  Positioned(
-                    top: 10, right: 0,
-                    child: Container(width: 47, height: 18,
+                  Positioned(top: 10, right: 0,
+                    child: Container(width: 47, height: 20,
                       decoration: BoxDecoration(color: Colors.red[400], borderRadius: const BorderRadius.only(topLeft: Radius.circular(5), bottomLeft: Radius.circular(5),),),
                       child: Center(
-                        child: Text('-${topRatedCarsModel.discountPercentage ?? ''}', style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall)),
+                        child: Text('-${widget.vehicle.discountPrice ?? ''}', style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall)),
                       ),
                     ),
                   ),
@@ -97,19 +99,19 @@ class VendorVehicleCard extends StatelessWidget {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(children: [
-                FeatureItem(icon: Icons.star, text: '${topRatedCarsModel.rating ?? ''}', iconColor: Colors.amber,),
+                FeatureItem(icon: Icons.star, text: widget.vehicle.avgRating ?? '', iconColor: Colors.amber,),
                 const SizedBox(width: 16),
 
-                FeatureItem(icon: Icons.ac_unit, text: topRatedCarsModel.hasAC ?? '', iconColor: Colors.grey),
+                FeatureItem(icon: Icons.ac_unit, text: '${widget.vehicle.airCondition}', iconColor: Colors.grey),
                 const SizedBox(width: 16),
 
-                FeatureItem(icon: Icons.time_to_leave, text: topRatedCarsModel.carType ?? '', iconColor: Colors.grey),
+                FeatureItem(icon: Icons.time_to_leave, text: widget.vehicle.type ?? '', iconColor: Colors.grey),
                 const SizedBox(width: 16),
 
-                FeatureItem(icon: Icons.people_alt_outlined, text: '${topRatedCarsModel.seats ?? ''} seats', iconColor: Colors.grey),
+                FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicle.seatingCapacity ?? ''} seats', iconColor: Colors.grey),
                 const SizedBox(width: 16),
 
-                FeatureItem(icon: Icons.call_split_rounded, text: vehicleListModel.gear ?? '', iconColor: Colors.grey)],
+                FeatureItem(icon: Icons.call_split_rounded, text: widget.vehicle.transmissionType ?? '', iconColor: Colors.grey)],
               ),
             ),
           ),

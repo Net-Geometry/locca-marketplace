@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/add_favourite_view.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/discount_tag.dart';
@@ -8,6 +7,7 @@ import 'package:sixam_mart/features/texi_module_new/common/widgets/taxi_add_favo
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/featured_item.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -16,7 +16,6 @@ import 'package:sixam_mart/util/styles.dart';
 class HorizontalVehicleCard extends StatefulWidget {
   final VehicleModel vehicleModel;
   final TaxiHomeController taxiHomeController;
-  // final VehicleModel vehicle;
 
   const HorizontalVehicleCard({super.key, required this.vehicleModel, required this.taxiHomeController});
 
@@ -70,15 +69,8 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
               //   ),
               // ),
 
-              // Positioned(
-              //   right: 8, top: 8,
-              //   child: InkWell(
-              //     onTap: (){},
-              //     child: Icon(Icons.favorite_border, color: Theme.of(context).primaryColor,size: Dimensions.fontSizeOverLarge)
-              //   )
-              // ),
-
               TaxiAddFavouriteView(
+                favIconSize: 20,
                 right: 8, top: 8,
                 vehicle: widget.vehicleModel,
               ),
@@ -126,7 +118,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
 
               CustomInkWell(
                 onTap: (){
-                  Get.to(()=> const VendorDetailScreen());
+                  Get.to(() => VendorDetailScreen(vendorId: widget.vehicleModel.providerId));
                 },
                 child: Padding(
                   padding: const EdgeInsets.only(top: 4, bottom: 4),

@@ -6,7 +6,8 @@ class RatingBar extends StatelessWidget {
   final double? rating;
   final double size;
   final int? ratingCount;
-  const RatingBar({super.key, required this.rating, required this.ratingCount, this.size = 18});
+  final bool? ratingCountVisibility;
+  const RatingBar({super.key, required this.rating, required this.ratingCount, this.size = 18, this.ratingCountVisibility});
 
   @override
   Widget build(BuildContext context) {
