@@ -56,7 +56,7 @@ class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
     Map<String, dynamic> body = {};
     if(paymentGateWayName == null) {
       body.addAll({"trip_id": id, "payment_method": paymentMethod});
-    } else {
+    }else {
       body.addAll({
         "trip_id": id,
         "payment_method": paymentMethod,

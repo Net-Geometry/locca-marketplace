@@ -4,6 +4,7 @@ import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/quantity_button.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/rant_cart_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
@@ -13,6 +14,7 @@ import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_d
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/taxi_location_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_details_banner.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_grid_item.dart';
@@ -208,16 +210,19 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                           child: Text("vendor1".tr, style: robotoBold.copyWith(fontSize: 14)),
                         ),
 
-                        vehicle.provider != null ? InkWell(
-                          onTap: () {Get.toNamed('/vehicle-provider-details');},
-                          child: Container(
+                        vehicle.provider != null ? Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10, )],
+                            border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
+                          ),
+                          child: CustomInkWell(
+                            onTap: () {
+                              Get.to(()=> VendorDetailScreen(vendorId: vehicle.providerId));
+                            },
                             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10, )],
-                              border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
-                            ),
+                            radius: Dimensions.radiusDefault,
                             child: Row(children: [
 
                               Container(

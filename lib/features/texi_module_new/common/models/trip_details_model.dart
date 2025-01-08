@@ -17,10 +17,10 @@ class TripDetailsModel {
   String? transactionReference;
   double? taxAmount;
   String? taxStatus;
-  int? taxPercentage;
+  double? taxPercentage;
   String? tripType;
-  int? additionalCharge;
-  int? partiallyPaidAmount;
+  double? additionalCharge;
+  double? partiallyPaidAmount;
   double? distance;
   int? estimatedHours;
   int? refBonusAmount;
@@ -127,10 +127,10 @@ class TripDetailsModel {
     transactionReference = json['transaction_reference'];
     taxAmount = json['tax_amount']?.toDouble();
     taxStatus = json['tax_status'];
-    taxPercentage = json['tax_percentage'];
+    taxPercentage = json['tax_percentage']?.toDouble();
     tripType = json['trip_type'];
-    additionalCharge = json['additional_charge'];
-    partiallyPaidAmount = json['partially_paid_amount'];
+    additionalCharge = json['additional_charge']?.toDouble();
+    partiallyPaidAmount = json['partially_paid_amount']?.toDouble();
     distance = json['distance']?.toDouble();
     estimatedHours = json['estimated_hours'];
     refBonusAmount = json['ref_bonus_amount'];

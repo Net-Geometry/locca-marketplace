@@ -11,8 +11,9 @@ class TripCalculationView extends StatelessWidget {
   final double subTotal;
   final double tax;
   final double total;
+  final double serviceFee;
   final bool isCompleted;
-  const TripCalculationView({super.key, required this.tripCost, required this.discount, required this.couponDiscount, required this.subTotal, required this.tax, required this.total, this.isCompleted = false});
+  const TripCalculationView({super.key, required this.tripCost, required this.discount, required this.couponDiscount, required this.subTotal, required this.tax, required this.total, this.isCompleted = false, required this.serviceFee});
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +29,7 @@ class TripCalculationView extends StatelessWidget {
           tripCost: tripCost,
           tripDiscountCost: discount,
           couponDiscountCost: couponDiscount,
-          serviceFee: 0,
+          serviceFee: serviceFee,
           subtotal: subTotal,
           vat: tax,
           isCompleted: isCompleted,

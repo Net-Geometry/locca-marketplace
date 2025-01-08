@@ -34,6 +34,9 @@ class _TaxiPaymentBottomSheetState extends State<TaxiPaymentBottomSheet> {
     super.initState();
 
     Get.find<TaxiOrderController>().setPaymentMethod(-1, isUpdate: false);
+    if(Get.find<TaxiOrderController>().isPartialPay) {
+      Get.find<TaxiOrderController>().changePartialPayment(isUpdate: false);
+    }
     if(!AuthHelper.isGuestLoggedIn()) {
       walletBalance = Get.find<ProfileController>().userInfoModel!.walletBalance!;
       if(walletBalance < widget.totalPrice){
@@ -84,35 +87,7 @@ class _TaxiPaymentBottomSheetState extends State<TaxiPaymentBottomSheet> {
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
                     //Wallet Balance
-                    if(walletBalance < 0)
-                    Container(
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                      margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
-                      ),
-                      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                          Text('wallet_balance'.tr, style: robotoMedium.copyWith(fontSize: 12, color: Colors.grey.shade700)),
-
-                          Text(PriceConverter.convertPrice(walletBalance), style: robotoMedium.copyWith(fontSize: 18))
-                        ]),
-
-                        CustomInkWell(
-                          onTap: () {
-                            taxiOrderController.setPaymentMethod(0);
-                          },
-                          radius: 5,
-                          child: Container(
-                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), border: Border.all(color: Theme.of(context).primaryColor, width: 1)),
-                            padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 20),
-                            child: Text('apply'.tr, style: robotoMedium.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
-                            ),
-                          ),
-                      ]),
-                    ),
+                    walletView(taxiOrderController),
 
                     //Cash Payment
                     Container(
@@ -140,74 +115,6 @@ class _TaxiPaymentBottomSheetState extends State<TaxiPaymentBottomSheet> {
                       ),
                     ),
 
-                    //Wallet Remaining Balance
-                    // Container(padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 16),
-                    //   margin: const EdgeInsets.symmetric(vertical: 20),
-                    //   decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.grey.shade100, width: 1)),
-                    //   child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    //     Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    //
-                    //       Text('Wallet Remaining Balance', style: robotoMedium.copyWith(fontSize: 12, color: Colors.grey.shade700)),
-                    //
-                    //       Row(children: [
-                    //
-                    //         Text('\$50.00', style: robotoMedium.copyWith(fontSize: 18)),
-                    //         Text(' (Applied)', style: robotoRegular.copyWith(fontSize: 12, color: const Color(0xFF039D55)))
-                    //
-                    //       ])
-                    //     ]),
-                    //
-                    //     const InkWell(
-                    //       child: Padding(padding: EdgeInsets.only(top: 4, bottom: 4, left: 17),
-                    //         child: Icon(Icons.close, color: Colors.red, size: 25,),
-                    //       ),
-                    //     )
-                    //   ]),
-                    // ),
-
-                    //wallet Payment
-                    // Container(
-                    //   margin: const EdgeInsets.only(bottom: 20),
-                    //   decoration: BoxDecoration(color: Colors.grey.shade100, borderRadius: BorderRadius.circular(10),),
-                    //   child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-                    //     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    //
-                    //       Text('Wallet Payment', style: robotoBold.copyWith(fontSize: 14)),
-                    //       Text('\$100.00', style: robotoMedium.copyWith(fontSize: 18))
-                    //
-                    //     ]),
-                    //     ),
-                    //   ),
-
-                      //wallet Payment with remaining bill
-                      // Container(margin: const EdgeInsets.only(bottom: 20),
-                      //   decoration: BoxDecoration(color: Colors.grey.shade100, borderRadius: BorderRadius.circular(10)),
-                      //   child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-                      //     child: Column(children: [
-                      //
-                      //       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      //
-                      //         Text('Wallet Payment', style: robotoMedium.copyWith(fontSize: 14, color: Colors.grey.shade700)),
-                      //         Text('\$50.00', style: robotoMedium.copyWith(fontSize: 14, color: Colors.grey.shade700))
-                      //
-                      //       ]),
-                      //       const SizedBox(height: 5),
-                      //
-                      //       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      //
-                      //         Text('Remaining Bill', style: robotoMedium.copyWith(fontSize: 14)),
-                      //         Text('\$50.00', style: robotoBold.copyWith(fontSize: 18))
-                      //
-                      //       ])
-                      //     ]),
-                      //   ),
-                      // ),
-
-                      // Text('* Please select how to pay remain billing amount.', style: robotoRegular.copyWith(fontSize: 12, color: const Color(0xFFE74B4B))),
-
-                    // const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                    //Online Payment
                     Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -264,32 +171,6 @@ class _TaxiPaymentBottomSheetState extends State<TaxiPaymentBottomSheet> {
                       ]),
                     ),
 
-                    //Offline Payment
-                    // Container(
-                    //   decoration: BoxDecoration(
-                    //     borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                    //     border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
-                    //   ),
-                    //   margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
-                    //   child: CustomInkWell(
-                    //     onTap: (){
-                    //       taxiOrderController.setPaymentMethod(3);
-                    //     },
-                    //     radius: Dimensions.radiusDefault,
-                    //     padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                    //     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    //
-                    //       Text('offline_payment'.tr, style: robotoBold.copyWith(fontSize: 14)),
-                    //
-                    //       Icon(
-                    //         taxiOrderController.paymentMethodIndex == 3 ? Icons.radio_button_checked : Icons.radio_button_off,
-                    //         size: 24,
-                    //         color: taxiOrderController.paymentMethodIndex == 3 ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                    //       ),
-                    //     ]),
-                    //   ),
-                    // ),
-
                   ]),
                 )
               ]),
@@ -300,16 +181,18 @@ class _TaxiPaymentBottomSheetState extends State<TaxiPaymentBottomSheet> {
               child: SafeArea(
                 child: CustomButton(
                   buttonText: 'proceed'.tr,
-                  onPressed: taxiOrderController.paymentMethodIndex == -1 ? null : (){
+                  isLoading: taxiOrderController.isLoading,
+                  onPressed: taxiOrderController.paymentMethodIndex == -1 || (taxiOrderController.isPartialPay && taxiOrderController.paymentMethodIndex == 0) ? null : (){
 
                     taxiOrderController.makePayment(
                       id: widget.id,
-                      paymentMethod: taxiOrderController.paymentMethodIndex == 0 ? 'wallet'
-                        : taxiOrderController.paymentMethodIndex == 1 ? 'cash_payment'
-                        : 'digital_payment',
+                      paymentMethod: taxiOrderController.paymentMethodIndex == 0 && !taxiOrderController.isPartialPay ? 'wallet'
+                          : taxiOrderController.isPartialPay ? 'partial_payment'
+                          : taxiOrderController.paymentMethodIndex == 1 ? 'cash_payment'
+                          : 'digital_payment',
                     ).then((success) {
                       if(success) {
-                        Get.back();
+                        Get.back(result: success);
                         taxiOrderController.getTripDetails(widget.id);
                       }
                     });
@@ -322,5 +205,121 @@ class _TaxiPaymentBottomSheetState extends State<TaxiPaymentBottomSheet> {
         }
       ),
     );
+  }
+
+  Widget walletView(TaxiOrderController taxiOrderController) {
+    double balance = 0;
+    if(walletBalance <= 0) {
+      return const SizedBox();
+    }
+    if(walletBalance > widget.totalPrice && taxiOrderController.paymentMethodIndex == 0) {
+      balance = walletBalance - widget.totalPrice;
+    }
+    bool isWalletSelected = taxiOrderController.paymentMethodIndex == 0 || taxiOrderController.isPartialPay;
+    return Column(children: [
+      Container(
+        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+        margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
+        ),
+        child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+            Text(isWalletSelected ? 'wallet_remaining_balance'.tr : 'wallet_balance'.tr, style: robotoMedium.copyWith(fontSize: 12, color: Colors.grey.shade700)),
+
+            Row(children: [
+              Text(
+                PriceConverter.convertPrice(isWalletSelected ? balance : walletBalance),
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+              ),
+
+              Text(
+                isWalletSelected ? ' (${'applied_wallet'.tr})' : '',
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
+              ),
+            ])
+          ]),
+
+          CustomInkWell(
+            onTap: () {
+              if(isWalletSelected) {
+                taxiOrderController.setPaymentMethod(-1);
+                if(taxiOrderController.isPartialPay) {
+                  taxiOrderController.changePartialPayment();
+                }
+              } else {
+                if(taxiOrderController.isPartialPay) {
+                  taxiOrderController.changePartialPayment();
+                }
+                taxiOrderController.setPaymentMethod(0);
+                if(walletBalance < widget.totalPrice) {
+                  taxiOrderController.changePartialPayment();
+                }
+              }
+            },
+            radius: 5,
+            child: isWalletSelected ? const Icon(Icons.clear, color: Colors.red) : Container(
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), border: Border.all(color: Theme.of(context).primaryColor, width: 1)),
+              padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 20),
+              child: Text('apply'.tr, style: robotoMedium.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
+            ),
+          ),
+        ]),
+      ),
+
+      if(isWalletSelected && !taxiOrderController.isPartialPay)
+        Container(
+          margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+          decoration: BoxDecoration(
+            color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+            Text('wallet_payment'.tr, style: robotoBold.copyWith(fontSize: 14)),
+            Text(PriceConverter.convertPrice(widget.totalPrice), style: robotoMedium.copyWith(fontSize: 18))
+
+          ]),
+        ),
+
+
+      if(isWalletSelected && taxiOrderController.isPartialPay)
+        Column(children: [
+          Container(
+            margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+            decoration: BoxDecoration(
+              color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+            child: Column(children: [
+
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                Text('wallet_payment'.tr, style: robotoMedium.copyWith(fontSize: 14, color: Colors.grey.shade700)),
+                Text(PriceConverter.convertPrice(walletBalance), style: robotoMedium.copyWith(fontSize: 14, color: Colors.grey.shade700))
+
+              ]),
+              const SizedBox(height: 5),
+
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                Text('remaining_bill'.tr, style: robotoMedium.copyWith(fontSize: 14)),
+                Text(PriceConverter.convertPrice(widget.totalPrice - walletBalance), style: robotoBold.copyWith(fontSize: 18)),
+
+              ])
+            ]),
+          ),
+
+          if(taxiOrderController.paymentMethodIndex == 0)
+            Text('* ${'please_select_how_to_pay_remain_billing_amount'.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFFE74B4B))),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
+        ]),
+
+
+    ]);
   }
 }

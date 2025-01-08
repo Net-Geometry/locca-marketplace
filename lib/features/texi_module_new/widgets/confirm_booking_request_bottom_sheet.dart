@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 
 import '../../../util/images.dart';
 import '../../../util/styles.dart';
@@ -52,11 +53,14 @@ class ConfirmBookingRequestBottomSheet extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
             ),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
-            CustomButton(
-              buttonText: 'okay'.tr,
-              width: 100,
-              onPressed: () => Get.back(),
+            SafeArea(
+              child: CustomButton(
+                buttonText: 'okay'.tr,
+                width: 150, height: 40,
+                onPressed: () => Get.back(),
+              ),
             ),
 
           ]),

@@ -1399,5 +1399,10 @@
   "booking_request_successful": "Booking Request Successful!",
   "schedule_booking_request_successful": "Schedule Booking Request Successful!",
   "your_vehicle_will_arrive_soon": "Your Vehicle will arrive soon. Please stay close to your pickup point for avoiding trip delay.",
-  "to_know_other_info": "To know others information you may contact with provider from order details"
+  "to_know_other_info": "To know others information you may contact with provider from order details",
+  "wallet_remaining_balance": "Wallet Remaining Balance",
+  "applied_wallet": "Applied",
+  "remaining_bill": "Remaining Bill",
+  "please_select_how_to_pay_remain_billing_amount": "Please select how to pay remain billing amount.",
+  "vendor1": "Vendor"
 }

@@ -6,7 +6,9 @@ import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/controllers/taxi_order_controller.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
@@ -16,7 +18,8 @@ import 'package:sixam_mart/features/wallet/widgets/fund_payment_dialog_widget.da
 
 class TaxiPaymentScreen extends StatefulWidget {
   final String? paymentUrl;
-  const TaxiPaymentScreen({super.key, required this.paymentUrl});
+  final int orderId;
+  const TaxiPaymentScreen({super.key, required this.paymentUrl, required this.orderId});
 
   @override
   TaxiPaymentScreenState createState() => TaxiPaymentScreenState();
@@ -55,7 +58,7 @@ class TaxiPaymentScreenState extends State<TaxiPaymentScreen> {
     //   }
     // }
 
-    browser = MyInAppBrowser(orderID: '112213', guestId: '2334');
+    browser = MyInAppBrowser(orderID: widget.orderId, guestId: '2334');
 
     if(GetPlatform.isAndroid){
       await InAppWebViewController.setWebContentsDebuggingEnabled(kDebugMode);
@@ -119,7 +122,7 @@ class TaxiPaymentScreenState extends State<TaxiPaymentScreen> {
 }
 
 class MyInAppBrowser extends InAppBrowser {
-  final String orderID;
+  final int orderID;
   final double? orderAmount;
   final String? url;
   final String guestId;
@@ -232,8 +235,10 @@ class MyInAppBrowser extends InAppBrowser {
        _canRedirect = false;
        close();
        Future.delayed(const Duration(milliseconds: 400), () {
-         Get.back();
+         Get.back(result: true);
+         Get.find<TaxiOrderController>().getTripDetails(orderID);
        });
+       // Get.offAllNamed(RouteHelper.getInitialRoute());
      }
 
    }

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/features/payment/screens/payment_screen.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/domain/services/taxi_order_service_interface.dart';
@@ -113,14 +114,20 @@ class TaxiOrderController extends GetxController implements GetxService {
     _isLoading = true;
     update();
 
+    if(isPartialPay) {
+      if(_paymentMethodIndex == 1) {
+        _digitalPaymentName = 'cash_payment';
+      }
+    }
     Response response = await taxiOrderServiceInterface.makeTripPayment(id: id, paymentMethod: paymentMethod, paymentGateWayName: _digitalPaymentName);
     if(response.statusCode == 200 && _paymentMethodIndex == 2) {
       Get.back();
-      Get.to(()=> TaxiPaymentScreen(paymentUrl: response.body));
+      Get.to(()=> TaxiPaymentScreen(paymentUrl: response.body, orderId: id));
     }
+    Get.find<ProfileController>().getUserInfo();
     _isLoading = false;
     update();
-    return response.statusCode != 200;
+    return response.statusCode == 200 && _paymentMethodIndex != 2;
   }
 
 }

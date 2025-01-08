@@ -28,6 +28,7 @@ import 'package:sixam_mart/features/texi_module_new/widgets/review_bottom_sheet.
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vendor_profile_card.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 
 import '../../../../util/dimensions.dart';
 import '../../../../util/images.dart';
@@ -71,6 +72,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
         double discount = 0;
         double couponDiscount = 0;
         double tax = 0;
+        double additionalCharge = 0;
         double tripCost = 0;
         double subTotal = 0;
         double total = 0;
@@ -80,6 +82,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
           discount = tripDetailsModel.discountOnTrip??0;
           couponDiscount = tripDetailsModel.couponDiscountAmount??0;
           tax = tripDetailsModel.taxAmount??0;
+          additionalCharge = tripDetailsModel.additionalCharge??0;
           total = tripDetailsModel.tripAmount??0;
           tripCost = total + discount;
           subTotal = tripCost - discount;
@@ -87,7 +90,16 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
 
         return tripDetailsModel != null ? Scaffold(
           appBar: AppBar(
-            leading: IconButton(icon: const Icon(Icons.arrow_back_ios), onPressed: () => Navigator.pop(context)),
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back_ios),
+              onPressed: () {
+                if(widget.fromCheckout!) {
+                  Get.offAllNamed(RouteHelper.getInitialRoute());
+                } else {
+                  Navigator.pop(context);
+                }
+              },
+            ),
             title: Column(children: [
               Text('${'order'.tr} # ${widget.tripId}', style: robotoMedium),
               Text(
@@ -110,6 +122,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                   TripCalculationView(
                     tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
                     subTotal: subTotal, tax: tax, total: total, isCompleted: halfCompleted,
+                    serviceFee: additionalCharge,
                   ),
 
                 if(!halfCompleted)
@@ -129,7 +142,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                 if(!halfCompleted)
                   TripCalculationView(
                     tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
-                    subTotal: subTotal, tax: tax, total: total,
+                    subTotal: subTotal, tax: tax, total: total, serviceFee: additionalCharge,
                   ),
 
               ]),
@@ -826,7 +839,11 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               isScrollControlled: true,
               context: context,
               builder: (BuildContext context) => TaxiPaymentBottomSheet(id: tripDetailsModel.id!, totalPrice: total),
-            );
+            ).then((success) {
+              if(success != null && success) {
+                Get.find<TaxiOrderController>().getTripDetails(tripDetailsModel.id!, willUpdate: false);
+              }
+            });
           },
         ) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid'? Row(children: [
           Expanded(
