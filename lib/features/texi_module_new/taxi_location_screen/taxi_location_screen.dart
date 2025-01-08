@@ -52,6 +52,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
     Future.delayed(const Duration(milliseconds: 400), (){
       Get.find<TaxiLocationController>().initialSetup();
       Get.find<TaxiLocationController>().getHistoryAddresses();
+      Get.find<TaxiLocationController>().getZoneList();
 
       if(widget.toAddress == null) {
         Get.find<TaxiLocationController>().selectLocationType(isForm: true);
@@ -86,6 +87,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
               mapType: MapType.normal,
               markers: taxiLocationController.markers,
               polylines: Set<Polyline>.of(taxiLocationController.polyLines.values),
+              polygons: taxiLocationController.polygons,
               zoomControlsEnabled: false,
               initialCameraPosition: CameraPosition(target: Get.find<TaxiLocationController>().initialPosition, zoom: _currentZoomLevel),
               onMapCreated: (controller) {

@@ -4,7 +4,7 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/discount_tag.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
-import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/featured_item.dart';
 import 'package:sixam_mart/util/dimensions.dart';

@@ -10,7 +10,7 @@ import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_con
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
-import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';

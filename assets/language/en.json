@@ -1404,5 +1404,6 @@
   "applied_wallet": "Applied",
   "remaining_bill": "Remaining Bill",
   "please_select_how_to_pay_remain_billing_amount": "Please select how to pay remain billing amount.",
-  "vendor1": "Vendor"
+  "vendor1": "Vendor",
+  "we_are_not_available_in_that_area": "We are not available in that area"
 }
