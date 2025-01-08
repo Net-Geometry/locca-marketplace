@@ -1,8 +1,4 @@
-import 'package:sixam_mart/common/widgets/card_design/store_card_with_distance.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/home/widgets/web/widgets/store_card_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/vehicle_shimmer.dart';
-import 'package:sixam_mart/features/texi_module_new/common/widgets/vendor_card_with_distance.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_favourite/widgets/favourite_vendor_card.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
@@ -10,25 +6,20 @@ import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/no_data_screen.dart';
-import 'package:sixam_mart/common/widgets/item_shimmer.dart';
-import 'package:sixam_mart/common/widgets/item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class TaxiView extends StatefulWidget {
   final List<VehicleModel?>? vehicles;
+  // final List<Provider?>? providers;
   final List<TaxiVendorModel?>? providers;
   final bool isProvider;
   final EdgeInsetsGeometry padding;
   final bool isScrollable;
   final int shimmerLength;
   final String? noDataText;
-  final bool isCampaign;
-  final bool inProviderPage;
-  final bool isFeatured;
   const TaxiView({super.key, required this.providers, required this.vehicles, required this.isProvider, this.isScrollable = false,
-    this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.paddingSizeDefault), this.noDataText,
-    this.isCampaign = false, this.inProviderPage = false, this.isFeatured = false});
+    this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.paddingSizeDefault), this.noDataText});
 
   @override
   State<TaxiView> createState() => _TaxiViewState();
@@ -56,14 +47,11 @@ class _TaxiViewState extends State<TaxiView> {
       !isNull ? length > 0 ? GridView.builder(
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.providers != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
-          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.providers != null && widget.isProvider ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+          mainAxisSpacing: Dimensions.paddingSizeSmall,
           // childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.isProvider ? (1/0.6)
           //     : ResponsiveHelper.isMobile(context) ? widget.providers != null && widget.isProvider ? 2 : 3.8
           //     : 3.3,
-          mainAxisExtent: ResponsiveHelper.isDesktop(context) && widget.isProvider ? 220
-              : ResponsiveHelper.isMobile(context) ? 350
-              : 122,
+          mainAxisExtent: widget.isProvider ? 280 : 350,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.providers != null  ? 3 : 3,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
@@ -75,17 +63,12 @@ class _TaxiViewState extends State<TaxiView> {
               ? FavouriteVendorCard(provider: widget.providers![index]!)
               : VehicleCard(vehicle: widget.vehicles![index]!, index: index);
         },
-      ) : NoDataScreen(
-        text: widget.noDataText ?? (widget.isProvider ? Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-            ? 'no_restaurant_available'.tr : 'no_store_available'.tr : 'no_item_available'.tr),
-      ) : GridView.builder(
+      ) : NoDataScreen(text: widget.noDataText ?? 'no_vehicle_available'.tr,)
+          : GridView.builder(
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.providers != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : widget.providers != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-          // childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.isProvider ? (1/0.6)
-          //     : ResponsiveHelper.isMobile(context) ? widget.isProvider ? 2 : 3.8
-          //     : 3,
           mainAxisExtent: ResponsiveHelper.isDesktop(context) && widget.isProvider ? 220
               : ResponsiveHelper.isMobile(context) ? widget.isProvider ? 200 : 110
               : 110,

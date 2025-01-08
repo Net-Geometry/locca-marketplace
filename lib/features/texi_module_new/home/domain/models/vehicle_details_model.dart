@@ -121,7 +121,9 @@ class VehicleModel {
     if (json['documents_full_url'] != null) {
       documentsFullUrl = <String>[];
       json['documents_full_url'].forEach((v) {
-        documentsFullUrl!.add(v);
+        if(v != null) {
+          documentsFullUrl!.add(v);
+        }
       });
     }
     brand = json['brand'] != null ? new Brand.fromJson(json['brand']) : null;

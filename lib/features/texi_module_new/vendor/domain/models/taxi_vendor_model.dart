@@ -37,34 +37,21 @@ class TaxiVendorModel {
   int? perKmShippingCharge;
   bool? prescriptionOrder;
   String? slug;
-  // Null? maximumShippingCharge;
-  // bool? cutlery;
-  // Null? metaTitle;
-  // Null? metaDescription;
-  // Null? metaImage;
   int? announcement;
-  // Null? announcementMessage;
   String? storeBusinessModel;
-  // Null? packageId;
-  // Null? pickupZoneId;
-  // Null? comment;
   bool? isRecommended;
   int? minimumStockForWarning;
   bool? halalTagStatus;
-  // Null? extraPackagingStatus;
   int? extraPackagingAmount;
   List<int>? ratings;
-  int? avgRating;
+  double? avgRating;
   int? ratingCount;
   int? positiveRating;
-  // Null? totalItems;
-  // Null? totalCampaigns;
   String? currentOpeningTime;
   bool? gstStatus;
   String? gstCode;
   String? logoFullUrl;
   String? coverPhotoFullUrl;
-  // Null? metaImageFullUrl;
   List<Translations>? translations;
   List<Storage>? storage;
   Module? module;
@@ -109,34 +96,21 @@ class TaxiVendorModel {
         this.perKmShippingCharge,
         this.prescriptionOrder,
         this.slug,
-        // this.maximumShippingCharge,
-        // this.cutlery,
-        // this.metaTitle,
-        // this.metaDescription,
-        // this.metaImage,
         this.announcement,
-        // this.announcementMessage,
         this.storeBusinessModel,
-        // this.packageId,
-        // this.pickupZoneId,
-        // this.comment,
         this.isRecommended,
         this.minimumStockForWarning,
         this.halalTagStatus,
-        // this.extraPackagingStatus,
         this.extraPackagingAmount,
         this.ratings,
         this.avgRating,
         this.ratingCount,
         this.positiveRating,
-        // this.totalItems,
-        // this.totalCampaigns,
         this.currentOpeningTime,
         this.gstStatus,
         this.gstCode,
         this.logoFullUrl,
         this.coverPhotoFullUrl,
-        // this.metaImageFullUrl,
         this.translations,
         this.storage,
         this.module,
@@ -151,9 +125,7 @@ class TaxiVendorModel {
     latitude = json['latitude'];
     longitude = json['longitude'];
     address = json['address'];
-    // footerText = json['footer_text'];
     minimumOrder = json['minimum_order'];
-    // comission = json['comission'];
     scheduleOrder = json['schedule_order'];
     status = json['status'];
     vendorId = json['vendor_id'];
@@ -183,34 +155,21 @@ class TaxiVendorModel {
     perKmShippingCharge = json['per_km_shipping_charge'];
     prescriptionOrder = json['prescription_order'];
     slug = json['slug'];
-    // maximumShippingCharge = json['maximum_shipping_charge'];
-    // cutlery = json['cutlery'];
-    // metaTitle = json['meta_title'];
-    // metaDescription = json['meta_description'];
-    // metaImage = json['meta_image'];
     announcement = json['announcement'];
-    // announcementMessage = json['announcement_message'];
     storeBusinessModel = json['store_business_model'];
-    // packageId = json['package_id'];
-    // pickupZoneId = json['pickup_zone_id'];
-    // comment = json['comment'];
     isRecommended = json['is_recommended'];
     minimumStockForWarning = json['minimum_stock_for_warning'];
     halalTagStatus = json['halal_tag_status'];
-    // extraPackagingStatus = json['extra_packaging_status'];
     extraPackagingAmount = json['extra_packaging_amount'];
     ratings = json['ratings'].cast<int>();
-    avgRating = json['avg_rating'];
+    avgRating = (json['avg_rating'] as num?)?.toDouble();
     ratingCount = json['rating_count'];
     positiveRating = json['positive_rating'];
-    // totalItems = json['total_items'];
-    // totalCampaigns = json['total_campaigns'];
     currentOpeningTime = json['current_opening_time'];
     gstStatus = json['gst_status'];
     gstCode = json['gst_code'];
     logoFullUrl = json['logo_full_url'];
     coverPhotoFullUrl = json['cover_photo_full_url'];
-    // metaImageFullUrl = json['meta_image_full_url'];
     if (json['translations'] != null) {
       translations = <Translations>[];
       json['translations'].forEach((v) {
@@ -225,17 +184,10 @@ class TaxiVendorModel {
     }
     module =
     json['module'] != null ? Module.fromJson(json['module']) : null;
-    // if (json['schedules'] != null) {
-    //   schedules = <Null>[];
-    //   json['schedules'].forEach((v) {
-    //     schedules!.add(Null.fromJson(v));
-    //   }
-    //   );
-    // }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['name'] = name;
     data['phone'] = phone;
@@ -244,9 +196,7 @@ class TaxiVendorModel {
     data['latitude'] = latitude;
     data['longitude'] = longitude;
     data['address'] = address;
-    // data['footer_text'] = this.footerText;
     data['minimum_order'] = minimumOrder;
-    // data['comission'] = this.comission;
     data['schedule_order'] = scheduleOrder;
     data['status'] = status;
     data['vendor_id'] = vendorId;
@@ -277,34 +227,21 @@ class TaxiVendorModel {
     data['per_km_shipping_charge'] = perKmShippingCharge;
     data['prescription_order'] = prescriptionOrder;
     data['slug'] = slug;
-    // data['maximum_shipping_charge'] = this.maximumShippingCharge;
-    // data['cutlery'] = this.cutlery;
-    // data['meta_title'] = this.metaTitle;
-    // data['meta_description'] = this.metaDescription;
-    // data['meta_image'] = this.metaImage;
     data['announcement'] = announcement;
-    // data['announcement_message'] = this.announcementMessage;
     data['store_business_model'] = storeBusinessModel;
-    // data['package_id'] = this.packageId;
-    // data['pickup_zone_id'] = this.pickupZoneId;
-    // data['comment'] = this.comment;
     data['is_recommended'] = isRecommended;
     data['minimum_stock_for_warning'] = minimumStockForWarning;
     data['halal_tag_status'] = halalTagStatus;
-    // data['extra_packaging_status'] = this.extraPackagingStatus;
     data['extra_packaging_amount'] = extraPackagingAmount;
     data['ratings'] = ratings;
     data['avg_rating'] = avgRating;
     data['rating_count'] = ratingCount;
     data['positive_rating'] = positiveRating;
-    // data['total_items'] = this.totalItems;
-    // data['total_campaigns'] = this.totalCampaigns;
     data['current_opening_time'] = currentOpeningTime;
     data['gst_status'] = gstStatus;
     data['gst_code'] = gstCode;
     data['logo_full_url'] = logoFullUrl;
     data['cover_photo_full_url'] = coverPhotoFullUrl;
-    // data['meta_image_full_url'] = this.metaImageFullUrl;
     if (translations != null) {
       data['translations'] = translations!.map((v) => v.toJson()).toList();
     }
@@ -314,9 +251,6 @@ class TaxiVendorModel {
     if (module != null) {
       data['module'] = module!.toJson();
     }
-    // if (schedules != null) {
-    //   data['schedules'] = schedules!.map((v) => v.toJson()).toList();
-    // }
     return data;
   }
 }
@@ -328,8 +262,6 @@ class Translations {
   String? locale;
   String? key;
   String? value;
-  // Null? createdAt;
-  // Null? updatedAt;
 
   Translations(
       {this.id,
@@ -338,8 +270,6 @@ class Translations {
         this.locale,
         this.key,
         this.value,
-        // this.createdAt,
-        // this.updatedAt
       });
 
   Translations.fromJson(Map<String, dynamic> json) {
@@ -349,20 +279,16 @@ class Translations {
     locale = json['locale'];
     key = json['key'];
     value = json['value'];
-    // createdAt = json['created_at'];
-    // updatedAt = json['updated_at'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['translationable_type'] = translationableType;
     data['translationable_id'] = translationableId;
     data['locale'] = locale;
     data['key'] = key;
     data['value'] = value;
-    // data['created_at'] = createdAt;
-    // data['updated_at'] = updatedAt;
     return data;
   }
 }
@@ -396,7 +322,7 @@ class Storage {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['data_type'] = dataType;
     data['data_id'] = dataId;
@@ -459,12 +385,6 @@ class Module {
     allZoneService = json['all_zone_service'];
     iconFullUrl = json['icon_full_url'];
     thumbnailFullUrl = json['thumbnail_full_url'];
-    // if (json['storage'] != null) {
-    //   storage = <Null>[];
-    //   json['storage'].forEach((v) {
-    //     storage!.add(Null.fromJson(v));
-    //   });
-    // }
     if (json['translations'] != null) {
       translations = <Translations>[];
       json['translations'].forEach((v) {
@@ -474,7 +394,7 @@ class Module {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['module_name'] = moduleName;
     data['module_type'] = moduleType;
@@ -489,9 +409,6 @@ class Module {
     data['all_zone_service'] = allZoneService;
     data['icon_full_url'] = iconFullUrl;
     data['thumbnail_full_url'] = thumbnailFullUrl;
-    // if (storage != null) {
-    //   data['storage'] = storage!.map((v) => v.toJson()).toList();
-    // }
     if (translations != null) {
       data['translations'] = translations!.map((v) => v.toJson()).toList();
     }

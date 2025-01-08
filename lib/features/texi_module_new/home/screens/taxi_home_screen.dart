@@ -66,22 +66,11 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
 
             Padding(padding: const EdgeInsets.symmetric(horizontal: 20),
               child: CustomButton(
-                  buttonText: 'Favourite',
-                onPressed: (){
-                    Get.to(() => VehicleFavouriteScreen());
-                },
+                buttonText: 'Favourite',
+                onPressed: (){Get.to(() => const VehicleFavouriteScreen());},
               ),
             ),
-            SizedBox(height: 10,),
-
-            // Padding(padding: const EdgeInsets.symmetric(horizontal: 20),
-            //   child: CustomButton(
-            //     buttonText: 'Favourite Vendor',
-            //     onPressed: (){
-            //       Get.to(() => FavouriteVendorCard());
-            //     },
-            //   ),
-            // ),
+            const SizedBox(height: 10,),
 
             //Coupon Section
             const CouponWidget(),

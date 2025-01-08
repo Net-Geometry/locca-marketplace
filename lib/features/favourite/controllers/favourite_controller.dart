@@ -24,12 +24,6 @@ class FavouriteController extends GetxController implements GetxService {
   List<int?> _wishStoreIdList = [];
   List<int?> get wishStoreIdList => _wishStoreIdList;
 
-  List<VehicleModel?>? _wishVehicleList;
-  List<VehicleModel?>? get wishVehicleList => _wishVehicleList;
-
-  List<int?> _wishVehicleIdList = [];
-  List<int?> get wishVehicleIdList => _wishVehicleIdList;
-
   bool _isRemoving = false;
   bool get isRemoving => _isRemoving;
 

@@ -25,7 +25,8 @@ class TaxiFavouriteRepository implements TaxiFavouriteRepositoryInterface {
   @override
   Future<ResponseModel> add(dynamic a, {bool isProvider = false, int? id}) async {
     ResponseModel responseModel;
-    Response response = await apiClient.postData('${AppConstants.addTaxiWishListUri}${isProvider ? 'provider_id=' : 'id='}$id', null, handleError: false);
+    Response response = await apiClient.postData('${AppConstants.addTaxiWishListUri}?${isProvider ? 'provider_id=' : 'id='}$id', null, handleError: false);
+    print('==================ADDDDFAV ${response.body}');
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.body['message']);
     } else {
@@ -37,7 +38,7 @@ class TaxiFavouriteRepository implements TaxiFavouriteRepositoryInterface {
   @override
   Future<ResponseModel> delete(int? id, {bool isProvider = false}) async {
     ResponseModel responseModel;
-    Response response = await apiClient.deleteData('${AppConstants.removeTaxiWishListUri}${isProvider ? 'provider_id=' : 'id='}$id', handleError: false);
+    Response response = await apiClient.deleteData('${AppConstants.removeTaxiWishListUri}?${isProvider ? 'provider_id=' : 'id='}$id', handleError: false);
     print('==================DELLLL ${response.body}');
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.body['message']);

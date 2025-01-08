@@ -1,16 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
-import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
-import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
-import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
-import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
-import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_category_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
-import 'package:sixam_mart/features/texi_module_new/home/domain/services/taxi_home_service_interface.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_favourite/domain/services/taxi_favourite_service_interface.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 
@@ -112,10 +106,10 @@ class TaxiFavouriteController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getFavouriteList() async {
+  Future<void> getFavouriteTaxiList() async {
     _wishVehicleList = null;
     _wishProviderList = null;
-    Response response = await taxiFavouriteServiceInterface.getFavouriteList();
+    Response response = await taxiFavouriteServiceInterface.getFavouriteTaxiList();
 
     if (response.statusCode == 200) {
       update();
@@ -125,24 +119,29 @@ class TaxiFavouriteController extends GetxController implements GetxService {
       _wishVehicleIdList = [];
 
       if(response.body['vehicles'] != null) {
-        response.body['vehicles'].forEach((vehicles) {
+        response.body['vehicles'].forEach((vehicles) async{
           VehicleModel vehicle = VehicleModel.fromJson(vehicles);
+          // print('=======vehicleeeeee========$vehicle');
           _wishVehicleList!.add(vehicle);
+          // print('=======vehicleeeeeeADD========${_wishVehicleList!.add(vehicle)}');
           _wishVehicleIdList.add(vehicle.id);
         });
       }
 
-      if(response.body['providers'] != null) {
-        response.body['providers'].forEach((provider) {
-          try {
-            TaxiVendorModel vendorModel = TaxiVendorModel.fromJson(provider);
-            _wishProviderList!.add(vendorModel);
-            _wishProviderIdList.add(vendorModel.id);
-          } catch(e) {
-            debugPrint('Exception creating provider model: $e');
-          }
-        });
-      }
+      print('=======providers========${response.body['providers']}');
+      response.body['providers'].forEach((providers) async {
+        print('=====s=s=s=s=s=s=> ${jsonEncode(providers)}');
+        TaxiVendorModel? provider;
+        try{
+          provider = TaxiVendorModel.fromJson(providers);
+        }catch(e){
+          debugPrint('exception create in Provider list create : $e');
+        }
+        if(provider != null) {
+          _wishProviderList!.add(provider);
+          _wishProviderIdList.add(provider.id);
+        }
+      });
     }
     update();
   }

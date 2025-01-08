@@ -17,25 +17,20 @@ class FavouriteVehicleViewWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body:
-      // FavouriteVendorCard()
-
-      GetBuilder<TaxiFavouriteController>(builder: (taxiFavouriteController) {
+      body: GetBuilder<TaxiFavouriteController>(builder: (taxiFavouriteController) {
         return RefreshIndicator(
           onRefresh: () async {
-            await taxiFavouriteController.getFavouriteList();
+            await taxiFavouriteController.getFavouriteTaxiList();
           },
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            child: FooterView(
-              child: SizedBox(
-                width: Dimensions.webMaxWidth,
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: ResponsiveHelper.isDesktop(context) ? 0 : 80.0),
-                  child: TaxiView(isProvider: isProvider, vehicles: taxiFavouriteController.wishVehicleList, providers: taxiFavouriteController.wishProviderList,
-                  noDataText: 'no_wish_data_found'.tr, isFeatured: true,
-                  ),
-                ),
+            child: Padding(
+              padding: EdgeInsets.only(bottom: ResponsiveHelper.isDesktop(context) ? 0 : 80.0),
+              child: TaxiView(
+                isProvider: isProvider,
+                vehicles: taxiFavouriteController.wishVehicleList,
+                providers: taxiFavouriteController.wishProviderList,
+                noDataText: 'no_wish_data_found'.tr,
               ),
             ),
           ),

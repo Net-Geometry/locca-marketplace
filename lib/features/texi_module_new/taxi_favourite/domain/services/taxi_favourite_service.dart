@@ -20,7 +20,7 @@ class TaxiFavouriteService implements TaxiFavouriteServiceInterface {
   }
 
   @override
-  Future<Response> getFavouriteList() async {
+  Future<Response> getFavouriteTaxiList() async {
     return await taxiFavouriteRepositoryInterface.getList();
   }
 

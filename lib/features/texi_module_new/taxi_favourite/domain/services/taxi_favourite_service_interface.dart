@@ -6,7 +6,7 @@ import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_ve
 abstract class TaxiFavouriteServiceInterface {
   Future<ResponseModel> addVehicleFavouriteList(int? id, bool isProvider);
   Future<ResponseModel> removeVehicleFavouriteList(int? id, bool isProvider);
-  Future<Response> getFavouriteList();
+  Future<Response> getFavouriteTaxiList();
   List<VehicleModel?> wishVehicleList(VehicleModel item);
   List<int?> wishVehicleIdList (VehicleModel item);
   List<TaxiVendorModel?> wishProviderList(dynamic provider);

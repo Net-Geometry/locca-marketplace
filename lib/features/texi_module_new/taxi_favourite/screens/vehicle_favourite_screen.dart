@@ -10,7 +10,6 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/menu_drawer.dart';
 import 'package:sixam_mart/common/widgets/not_logged_in_screen.dart';
-import 'package:sixam_mart/features/favourite/widgets/fav_item_view_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,10 +17,10 @@ class VehicleFavouriteScreen extends StatefulWidget {
   const VehicleFavouriteScreen({super.key});
 
   @override
-  FavouriteScreenState createState() => FavouriteScreenState();
+  VehicleFavouriteScreenState createState() => VehicleFavouriteScreenState();
 }
 
-class FavouriteScreenState extends State<VehicleFavouriteScreen> with SingleTickerProviderStateMixin {
+class VehicleFavouriteScreenState extends State<VehicleFavouriteScreen> with SingleTickerProviderStateMixin {
   TabController? _tabController;
 
   @override
@@ -36,6 +35,7 @@ class FavouriteScreenState extends State<VehicleFavouriteScreen> with SingleTick
   void initCall(){
     if(AuthHelper.isLoggedIn()) {
       Get.find<FavouriteController>().getFavouriteList();
+      // Get.find<TaxiFavouriteController>().getFavouriteTaxiList();
     }
   }
 
