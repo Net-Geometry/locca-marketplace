@@ -26,6 +26,24 @@ class TaxiVendorController extends GetxController implements GetxService {
   int? _categoryId;
   int? get categoryId => _categoryId;
 
+  double _minPrice = 0;
+  double get minPrice => _minPrice;
+
+  double _maxPrice = 1000;
+  double get maxPrice => _maxPrice;
+
+  List<int> _selectedSeatingCapacity = [];
+  List<int> get selectedSeatingCapacity => _selectedSeatingCapacity;
+
+  List<int> _selectedBrands = [];
+  List<int> get selectedBrands => _selectedBrands;
+
+  bool _airCondition = false;
+  bool get airCondition => _airCondition;
+
+  bool _nonAirCondition = false;
+  bool get nonAirCondition => _nonAirCondition;
+
   // List<Vehicles>? _filteredVehicles;
   // List<Vehicles>? get filteredVehicles => _filteredVehicles;
   //
@@ -57,12 +75,16 @@ class TaxiVendorController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getVendorVehicleList({required int offset, required int vendorId, /*int? categoryId,*/ String? searchName, bool canUpdate = true}) async {
+  Future<void> getVendorVehicleList({required int offset, required int vendorId, int? categoryId, String? searchName, bool canUpdate = true}) async {
     _taxiVendorVehicleList = null;
     if(canUpdate) {
       update();
     }
-    VendorVehiclesModel? vendorVehiclesModel = await taxiVendorServiceInterface.getVendorVehicleList(offset: offset, providerId: vendorId, categoryId: _categoryId, searchName:searchName);
+    VendorVehiclesModel? vendorVehiclesModel = await taxiVendorServiceInterface.getVendorVehicleList(
+      offset: offset, providerId: vendorId, categoryId: _categoryId, searchName:searchName,
+      minPrice: _minPrice, maxPrice: _maxPrice, brandIds: _selectedBrands, seatingCapacity: _selectedSeatingCapacity,
+      airCondition: _airCondition, nonAirCondition: _nonAirCondition,
+    );
     if (vendorVehiclesModel != null) {
       if (offset == 1) {
         _taxiVendorVehicleList = vendorVehiclesModel;
@@ -83,6 +105,49 @@ class TaxiVendorController extends GetxController implements GetxService {
       _categories!.add(VehiclesCategory(id: -1, name: 'all'.tr));
       _categories!.addAll(vendorVehicleCategoryModel.vehicles!);
     }
+    update();
+  }
+
+
+  void initFilterSetup() {
+    _minPrice = 0;
+    _selectedBrands = [];
+    _selectedSeatingCapacity = [];
+    _airCondition = false;
+    _nonAirCondition = false;
+  }
+
+  void setMinAndMaxPrice(double lower, double upper) {
+    _minPrice = lower;
+    _maxPrice = upper;
+    update();
+  }
+
+  void addOrRemoveSeatingCapacity(int count) {
+    if(_selectedSeatingCapacity.contains(count)) {
+      _selectedSeatingCapacity.removeWhere((i)=> (i==count));
+    } else {
+      _selectedSeatingCapacity.add(count);
+    }
+    update();
+  }
+
+  void addOrRemoveBrand(int id) {
+    if(_selectedBrands.contains(id)) {
+      _selectedBrands.removeWhere((i)=> (i==id));
+    } else {
+      _selectedBrands.add(id);
+    }
+    update();
+  }
+
+  void toggleAirCondition() {
+    _airCondition = !_airCondition;
+    update();
+  }
+
+  void toggleNonAirCondition() {
+    _nonAirCondition = !_nonAirCondition;
     update();
   }
 

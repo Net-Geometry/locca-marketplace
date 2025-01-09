@@ -19,9 +19,9 @@ import 'package:sixam_mart/util/styles.dart';
 
 class VendorDetailScreen extends StatefulWidget {
   final int? vendorId;
-  final int? vehicleId;
-  final String? searchName;
-  const VendorDetailScreen({super.key, required this.vendorId, this.vehicleId, this.searchName});
+  // final int? vehicleId;
+  // final String? searchName;
+  const VendorDetailScreen({super.key, required this.vendorId/*, this.vehicleId, this.searchName*/});
 
   @override
   State<VendorDetailScreen> createState() => _VendorDetailScreenState();
@@ -29,6 +29,7 @@ class VendorDetailScreen extends StatefulWidget {
 
 class _VendorDetailScreenState extends State<VendorDetailScreen> {
   final ScrollController _scrollController = ScrollController();
+  String searchName = '';
 
   @override
   void initState() {
@@ -36,8 +37,9 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
 
     Get.find<TaxiVendorController>().setCategoryId(null, canUpdate: false);
     Get.find<TaxiVendorController>().getTaxiVendorDetails(widget.vendorId!);
-    Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: widget.searchName, canUpdate: false);
+    Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: '', canUpdate: false);
     Get.find<TaxiVendorController>().getVendorVehicleCategoryList();
+    Get.find<TaxiVendorController>().initFilterSetup();
   }
 
   @override
@@ -159,7 +161,17 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                 pinned: true,
                 delegate: SliverDelegate(
                   height: 100,
-                  child: SearchAndFilterWidget(taxiVendorController: vendorController, vendorId: widget.vendorId,offset: 1,searchName: widget.searchName,),
+                  child: SearchAndFilterWidget(
+                    taxiVendorController: vendorController,
+                    vendorId: widget.vendorId,
+                    searchName: searchName,
+                    searchCallback: (name) async {
+                    if(name != null) {
+                      searchName = name;
+                      await vendorController.getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: name, canUpdate: false);
+                    }
+                    },
+                  ),
                 ),
               ),
 

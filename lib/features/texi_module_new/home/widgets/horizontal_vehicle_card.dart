@@ -105,7 +105,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
 
               CustomInkWell(
                 onTap: (){
-                  Get.to(()=> VendorDetailScreen(vehicleId: widget.vehicleModel.id, vendorId: widget.vehicleModel.providerId));
+                  Get.to(()=> VendorDetailScreen(vendorId: widget.vehicleModel.providerId));
                 },
                 child: Padding(
                   padding: const EdgeInsets.only(top: 4, bottom: 4),

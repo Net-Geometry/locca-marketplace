@@ -26,7 +26,7 @@ class FavouriteVendorCard extends StatelessWidget {
         ),
         child: CustomInkWell(
           radius: Dimensions.radiusDefault,
-          onTap: ()=> Get.to(() => VendorDetailScreen(vehicleId: null, vendorId: provider!.id)),
+          onTap: ()=> Get.to(() => VendorDetailScreen(vendorId: provider!.id)),
           child: Column(children: [
             SizedBox(
               height: 180,
