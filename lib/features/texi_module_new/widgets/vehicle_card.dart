@@ -154,7 +154,7 @@ class _VehicleCardState extends State<VehicleCard> {
               ),
 
              widget.fromFavourite! ? TaxiAddFavouriteView(
-               favIconSize: 20,
+               favIconSize: 25,
                right: 8, top: 8,
                vehicle: widget.vehicle,
              ) : GetBuilder<TaxiCartController>(
