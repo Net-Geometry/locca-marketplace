@@ -63,7 +63,7 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
                   //     );
                   //   }
                   // },
-                  onTap: () {Get.to(SearchVehicleScreen(vendorId: widget.vendorId))?.then((value) {});},
+                  onTap: () {/*Get.to(SearchVehicleScreen(vendorId: widget.vendorId))?.then((value) {});*/},
                   child: Icon(Icons.search, size: Dimensions.fontSizeOverLarge, color: Colors.grey,),
                 ),
               ),
@@ -114,7 +114,8 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
                       setState(() {
                         selectedIndex = index;
                       });
-                      widget.taxiVendorController.getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, categoryId: widget.taxiVendorController.categories?[index].id);
+                      widget.taxiVendorController.setCategoryId(widget.taxiVendorController.categories?[index].id);
+                      widget.taxiVendorController.getVendorVehicleList(offset: 1, vendorId: widget.vendorId!);
                     },
                     radius: Dimensions.radiusSmall,
                     padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),

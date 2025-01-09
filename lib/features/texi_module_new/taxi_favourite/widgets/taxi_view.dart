@@ -1,6 +1,6 @@
-import 'package:sixam_mart/features/texi_module_new/common/widgets/vehicle_shimmer.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_favourite/widgets/favourite_vendor_card.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_favourite/widgets/vehicle_shimmer.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';

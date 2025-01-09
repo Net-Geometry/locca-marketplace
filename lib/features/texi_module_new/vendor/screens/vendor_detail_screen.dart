@@ -4,23 +4,24 @@ import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
 import 'package:sixam_mart/common/widgets/rating_bar.dart';
-import 'package:sixam_mart/features/texi_module_new/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
+import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/screens/review_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/controllers/taxi_vendor_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicles_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/widgets/search_and_filter_widget.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/widgets/taxi_rating_bar.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/widgets/vendor_vehicle_card.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/vehicle_filter_widget.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class VendorDetailScreen extends StatefulWidget {
-  final TaxiVendorModel? taxiVendorModel;
   final int? vendorId;
   final int? vehicleId;
   final String? searchName;
-  const VendorDetailScreen({super.key, this.vendorId, this.vehicleId, this.searchName, this.taxiVendorModel});
+  const VendorDetailScreen({super.key, required this.vendorId, this.vehicleId, this.searchName});
 
   @override
   State<VendorDetailScreen> createState() => _VendorDetailScreenState();
@@ -32,8 +33,10 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
   @override
   void initState() {
     super.initState();
+
+    Get.find<TaxiVendorController>().setCategoryId(null, canUpdate: false);
     Get.find<TaxiVendorController>().getTaxiVendorDetails(widget.vendorId!);
-    Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: widget.searchName);
+    Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: widget.searchName, canUpdate: false);
     Get.find<TaxiVendorController>().getVendorVehicleCategoryList();
   }
 
@@ -42,11 +45,11 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
 
     return Scaffold(
       appBar: CustomAppBar(title: 'vendor_details'.tr),
-      body: GetBuilder <TaxiVendorController>(builder: (taxiVendorController){
-        TaxiVendorModel? vendor = taxiVendorController.taxiVendor;
-        VendorVehiclesModel? vendorVehiclesModel = taxiVendorController.taxiVendorVehicleList;
+      body: GetBuilder <TaxiVendorController>(builder: (vendorController){
+        TaxiVendorModel? vendor = vendorController.taxiVendor;
+        VendorVehiclesModel? vehicles = vendorController.taxiVendorVehicleList;
 
-        if (vendor == null || vendorVehiclesModel?.vehicles == null) {
+        if (vendor == null) {
           return const Center(child: CircularProgressIndicator());
         }
         return CustomScrollView(
@@ -65,7 +68,10 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                         Row(children: [
 
                           SizedBox(height: 70, width: 70,
-                            child: ClipRRect(borderRadius: BorderRadius.circular(50), child: CustomImage(image: vendor.logoFullUrl ?? '', fit: BoxFit.cover,)),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(50),
+                              child: CustomImage(image: vendor.logoFullUrl ?? '', fit: BoxFit.cover,),
+                            ),
                           ),
                           const SizedBox(width: 15),
 
@@ -75,21 +81,16 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                               child: Text(vendor.name ?? '', style: robotoBold.copyWith(fontSize: 15, color: Colors.grey.shade700)),
                             ),
 
-                            Padding(padding: const EdgeInsets.symmetric(vertical: 7),
-                              child: Text(vendor.address ?? '', style: robotoRegular.copyWith(fontSize: 13, color: Colors.grey.shade700)),
-                            )
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 7),
+                              child: Text(vendor.address ?? '', maxLines: 2, style: robotoRegular.copyWith(fontSize: 13, color: Colors.grey.shade700)),
+                            ),
                           ])
                         ]),
 
                         Container(padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 8),
                           decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), color: Colors.green.shade50,),
-                          child:
-                          TaxiAddFavouriteView(
-                            favIconSize: 20,
-                            right: 8, top: 8,
-                            providerId: taxiVendorController.taxiVendor!.id,
-                          ),
-                          // Icon(Icons.favorite, color: Theme.of(context).primaryColor, size: 20),
+                          child: Icon(Icons.favorite, color: Theme.of(context).primaryColor, size: 20),
                         ),
                       ]),
                     ),
@@ -107,22 +108,25 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
 
                             RichText(text: TextSpan(children: <TextSpan>[
 
-                              TextSpan(text: 'Based on\n', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade600)),
+                              TextSpan(text: '${'based_on'.tr}\n', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade600)),
 
-                              TextSpan(text: '${vendor.ratingCount}', style: robotoMedium.copyWith(fontSize: 14, color: Colors.grey.shade700)),
+                              TextSpan(text: '${vendor.ratingCount} ', style: robotoMedium.copyWith(fontSize: 14, color: Colors.grey.shade700)),
 
-                              TextSpan(text: ' Ratings', style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade600))
+                              TextSpan(text: 'ratings'.tr, style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade600))
                             ]))
                           ]),
 
-                          RatingBar(rating: vendor.avgRating?.toDouble(), ratingCount: vendor.ratingCount, ratingCountVisibility: false),
+                          TaxiRatingBar(rating: vendor.avgRating?.toDouble(), ratingCount: vendor.ratingCount),
                         ]),
 
                         InkWell(
-                          onTap: (){Get.toNamed('/review-details-screen');},
+                          // onTap: (){Get.toNamed('/review-details-screen');},
+                          onTap: (){
+                            Get.to(()=> ReviewDetailsScreen(providerID: vendor.id, providerName: vendor.name,));
+                            },
                           child: Container(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                             decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), border: Border.all(color: Colors.grey.shade300, width: 1)),
-                            child: Text('View', style: robotoMedium.copyWith(fontSize: 14)),
+                            child: Text('view'.tr, style: robotoMedium.copyWith(fontSize: 14)),
                           ),
                         )
                       ])
@@ -149,27 +153,35 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                 pinned: true,
                 delegate: SliverDelegate(
                   height: 100,
-                  child: SearchAndFilterWidget(taxiVendorController: taxiVendorController, vendorId: widget.vendorId,offset: 1,searchName: widget.searchName,),
+                  child: SearchAndFilterWidget(taxiVendorController: vendorController, vendorId: widget.vendorId,offset: 1,searchName: widget.searchName,),
                 ),
               ),
 
               SliverToBoxAdapter(
-                  child: PaginatedListView(
+                  child: vendorController.taxiVendorVehicleList != null ? vendorController.taxiVendorVehicleList!.vehicles!.isNotEmpty ? PaginatedListView(
                     scrollController: _scrollController,
-                    onPaginate: (int? offset) async => taxiVendorController.getVendorVehicleList(offset: offset!, vendorId: widget.vendorId!),
-                    totalSize: taxiVendorController.taxiVendorVehicleList?.totalSize,
-                    offset: taxiVendorController.taxiVendorVehicleList?.offset,
-                    itemView: ListView.builder(
+                    onPaginate: (int? offset) async => vendorController.getVendorVehicleList(offset: offset!, vendorId: widget.vendorId!),
+                    totalSize: vendorController.taxiVendorVehicleList?.totalSize,
+                    offset: vendorController.taxiVendorVehicleList?.offset,
+                    itemView:  ListView.builder(
                       scrollDirection: Axis.vertical,
-                      itemCount: taxiVendorController.taxiVendorVehicleList!.vehicles!.length,
-                      padding: const EdgeInsets.only(bottom: 16),
+                      itemCount: vendorController.taxiVendorVehicleList!.vehicles!.length,
+                      padding: const EdgeInsets.only(bottom: 50),
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return VendorVehicleCard(vehicle: taxiVendorController.taxiVendorVehicleList!.vehicles![index]);
+                        return VendorVehicleCard(vehicle: vendorController.taxiVendorVehicleList!.vehicles![index]);
                       },
                     ),
-                  )
+                  ) : Center(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge),
+                      child: Text('no_vehicle_available'.tr),
+                    ),
+                  ) : const Center(child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge),
+                    child: CircularProgressIndicator(),
+                  )),
               ),
             ]);
       })

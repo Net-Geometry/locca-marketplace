@@ -12,7 +12,7 @@ import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers
 import 'package:sixam_mart/features/texi_module_new/taxi_checkout_screen/taxi_checkout_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/taxi_location_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/trip_vehicle_list_dialog.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/vehicle_card.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -135,7 +135,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
             child: Column(children: [
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.estimatedHours??0} hrs', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                Text('${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.estimatedHours??0} ${'hrs'.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
                 Text(PriceConverter.convertPrice(taxiCartController.carCartModel?.userData?.totalCartPrice), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),

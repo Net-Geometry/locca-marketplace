@@ -65,7 +65,7 @@ class ChatController extends GetxController implements GetxService {
   int? _selectedIndex;
   int? get selectedIndex => _selectedIndex;
   
-  String _type = 'vendor';
+  String _type = 'vendor1';
   String? get type => _type;
   
   bool _clickTab = false;

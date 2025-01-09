@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:get/get_common/get_reset.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'coupon_card.dart';
-import 'headers_new.dart';
+import '../common/widgets/headers_title_widget.dart';
 import '../texi_module_repository/coupons_repository_new.dart';
 
 class CouponWidget extends StatelessWidget {
@@ -19,7 +19,7 @@ class CouponWidget extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: HeadersNew(title: 'coupons'.tr, onSeeAllPressed: (){}),
+              child: HeadersTitleWidget(title: 'coupons'.tr, onSeeAllPressed: (){}),
             ),
 
             SizedBox(

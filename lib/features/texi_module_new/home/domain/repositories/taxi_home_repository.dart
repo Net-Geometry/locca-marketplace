@@ -6,10 +6,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/api/local_client.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
-import 'package:sixam_mart/common/models/response_model.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/trip_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
-import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_category_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
@@ -30,6 +30,7 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
       case DataSourceEnum.client:
         Response response = await apiClient.getData('${AppConstants.getTopRatedCarsUri}?offset=$offset&limit=10');
         if (response.statusCode == 200) {
+
           carsModel = TopRatedCarsModel.fromJson(response.body);
           LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());
         }
@@ -118,7 +119,7 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
 
     SelectedCarsModel? selectedCarsModel;
 
-    Response response = await apiClient.getData('${AppConstants.getSelectVehiclesUri}?name=$name&offset=$offset&limit=10'
+    Response response = await apiClient.getData('${AppConstants.getSelectVehiclesUri}?name=${name??''}&offset=$offset&limit=10'
         '&trip_typ=$tripType&min_price=$minPrice&max_price=$maxPrice&brand_ids=$brandIds&seating_capacity=$seatingCapacity&air_condition=${airCondition! ? 'true' : ''}&no_air_condition=${nonAirCondition! ? 'true' : ''}&category_ids=$categoryIds');
     if (response.statusCode == 200) {
       selectedCarsModel = SelectedCarsModel.fromJson(response.body);
@@ -167,17 +168,16 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
     return sharedPreferences.setStringList(AppConstants.taxiSearchHistory, []);
   }
 
-  @override
-  Future get(String? id) {
-    // TODO: implement get
-    throw UnimplementedError();
-  }
-
-  @override
-  Future update(Map<String, dynamic> body, int? id) {
-    // TODO: implement update
-    throw UnimplementedError();
-  }
+  // @override
+  // Future<TripModel?> getHistoryTripList({required int offset, required String type}) async {
+  //   TripModel? tripModel;
+  //
+  //   Response response = await apiClient.getData('${AppConstants.tripListUri}/$type?offset=$offset&limit=10');
+  //   if (response.statusCode == 200) {
+  //     tripModel = TripModel.fromJson(response.body);
+  //   }
+  //   return tripModel;
+  // }
 
   @override
   Future add(value) {
@@ -192,8 +192,22 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
   }
 
   @override
+  Future get(String? id) {
+    // TODO: implement get
+    throw UnimplementedError();
+  }
+
+  @override
   Future getList({int? offset}) {
     // TODO: implement getList
     throw UnimplementedError();
   }
+
+  @override
+  Future update(Map<String, dynamic> body, int? id) {
+    // TODO: implement update
+    throw UnimplementedError();
+  }
+
+  
 }

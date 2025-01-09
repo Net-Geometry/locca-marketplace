@@ -214,7 +214,7 @@ class Provider {
   String? logo;
   String? coverPhoto;
   List<int>? rating;
-  int? avgRating;
+  double? avgRating;
   int? ratingCount;
   bool? gstStatus;
   String? gstCode;
@@ -252,7 +252,7 @@ class Provider {
         rating!.add(v);
       });
     }
-    avgRating = json['avg_rating'];
+    avgRating = json['avg_rating']?.toDouble();
     ratingCount = json['rating_count'];
     gstStatus = json['gst_status'];
     gstCode = json['gst_code'];

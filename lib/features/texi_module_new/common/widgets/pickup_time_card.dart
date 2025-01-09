@@ -32,7 +32,12 @@ class PickupTimeCard extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-            Text((taxiLocationController.finalTripDateTime != null && DateConverter.isSameDate(taxiLocationController.finalTripDateTime!)) ? 'pickup_now'.tr : 'custom'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+            Text(
+              taxiLocationController.finalTripDateTime != null ?
+              DateConverter.isSameDate(taxiLocationController.finalTripDateTime!) ? 'pickup_now'.tr : 'custom'.tr
+                  : 'pick_time'.tr,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+            ),
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text(

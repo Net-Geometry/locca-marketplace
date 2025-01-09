@@ -12,8 +12,7 @@ import '../texi_module_repository/last_and_popular_search_repository.dart';
 
 class SearchVehicleScreen extends StatefulWidget {
 
-  final int? vendorId;
-  const SearchVehicleScreen({super.key, this.vendorId});
+  const SearchVehicleScreen({super.key});
 
   @override
   State<SearchVehicleScreen> createState() => _SearchVehicleScreenState();

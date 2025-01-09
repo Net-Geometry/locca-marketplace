@@ -8,6 +8,7 @@ import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 class TripTypeBottomSheetWidget extends StatefulWidget {
@@ -105,16 +106,25 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
                               if(taxiLocationController.tripType == 'hourly' && (estimateTimeController.text.isEmpty || double.parse(estimateTimeController.text) == 0)) {
                                 showCustomSnackBar('please_enter_estimate_time'.tr, getXSnackBar: true);
                               } else {
+                                bool isCartExistType = checkTypeInCart(taxiCartController.cartList, taxiLocationController.tripType);
+                                print('=========status: ${isCartExistType}');
                                 CarCart cart = CarCart(
                                   applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
-                                  rentalType: Get.find<TaxiLocationController>().tripType, estimatedHour: taxiLocationController.tripType == 'hourly' ? estimateTimeController.text : '${widget.userData!.estimatedHours??0}',
+                                  rentalType: taxiLocationController.tripType, estimatedHour: taxiLocationController.tripType == 'hourly' ? estimateTimeController.text : '${widget.userData!.estimatedHours??0}',
                                 );
-                                taxiCartController.updateUserData(cart: cart, userId: widget.userData!.id!).then((success) async {
-                                  if(success) {
-                                    await taxiCartController.getCarCartList();
-                                    Get.back();
-                                  }
-                                });
+
+                                if(isCartExistType) {
+                                  taxiCartController.updateUserData(cart: cart, userId: widget.userData!.id!).then((success) async {
+                                    if(success) {
+                                      await taxiCartController.getCarCartList();
+                                      Get.back();
+                                    }
+                                  });
+                                } else {
+                                  Get.back();
+                                  Get.dialog(TripVehicleListDialog(rentalType: taxiLocationController.tripType, cart: cart, userId: widget.userData!.id!));
+                                }
+
                               }
                             // } else {
                             //   Get.back();
@@ -133,5 +143,17 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
         );
       }
     );
+  }
+
+  bool checkTypeInCart(List<Carts> cartList, String rentalType) {
+    bool status = false;
+    for (var cart in cartList) {
+      if(rentalType == 'hourly') {
+       status = cart.vehicle!.tripHourly!;
+      } else {
+        status = cart.vehicle!.tripDistance!;
+      }
+    }
+    return status;
   }
 }

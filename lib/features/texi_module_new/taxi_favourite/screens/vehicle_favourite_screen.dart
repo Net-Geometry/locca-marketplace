@@ -34,8 +34,8 @@ class VehicleFavouriteScreenState extends State<VehicleFavouriteScreen> with Sin
 
   void initCall(){
     if(AuthHelper.isLoggedIn()) {
-      Get.find<FavouriteController>().getFavouriteList();
-      // Get.find<TaxiFavouriteController>().getFavouriteTaxiList();
+      // Get.find<FavouriteController>().getFavouriteList();
+      Get.find<TaxiFavouriteController>().getFavouriteTaxiList();
     }
   }
 

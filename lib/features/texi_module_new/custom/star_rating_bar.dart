@@ -12,6 +12,8 @@ class StarRatingBar extends StatelessWidget {
     {'stars': 1, 'percentage': 03},
   ];
 
+  StarRatingBar({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Column(

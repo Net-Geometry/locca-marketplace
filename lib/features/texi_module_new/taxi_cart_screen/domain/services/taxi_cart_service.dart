@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/repository/taxi_cart_repository_interface.dart';
@@ -36,6 +37,16 @@ class TaxiCartService implements TaxiCartServiceInterface {
   }
 
   @override
+  Future<bool> clearTaxiCart() async {
+    return await taxiCartRepositoryInterface.clearTaxiCart();
+  }
+
+  @override
+  Future<CarCartModel?> clearMultipleTaxiCart(List<int> ids) async {
+    return await taxiCartRepositoryInterface.clearMultipleTaxiCart(ids);
+  }
+
+  @override
   int? getCartId(int cartIndex, List<Carts> cartList) {
     if(cartIndex != -1) {
       return cartList.isNotEmpty ? cartList[cartIndex].id : null;
@@ -45,7 +56,7 @@ class TaxiCartService implements TaxiCartServiceInterface {
   }
 
   @override
-  int isExistInCart(List<Carts> cartList, int? vehicleID, int? cartIndex) {
+  int isExistInCart(List<Carts> cartList, int? vehicleID) {
     for(int index=0; index<cartList.length; index++) {
       if(cartList[index].vehicle!.id == vehicleID ) {
         return index;
@@ -59,7 +70,7 @@ class TaxiCartService implements TaxiCartServiceInterface {
   Future<int> decideCarQuantity(bool isIncrement, List<Carts> cartList, int cartIndex, int? stock) async{
     int quantity = cartList[cartIndex].quantity!;
     if (isIncrement) {
-      if(cartList[cartIndex].quantity! >= stock!) {
+      if(stock != null && cartList[cartIndex].quantity! >= stock) {
         showCustomSnackBar('out_of_stock'.tr);
       }else {
         quantity = quantity + 1;
@@ -73,6 +84,11 @@ class TaxiCartService implements TaxiCartServiceInterface {
   @override
   Future<Response> updateUserData({required CarCart cart, required int userId}) async {
     return await taxiCartRepositoryInterface.updateUserData(cart: cart, userId: userId);
+  }
+
+  @override
+  Future<TaxiCouponModel?> applyTaxiCoupon(String couponCode, int? providerId) async {
+    return await taxiCartRepositoryInterface.applyTaxiCoupon(couponCode, providerId);
   }
 
 }

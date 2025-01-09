@@ -14,15 +14,19 @@ class BillDetailsWidget extends StatelessWidget {
   final double subtotal;
   final double vat;
   final double serviceFee;
-  const BillDetailsWidget({super.key, required this.tripCost, required this.tripDiscountCost, required this.couponDiscountCost, required this.subtotal, required this.vat, required this.serviceFee,});
+  final bool isCompleted;
+  const BillDetailsWidget({
+    super.key, required this.tripCost, required this.tripDiscountCost, required this.couponDiscountCost,
+    required this.subtotal, required this.vat, required this.serviceFee, this.isCompleted = false,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      spacing: Dimensions.paddingSizeSmall,
+      spacing: Dimensions.paddingSizeSmall, crossAxisAlignment: CrossAxisAlignment.start,
         children: [
 
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          !isCompleted ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
             Text('bill_details'.tr, style: robotoBold.copyWith(fontSize: 14)),
 
@@ -31,7 +35,10 @@ class BillDetailsWidget extends StatelessWidget {
               child: Icon(Icons.info, size: 18, color: Theme.of(context).primaryColor),
             ),
 
-          ]),
+          ]) : Padding(
+            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+            child: Text('trip_cost_info'.tr, style: robotoBold),
+          ),
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('trip_cost'.tr, style: robotoRegular),
@@ -43,6 +50,7 @@ class BillDetailsWidget extends StatelessWidget {
             Text('- ${PriceConverter.convertPrice(tripDiscountCost)}', style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
+          if(couponDiscountCost > 0)
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('coupon_discount'.tr, style: robotoRegular),
             Text('- ${PriceConverter.convertPrice(couponDiscountCost)}', style: robotoRegular, textDirection: TextDirection.ltr),

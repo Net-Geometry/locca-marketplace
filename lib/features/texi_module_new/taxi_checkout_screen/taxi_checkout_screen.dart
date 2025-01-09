@@ -12,15 +12,30 @@ import 'package:sixam_mart/features/texi_module_new/taxi_checkout_screen/widgets
 import 'package:sixam_mart/features/texi_module_new/widgets/checkout_terms_and_condition.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/confirm_booking_request_bottom_sheet.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/images.dart';
 
 import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';
 import '../widgets/bill_details_widget.dart';
 
-class TaxiCheckoutScreen extends StatelessWidget {
+class TaxiCheckoutScreen extends StatefulWidget {
 
   const TaxiCheckoutScreen({super.key});
+
+  @override
+  State<TaxiCheckoutScreen> createState() => _TaxiCheckoutScreenState();
+}
+
+class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
+  TextEditingController couponTextController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+
+    Get.find<TaxiCartController>().initSetup();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +48,7 @@ class TaxiCheckoutScreen extends StatelessWidget {
           String rentalType = taxiCartController.carCartModel!.userData!.rentalType!;
           double tripCost = _calculateTripCost(taxiCartController.cartList, rentalType);
           double tripDiscount = _calculateDiscountCost(taxiCartController.cartList, rentalType);
-          double couponDiscount = 0;
+          double couponDiscount = taxiCartController.couponDiscount;
           double subtotal = tripCost - tripDiscount - couponDiscount;
           double vat = _calculateTax(taxIncluded: taxIncluded, orderAmount: subtotal, taxPercent: taxiCartController.cartList[0].provider!.tax);
           double serviceFee = Get.find<SplashController>().configModel!.additionCharge??0;
@@ -80,31 +95,34 @@ class TaxiCheckoutScreen extends StatelessWidget {
                     Column(children: [
                       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                        Text('Promo Code', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                        Text('promo_code'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
 
-                        Text('Add Voucher +', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey),),
+                        Text('${'add_voucher'.tr} +', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey),),
                       ]),
 
-                      Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
                         child: SizedBox(height: 46,
                           child: TextField(
+                            controller: couponTextController,
                             decoration: InputDecoration(
                               prefixIcon: Icon(Icons.discount_outlined, size: Dimensions.fontSizeLarge,),
-                              hintText: 'Enter Coupon',
+                              hintText: 'enter_promo_code'.tr,
                               hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault),
                               filled: true,
                               suffixIcon: Padding(padding: const EdgeInsets.only(right: 6, top: 6, bottom: 6),
-                                child: TaxiCommonButton(
-                                  label: 'Apply',
+                                child: !taxiCartController.isCouponLoading ? TaxiCommonButton(
+                                  label: 'apply'.tr,
                                   color: Theme.of(context).primaryColor,
                                   onPressed: () {
-                                    showModalBottomSheet(
-                                      context: context,
-                                      builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: true, isBooking: true,),
-                                    );
+                                    taxiCartController.applyTaxiCoupon(couponTextController.text, subtotal, providerId);
+                                    // showModalBottomSheet(
+                                    //   context: context,
+                                    //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: true, isBooking: true,),
+                                    // );
                                   },
                                   minWidth: 77, minHeight: 34,
-                                )
+                                ) : const Center(child: SizedBox(height: 20, width: 20, child: CircularProgressIndicator())),
                               ),
                               border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                 borderSide: const BorderSide(color: Color(0xff039d5533), width: 1,),
@@ -229,13 +247,15 @@ class TaxiCheckoutScreen extends StatelessWidget {
                 SafeArea(
                   child: CustomButton(
                     buttonText: 'confirm_booking'.tr,
+                    isLoading: taxiCartController.isLoading,
                     onPressed: () {
                       taxiCartController.tripBook(tripAmount: total, tripType: rentalType, providerId: providerId).then((success) {
                         if(success) {
-                          showModalBottomSheet(
-                            context: context,
-                            builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: false),
-                          );
+                          // Get.offAllNamed(RouteHelper.getInitialRoute());
+                          // showModalBottomSheet(
+                          //   context: Get.context!,
+                          //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: false),
+                          // );
                         }
                       });
                     },
@@ -302,5 +322,4 @@ class TaxiCheckoutScreen extends StatelessWidget {
     }
     return PriceConverter.toFixed(tax);
   }
-
 }

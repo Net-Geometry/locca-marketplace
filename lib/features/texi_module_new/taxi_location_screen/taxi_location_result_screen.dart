@@ -6,17 +6,24 @@ import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/select_vehicle_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/taxi_cart_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/trip_type_card.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class TaxiLocationResultScreen extends StatefulWidget {
   final bool? fromBottomSheet;
-  const TaxiLocationResultScreen({super.key, this.fromBottomSheet = false});
+  final VehicleModel? vehicle;
+  const TaxiLocationResultScreen({super.key, this.fromBottomSheet = false, this.vehicle});
 
   @override
   State<TaxiLocationResultScreen> createState() => _TaxiLocationResultScreenState();
@@ -24,8 +31,16 @@ class TaxiLocationResultScreen extends StatefulWidget {
 
 class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
+  bool showTripTypeHourly = true;
+  bool showTripTypeDistance = true;
+
   @override
   Widget build(BuildContext context) {
+    if(widget.vehicle != null) {
+      showTripTypeHourly = widget.vehicle!.tripHourly!;
+      showTripTypeDistance = widget.vehicle!.tripDistance!;
+    }
+
     return Scaffold(
       appBar: widget.fromBottomSheet! ? null : CustomAppBar(title: 'location'.tr),
       body: GetBuilder<TaxiLocationController>(
@@ -117,12 +132,12 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                        const Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                          Expanded(child: TripTypeCard(tripType: 'hourly', amount: '345', fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)),
-                          SizedBox(width: Dimensions.paddingSizeDefault),
+                          showTripTypeHourly ? Expanded(child: TripTypeCard(tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)) : const SizedBox(),
+                          SizedBox(width: showTripTypeHourly ? Dimensions.paddingSizeDefault : 0),
 
-                          Expanded(child: TripTypeCard(tripType: 'distance_wise', amount: '45', fareType: ' /km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,)),
+                          showTripTypeDistance ? Expanded(child: TripTypeCard(tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), fareType: ' /km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,)) : const SizedBox(),
                         ]),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -146,16 +161,26 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 child: SafeArea(
-                  child: CustomButton(
-                    buttonText: 'confirm_and_search_vehicle'.tr,
-                    onPressed: () {
-                      if(taxiLocationController.finalTripDateTime == null) {
-                        showCustomSnackBar('please_select_pickup_time'.tr);
-                      } else if(taxiLocationController.tripType == 'hourly' && taxiLocationController.estimateTimeController.text.isEmpty) {
-                        showCustomSnackBar('please_enter_estimate_time'.tr);
-                      } else {
-                        Get.to(() => SelectVehicleScreen(fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress));
-                      }
+                  child: GetBuilder<TaxiCartController>(
+                    builder: (taxiCartController) {
+                      return !taxiCartController.isLoading ? CustomButton(
+                        buttonText: widget.vehicle != null ? 'add_to_cart'.tr : 'confirm_and_search_vehicle'.tr,
+                        onPressed: () {
+                          if(taxiLocationController.finalTripDateTime == null) {
+                            showCustomSnackBar('please_select_pickup_time'.tr);
+                          } else if(taxiLocationController.tripType == 'hourly' && taxiLocationController.estimateTimeController.text.isEmpty) {
+                            showCustomSnackBar('please_enter_estimate_time'.tr);
+                          } else {
+                            if(widget.fromBottomSheet!) {
+                              Get.back();
+                            } else if(widget.vehicle != null) {
+                              _addToCart(taxiLocationController, taxiCartController, widget.vehicle!);
+                            } else {
+                              Get.to(() => SelectVehicleScreen(fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress));
+                            }
+                          }
+                        }
+                      ) : const Center(child: CircularProgressIndicator());
                     }
                   ),
                 ),
@@ -166,5 +191,24 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
         }
       ),
     );
+  }
+
+  Future<void> _addToCart(TaxiLocationController locationController, TaxiCartController taxiCartController, VehicleModel vehicle) async {
+    CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
+    CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
+
+    CarCart cart = CarCart(
+      vehicleId: vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
+      pickupTime: DateConverter.formatDate(locationController.finalTripDateTime!),
+      rentalType: locationController.tripType, estimatedHour: locationController.estimateTimeController.text,
+      destinationTime: locationController.duration, distance: locationController.distance,
+    );
+
+    await taxiCartController.addToCart(cart).then((success) {
+      if(success) {
+        Get.back();
+        Get.off(()=> const TaxiCartScreen());
+      }
+    });
   }
 }

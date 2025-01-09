@@ -2,9 +2,12 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/api/api_checker.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/services/taxi_cart_service_interface.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/screens/taxi_order_details_screen.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 
 class TaxiCartController extends GetxController implements GetxService {
   final TaxiCartServiceInterface taxiCartServiceInterface;
@@ -14,11 +17,21 @@ class TaxiCartController extends GetxController implements GetxService {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
+  bool _isCouponLoading = false;
+  bool get isCouponLoading => _isCouponLoading;
+
   CarCartModel? _carCartModel;
   CarCartModel? get carCartModel => _carCartModel;
 
   List<Carts> _cartList = [];
   List<Carts> get cartList => _cartList;
+
+  double _couponDiscount = 0;
+  double get couponDiscount => _couponDiscount;
+
+  void initSetup() {
+    _couponDiscount = 0;
+  }
 
   Future<bool> addToCart(CarCart cart) async {
     _isLoading = true;
@@ -54,12 +67,29 @@ class TaxiCartController extends GetxController implements GetxService {
     return success;
   }
 
+  Future<bool> clearMultipleCart(List<int> ids) async {
+    _isLoading = true;
+    bool success = false;
+    update();
+    CarCartModel? cartModel = await taxiCartServiceInterface.clearMultipleTaxiCart(ids);
+    if(cartModel != null) {
+      _cartList = [];
+      _cartList.addAll(cartModel.carts??[]);
+      _carCartModel = cartModel;
+      success = true;
+    }
+    _isLoading = false;
+    update();
+
+    return success;
+  }
+
   int? getCartId(int cartIndex) {
     return taxiCartServiceInterface.getCartId(cartIndex, _cartList);
   }
 
-  int isExistInCart(int? vehicleId, int? cartIndex) {
-    return taxiCartServiceInterface.isExistInCart(_cartList, vehicleId, cartIndex);
+  int isExistInCart(int? vehicleId) {
+    return taxiCartServiceInterface.isExistInCart(_cartList, vehicleId);
   }
 
   int getCartQuantity(int cartIndex) {
@@ -67,11 +97,15 @@ class TaxiCartController extends GetxController implements GetxService {
   }
 
 
-  Future<void> setQuantity(bool isIncrement, int cartIndex, int? stock) async {
+  Future<void> setQuantity(bool isIncrement, int cartIndex, {int? count}) async {
     _isLoading = true;
     update();
 
-    _cartList[cartIndex].quantity = await taxiCartServiceInterface.decideCarQuantity(isIncrement, _cartList, cartIndex, stock);
+    if(count != null) {
+      _cartList[cartIndex].quantity = count;
+    } else {
+      _cartList[cartIndex].quantity = await taxiCartServiceInterface.decideCarQuantity(isIncrement, _cartList, cartIndex, null);
+    }
 
     CarCartModel? cartModel = await taxiCartServiceInterface.updateToCart(_cartList[cartIndex].id!, _cartList[cartIndex].quantity!);
     if(cartModel != null) {
@@ -98,6 +132,18 @@ class TaxiCartController extends GetxController implements GetxService {
 
   }
 
+  Future<bool> clearTaxiCart() async {
+    _isLoading = true;
+    update();
+    bool success = await taxiCartServiceInterface.clearTaxiCart();
+    if(success) {
+      getCarCartList();
+    }
+    _isLoading = false;
+    update();
+    return success;
+  }
+
   Future<bool> updateUserData({required CarCart cart, required int userId}) async {
     _isLoading = true;
     update();
@@ -111,6 +157,33 @@ class TaxiCartController extends GetxController implements GetxService {
     return (response.statusCode == 200);
   }
 
+  Future<double?> applyTaxiCoupon(String coupon, double orderAmount, int? providerId) async {
+    _isCouponLoading = true;
+    _couponDiscount = 0;
+    update();
+    TaxiCouponModel? taxiCouponModel = await taxiCartServiceInterface.applyTaxiCoupon(coupon, providerId);
+    if (taxiCouponModel != null) {
+      if (taxiCouponModel.minPurchase != null && taxiCouponModel.minPurchase! < orderAmount) {
+        if (taxiCouponModel.discountType == 'percent') {
+          if (taxiCouponModel.maxDiscount != null && taxiCouponModel.maxDiscount! > 0) {
+            _couponDiscount = (taxiCouponModel.discount! * orderAmount / 100) < taxiCouponModel.maxDiscount! ? (taxiCouponModel
+                .discount! * orderAmount / 100) : taxiCouponModel.maxDiscount!;
+          } else {
+            _couponDiscount = taxiCouponModel.discount! * orderAmount / 100;
+          }
+        } else {
+          _couponDiscount = taxiCouponModel.discount!;
+        }
+      } else {
+        showCustomSnackBar('${'need_minimum_purchase_is'.tr} ${PriceConverter.convertPrice(taxiCouponModel.minPurchase)}');
+        _couponDiscount = 0.0;
+      }
+    }
+    _isCouponLoading = false;
+    update();
+    return _couponDiscount;
+  }
+
 
   Future<bool> tripBook({required double tripAmount, required String tripType, required int providerId}) async {
     _isLoading = true;
@@ -119,6 +192,10 @@ class TaxiCartController extends GetxController implements GetxService {
     Response response = await taxiCartServiceInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId);
     if(response.statusCode == 200) {
       success = true;
+      if(response.body != null) {
+        Get.off(() => TaxiOrderDetailsScreen(tripId: int.parse(response.body.toString()), fromCheckout: true));
+      }
+      getCarCartList();
     }
     _isLoading = false;
     update();

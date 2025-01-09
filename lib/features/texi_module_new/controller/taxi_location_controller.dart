@@ -1,3 +1,5 @@
+import 'dart:collection';
+import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -11,12 +13,15 @@ import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/parcel/domain/models/place_details_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/services/taxi_location_service_interface.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_location_screen/taxi_location_result_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -38,6 +43,9 @@ class TaxiLocationController extends GetxController implements GetxService {
 
   Set<Marker> _markers = {};
   Set<Marker> get markers => _markers;
+
+  Set<Polygon> _polygons = {};
+  Set<Polygon> get polygons => _polygons;
 
   Map<PolylineId, Polyline> _polyLines = {};
   Map<PolylineId, Polyline> get polyLines => _polyLines;
@@ -109,6 +117,9 @@ class TaxiLocationController extends GetxController implements GetxService {
 
   int _filterColling = -1;
   int get filterColling => _filterColling;
+
+  List<ZoneDataModel>? _zoneList;
+  List<ZoneDataModel>? get zoneList => _zoneList;
 
   void selectLocationType({required bool isForm}) {
     _isFormSelected = isForm;
@@ -238,6 +249,16 @@ class TaxiLocationController extends GetxController implements GetxService {
     return (await fi.image.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List();
   }
 
+  Future<void> getZoneList() async {
+    List<ZoneDataModel>? zones = await taxiLocationServiceInterface.getZoneList();
+    if (zones != null) {
+      _zoneList = [];
+      _zoneList!.addAll(zones);
+    }
+    print('===zone list : $_zoneList');
+    update();
+  }
+
   void setLocationFromPlace(String? placeID, String? address, bool isFrom, GoogleMapController? mapController) async {
     Response response = await taxiLocationServiceInterface.getPlaceDetails(placeID);
     if(response.statusCode == 200) {
@@ -250,23 +271,29 @@ class TaxiLocationController extends GetxController implements GetxService {
           contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
         );
         ZoneResponseModel response0 = await Get.find<LocationController>().getZone(address0.latitude, address0.longitude, false);
-        if (response0.isSuccess) {
-          if(AddressHelper.getUserAddressFromSharedPref()!.zoneIds!.contains(response0.zoneIds[0])) {
-            address0.zoneId =  response0.zoneIds[0];
-            address0.zoneIds = [];
-            address0.zoneIds!.addAll(response0.zoneIds);
-            address0.zoneData = [];
-            address0.zoneData!.addAll(response0.zoneData);
-            if(isFrom) {
-              _formTextEditingController.text = address0.address!;
-              setFromAddress(address0, mapController);
-            }else {
-              _toTextEditingController.text = address0.address!;
-              setToAddress(address0, mapController);
-            }
-          }else {
-            showCustomSnackBar('your_selected_location_is_from_different_zone_store'.tr);
-          }
+
+        bool inZone = false;
+        if(response0.zoneIds.isNotEmpty && isFrom) {
+          inZone = await taxiLocationServiceInterface.checkInZone(address0.latitude.toString(), address0.longitude.toString(), response0.zoneIds[0]);
+        }
+
+        ///create polygon
+        await _createPolygon(isFrom ? inZone : true);
+
+        ///Data setup
+        if (response0.isSuccess && inZone && isFrom) {
+          address0.zoneId =  response0.zoneIds[0];
+          address0.zoneIds = [];
+          address0.zoneIds!.addAll(response0.zoneIds);
+          address0.zoneData = [];
+          address0.zoneData!.addAll(response0.zoneData);
+          _formTextEditingController.text = address0.address!;
+          setFromAddress(address0, mapController);
+
+        } else if(!isFrom) {
+          _toTextEditingController.text = address0.address!;
+          setToAddress(address0, mapController);
+
         } else {
           showCustomSnackBar(response0.message);
         }
@@ -322,8 +349,12 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
   }
 
-  void setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to, bool canUpdateProfile = false, UserData? userData, clickFromButton = true}) async {
+  void setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to, bool canUpdateProfile = false, UserData? userData, clickFromButton = true, VehicleModel? vehicle}) async {
     // _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
+    _isLoading = true;
+    if(clickFromButton) {
+      update();
+    }
     final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 100);
     final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 100);
 
@@ -343,6 +374,7 @@ class TaxiLocationController extends GetxController implements GetxService {
 
     generatePolyLines(from: from, to: to);
     print('=======faka : $userData // can update: $canUpdateProfile');
+    /// Normal flow for address select.
     if(!canUpdateProfile && clickFromButton) {
       _distance = -1;
       _duration = -1;
@@ -359,10 +391,11 @@ class TaxiLocationController extends GetxController implements GetxService {
         if(mapImage!= null) {
           _mapScreenshot = mapImage;
           await _setAddressesInSharedPref(_fromAddress!);
-          Get.toNamed(RouteHelper.getTaxiLocationResultRoute());
+          Get.to(()=> TaxiLocationResultScreen(vehicle: vehicle));
+          // Get.toNamed(RouteHelper.getTaxiLocationResultRoute());
         }
       });
-    } else if(userData != null && clickFromButton) {
+    } else if(userData != null && clickFromButton) { /// User details update..
       CartLocation pick = CartLocation(lat: _fromAddress!.latitude, lng: _fromAddress!.longitude, locationName: _fromAddress!.address);
       CartLocation destination = CartLocation(lat: _toAddress!.latitude, lng: _toAddress!.longitude, locationName: _toAddress!.address);
       CarCart cart = CarCart(
@@ -377,6 +410,8 @@ class TaxiLocationController extends GetxController implements GetxService {
         }
       });
     }
+    _isLoading = false;
+    update();
   }
 
   Future<void> _setAddressesInSharedPref(AddressModel address) async {
@@ -438,8 +473,6 @@ class TaxiLocationController extends GetxController implements GetxService {
       _isLoading = true;
       update();
 
-      print('=========check : isFrom: $fromAddress');
-
       ZoneResponseModel response0 = await Get.find<LocationController>().getZone(
           positionLatLng.latitude.toString(), positionLatLng.longitude.toString(), false);
 
@@ -448,32 +481,35 @@ class TaxiLocationController extends GetxController implements GetxService {
 
       AddressModel address0 = AddressModel(
         address: addressFromGeocode,
-        addressType: 'others',
+        addressType: 'other',
         latitude: positionLatLng.latitude.toString(),
         longitude: positionLatLng.longitude.toString(),
         contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
         contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
       );
-      if (response0.isSuccess) {
-        print('===sone ids: ${AddressHelper.getUserAddressFromSharedPref()!.zoneIds!} ==> ${response0.zoneIds}');
-        if (AddressHelper.getUserAddressFromSharedPref()!.zoneIds!.contains(response0.zoneIds[0])) {
-          address0.zoneId = response0.zoneIds[0];
-          address0.zoneIds = [];
-          address0.zoneIds!.addAll(response0.zoneIds);
-          address0.zoneData = [];
-          address0.zoneData!.addAll(response0.zoneData);
-          if (fromAddress) {
-            _formTextEditingController.text = address0.address!;
-            _fromAddress = address0;
-            // setFromAddress(address0, mapController);
-          } else {
-            _toTextEditingController.text = address0.address!;
-            _toAddress = address0;
-            // setToAddress(address0, mapController);
-          }
-        } else {
-          showCustomSnackBar('your_selected_location_is_from_different_zone_store'.tr);
-        }
+
+      bool inZone = false;
+      if(response0.zoneIds.isNotEmpty && fromAddress) {
+        inZone = await taxiLocationServiceInterface.checkInZone(address0.latitude.toString(), address0.longitude.toString(), response0.zoneIds[0]);
+      }
+
+      ///create polygon
+      await _createPolygon(fromAddress ? inZone : true);
+
+      ///Data setup
+      if (response0.isSuccess && inZone && fromAddress) {
+        address0.zoneId = response0.zoneIds[0];
+        address0.zoneIds = [];
+        address0.zoneIds!.addAll(response0.zoneIds);
+        address0.zoneData = [];
+        address0.zoneData!.addAll(response0.zoneData);
+        _formTextEditingController.text = address0.address!;
+        _fromAddress = address0;
+
+      } else if(!fromAddress) {
+        _toTextEditingController.text = address0.address!;
+        _toAddress = address0;
+
       } else {
         showCustomSnackBar(response0.message);
       }
@@ -484,6 +520,39 @@ class TaxiLocationController extends GetxController implements GetxService {
     _buttonDisabled = false;
     _isLoading = false;
     update();
+  }
+
+  _createPolygon(bool inZone) async{
+    if(inZone) {
+      _polygons = {};
+      update();
+    } else {
+      List<Polygon> polygonList = [];
+      List<List<LatLng>> zoneLatLongList = [];
+
+      for (var zoneModel in _zoneList!) {
+        zoneLatLongList.add([]);
+        zoneModel.formatedCoordinates?.forEach((coordinate) {
+          zoneLatLongList[_zoneList!.indexOf(zoneModel)].add(LatLng(coordinate.lat!, coordinate.lng!));
+        });
+      }
+
+      for (var zonesLatLng in zoneLatLongList) {
+        polygonList.add(
+          Polygon(
+            polygonId: PolygonId('${zoneLatLongList.indexOf(zonesLatLng)}'),
+            points: zonesLatLng,
+            strokeWidth: 2,
+            strokeColor: Get.theme.colorScheme.primary,
+            fillColor: Get.theme.colorScheme.primary.withOpacity(.2),
+          ),
+        );
+      }
+
+      _polygons = HashSet<Polygon>.of(polygonList);
+      update();
+    }
+
   }
 
   List<LatLng> _decodeEncodedPolyline(String encoded) {

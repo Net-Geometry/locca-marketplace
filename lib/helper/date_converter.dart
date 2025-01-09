@@ -32,6 +32,10 @@ class DateConverter {
     return DateFormat('dd MMM yyyy  ${_timeFormatter()}').format(DateFormat('yyyy-MM-dd HH:mm:ss').parse(dateTime));
   }
 
+  static String dateTimeStringToUTCTime(String dateTime) {
+    return DateFormat('dd MMM yyyy  ${_timeFormatter()}').format(DateFormat('yyyy-MM-ddTHH:mm:ss.SSS').parse(dateTime));
+  }
+
   static String dateTimeStringToDateOnly(String dateTime) {
     return DateFormat('dd MMM yyyy').format(DateFormat('yyyy-MM-dd HH:mm:ss').parse(dateTime));
   }
@@ -211,6 +215,11 @@ class DateConverter {
   static bool isSameDate(DateTime pickedTime) {
     return pickedTime.year == DateTime.now().year && pickedTime.month == DateTime.now().month && pickedTime.day == DateTime.now().day && pickedTime.hour == DateTime.now().hour;
     return pickedTime.isAtSameMomentAs(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, DateTime.now().hour));
+  }
+
+  static int durationFromNow(String time) {
+    DateTime parsedTime = DateTime.parse(time);
+    return parsedTime.difference(DateTime.now()).inMinutes;
   }
 
 }

@@ -62,7 +62,7 @@ class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScr
           ]),
         ),
 
-        MapRecentSavedAddress(mapController: widget.mapController),
+        Expanded(child: MapRecentSavedAddress(mapController: widget.mapController)),
         
 
       ]),

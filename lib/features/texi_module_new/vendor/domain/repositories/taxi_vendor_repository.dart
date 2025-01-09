@@ -15,8 +15,7 @@ class TaxiVendorRepository implements TaxiVendorRepositoryInterface {
   @override
   Future<TaxiVendorModel?> getTaxiVendorDetails({required int id}) async{
     TaxiVendorModel? taxiVendorModel;
-    Response response = await apiClient.getData('${AppConstants.getVendorDetailsUri}/$id');
-    print('======================vendorrr======> ${response.body}');
+    Response response = await apiClient.getData('${AppConstants.getProviderDetailsUri}/$id');
     if (response.statusCode == 200) {
       taxiVendorModel = TaxiVendorModel.fromJson(response.body);
     }
@@ -27,8 +26,7 @@ class TaxiVendorRepository implements TaxiVendorRepositoryInterface {
   Future<VendorVehiclesModel?> getVendorVehicleList({required int offset, required int providerId, int? categoryId, String? searchName}) async{
     VendorVehiclesModel? vendorVehiclesModel;
 
-    Response response = await apiClient.getData('${AppConstants.getVendorVehicleListUri}?offset=$offset&limit=25&provider_id=$providerId${(categoryId == -1 || categoryId == null) ? '' : '&category_ids=[$categoryId]'}&name=${searchName??''}');
-    print('======================vendorVehicles======> ${response.body}');
+    Response response = await apiClient.getData('${AppConstants.getProviderVehicleListUri}?offset=$offset&limit=25&provider_id=$providerId${(categoryId == -1 || categoryId == null) ? '' : '&category_ids=[$categoryId]'}&name=${searchName??''}');
     if (response.statusCode == 200) {
       vendorVehiclesModel = VendorVehiclesModel.fromJson(response.body);
     }
@@ -39,8 +37,7 @@ class TaxiVendorRepository implements TaxiVendorRepositoryInterface {
   Future<VendorVehicleCategoryModel?> getVendorVehicleCategoryList() async{
     VendorVehicleCategoryModel? vendorVehicleCategoryModel;
 
-    Response response = await apiClient.getData(AppConstants.getVendorVehicleCategoryListUri);
-    print('======================vendorVehiclesCategory======> ${response.body}');
+    Response response = await apiClient.getData(AppConstants.getProviderVehicleCategoryListUri);
     if (response.statusCode == 200) {
       vendorVehicleCategoryModel = VendorVehicleCategoryModel.fromJson(response.body);
     }

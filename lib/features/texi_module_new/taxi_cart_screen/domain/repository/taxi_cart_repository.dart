@@ -1,5 +1,6 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/repository/taxi_cart_repository_interface.dart';
@@ -54,9 +55,25 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
   }
 
   @override
+  Future<bool> clearTaxiCart() async {
+    Response response = await apiClient.deleteData(AppConstants.removeAllCarCartUri);
+    return (response.statusCode == 200);
+  }
+
+  @override
   Future delete(int? id) async {
     CarCartModel? cartModel;
     Response response = await apiClient.deleteData('${AppConstants.removeCarCartUri}/$id${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}');
+    if(response.statusCode == 200) {
+      cartModel = CarCartModel.fromJson(response.body);
+    }
+    return cartModel;
+  }
+
+  @override
+  Future<CarCartModel?> clearMultipleTaxiCart(List<int> ids) async {
+    CarCartModel? cartModel;
+    Response response = await apiClient.deleteData('${AppConstants.removeMultipleCarCartUri}?cart_ids=$ids${!AuthHelper.isLoggedIn() ? '&guest_id=${AuthHelper.getGuestId()}' : ''}');
     if(response.statusCode == 200) {
       cartModel = CarCartModel.fromJson(response.body);
     }
@@ -91,6 +108,16 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
       cartModel = CarCartModel.fromJson(response.body);
     }
     return cartModel;
+  }
+
+  @override
+  Future<TaxiCouponModel?> applyTaxiCoupon(String couponCode, int? providerId) async {
+    TaxiCouponModel? taxiCouponModel;
+    Response response = await apiClient.getData('${AppConstants.taxiCouponApplyUri}?code=$couponCode&provider_id=$providerId');
+    if (response.statusCode == 200) {
+      taxiCouponModel = TaxiCouponModel.fromJson(response.body);
+    }
+    return taxiCouponModel;
   }
   
 }

@@ -1,21 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/discount_tag.dart';
 import 'package:sixam_mart/common/widgets/quantity_button.dart';
-import 'package:sixam_mart/features/texi_module_new/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
-import 'package:sixam_mart/features/texi_module_new/screens/vehicle_details_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/screens/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/domain/models/car_cart_model.dart';
+import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/featured_item.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class VehicleCard extends StatefulWidget {
@@ -93,12 +97,6 @@ class _VehicleCardState extends State<VehicleCard> {
                   freeDelivery: false, isFloating: false,
                 ),
 
-                TaxiAddFavouriteView(
-                  favIconSize: 24,
-                  right: 8, top: 8,
-                  vehicle: widget.vehicle,
-                ),
-
                 Positioned(
                   bottom: 10, right: 10,
                   child: Row(children: [
@@ -155,7 +153,7 @@ class _VehicleCardState extends State<VehicleCard> {
 
               GetBuilder<TaxiCartController>(
                 builder: (taxiCartController) {
-                  int isExistInCartPosition = taxiCartController.isExistInCart(widget.vehicle.id, 0);
+                  int isExistInCartPosition = taxiCartController.isExistInCart(widget.vehicle.id);
                   int quantity = 1;
                   int cartId = 0;
                   if(isExistInCartPosition != -1) {
@@ -166,7 +164,28 @@ class _VehicleCardState extends State<VehicleCard> {
                     buttonText: 'rent_this'.tr,
                     width: 100, height: 40,
                     onPressed: (){
-                      _addToCart(taxiCartController);
+                      if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != widget.vehicle.providerId) {
+                        print('==Not same provider==');
+
+                        Get.dialog(ConfirmationDialog(
+                          icon: Images.warning,
+                          title: 'are_you_sure_to_reset'.tr,
+                          description: 'another_vendors_car_exist_in_your_cart'.tr,
+                          onYesPressed: () {
+                            Get.back();
+                            Get.find<TaxiCartController>().clearTaxiCart().then((success) async {
+                              if(success) {
+                                await _addToCart(taxiCartController);
+                                // Get.back();
+                              }
+                            });
+
+                          },
+                        ), barrierDismissible: false);
+
+                      } else {
+                        _addToCart(taxiCartController);
+                      }
                     },
                   ) : Padding(
                     padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault+2),
@@ -174,7 +193,7 @@ class _VehicleCardState extends State<VehicleCard> {
                       QuantityButton(
                         onTap: taxiCartController.isLoading ? null : () {
                           if (quantity > 1) {
-                            taxiCartController.setQuantity(false, isExistInCartPosition, 5);
+                            taxiCartController.setQuantity(false, isExistInCartPosition);
                           }else {
                             taxiCartController.removeFromCart(cartId);
                           }
@@ -190,7 +209,7 @@ class _VehicleCardState extends State<VehicleCard> {
 
                       QuantityButton(
                         onTap: taxiCartController.isLoading ? null : () {
-                          taxiCartController.setQuantity(true, isExistInCartPosition, 5);
+                          taxiCartController.setQuantity(true, isExistInCartPosition);
                         },
                         isIncrement: true,
                         color: taxiCartController.isLoading ? Theme.of(context).disabledColor : null,
@@ -221,7 +240,7 @@ class _VehicleCardState extends State<VehicleCard> {
     );
   }
 
-  void _addToCart(TaxiCartController taxiCartController) {
+  Future<void> _addToCart(TaxiCartController taxiCartController) async {
     TaxiLocationController locationController = Get.find<TaxiLocationController>();
     CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
     CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
@@ -233,6 +252,6 @@ class _VehicleCardState extends State<VehicleCard> {
       destinationTime: locationController.duration, distance: locationController.distance,
     );
 
-    taxiCartController.addToCart(cart);
+    await taxiCartController.addToCart(cart);
   }
 }

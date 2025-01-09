@@ -1,16 +1,14 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
-import 'package:sixam_mart/common/models/response_model.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/trip_model.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_banner_model.dart';
-import 'package:sixam_mart/features/texi_module_new/home/domain/models/taxi_coupon_model.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_category_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/services/taxi_home_service_interface.dart';
-import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 
 class TaxiHomeController extends GetxController implements GetxService {
   final TaxiHomeServiceInterface taxiHomeServiceInterface;
@@ -62,6 +60,9 @@ class TaxiHomeController extends GetxController implements GetxService {
   bool _nonAirCondition = false;
   bool get nonAirCondition => _nonAirCondition;
 
+  TripModel? _tripHistory;
+  TripModel? get tripHistory => _tripHistory;
+
   void initFilterSetup() {
     _tripType = 'hourly';
     _minPrice = 0;
@@ -80,15 +81,15 @@ class TaxiHomeController extends GetxController implements GetxService {
     TopRatedCarsModel? carsModel;
     if(source == DataSourceEnum.local && offset == 1) {
       carsModel = await taxiHomeServiceInterface.getTopRatedCarList(offset, source: DataSourceEnum.local);
-      _prepareStoreModel(carsModel, offset);
+      _prepareTopRatedCarModel(carsModel, offset);
       getTopRatedCarList(offset, false, source: DataSourceEnum.client);
     } else {
       carsModel = await taxiHomeServiceInterface.getTopRatedCarList(offset, source: DataSourceEnum.client);
-      _prepareStoreModel(carsModel, offset);
+      _prepareTopRatedCarModel(carsModel, offset);
     }
   }
 
-  _prepareStoreModel(TopRatedCarsModel? carsModel, int offset) {
+  _prepareTopRatedCarModel(TopRatedCarsModel? carsModel, int offset) {
     if (carsModel != null) {
       if (offset == 1) {
         _topRatedCarsModel = carsModel;
@@ -124,7 +125,7 @@ class TaxiHomeController extends GetxController implements GetxService {
     if(source == DataSourceEnum.local) {
       _taxiCouponList = await taxiHomeServiceInterface.getTaxiCouponList(source: DataSourceEnum.local);
       update();
-      getTaxiBannerList(false, source: DataSourceEnum.client);
+      getTaxiCouponList(false, source: DataSourceEnum.client);
     } else {
       _taxiCouponList = await taxiHomeServiceInterface.getTaxiCouponList(source: DataSourceEnum.client);
       update();
@@ -249,4 +250,33 @@ class TaxiHomeController extends GetxController implements GetxService {
     _nonAirCondition = !_nonAirCondition;
     update();
   }
+
+  // Future<void> getHistoryTripList(int offset, bool reload) async {
+  //   if(reload) {
+  //     _tripHistory = null;
+  //     update();
+  //   }
+  //   TripModel? tripModel;
+  //   // if(source == DataSourceEnum.local && offset == 1) {
+  //   //   tripModel = await taxiHomeServiceInterface.getHistoryTripList(offset: offset, type: , source: DataSourceEnum.local);
+  //   //   _prepareStoreModel(storeModel, offset);
+  //   //   getHistoryTripList(offset, false, source: DataSourceEnum.client);
+  //   // } else {
+  //     tripModel = await taxiHomeServiceInterface.getHistoryTripList(offset: offset, type: 'completed');
+  //   _prepareTripModel(tripModel, offset);
+  //   // }
+  // }
+  // _prepareTripModel(TripModel? tripModel, int offset) {
+  //   if (tripModel != null) {
+  //     if (offset == 1) {
+  //       _tripHistory = tripModel;
+  //     }else {
+  //       _tripHistory!.totalSize = tripModel.totalSize;
+  //       _tripHistory!.offset = tripModel.offset;
+  //       _tripHistory!.trips!.addAll(tripModel.trips!);
+  //     }
+  //     update();
+  //   }
+  // }
+
 }

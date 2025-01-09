@@ -1319,7 +1319,9 @@
   "enter_name": "Introduzca el nombre",
   "timed_out_please_try_again_after_few_minutes": "Se agotó el tiempo. Inténtalo de nuevo después de unos minutos.",
   "from_you": "de ti",
-
   "providers": "Proveedores",
-  "vehicle": "Vehicle"
+  "vehicle": "Vehicle",
+  "overall_rating": "Calificación general",
+  "see_more": "Ver más",
+  "see_less": "Ver menos"
 }

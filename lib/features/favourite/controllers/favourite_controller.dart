@@ -6,7 +6,6 @@ import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/favourite/domain/services/favourite_service_interface.dart';
-import 'package:sixam_mart/features/texi_module_new/domain/models/vehicle_model.dart';
 
 class FavouriteController extends GetxController implements GetxService {
   final FavouriteServiceInterface favouriteServiceInterface;

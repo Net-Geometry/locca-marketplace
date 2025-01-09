@@ -1,4 +1,4 @@
-class VehicleModel {
+class VehicleModelRemove {
   final String? image;
   final int? quantity;
   final String? carName;
@@ -9,7 +9,7 @@ class VehicleModel {
   final int? seats;
   final double? discountPercentage;
 
-  VehicleModel({
+  VehicleModelRemove({
     required this.image,
     required this.quantity,
     required this.carName,

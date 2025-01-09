@@ -61,7 +61,7 @@ class TripTypeCard extends StatelessWidget {
 
                   RichText(text: TextSpan(children: <TextSpan>[
 
-                    TextSpan(text: '\$ ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black)),
+                    // TextSpan(text: '\$ ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black)),
 
                     TextSpan(text: amount, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.black)),
 

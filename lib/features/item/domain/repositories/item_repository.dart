@@ -102,7 +102,6 @@ class ItemRepository implements ItemRepositoryInterface {
       case DataSourceEnum.client:
         Response response = await apiClient.getData('${AppConstants.popularItemUri}?type=$type');
         if (response.statusCode == 200) {
-          print('===================================ITEMRES ${response.body}');
           popularItemList = [];
           popularItemList.addAll(ItemModel.fromJson(response.body).items!);
           LocalClient.organize(DataSourceEnum.client, cacheId, jsonEncode(response.body), apiClient.getHeader());

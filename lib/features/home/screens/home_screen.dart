@@ -26,6 +26,7 @@ import 'package:sixam_mart/features/home/screens/modules/grocery_home_screen.dar
 import 'package:sixam_mart/features/home/screens/modules/pharmacy_home_screen.dart';
 import 'package:sixam_mart/features/home/screens/modules/shop_home_screen.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/screens/taxi_home_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -183,6 +184,15 @@ class _HomeScreenState extends State<HomeScreen> {
     ).then((value) => Get.find<SplashController>().saveReferBottomSheetStatus(false));
   }
 
+  Future<void> loadTaxiApis() async{
+   await Get.find<TaxiHomeController>().getTaxiBannerList(true);
+   await Get.find<TaxiHomeController>().getTopRatedCarList(1, true);
+    if (AuthHelper.isLoggedIn()) {
+      await Get.find<AddressController>().getAddressList();
+      await Get.find<TaxiHomeController>().getTaxiCouponList(true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<SplashController>(builder: (splashController) {
@@ -208,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: RefreshIndicator(
               onRefresh: () async {
                 splashController.setRefreshing(true);
-                if (Get.find<SplashController>().module != null) {
+                if (Get.find<SplashController>().module != null && !isTaxi) {
                   await Get.find<LocationController>().syncZoneData();
                   await Get.find<BannerController>().getBannerList(true);
                   if (isGrocery) {
@@ -240,6 +250,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     Get.find<ItemController>().getFeaturedCategoriesItemList(true, true);
                     Get.find<BrandsController>().getBrandList();
                   }
+                } else if(isTaxi) {
+                  await loadTaxiApis();
                 } else {
                   await Get.find<BannerController>().getFeaturedBanner();
                   await Get.find<SplashController>().getModules();

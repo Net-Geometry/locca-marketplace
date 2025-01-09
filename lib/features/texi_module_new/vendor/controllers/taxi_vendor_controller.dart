@@ -23,6 +23,9 @@ class TaxiVendorController extends GetxController implements GetxService {
   List<VehiclesCategory>? _categories;
   List<VehiclesCategory>? get categories => _categories;
 
+  int? _categoryId;
+  int? get categoryId => _categoryId;
+
   // List<Vehicles>? _filteredVehicles;
   // List<Vehicles>? get filteredVehicles => _filteredVehicles;
   //
@@ -41,18 +44,25 @@ class TaxiVendorController extends GetxController implements GetxService {
   // String _searchType = 'all';
   // String get searchType => _searchType;
 
+  void setCategoryId(int? id, {bool canUpdate = true}) {
+    _categoryId = id;
+    if(canUpdate) {
+      update();
+    }
+  }
+
   Future<void> getTaxiVendorDetails(int vendorId) async {
     _taxiVendor = null;
     _taxiVendor = await taxiVendorServiceInterface.getTaxiVendorDetails(id: vendorId);
-    print("========================_taxiVendor $_taxiVendor");
     update();
   }
 
-  Future<void> getVendorVehicleList({required int offset, required int vendorId, int? categoryId, String? searchName}) async {
+  Future<void> getVendorVehicleList({required int offset, required int vendorId, /*int? categoryId,*/ String? searchName, bool canUpdate = true}) async {
     _taxiVendorVehicleList = null;
-    VendorVehiclesModel? vendorVehiclesModel = await taxiVendorServiceInterface.getVendorVehicleList(offset: offset, providerId: vendorId, categoryId: categoryId, searchName:searchName);
-    print("========================_taxiVendorVehicles $vendorVehiclesModel");
-
+    if(canUpdate) {
+      update();
+    }
+    VendorVehiclesModel? vendorVehiclesModel = await taxiVendorServiceInterface.getVendorVehicleList(offset: offset, providerId: vendorId, categoryId: _categoryId, searchName:searchName);
     if (vendorVehiclesModel != null) {
       if (offset == 1) {
         _taxiVendorVehicleList = vendorVehiclesModel;

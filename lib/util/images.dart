@@ -360,6 +360,11 @@ class Images {
   static const String taxiPetrolIcon = 'assets/image/petrol_icon.png';
   static const String taxiCarSideIcon = 'assets/image/car_side.png';
   static const String taxiCartIcon = 'assets/image/taxi_cart.png';
+  static const String taxiHomeAddressIcon = 'assets/image/taxi_home_address.png';
+  static const String taxiOfficeAddressIcon = 'assets/image/taxi_office_address.png';
+  static const String taxiOtherAddressIcon = 'assets/image/taxi_other_address.png';
+  static const String taxiPending = 'assets/image/taxi_panding.png';
+  static const String taxiCompletedGif = 'assets/image/taxi_completed.gif';
 
   static const String mapIconExtended = 'assets/json/map-picker-1.json';
   static const String mapIconMinimised = 'assets/json/map-picker-2.json';

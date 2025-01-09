@@ -259,7 +259,7 @@ class NotificationHelper {
       notificationType: NotificationType.message,
       deliverymanId: senderType == 'delivery_man' ? 0 : null,
       adminId: senderType == 'admin' ? 0 : null,
-      restaurantId: senderType == 'vendor' ? 0 : null,
+      restaurantId: senderType == 'vendor1' ? 0 : null,
       conversationId: int.parse(conversationId.toString()),
     );
   }

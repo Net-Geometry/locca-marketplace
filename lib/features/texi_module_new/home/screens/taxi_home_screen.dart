@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
-import 'package:sixam_mart/features/texi_module_new/taxi_favourite/screens/vehicle_favourite_screen.dart';
-import 'package:sixam_mart/features/texi_module_new/taxi_favourite/widgets/favourite_vendor_card.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_order/controllers/taxi_order_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/add_address_widget_new.dart';
 import 'package:sixam_mart/features/texi_module_new/home/widgets/banner_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/coupons_widget.dart';
@@ -29,55 +27,40 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
   void initState() {
     super.initState();
 
-    Get.find<TaxiHomeController>().getTopRatedCarList(1, false);
     Get.find<TaxiHomeController>().getTaxiBannerList(false);
+    Get.find<TaxiHomeController>().getTopRatedCarList(1, false);
     if (AuthHelper.isLoggedIn()) {
       Get.find<AddressController>().getAddressList();
+      Get.find<TaxiHomeController>().getTaxiCouponList(false);
+      // Get.find<TaxiHomeController>().getHistoryTripList(1, false);
+      Get.find<TaxiOrderController>().getTripList(1, isRunning: false);
     }
-    Get.find<TaxiHomeController>().getTaxiCouponList(false);
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(color: Theme.of(context).cardColor,
-      child: SingleChildScrollView(
+      child: const SingleChildScrollView(
         child: SafeArea(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             // Banner Image
-            const BannerWidget(),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
+            BannerWidget(),
+            SizedBox(height: Dimensions.paddingSizeLarge),
 
-            // Search Bar
-            const SearchbarWidget(),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
+            SearchbarWidget(),
+            SizedBox(height: Dimensions.paddingSizeLarge),
 
-            // Add Address Section
-            // AddAddressWidgetNew(),
+            MyAddressWidget(),
 
-            //My Address Section
-            const MyAddressWidget(),
+            TripHistoryWidget(),
 
-            //Trip History Section
-            const TripHistoryWidget(),
+            TopRatedVehicleWidget(),
 
-            // Top Rated Cars Section
-            const TopRatedVehicleWidget(),
+            CouponWidget(),
 
-            Padding(padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: CustomButton(
-                buttonText: 'Favourite',
-                onPressed: (){Get.to(() => const VehicleFavouriteScreen());},
-              ),
-            ),
-            const SizedBox(height: 10,),
-
-            //Coupon Section
-            const CouponWidget(),
-
-            //Refer&Earn
-            const ReferAndEarnCard(),
-            const SizedBox(height: 60)
+            ReferAndEarnCard(),
+            SizedBox(height: 60)
 
           ],),
         ),

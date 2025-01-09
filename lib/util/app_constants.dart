@@ -95,7 +95,7 @@ class AppConstants {
   static const String loyaltyTransactionUri = '/api/v1/customer/loyalty-point/transactions';
   static const String loyaltyPointTransferUri = '/api/v1/customer/loyalty-point/point-transfer';
   static const String zoneListUri = '/api/v1/zone/list';
-  static const String storeRegisterUri = '/api/v1/auth/vendor/register';
+  static const String storeRegisterUri = '/api/v1/auth/vendor1/register';
   static const String dmRegisterUri = '/api/v1/auth/delivery-man/store';
   static const String refundReasonUri = '/api/v1/customer/order/refund-reasons';
   static const String supportReasonUri = '/api/v1/customer/automated-message';
@@ -106,7 +106,7 @@ class AppConstants {
   static const String taxiBannerUri = '/api/v1/banners/taxi';
   static const String topRatedVehiclesListUri = '/api/v1/vehicles/top-rated/list';
   static const String bandListUri = '/api/v1/vehicles/brand/list';
-  static const String taxiCouponApplyUri = '/api/v1/coupon/apply/taxi?code=';
+  // static const String taxiCouponApplyUri = '/api/v1/coupon/apply/taxi?code=';
   static const String tripPlaceUri = '/api/v1/trip/place';
   static const String runningTripUri = '/api/v1/trip/list';
   static const String vehicleChargeUri = '/api/v1/vehicle/extra_charge';
@@ -150,9 +150,9 @@ class AppConstants {
   static const String firebaseResetPassword = '/api/v1/auth/firebase-reset-password';
 
   ///Subscription
-  static const String businessPlanUri = '/api/v1/vendor/business_plan';
-  static const String businessPlanPaymentUri = '/api/v1/vendor/subscription/payment/api';
-  static const String storePackagesUri = '/api/v1/vendor/package-view';
+  static const String businessPlanUri = '/api/v1/vendor1/business_plan';
+  static const String businessPlanPaymentUri = '/api/v1/vendor1/subscription/payment/api';
+  static const String storePackagesUri = '/api/v1/vendor1/package-view';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';
@@ -171,6 +171,7 @@ class AppConstants {
   static const String getTopRatedCarsUri = '/api/v1/rental/vehicle/top-rated';
   static const String getTaxiBannerUri = '/api/v1/rental/banners';
   static const String getTaxiCouponUri = '/api/v1/rental/coupon/list';
+  static const String taxiCouponApplyUri = '/api/v1/rental/coupon/apply';
   static const String getVehicleDetailsUri = '/api/v1/rental/vehicle/get-vehicle-details';
   static const String getVehicleCategoriesUri = '/api/v1/rental/vehicle/category-list';
   static const String getSelectVehiclesUri = '/api/v1/rental/vehicle/search/';
@@ -181,14 +182,19 @@ class AppConstants {
   static const String getCarCartListUri = '/api/v1/rental/user/cart/get-cart';
   static const String tripBookingUri = '/api/v1/rental/user/trip/trip-booking';
   static const String tripUpdateUserDataUri = '/api/v1/rental/user/cart/update-user-data';
-
-  static const String getVendorDetailsUri = '/api/v1/rental/provider/get-provider-details';
-  static const String getVendorVehicleListUri = '/api/v1/rental/vehicle/get-provider-vehicles';
-  static const String getVendorVehicleCategoryListUri = '/api/v1/rental/vehicle/category-list';
-
+  static const String removeAllCarCartUri = '/api/v1/rental/user/cart/remove-cart';
+  static const String removeMultipleCarCartUri = '/api/v1/rental/user/cart/remove-multiple-cart';
+  static const String tripListUri = '/api/v1/rental/user/trip/get-trip-list';
+  static const String tripDetailsUri = '/api/v1/rental/user/trip/get-trip-details';
+  static const String tripCancelUri = '/api/v1/rental/user/trip/cancel-trip';
+  static const String getProviderDetailsUri = '/api/v1/rental/provider/get-provider-details';
+  static const String getProviderVehicleListUri = '/api/v1/rental/vehicle/get-provider-vehicles';
+  static const String getProviderVehicleCategoryListUri = '/api/v1/rental/vehicle/category-list';
+  static const String tripPaymentUri = '/api/v1/rental/user/trip/payment';
   static const String addTaxiWishListUri = '/api/v1/rental/user/wish-list/add';
   static const String removeTaxiWishListUri = '/api/v1/rental/user/wish-list/remove';
   static const String getTaxiWishListUri = '/api/v1/rental/user/wish-list';
+  static const String getTaxiProviderReviewUri = '/api/v1/rental/provider/get-provider-reviews';
 
   /// Shared Key
   static const String theme = '6ammart_theme';
