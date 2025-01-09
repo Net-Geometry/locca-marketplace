@@ -28,8 +28,6 @@ import 'package:sixam_mart/features/auth/screens/store_registration_screen.dart'
 import 'package:sixam_mart/features/category/screens/category_screen.dart';
 import 'package:sixam_mart/features/location/screens/map_screen.dart';
 import 'package:sixam_mart/features/store/screens/campaign_screen.dart';
-import 'package:sixam_mart/features/texi_module_new/domain/models/last_and_popular_search_model.dart';
-import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/review_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/search_vehicle_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/select_vehicle_screen/select_vehicle_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_cart_screen/taxi_cart_screen.dart';
@@ -672,7 +670,6 @@ class RouteHelper {
     // GetPage(name: taxiOrderPage, page: () => getRoute(const TaxiOrderDetailsScreen(isOrderScreen: true,))),
     GetPage(name: vehicleDetails, page: () => getRoute(const VehicleDetailsScreen(vehicleId: null,))),
     // GetPage(name: vehicleProviderDetails, page: () => getRoute(const VendorDetailScreen(vendorId: null,))),
-    GetPage(name: reviewDetailsScreen, page: () => getRoute(const ReviewDetailsScreen())),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen, bool byPuss = false}) {

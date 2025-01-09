@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_provider_review_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicle_category_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicles_model.dart';
@@ -44,23 +45,11 @@ class TaxiVendorController extends GetxController implements GetxService {
   bool _nonAirCondition = false;
   bool get nonAirCondition => _nonAirCondition;
 
-  // List<Vehicles>? _filteredVehicles;
-  // List<Vehicles>? get filteredVehicles => _filteredVehicles;
-  //
-  // bool _isSearching = false;
-  // bool get isSearching => _isSearching;
-  //
-  // String _searchText = '';
-  // String get searchText => _searchText;
-  //
-  // SelectedCarsModel? _vehicleSearchItemModel;
-  // SelectedCarsModel? get vehicleSearchItemModel => _vehicleSearchItemModel;
-  //
-  // String _type = 'all';
-  // String get type => _type;
-  //
-  // String _searchType = 'all';
-  // String get searchType => _searchType;
+  TaxiProviderReviewModel? _providerReviewDetails;
+  TaxiProviderReviewModel? get providerReviewDetails => _providerReviewDetails;
+
+  List<Reviews>? _providerReviewList;
+  List<Reviews>? get providerReviewList => _providerReviewList;
 
   void setCategoryId(int? id, {bool canUpdate = true}) {
     _categoryId = id;
@@ -149,6 +138,13 @@ class TaxiVendorController extends GetxController implements GetxService {
   void toggleNonAirCondition() {
     _nonAirCondition = !_nonAirCondition;
     update();
+  }
+
+  Future<void> getTaxiProviderReviewDetails(int providerId) async {
+    _providerReviewDetails = null;
+    _providerReviewDetails = await taxiVendorServiceInterface.getTaxiProviderReviewDetails(id: providerId);
+    update();
+    _providerReviewList = _providerReviewDetails!.reviews;
   }
 
   // Future<void> getVehicleSearchItemList({required String searchText, required int offset, required int? vendorId}) async {

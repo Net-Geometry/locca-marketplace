@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
 import 'package:sixam_mart/common/widgets/rating_bar.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/taxi_add_favourite_view.dart';
@@ -9,6 +10,7 @@ import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehic
 import 'package:sixam_mart/features/texi_module_new/vendor/controllers/taxi_vendor_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicles_model.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/screens/review_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/widgets/search_and_filter_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/widgets/taxi_rating_bar.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/widgets/vendor_vehicle_card.dart';
@@ -49,7 +51,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
       appBar: CustomAppBar(title: 'vendor_details'.tr),
       body: GetBuilder <TaxiVendorController>(builder: (vendorController){
         TaxiVendorModel? vendor = vendorController.taxiVendor;
-        VendorVehiclesModel? vehicles = vendorController.taxiVendorVehicleList;
+        // VendorVehiclesModel? vehicles = vendorController.taxiVendorVehicleList;
 
         if (vendor == null) {
           return const Center(child: CircularProgressIndicator());
@@ -130,9 +132,13 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                           TaxiRatingBar(rating: vendor.avgRating?.toDouble(), ratingCount: vendor.ratingCount),
                         ]),
 
-                        InkWell(
-                          onTap: (){Get.toNamed('/review-details-screen');},
-                          child: Container(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                        CustomInkWell(
+                          onTap: () {
+                            Get.to(()=> ReviewDetailsScreen(providerID: vendor.id, providerName: vendor.name,));
+                          },
+                          radius: 5,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                             decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), border: Border.all(color: Colors.grey.shade300, width: 1)),
                             child: Text('view'.tr, style: robotoMedium.copyWith(fontSize: 14)),
                           ),
