@@ -4,7 +4,7 @@ import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_d
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 
 abstract class TaxiFavouriteServiceInterface {
-  Future<ResponseModel> addVehicleFavouriteList(int? id, bool isProvider);
+  Future<ResponseModel> addVehicleFavouriteList(int id, bool isProvider);
   Future<ResponseModel> removeVehicleFavouriteList(int? id, bool isProvider);
   Future<Response> getFavouriteTaxiList();
   List<VehicleModel?> wishVehicleList(VehicleModel item);

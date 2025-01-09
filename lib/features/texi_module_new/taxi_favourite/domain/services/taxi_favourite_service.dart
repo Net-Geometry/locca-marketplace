@@ -10,8 +10,8 @@ class TaxiFavouriteService implements TaxiFavouriteServiceInterface {
   TaxiFavouriteService({required this.taxiFavouriteRepositoryInterface});
 
   @override
-  Future<ResponseModel> addVehicleFavouriteList(int? id, bool isProvider) async{
-    return await taxiFavouriteRepositoryInterface.add(null,isProvider: isProvider, id: id);
+  Future<ResponseModel> addVehicleFavouriteList(int id, bool isProvider) async{
+    return await taxiFavouriteRepositoryInterface.addVehicleFavouriteList(id, isProvider);
   }
 
   @override

@@ -32,7 +32,7 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, 10))],
+        boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.1), blurRadius: 10, offset: const Offset(0, 10))],
       ),
       width: 600,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

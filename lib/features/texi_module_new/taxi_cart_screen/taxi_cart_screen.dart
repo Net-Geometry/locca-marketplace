@@ -128,7 +128,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
 
           Container(
             decoration: BoxDecoration(
-              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
+              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.2), blurRadius: 10)],
               color: Theme.of(context).cardColor,
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),

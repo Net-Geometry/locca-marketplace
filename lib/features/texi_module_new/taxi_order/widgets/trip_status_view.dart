@@ -64,7 +64,7 @@ class TripStatusView extends StatelessWidget {
 
         Container(height: Dimensions.paddingSizeExtraLarge,
           margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(3), color: Theme.of(context).primaryColor.withOpacity(0.03)),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(3), color: Theme.of(context).primaryColor.withValues(alpha: 0.03)),
           child: Padding(padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, top: 3),
             child: Text(
               '${DateConverter.dateTimeStringToDateTime(tripDetailsModel.scheduleAt!)} - ${DateConverter.dateTimeStringToDateTime(tripDetailsModel.estimatedTripEndTime!)}',

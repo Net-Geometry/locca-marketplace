@@ -43,7 +43,7 @@ class TripDetailsWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5), width: 0.5),
+              border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
             ),
             child: Row(children: [
 
@@ -79,7 +79,7 @@ class TripDetailsWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 9),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5), width: 0.5),
+              border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
             ),
             child: Row(children: [
 

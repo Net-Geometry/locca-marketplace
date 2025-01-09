@@ -73,7 +73,7 @@ class _SelectedVehiclesViewState extends State<SelectedVehiclesView> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             border: Border.all(color: Theme.of(context).cardColor, width: 3),
-            boxShadow: [BoxShadow(color: Colors.grey.shade50.withOpacity(1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
+            boxShadow: [BoxShadow(color: Colors.grey.shade50.withValues(alpha: 1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -88,7 +88,7 @@ class _SelectedVehiclesViewState extends State<SelectedVehiclesView> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               border: Border.all(color: Theme.of(context).cardColor, width: 3),
-              boxShadow: [BoxShadow(color: Colors.grey.shade50.withOpacity(1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
+              boxShadow: [BoxShadow(color: Colors.grey.shade50.withValues(alpha: 1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -104,7 +104,7 @@ class _SelectedVehiclesViewState extends State<SelectedVehiclesView> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               border: Border.all(color: Theme.of(context).cardColor, width: 3),
-              boxShadow: [BoxShadow(color: Colors.grey.shade50.withOpacity(1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
+              boxShadow: [BoxShadow(color: Colors.grey.shade50.withValues(alpha: 1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
             ),
             child: Stack(
               children: [
@@ -165,7 +165,7 @@ class _TripVehicleCardState extends State<TripVehicleCard> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               border: Border.all(color: Theme.of(context).cardColor, width: 2),
-              boxShadow: [BoxShadow(color: Colors.grey.shade50.withOpacity(1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
+              boxShadow: [BoxShadow(color: Colors.grey.shade50.withValues(alpha: 1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),

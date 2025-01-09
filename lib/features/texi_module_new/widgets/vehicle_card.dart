@@ -6,6 +6,7 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/discount_tag.dart';
 import 'package:sixam_mart/common/widgets/quantity_button.dart';
+import 'package:sixam_mart/features/texi_module_new/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/top_rated_cars_model.dart';
@@ -26,7 +27,8 @@ class VehicleCard extends StatefulWidget {
   final VehicleModel vehicle;
   final Carts? carts;
   final int index;
-  const VehicleCard({super.key, required this.vehicle, this.carts, required this.index});
+  final bool? fromFavourite;
+  const VehicleCard({super.key, required this.vehicle, this.carts, required this.index, this.fromFavourite = false});
 
   @override
   State<VehicleCard> createState() => _VehicleCardState();
@@ -46,7 +48,7 @@ class _VehicleCardState extends State<VehicleCard> {
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5), width: 0.5),
+        border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
       ),
       child: CustomInkWell(
         onTap: () {
@@ -151,7 +153,11 @@ class _VehicleCardState extends State<VehicleCard> {
                 )],
               ),
 
-              GetBuilder<TaxiCartController>(
+             widget.fromFavourite! ? TaxiAddFavouriteView(
+               favIconSize: 20,
+               right: 8, top: 8,
+               vehicle: widget.vehicle,
+             ) : GetBuilder<TaxiCartController>(
                 builder: (taxiCartController) {
                   int isExistInCartPosition = taxiCartController.isExistInCart(widget.vehicle.id);
                   int quantity = 1;
@@ -217,22 +223,8 @@ class _VehicleCardState extends State<VehicleCard> {
                     ]),
                   );
                 }
-              )
-                 /* : SizedBox(height: 30, child: Row(children: [
+              ),
 
-                ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(padding: EdgeInsets.zero, backgroundColor: Colors.green, shape: const CircleBorder(),),
-                  child: Text('-', style: robotoBold.copyWith(color: Colors.white, fontSize: 14,),),
-                ),
-
-                Text('3', style: robotoMedium.copyWith(fontSize: 16),),
-
-                ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(padding: EdgeInsets.zero, backgroundColor: Colors.green, shape: const CircleBorder(),),
-                  child: Text('+', style: robotoBold.copyWith(color: Colors.white, fontSize: 14,),),
-                )]),*/
             ]),
           ]),
         ),

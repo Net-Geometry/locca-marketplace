@@ -132,7 +132,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), spreadRadius: 2, blurRadius: 4, offset: const Offset(0, 2))],
+                  boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.2), spreadRadius: 2, blurRadius: 4, offset: const Offset(0, 2))],
                 ),
                 child: Row(
                   children: [
@@ -181,7 +181,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
 
                 Container(width: 50, height: 50,
                   decoration: BoxDecoration(shape: BoxShape.circle,
-                    boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 6, spreadRadius: 0.5, offset: const Offset(0, 4))],
+                    boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 6, spreadRadius: 0.5, offset: const Offset(0, 4))],
                   ),
                   child: FloatingActionButton(backgroundColor: Colors.white,
                     onPressed: () {
@@ -199,7 +199,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
               bottom: 0, right: 0, left: 0,
               child: Container(
                 decoration: BoxDecoration(
-                  boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
+                  boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.2), blurRadius: 10)],
                   color: Theme.of(context).cardColor,
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -252,7 +252,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(15),
-                      boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), spreadRadius: 2, blurRadius: 4, offset: const Offset(0, 2))],
+                      boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.2), spreadRadius: 2, blurRadius: 4, offset: const Offset(0, 2))],
                     ),
                     child: Padding(padding: const EdgeInsets.only(top: 20, right: 16, bottom: 20),
                       child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
@@ -286,7 +286,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                             ),
 
                             Padding(padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: Container(height: 1, color: Colors.grey.withOpacity(0.2)),
+                              child: Container(height: 1, color: Colors.grey.withValues(alpha: 0.2)),
                             ),
 
                             TextField(
@@ -331,7 +331,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
 
                   Container(width: 50, height: 50,
                     decoration: BoxDecoration(shape: BoxShape.circle,
-                      boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 6, spreadRadius: 0.5, offset: const Offset(0, 4))],
+                      boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 6, spreadRadius: 0.5, offset: const Offset(0, 4))],
                     ),
                     child: FloatingActionButton(backgroundColor: Colors.white,
                       onPressed: () {

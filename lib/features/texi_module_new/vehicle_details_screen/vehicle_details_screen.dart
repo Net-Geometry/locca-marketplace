@@ -113,7 +113,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                          border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5), width: 0.5),
+                          border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
                         ),
 
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -127,7 +127,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                 border: Border.all(color: Theme.of(context).disabledColor, width: 0.3),
-                                color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
                               ),
                               child: Row(children: [
 
@@ -214,7 +214,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
                             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10, )],
+                            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.2), blurRadius: 10, )],
                             border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
                           ),
                           child: CustomInkWell(
@@ -274,7 +274,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                 return Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
-                    boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10)],
+                    boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), blurRadius: 10)],
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
                   child: Column(children: [

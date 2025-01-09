@@ -4,6 +4,7 @@ import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
 import 'package:sixam_mart/common/widgets/rating_bar.dart';
+import 'package:sixam_mart/features/texi_module_new/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/controllers/taxi_vendor_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
@@ -87,10 +88,19 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                           ])
                         ]),
 
-                        Container(padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 8),
-                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), color: Colors.green.shade50,),
-                          child: Icon(Icons.favorite, color: Theme.of(context).primaryColor, size: 20),
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                          ),
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                          child: TaxiAddFavouriteView(
+                            favIconSize: 20,
+                            right: 8, top: 8,
+                            providerId: vendor.id,
+                          ),
                         ),
+
                       ]),
                     ),
 
@@ -349,7 +359,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
     //         //Vehicle Cards
     //         Container(margin: const EdgeInsets.only(top: 15),
     //           decoration: BoxDecoration(color: Colors.white, boxShadow: [
-    //             BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10, spreadRadius: 2, offset: const Offset(0, 10))
+    //             BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 10, spreadRadius: 2, offset: const Offset(0, 10))
     //           ]),
     //           child: ListView.builder(
     //             scrollDirection: Axis.vertical,

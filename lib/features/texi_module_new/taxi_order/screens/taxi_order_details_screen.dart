@@ -220,7 +220,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
 
               //driver has arrived
               Container(padding:const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtremeLarge),
-                color: Theme.of(context).primaryColor.withOpacity(0.01),
+                color: Theme.of(context).primaryColor.withValues(alpha: 0.01),
                   child: Column(children: [
 
                     Text('The Driver Has Arrived', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
@@ -273,7 +273,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
 
                   Container(height: Dimensions.paddingSizeExtraLarge,
                     margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(3), color: Theme.of(context).primaryColor.withOpacity(0.03)),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(3), color: Theme.of(context).primaryColor.withValues(alpha: 0.03)),
                     child: Padding(padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, top: 3),
                       child: Text('13 Aug, 2022, 11:30 pm - 14 Aug, 2022, 05:30 am', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black),),
                     ),
@@ -291,7 +291,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   Container(height: 24, margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(3), color: Theme.of(context).primaryColor.withOpacity(0.03)),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(3), color: Theme.of(context).primaryColor.withValues(alpha: 0.03)),
                     child: Padding(padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, top: 3),
                       child: Text('13 Aug, 2022, 11:45 am - 12:30 pm', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black),),
                     ),
@@ -369,7 +369,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                           left: 88, bottom: 2,
                           child: Container(height: 55, width: 55,
                             padding: const EdgeInsets.only(left: 3, bottom: 1),
-                            decoration:  BoxDecoration(color: Colors.black.withOpacity(0.2), borderRadius: BorderRadius.circular(Dimensions.radiusDefault),),
+                            decoration:  BoxDecoration(color: Colors.black.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(Dimensions.radiusDefault),),
                             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                                 Text(
                                   '${imagePaths.length > 11 ? '12 +' : imagePaths.length-3} ',
@@ -421,7 +421,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                               border: Border.all(color: Theme.of(context).cardColor, width: 2),
-                              boxShadow: [BoxShadow(color: Colors.grey.shade50.withOpacity(1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
+                              boxShadow: [BoxShadow(color: Colors.grey.shade50.withValues(alpha: 1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -452,7 +452,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                 ),
 
                 Container(height: 30, margin: const EdgeInsets.symmetric(vertical: 10),
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), color: Theme.of(context).primaryColor.withOpacity(0.03)),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), color: Theme.of(context).primaryColor.withValues(alpha: 0.03)),
                   child: Padding(padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
@@ -473,7 +473,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
 
             Container(height: Dimensions.paddingSizeExtraSmall,
               margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-              color: Theme.of(context).primaryColor.withOpacity(0.08),
+              color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
             ),
 
             //company_contact
@@ -481,7 +481,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
 
             Container(height: Dimensions.paddingSizeExtraSmall,
                 margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                color: Theme.of(context).primaryColor.withOpacity(0.08),
+                color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
             ),
 
             //Trip Details
@@ -584,7 +584,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
             const SizedBox(height: 8),
 
             Container(height: 5,
-              color: Theme.of(context).primaryColor.withOpacity(0.08),
+              color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
             ),
 
             //Additional Notes
@@ -603,7 +603,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
 
             Container(height: 5,
               margin: const EdgeInsets.only(bottom: 10),
-              color: Theme.of(context).primaryColor.withOpacity(0.08),
+              color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
             ),
 
             //Driver Contact
@@ -619,7 +619,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(50),
                       border: Border.all(color: Theme.of(context).cardColor, width: 2),
-                      boxShadow: [BoxShadow(color: Colors.grey.shade50.withOpacity(1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
+                      boxShadow: [BoxShadow(color: Colors.grey.shade50.withValues(alpha: 1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
                     ),
                     child: ClipRRect(borderRadius: BorderRadius.circular(50), child: Image.asset(Images.user, fit: BoxFit.cover),),
                   ),
@@ -643,7 +643,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
 
             Container(height: 5,
               margin: const EdgeInsets.only(bottom: 10),
-              color: Theme.of(context).primaryColor.withOpacity(0.08),
+              color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
             ),
 
             //Bill Details
@@ -655,7 +655,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                 Padding(padding: const EdgeInsets.only(top: 10),
                   child: Container(height: 1,
                     margin: const EdgeInsets.only(bottom: 10),
-                    color: Theme.of(context).primaryColor.withOpacity(0.08),
+                    color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
                   ),
                 ),
 

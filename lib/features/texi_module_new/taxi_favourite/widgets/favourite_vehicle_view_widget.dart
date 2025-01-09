@@ -1,7 +1,7 @@
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_favourite/controllers/taxi_favourite_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_favourite/widgets/favourite_vendor_card.dart';
-import 'package:sixam_mart/features/texi_module_new/taxi_favourite/widgets/taxi_view.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_favourite/widgets/favourite_taxi_view.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/footer_view.dart';
@@ -26,7 +26,7 @@ class FavouriteVehicleViewWidget extends StatelessWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             child: Padding(
               padding: EdgeInsets.only(bottom: ResponsiveHelper.isDesktop(context) ? 0 : 80.0),
-              child: TaxiView(
+              child: FavouriteTaxiView(
                 isProvider: isProvider,
                 vehicles: taxiFavouriteController.wishVehicleList,
                 providers: taxiFavouriteController.wishProviderList,

@@ -156,7 +156,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
               Container(
                 decoration: BoxDecoration(
-                  boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
+                  boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.2), blurRadius: 10)],
                   color: Theme.of(context).cardColor,
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),

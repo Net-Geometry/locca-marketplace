@@ -28,7 +28,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-        border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5), width: 0.5),
+        border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
       ),
       child: CustomInkWell(
         onTap: () {

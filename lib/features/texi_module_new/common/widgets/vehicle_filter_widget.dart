@@ -111,7 +111,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                         min: 0,
                         divisions: 10000,
                         activeColor: Theme.of(context).primaryColor,
-                        inactiveColor: Theme.of(context).primaryColor.withOpacity(0.3),
+                        inactiveColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
                         labels: RangeLabels(taxiHomeController.minPrice.toString(), taxiHomeController.maxPrice.toString()),
                         onChanged: (RangeValues rangeValues) {
                           taxiHomeController.setMinAndMaxPrice(rangeValues.start, rangeValues.end);
@@ -124,7 +124,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                       //   min: 0,
                       //   divisions: 200,
                       //   activeColor: Theme.of(context).primaryColor,
-                      //   inactiveColor: Theme.of(context).primaryColor.withOpacity(0.3),
+                      //   inactiveColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
                       //   // labels: RangeLabels(searchController.lowerValue.toString(), searchController.upperValue.toString()),
                       //   onChanged: (RangeValues rangeValues) {
                       //     print('=======range: $rangeValues');
@@ -333,7 +333,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
           Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10)],
+              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), blurRadius: 10)],
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
             child: SafeArea(
