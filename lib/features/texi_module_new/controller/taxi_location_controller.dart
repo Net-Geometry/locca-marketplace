@@ -372,7 +372,7 @@ class TaxiLocationController extends GetxController implements GetxService {
     _showFromToMarker = true;
     mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 150));
 
-    generatePolyLines(from: from, to: to);
+    await generatePolyLines(from: from, to: to);
     print('=======faka : $userData // can update: $canUpdateProfile');
     /// Normal flow for address select.
     if(!canUpdateProfile && clickFromButton) {
@@ -386,7 +386,7 @@ class TaxiLocationController extends GetxController implements GetxService {
       }
       update();
 
-      Future.delayed(const Duration(milliseconds: 1000)).then((value) async{
+      await Future.delayed(const Duration(milliseconds: 1000)).then((value) async{
         Uint8List? mapImage = await mapController!.takeSnapshot();
         if(mapImage!= null) {
           _mapScreenshot = mapImage;
@@ -403,7 +403,7 @@ class TaxiLocationController extends GetxController implements GetxService {
         rentalType: userData.rentalType, estimatedHour: '${userData.estimatedHours??0}',
         pickupLocation: pick, destinationLocation: destination,
       );
-      Get.find<TaxiCartController>().updateUserData(cart: cart, userId: userData.id!).then((success) {
+      await Get.find<TaxiCartController>().updateUserData(cart: cart, userId: userData.id!).then((success) {
         if(success) {
           Get.back();
           Get.find<TaxiCartController>().getCarCartList();

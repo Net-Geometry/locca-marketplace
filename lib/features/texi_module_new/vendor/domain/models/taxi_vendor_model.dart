@@ -56,7 +56,7 @@ class TaxiVendorModel {
   List<int>? ratings;
   double? avgRating;
   int? ratingCount;
-  int? positiveRating;
+  double? positiveRating;
   // Null? totalItems;
   // Null? totalCampaigns;
   String? currentOpeningTime;
@@ -202,7 +202,7 @@ class TaxiVendorModel {
     ratings = json['ratings'].cast<int>();
     avgRating = json['avg_rating']?.toDouble();
     ratingCount = json['rating_count'];
-    positiveRating = json['positive_rating'];
+    positiveRating = json['positive_rating']?.toDouble();
     // totalItems = json['total_items'];
     // totalCampaigns = json['total_campaigns'];
     currentOpeningTime = json['current_opening_time'];
