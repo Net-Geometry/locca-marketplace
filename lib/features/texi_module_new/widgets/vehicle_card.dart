@@ -42,6 +42,11 @@ class _VehicleCardState extends State<VehicleCard> {
     double discount = widget.vehicle.discountPrice ?? 0;
     String discountType = widget.vehicle.discountType ?? 'percent';
 
+    if(widget.carts != null && widget.carts!.provider != null && widget.carts!.provider!.discount != null) {
+      discount = widget.carts!.provider!.discount!.discount! * widget.carts!.quantity!;
+      discountType = widget.carts!.provider!.discount!.discountType!;
+    }
+
     return Container(
       margin: const EdgeInsets.only(top: 12),
       height: 320,
@@ -138,14 +143,14 @@ class _VehicleCardState extends State<VehicleCard> {
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                 Text(
-                  PriceConverter.convertPrice(widget.vehicle.tripHourly! ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0),
+                  PriceConverter.convertPrice((widget.vehicle.tripHourly! ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) *( widget.carts != null ? widget.carts!.quantity! : 1)),
                   style: robotoRegular.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
                 ),
                 const SizedBox(height: 2),
 
                 Row(children: [
                   Text(
-                    PriceConverter.convertPrice(widget.vehicle.tripHourly! ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0, discount: discount, discountType: discountType),
+                    PriceConverter.convertPrice((widget.vehicle.tripHourly! ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * (widget.carts != null ? widget.carts!.quantity! : 1), discount: discount, discountType: discountType),
                     style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
                   ),
 

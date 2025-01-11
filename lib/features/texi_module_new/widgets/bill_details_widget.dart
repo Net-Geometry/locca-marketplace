@@ -15,9 +15,12 @@ class BillDetailsWidget extends StatelessWidget {
   final double vat;
   final double serviceFee;
   final bool isCompleted;
+  final bool? taxInclude;
+  final double? taxPercent;
   const BillDetailsWidget({
     super.key, required this.tripCost, required this.tripDiscountCost, required this.couponDiscountCost,
     required this.subtotal, required this.vat, required this.serviceFee, this.isCompleted = false,
+    this.taxInclude = false, this.taxPercent = 0,
   });
 
   @override
@@ -66,10 +69,10 @@ class BillDetailsWidget extends StatelessWidget {
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Row(mainAxisSize: MainAxisSize.min, children: [
               Text('vat'.tr, style: robotoRegular),
-              Text(' (5%)', style: robotoRegular),
+              Text(' (${taxInclude! ? '${'included'.tr} $taxPercent%' : '$taxPercent%'})', style: robotoRegular),
             ]),
 
-            Text('+ ${PriceConverter.convertPrice(vat)}', style: robotoRegular, textDirection: TextDirection.ltr),
+            Text('+ ${PriceConverter.convertPrice(taxInclude! ? 0 : vat)}', style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
           // Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

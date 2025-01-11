@@ -52,7 +52,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
           double subtotal = tripCost - tripDiscount - couponDiscount;
           double vat = _calculateTax(taxIncluded: taxIncluded, orderAmount: subtotal, taxPercent: taxiCartController.cartList[0].provider!.tax);
           double serviceFee = Get.find<SplashController>().configModel!.additionCharge??0;
-          double total = subtotal + vat + serviceFee;
+          double total = subtotal + (taxIncluded ? 0 : vat) + serviceFee;
           int providerId = taxiCartController.cartList[0].provider!.id!;
 
           return Column(children: [
@@ -185,6 +185,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                       child: BillDetailsWidget(
                         tripCost: tripCost, tripDiscountCost: tripDiscount, couponDiscountCost: couponDiscount,
                         subtotal: subtotal, vat: vat, serviceFee: serviceFee,
+                        taxInclude: taxIncluded, taxPercent: taxiCartController.cartList[0].provider!.tax,
                       ),
                     ),
 
