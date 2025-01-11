@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/enums/trip_status_enum.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_details_model.dart';
@@ -129,7 +130,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                   SelectedVehiclesView(tripDetailsList: tripDetailsModel.tripDetails!),
 
                 if(!halfCompleted)
-                  ProviderView(provider: tripDetailsModel.provider!),
+                  ProviderView(provider: tripDetailsModel.provider!, tripId: tripDetailsModel.id!),
 
                 TripDetailsWidget(tripDetailsModel: tripDetailsModel),
 
@@ -849,11 +850,16 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
           Expanded(
             child: ElevatedButton(
               onPressed: () {
-                showModalBottomSheet(
-                  isScrollControlled: true,
-                  context: context,
-                  builder: (BuildContext context) => const ReviewBottomSheet(),
-                );
+                if(tripDetailsModel.vehicleIdentity!.isNotEmpty) {
+                  showModalBottomSheet(
+                    isScrollControlled: true,
+                    context: context,
+                    builder: (BuildContext context) => ReviewBottomSheet(vehicleList: tripDetailsModel.vehicleIdentity!),
+                  );
+                } else {
+                  showCustomSnackBar('not_found_any_assigned_vehicle'.tr);
+                }
+
               },
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(174, 45),
@@ -862,15 +868,15 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               child: Text('give_review'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: 16)),
             ),
           ),
-          const SizedBox(width: Dimensions.paddingSizeSmall),
-
-          Expanded(
-            child: CustomButton(
-              height: 45, radius: Dimensions.radiusSmall,
-              buttonText: 'book_again'.tr,
-              onPressed: (){},
-            ),
-          )
+          // const SizedBox(width: Dimensions.paddingSizeSmall),
+          //
+          // Expanded(
+          //   child: CustomButton(
+          //     height: 45, radius: Dimensions.radiusSmall,
+          //     buttonText: 'book_again'.tr,
+          //     onPressed: (){},
+          //   ),
+          // )
         ]) : const SizedBox(width: double.infinity),
       ),
     );

@@ -56,10 +56,13 @@ class ConfirmBookingRequestBottomSheet extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeLarge),
 
             SafeArea(
-              child: CustomButton(
-                buttonText: 'okay'.tr,
-                width: 150, height: 40,
-                onPressed: () => Get.back(),
+              child: Padding(
+                padding: EdgeInsets.only(bottom: GetPlatform.isAndroid ? Dimensions.paddingSizeSmall : 0),
+                child: CustomButton(
+                  buttonText: 'okay'.tr,
+                  width: 150, height: 40,
+                  onPressed: () => Get.back(),
+                ),
               ),
             ),
 

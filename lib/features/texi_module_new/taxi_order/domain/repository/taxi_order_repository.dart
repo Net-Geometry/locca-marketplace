@@ -79,5 +79,18 @@ class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
     // TODO: implement update
     throw UnimplementedError();
   }
+
+  @override
+  Future<bool> addVehicleReview({required int tripId, required int vehicleId, required int vehicleIdentityId, required int rating, required String comment}) async {
+    Map<String, dynamic> data = {
+      "trip_id": tripId,
+      "vehicle_id": vehicleId,
+      "vehicle_identity_id": vehicleIdentityId,
+      "rating": rating,
+      "comment": comment,
+    };
+    Response response = await apiClient.postData(AppConstants.addTaxiReviewUri, data);
+    return response.statusCode == 200;
+  }
   
 }

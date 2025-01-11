@@ -1,14 +1,9 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/order/domain/models/order_model.dart';
-import 'package:sixam_mart/features/payment/screens/payment_screen.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_details_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_model.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/domain/services/taxi_order_service_interface.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/screens/taxi_payment_screen.dart';
-import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
-import 'package:universal_html/html.dart' as html;
 
 class TaxiOrderController extends GetxController implements GetxService {
   final TaxiOrderServiceInterface taxiOrderServiceInterface;
@@ -128,6 +123,15 @@ class TaxiOrderController extends GetxController implements GetxService {
     _isLoading = false;
     update();
     return response.statusCode == 200 && _paymentMethodIndex != 2;
+  }
+
+  Future<bool> addVehicleReview({required int tripId, required int vehicleId, required int vehicleIdentityId, required int rating, required String comment}) async {
+    _isLoading = true;
+    update();
+    bool success = await taxiOrderServiceInterface.addVehicleReview(tripId: tripId, vehicleId: vehicleId, vehicleIdentityId: vehicleIdentityId, rating: rating, comment: comment);
+    _isLoading = false;
+    update();
+    return success;
   }
 
 }

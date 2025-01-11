@@ -3,14 +3,18 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
+import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_details_model.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 class ProviderView extends StatelessWidget {
   final Provider provider;
-  const ProviderView({super.key, required this.provider});
+  final int tripId;
+  const ProviderView({super.key, required this.provider, required this.tripId});
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +50,15 @@ class ProviderView extends StatelessWidget {
           ]),
         ),
 
-        Image.asset(Images.chatOrderDetails, height: 30, width: 30),
+        CustomInkWell(
+          onTap: () async {
+            await Get.toNamed(RouteHelper.getChatRoute(
+              notificationBody: NotificationBodyModel(orderId: tripId, restaurantId: provider.id),
+              user: User(id: provider.id, fName: provider.name, lName: '', imageFullUrl: provider.logoFullUrl),
+            ));
+          },
+          child: Image.asset(Images.chatOrderDetails, height: 30, width: 30),
+        ),
 
         CustomInkWell(
           onTap: () async {

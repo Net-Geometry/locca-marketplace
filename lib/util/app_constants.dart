@@ -196,6 +196,7 @@ class AppConstants {
   static const String getTaxiWishListUri = '/api/v1/rental/user/wish-list';
   static const String getTaxiBrandListUri = '/api/v1/rental/vehicle/brand-list';
   static const String getTaxiProviderReviewUri = '/api/v1/rental/provider/get-provider-reviews';
+  static const String addTaxiReviewUri = '/api/v1/rental/user/review/add';
 
   /// Shared Key
   static const String theme = '6ammart_theme';

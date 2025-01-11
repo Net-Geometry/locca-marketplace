@@ -7,4 +7,5 @@ abstract class TaxiOrderServiceInterface {
   Future<TripDetailsModel?> getTripDetails({required int id});
   Future<bool> cancelTrip({required int id});
   Future<Response> makeTripPayment({required int id, required String paymentMethod, String? paymentGateWayName});
+  Future<bool> addVehicleReview({required int tripId, required int vehicleId, required int vehicleIdentityId, required int rating, required String comment});
 }

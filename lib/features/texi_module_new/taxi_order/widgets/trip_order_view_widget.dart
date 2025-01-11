@@ -40,6 +40,7 @@ class TripOrderViewWidget extends StatelessWidget {
           child: SingleChildScrollView(
             controller: scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.only(bottom: 60),
             child: PaginatedListView(
               scrollController: scrollController,
               onPaginate: (int? offset) {

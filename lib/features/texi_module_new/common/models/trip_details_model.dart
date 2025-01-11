@@ -505,7 +505,15 @@ class VehicleIdentity {
   String? updatedAt;
   String? estimatedTripEndTime;
   int? tripDetailsId;
+  String? licensePlateNumber;
+  String? vehicleName;
+  String? vehicleThumbnail;
+  int? rating;
+  String? comment;
+  String? reply;
   DriverData? driverData;
+  VehicleIdentityData? vehicleIdentityData;
+  Vehicles? vehicles;
 
   VehicleIdentity(
       {this.id,
@@ -517,7 +525,15 @@ class VehicleIdentity {
         this.updatedAt,
         this.estimatedTripEndTime,
         this.tripDetailsId,
-        this.driverData});
+        this.licensePlateNumber,
+        this.vehicleName,
+        this.vehicleThumbnail,
+        this.rating,
+        this.comment,
+        this.reply,
+        this.driverData,
+        this.vehicleIdentityData,
+        this.vehicles});
 
   VehicleIdentity.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -529,8 +545,20 @@ class VehicleIdentity {
     updatedAt = json['updated_at'];
     estimatedTripEndTime = json['estimated_trip_end_time'];
     tripDetailsId = json['trip_details_id'];
+    licensePlateNumber = json['license_plate_number'];
+    vehicleName = json['vehicle_name'];
+    vehicleThumbnail = json['vehicle_thumbnail'];
+    rating = json['rating'];
+    comment = json['comment'];
+    reply = json['reply'];
     driverData = json['driver_data'] != null
         ? new DriverData.fromJson(json['driver_data'])
+        : null;
+    vehicleIdentityData = json['vehicle_identity_data'] != null
+        ? new VehicleIdentityData.fromJson(json['vehicle_identity_data'])
+        : null;
+    vehicles = json['vehicles'] != null
+        ? new Vehicles.fromJson(json['vehicles'])
         : null;
   }
 
@@ -545,8 +573,20 @@ class VehicleIdentity {
     data['updated_at'] = this.updatedAt;
     data['estimated_trip_end_time'] = this.estimatedTripEndTime;
     data['trip_details_id'] = this.tripDetailsId;
+    data['license_plate_number'] = this.licensePlateNumber;
+    data['vehicle_name'] = this.vehicleName;
+    data['vehicle_thumbnail'] = this.vehicleThumbnail;
+    data['rating'] = this.rating;
+    data['comment'] = this.comment;
+    data['reply'] = this.reply;
     if (this.driverData != null) {
       data['driver_data'] = this.driverData!.toJson();
+    }
+    if (this.vehicleIdentityData != null) {
+      data['vehicle_identity_data'] = this.vehicleIdentityData!.toJson();
+    }
+    if (this.vehicles != null) {
+      data['vehicles'] = this.vehicles!.toJson();
     }
     return data;
   }
@@ -590,6 +630,93 @@ class DriverData {
     data['phone'] = this.phone;
     data['image'] = this.image;
     data['image_full_url'] = this.imageFullUrl;
+    return data;
+  }
+}
+
+class VehicleIdentityData {
+  int? id;
+  String? vinNumber;
+  String? licensePlateNumber;
+
+  VehicleIdentityData({this.id, this.vinNumber, this.licensePlateNumber});
+
+  VehicleIdentityData.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    vinNumber = json['vin_number'];
+    licensePlateNumber = json['license_plate_number'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['vin_number'] = this.vinNumber;
+    data['license_plate_number'] = this.licensePlateNumber;
+    return data;
+  }
+}
+
+class Vehicles {
+  int? id;
+  String? name;
+  String? thumbnail;
+  String? thumbnailFullUrl;
+  List<String>? imagesFullUrl;
+  // List<Null>? documentsFullUrl;
+  // List<Null>? storage;
+
+  Vehicles(
+      {this.id,
+        this.name,
+        this.thumbnail,
+        this.thumbnailFullUrl,
+        this.imagesFullUrl,
+        // this.documentsFullUrl,
+        // this.storage
+      });
+
+  Vehicles.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    thumbnail = json['thumbnail'];
+    thumbnailFullUrl = json['thumbnail_full_url'];
+    if (json['images_full_url'] != null) {
+      imagesFullUrl = <String>[];
+      json['images_full_url'].forEach((v) {
+        imagesFullUrl!.add(v);
+      });
+    }
+    // if (json['documents_full_url'] != null) {
+    //   documentsFullUrl = <Null>[];
+    //   json['documents_full_url'].forEach((v) {
+    //     documentsFullUrl!.add(new Null.fromJson(v));
+    //   });
+    // }
+    // if (json['storage'] != null) {
+    //   storage = <Null>[];
+    //   json['storage'].forEach((v) {
+    //     storage!.add(new Null.fromJson(v));
+    //   });
+    // }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['name'] = this.name;
+    data['thumbnail'] = this.thumbnail;
+    data['thumbnail_full_url'] = this.thumbnailFullUrl;
+    if (this.imagesFullUrl != null) {
+      data['images_full_url'] =
+          this.imagesFullUrl!.map((v) => v).toList();
+    }
+    // if (this.documentsFullUrl != null) {
+    //   data['documents_full_url'] =
+    //       this.documentsFullUrl!.map((v) => v.toJson()).toList();
+    // }
+    // if (this.storage != null) {
+    //   data['storage'] = this.storage!.map((v) => v.toJson()).toList();
+    // }
     return data;
   }
 }
@@ -640,7 +767,7 @@ class Provider {
     }
     phone = json['phone'];
     totalVehicles = json['total_vehicles'];
-    avgRating = json['avg_rating'];
+    avgRating = json['avg_rating']?.toDouble();
     ratingCount = json['rating_count'];
     gstStatus = json['gst_status'];
     gstCode = json['gst_code'];

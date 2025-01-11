@@ -29,4 +29,10 @@ class TaxiOrderService implements TaxiOrderServiceInterface {
     return await taxiOrderRepositoryInterface.makeTripPayment(id: id, paymentMethod: paymentMethod, paymentGateWayName: paymentGateWayName);
   }
 
+  @override
+  Future<bool> addVehicleReview({required int tripId, required int vehicleId, required int vehicleIdentityId, required int rating, required String comment}) async {
+    return await taxiOrderRepositoryInterface.addVehicleReview(tripId: tripId, vehicleId: vehicleId, vehicleIdentityId: vehicleIdentityId, rating: rating, comment: comment);
+  }
+
+
 }
