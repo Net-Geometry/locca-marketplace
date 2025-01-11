@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
-import 'package:sixam_mart/common/widgets/no_data_screen.dart';
-import 'package:sixam_mart/features/review/widgets/rating_widget.dart';
-import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/widgets/taxi_provider_rating_widget.dart';
-import 'package:sixam_mart/features/texi_module_new/custom/star_rating_bar.dart';
-import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/controllers/taxi_provider_review_controller.dart';
-import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/domain/models/taxi_provider_review_model.dart';
-import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/widgets/taxi_provider_review_list_widget.dart';
-
-import '../../../../util/dimensions.dart';
-import '../../../../util/images.dart';
-import '../../../../util/styles.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/controllers/taxi_vendor_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_provider_review_model.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/widgets/taxi_provider_rating_widget.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/widgets/taxi_provider_review_list_widget.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 
 class ReviewDetailsScreen extends StatefulWidget {
   final String? providerName;
@@ -28,19 +22,17 @@ class _ReviewDetailsScreenState extends State<ReviewDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    // Get.find<TaxiProviderReviewController>().getProviderReviewList(widget.providerID);
-    Get.find<TaxiProviderReviewController>().getTaxiProviderReviewDetails(widget.providerID!);
-    // Get.find<TaxiProviderReviewController>().getProviderReviewList(widget.providerID);
+    // Get.find<taxiVendorController>().getProviderReviewList(widget.providerID);
+    Get.find<TaxiVendorController>().getTaxiProviderReviewDetails(widget.providerID!);
+    // Get.find<taxiVendorController>().getProviderReviewList(widget.providerID);
   }
   
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: '${widget.providerName}'),
-
-      body:
-      GetBuilder<TaxiProviderReviewController>(builder: (taxiProviderReviewController){
-        TaxiProviderReviewModel? review = taxiProviderReviewController.providerReviewDetails;
+      body: GetBuilder<TaxiVendorController>(builder: (taxiVendorController){
+        TaxiProviderReviewModel? review = taxiVendorController.providerReviewDetails;
 
         return SingleChildScrollView(
           controller: _scrollController,
@@ -48,15 +40,16 @@ class _ReviewDetailsScreenState extends State<ReviewDetailsScreen> {
           child: Column(children: [
 
             //Overall Rating Progress bar
-            Container(padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
+            Container(
+              padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
               margin: const EdgeInsets.all(Dimensions.paddingSizeLarge),
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusDefault), border: Border.all(color: Colors.grey.shade100, width: 1.5)),
-                child: TaxiProviderRatingWidget(averageRating: review?.provider!.avgRating ?? 0, ratingCount: review?.provider!.ratingCount ?? 0, ratings: review?.provider!.ratings)
+              child: TaxiProviderRatingWidget(averageRating: review?.provider!.avgRating ?? 0, ratingCount: review?.provider!.ratingCount ?? 0, ratings: review?.provider!.ratings),
 
             ),
 
             //Reviews
-            TaxiProviderReviewListWidget(taxiProviderReviewController: taxiProviderReviewController, providerName: widget.providerName,),
+            TaxiProviderReviewListWidget(taxiVendorController: taxiVendorController, providerName: widget.providerName,),
 
             // Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
             //   child: Column(children: [
@@ -155,9 +148,9 @@ class _ReviewDetailsScreenState extends State<ReviewDetailsScreen> {
             // )
           ]),
         );
-        // return taxiProviderReviewController.providerReviewList != null ? taxiProviderReviewController.providerReviewList!.isNotEmpty ? RefreshIndicator(
+        // return taxiVendorController.providerReviewList != null ? taxiVendorController.providerReviewList!.isNotEmpty ? RefreshIndicator(
         //   onRefresh: () async{
-        //     await taxiProviderReviewController.getProviderReviewList(widget.providerID);
+        //     await taxiVendorController.getProviderReviewList(widget.providerID);
         //   },
         //   child: SingleChildScrollView(
         //     controller: _scrollController,

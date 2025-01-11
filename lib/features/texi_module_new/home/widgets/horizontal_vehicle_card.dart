@@ -3,8 +3,9 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/discount_tag.dart';
+import 'package:sixam_mart/features/texi_module_new/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/vehicle_details_model.dart';
-import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/screens/vehicle_details_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/featured_item.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -32,7 +33,8 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
         width: 240,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5), width: 0.5),
+          border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
+          // border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
         ),
         child: CustomInkWell(
           onTap: ()=> Get.to(() => VehicleDetailsScreen(vehicleId: widget.vehicleModel.id)),
@@ -41,43 +43,54 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
           child: Column(children: [
 
             Stack(children: [
-              Container(
+              SizedBox(
                 width: 230, height: 105,
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(5.00),
-                  image: DecorationImage(image: NetworkImage('${widget.vehicleModel.imagesFullUrl}'), fit: BoxFit.cover,),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  child: CustomImage(image: widget.vehicleModel.thumbnailFullUrl??''),
                 ),
-                child: CustomImage(image: widget.vehicleModel.thumbnailFullUrl??''),
               ),
+
+
+              widget.vehicleModel.newTag == 1 ? Positioned(
+                top: 10,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFF88C20),
+                    borderRadius: BorderRadius.only(topRight: Radius.circular(5), bottomRight: Radius.circular(5)),
+                  ),
+                  child: Text('Newly Arrived', style: robotoRegular.copyWith(fontSize: 8, color: Theme.of(context).cardColor,),),
+                )
+              ) : const SizedBox(),
 
               DiscountTag(
                 discount: discount, discountType: discountType,
                 freeDelivery: false, isFloating: false,
+                isNewlyTag: widget.vehicleModel.newTag == 1,
               ),
 
-              // Positioned(
-              //   top: 10, left: 0,
-              //   child: Container(width: 47, height: 18,
-              //     decoration: BoxDecoration(color: Colors.red[400], borderRadius: const BorderRadius.only(topRight:Radius.circular(5), bottomRight: Radius.circular(5)),),
-              //     child: Center(
-              //       child: Text('-${widget.vehicleModel.discountPercentage}', style: robotoBold.copyWith(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),),
-              //     ),
-              //
-              //   ),
-              // ),
+              TaxiAddFavouriteView(
+                favIconSize: 20,
+                right: 8, top: 8,
+                vehicle: widget.vehicleModel,
+              ),
 
               Positioned(
                 bottom: 5, right: 5,
                 child: Row(children: [
 
                   AnimatedContainer(
-                    width: isInfoExpanded ? 160 : 0,
+                    width: isInfoExpanded ? 170 : 0,
                     padding: const EdgeInsets.all(2),
                     decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
                     duration: const Duration(milliseconds: 600),
-                    child: Text(
-                      '${'same_vehicle'.tr} ${widget.vehicleModel.vehicleIdentitiesCount??0} ${'quantity_available'.tr}',
-                      maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                    child: Center(
+                      child: Text(
+                        '${'same_vehicle'.tr} ${widget.vehicleModel.vehicleIdentitiesCount??0} ${'quantity_available'.tr}',
+                        maxLines: 1, overflow: TextOverflow.ellipsis,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                      ),
                     ),
                   ),
                   const SizedBox(width: 2),
@@ -103,19 +116,28 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               SizedBox(
                 width: double.infinity,
-                child: Text('${widget.vehicleModel.name}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.left,),
+                child: Text(
+                  '${widget.vehicleModel.name}',
+                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
+                  textAlign: TextAlign.left,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
 
               CustomInkWell(
                 onTap: (){
-                  Get.to(()=> VendorDetailScreen(vehicleId: widget.vehicleModel.id, vendorId: widget.vehicleModel.providerId));
+                  Get.to(()=> VendorDetailScreen(vendorId: widget.vehicleModel.providerId));
                 },
                 child: Padding(
                   padding: const EdgeInsets.only(top: 4, bottom: 4),
                   child: SizedBox(
                     width: double.infinity,
-                    child: Text('${widget.vehicleModel.provider!.name}', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: 10,), textAlign: TextAlign.left,),
-
+                    child: Text(
+                      '${widget.vehicleModel.provider?.name}',
+                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: 10),
+                      textAlign: TextAlign.left,
+                      overflow: TextOverflow.ellipsis
+                    ),
                   ),
                 ),
               ),

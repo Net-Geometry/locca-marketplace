@@ -19,7 +19,7 @@ class RantCartWidget extends StatelessWidget {
 
             Container(
               decoration: BoxDecoration(
-                color: Theme.of(context).disabledColor.withOpacity(0.3),
+                color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
                 shape: BoxShape.circle,
               ),
               padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),

@@ -119,7 +119,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       color: Colors.white,
-                      boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 4, offset: const Offset(0, 1))],
+                      boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 1))],
                     ),
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -185,7 +185,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                 return taxiCartController.cartList.isNotEmpty ? Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
-                    boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10)],
+                    boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), blurRadius: 10)],
                   ),
                   padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraLarge, left: Dimensions.paddingSizeExtraLarge, top: Dimensions.paddingSizeExtraSmall),
                   child: SafeArea(

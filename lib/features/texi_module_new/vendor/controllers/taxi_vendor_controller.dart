@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_provider_review_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicle_category_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicles_model.dart';
@@ -26,23 +27,29 @@ class TaxiVendorController extends GetxController implements GetxService {
   int? _categoryId;
   int? get categoryId => _categoryId;
 
-  // List<Vehicles>? _filteredVehicles;
-  // List<Vehicles>? get filteredVehicles => _filteredVehicles;
-  //
-  // bool _isSearching = false;
-  // bool get isSearching => _isSearching;
-  //
-  // String _searchText = '';
-  // String get searchText => _searchText;
-  //
-  // SelectedCarsModel? _vehicleSearchItemModel;
-  // SelectedCarsModel? get vehicleSearchItemModel => _vehicleSearchItemModel;
-  //
-  // String _type = 'all';
-  // String get type => _type;
-  //
-  // String _searchType = 'all';
-  // String get searchType => _searchType;
+  double _minPrice = 0;
+  double get minPrice => _minPrice;
+
+  double _maxPrice = 1000;
+  double get maxPrice => _maxPrice;
+
+  List<int> _selectedSeatingCapacity = [];
+  List<int> get selectedSeatingCapacity => _selectedSeatingCapacity;
+
+  List<int> _selectedBrands = [];
+  List<int> get selectedBrands => _selectedBrands;
+
+  bool _airCondition = false;
+  bool get airCondition => _airCondition;
+
+  bool _nonAirCondition = false;
+  bool get nonAirCondition => _nonAirCondition;
+
+  TaxiProviderReviewModel? _providerReviewDetails;
+  TaxiProviderReviewModel? get providerReviewDetails => _providerReviewDetails;
+
+  List<Reviews>? _providerReviewList;
+  List<Reviews>? get providerReviewList => _providerReviewList;
 
   void setCategoryId(int? id, {bool canUpdate = true}) {
     _categoryId = id;
@@ -57,12 +64,16 @@ class TaxiVendorController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getVendorVehicleList({required int offset, required int vendorId, /*int? categoryId,*/ String? searchName, bool canUpdate = true}) async {
+  Future<void> getVendorVehicleList({required int offset, required int vendorId, int? categoryId, String? searchName, bool canUpdate = true}) async {
     _taxiVendorVehicleList = null;
     if(canUpdate) {
       update();
     }
-    VendorVehiclesModel? vendorVehiclesModel = await taxiVendorServiceInterface.getVendorVehicleList(offset: offset, providerId: vendorId, categoryId: _categoryId, searchName:searchName);
+    VendorVehiclesModel? vendorVehiclesModel = await taxiVendorServiceInterface.getVendorVehicleList(
+      offset: offset, providerId: vendorId, categoryId: _categoryId, searchName:searchName,
+      minPrice: _minPrice, maxPrice: _maxPrice, brandIds: _selectedBrands, seatingCapacity: _selectedSeatingCapacity,
+      airCondition: _airCondition, nonAirCondition: _nonAirCondition,
+    );
     if (vendorVehiclesModel != null) {
       if (offset == 1) {
         _taxiVendorVehicleList = vendorVehiclesModel;
@@ -84,6 +95,56 @@ class TaxiVendorController extends GetxController implements GetxService {
       _categories!.addAll(vendorVehicleCategoryModel.vehicles!);
     }
     update();
+  }
+
+
+  void initFilterSetup() {
+    _minPrice = 0;
+    _selectedBrands = [];
+    _selectedSeatingCapacity = [];
+    _airCondition = false;
+    _nonAirCondition = false;
+  }
+
+  void setMinAndMaxPrice(double lower, double upper) {
+    _minPrice = lower;
+    _maxPrice = upper;
+    update();
+  }
+
+  void addOrRemoveSeatingCapacity(int count) {
+    if(_selectedSeatingCapacity.contains(count)) {
+      _selectedSeatingCapacity.removeWhere((i)=> (i==count));
+    } else {
+      _selectedSeatingCapacity.add(count);
+    }
+    update();
+  }
+
+  void addOrRemoveBrand(int id) {
+    if(_selectedBrands.contains(id)) {
+      _selectedBrands.removeWhere((i)=> (i==id));
+    } else {
+      _selectedBrands.add(id);
+    }
+    update();
+  }
+
+  void toggleAirCondition() {
+    _airCondition = !_airCondition;
+    update();
+  }
+
+  void toggleNonAirCondition() {
+    _nonAirCondition = !_nonAirCondition;
+    update();
+  }
+
+  Future<void> getTaxiProviderReviewDetails(int providerId) async {
+    _providerReviewDetails = null;
+    _providerReviewDetails = await taxiVendorServiceInterface.getTaxiProviderReviewDetails(id: providerId);
+    update();
+    _providerReviewList = _providerReviewDetails!.reviews;
   }
 
   // Future<void> getVehicleSearchItemList({required String searchText, required int offset, required int? vendorId}) async {

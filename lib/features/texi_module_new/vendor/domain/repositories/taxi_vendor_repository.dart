@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_provider_review_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicle_category_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicles_model.dart';
@@ -23,10 +24,14 @@ class TaxiVendorRepository implements TaxiVendorRepositoryInterface {
   }
 
   @override
-  Future<VendorVehiclesModel?> getVendorVehicleList({required int offset, required int providerId, int? categoryId, String? searchName}) async{
+  Future<VendorVehiclesModel?> getVendorVehicleList({required int offset, required int providerId, int? categoryId,
+    String? searchName, double? minPrice, double? maxPrice, List<int>? brandIds, List<int>? seatingCapacity,
+    bool? airCondition, bool? nonAirCondition}) async{
+
     VendorVehiclesModel? vendorVehiclesModel;
 
-    Response response = await apiClient.getData('${AppConstants.getProviderVehicleListUri}?offset=$offset&limit=25&provider_id=$providerId${(categoryId == -1 || categoryId == null) ? '' : '&category_ids=[$categoryId]'}&name=${searchName??''}');
+    Response response = await apiClient.getData('${AppConstants.getProviderVehicleListUri}?offset=$offset&limit=25&provider_id=$providerId${(categoryId == -1 || categoryId == null) ? '' : '&category_ids=[$categoryId]'}&name=${searchName??''}'
+        '&min_price=$minPrice&max_price=$maxPrice&brand_ids=$brandIds&seating_capacity=$seatingCapacity&air_condition=${airCondition! ? 'true' : ''}&no_air_condition=${nonAirCondition! ? 'true' : ''}');
     if (response.statusCode == 200) {
       vendorVehiclesModel = VendorVehiclesModel.fromJson(response.body);
     }
@@ -42,6 +47,16 @@ class TaxiVendorRepository implements TaxiVendorRepositoryInterface {
       vendorVehicleCategoryModel = VendorVehicleCategoryModel.fromJson(response.body);
     }
     return vendorVehicleCategoryModel;
+  }
+
+  @override
+  Future<TaxiProviderReviewModel?> getTaxiProviderReviewDetails({int? offset, required int id}) async{
+    TaxiProviderReviewModel? providerReviewDetails;
+    Response response = await apiClient.getData('${AppConstants.getTaxiProviderReviewUri}/$id');
+    if (response.statusCode == 200) {
+      providerReviewDetails = TaxiProviderReviewModel.fromJson(response.body);
+    }
+    return providerReviewDetails;
   }
 
   // @override

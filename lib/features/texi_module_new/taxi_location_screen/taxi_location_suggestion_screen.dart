@@ -36,7 +36,7 @@ class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScr
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.3), spreadRadius: 2, blurRadius: 4, offset: const Offset(0, 2))],
+            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.3), spreadRadius: 2, blurRadius: 4, offset: const Offset(0, 2))],
           ),
           margin: const EdgeInsets.all(Dimensions.paddingSizeLarge),
           child: Row(children: [

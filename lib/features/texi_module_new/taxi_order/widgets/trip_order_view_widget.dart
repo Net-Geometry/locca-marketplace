@@ -119,7 +119,7 @@ class TripOrderViewWidget extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              color: Theme.of(context).primaryColor.withOpacity(0.1),
+                              color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                             ),
                             child: Text(tripModel.trips![index].tripStatus!.tr, style: robotoMedium.copyWith(
                               fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor,

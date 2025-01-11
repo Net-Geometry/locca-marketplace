@@ -28,7 +28,7 @@ class TaxiFavouriteController extends GetxController implements GetxService {
   bool _isRemoving = false;
   bool get isRemoving => _isRemoving;
 
-  void addToFavouriteList(VehicleModel? vehicle, int? providerId, bool isProvider, {bool getXSnackBar = false}) async {
+  void addToFavouriteList({required VehicleModel? vehicle, required int? providerId, required bool isProvider, bool getXSnackBar = false}) async {
     _isRemoving = true;
     update();
     if(isProvider) {
@@ -36,11 +36,11 @@ class TaxiFavouriteController extends GetxController implements GetxService {
       _wishProviderIdList.add(providerId);
       _wishProviderList!.add(TaxiVendorModel());
     }else{
-      _wishVehicleList ??= [];
+      _wishVehicleList = [];
       _wishVehicleList!.add(vehicle);
       _wishVehicleIdList.add(vehicle!.id);
     }
-    ResponseModel responseModel = await taxiFavouriteServiceInterface.addVehicleFavouriteList(isProvider? providerId : vehicle!.id, isProvider);
+    ResponseModel responseModel = await taxiFavouriteServiceInterface.addVehicleFavouriteList(isProvider ? providerId! : vehicle!.id!, isProvider);
     if (responseModel.isSuccess) {
       showCustomSnackBar(responseModel.message, isError: false, getXSnackBar: getXSnackBar);
     } else {
@@ -121,16 +121,12 @@ class TaxiFavouriteController extends GetxController implements GetxService {
       if(response.body['vehicles'] != null) {
         response.body['vehicles'].forEach((vehicles) async{
           VehicleModel vehicle = VehicleModel.fromJson(vehicles);
-          // print('=======vehicleeeeee========$vehicle');
           _wishVehicleList!.add(vehicle);
-          // print('=======vehicleeeeeeADD========${_wishVehicleList!.add(vehicle)}');
           _wishVehicleIdList.add(vehicle.id);
         });
       }
 
-      print('=======providers========${response.body['providers']}');
       response.body['providers'].forEach((providers) async {
-        print('=====s=s=s=s=s=s=> ${jsonEncode(providers)}');
         TaxiVendorModel? provider;
         try{
           provider = TaxiVendorModel.fromJson(providers);

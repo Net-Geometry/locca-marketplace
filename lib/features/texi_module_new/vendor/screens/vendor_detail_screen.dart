@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
 import 'package:sixam_mart/common/widgets/rating_bar.dart';
+import 'package:sixam_mart/features/texi_module_new/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/texi_module_new/texi_module_repository/vehicle_repository.dart';
-import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/screens/review_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/controllers/taxi_vendor_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicles_model.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/screens/review_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/widgets/search_and_filter_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/widgets/taxi_rating_bar.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/widgets/vendor_vehicle_card.dart';
@@ -19,9 +21,9 @@ import 'package:sixam_mart/util/styles.dart';
 
 class VendorDetailScreen extends StatefulWidget {
   final int? vendorId;
-  final int? vehicleId;
-  final String? searchName;
-  const VendorDetailScreen({super.key, required this.vendorId, this.vehicleId, this.searchName});
+  // final int? vehicleId;
+  // final String? searchName;
+  const VendorDetailScreen({super.key, required this.vendorId/*, this.vehicleId, this.searchName*/});
 
   @override
   State<VendorDetailScreen> createState() => _VendorDetailScreenState();
@@ -29,6 +31,7 @@ class VendorDetailScreen extends StatefulWidget {
 
 class _VendorDetailScreenState extends State<VendorDetailScreen> {
   final ScrollController _scrollController = ScrollController();
+  String searchName = '';
 
   @override
   void initState() {
@@ -36,8 +39,9 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
 
     Get.find<TaxiVendorController>().setCategoryId(null, canUpdate: false);
     Get.find<TaxiVendorController>().getTaxiVendorDetails(widget.vendorId!);
-    Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: widget.searchName, canUpdate: false);
+    Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: '', canUpdate: false);
     Get.find<TaxiVendorController>().getVendorVehicleCategoryList();
+    Get.find<TaxiVendorController>().initFilterSetup();
   }
 
   @override
@@ -47,7 +51,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
       appBar: CustomAppBar(title: 'vendor_details'.tr),
       body: GetBuilder <TaxiVendorController>(builder: (vendorController){
         TaxiVendorModel? vendor = vendorController.taxiVendor;
-        VendorVehiclesModel? vehicles = vendorController.taxiVendorVehicleList;
+        // VendorVehiclesModel? vehicles = vendorController.taxiVendorVehicleList;
 
         if (vendor == null) {
           return const Center(child: CircularProgressIndicator());
@@ -88,10 +92,19 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                           ])
                         ]),
 
-                        Container(padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 8),
-                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), color: Colors.green.shade50,),
-                          child: Icon(Icons.favorite, color: Theme.of(context).primaryColor, size: 20),
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                          ),
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                          child: TaxiAddFavouriteView(
+                            favIconSize: 20,
+                            right: 8, top: 8,
+                            providerId: vendor.id,
+                          ),
                         ),
+
                       ]),
                     ),
 
@@ -119,12 +132,13 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                           TaxiRatingBar(rating: vendor.avgRating?.toDouble(), ratingCount: vendor.ratingCount),
                         ]),
 
-                        InkWell(
-                          // onTap: (){Get.toNamed('/review-details-screen');},
-                          onTap: (){
+                        CustomInkWell(
+                          onTap: () {
                             Get.to(()=> ReviewDetailsScreen(providerID: vendor.id, providerName: vendor.name,));
-                            },
-                          child: Container(padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                          },
+                          radius: 5,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                             decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), border: Border.all(color: Colors.grey.shade300, width: 1)),
                             child: Text('view'.tr, style: robotoMedium.copyWith(fontSize: 14)),
                           ),
@@ -153,7 +167,17 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                 pinned: true,
                 delegate: SliverDelegate(
                   height: 100,
-                  child: SearchAndFilterWidget(taxiVendorController: vendorController, vendorId: widget.vendorId,offset: 1,searchName: widget.searchName,),
+                  child: SearchAndFilterWidget(
+                    taxiVendorController: vendorController,
+                    vendorId: widget.vendorId,
+                    searchName: searchName,
+                    searchCallback: (name) async {
+                    if(name != null) {
+                      searchName = name;
+                      await vendorController.getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: name, canUpdate: false);
+                    }
+                    },
+                  ),
                 ),
               ),
 
@@ -353,7 +377,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
     //         //Vehicle Cards
     //         Container(margin: const EdgeInsets.only(top: 15),
     //           decoration: BoxDecoration(color: Colors.white, boxShadow: [
-    //             BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10, spreadRadius: 2, offset: const Offset(0, 10))
+    //             BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 10, spreadRadius: 2, offset: const Offset(0, 10))
     //           ]),
     //           child: ListView.builder(
     //             scrollDirection: Axis.vertical,

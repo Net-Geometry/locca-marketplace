@@ -27,8 +27,8 @@ class TripTypeCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             color: Theme.of(context).cardColor,
-            border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.3), width: 1),
-            boxShadow: isSelected ? [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.3), blurRadius: 10)] : null,
+            border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.3), width: 1),
+            boxShadow: isSelected ? [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.3), blurRadius: 10)] : null,
           ),
           child: CustomInkWell(
             radius: Dimensions.radiusDefault,
@@ -39,7 +39,7 @@ class TripTypeCard extends StatelessWidget {
                 padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.2), width: 1),
+                  border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.2), width: 1),
                 ),
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 

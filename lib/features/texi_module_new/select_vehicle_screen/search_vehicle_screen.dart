@@ -114,7 +114,7 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-        boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
+        boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.2), blurRadius: 10)],
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -160,7 +160,7 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-        boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
+        boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.2), blurRadius: 10)],
       ),
       child: GetBuilder<TaxiHomeController>(
           builder: (taxiHomeController) {
@@ -238,7 +238,7 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                    color: Theme.of(context).disabledColor.withOpacity(0.3),
+                    color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
                   ),
                   child: Text(popularSearch[index].carName,
                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFF313F38)),

@@ -88,7 +88,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
                     Container(height: Dimensions.paddingSizeExtraSmall,
                       margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                      color: Theme.of(context).primaryColor.withOpacity(0.08),
+                      color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
                     ),
 
                     //promo code
@@ -143,7 +143,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                     Container(
                       height: Dimensions.paddingSizeExtraSmall,
                       margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                      color: Theme.of(context).primaryColor.withOpacity(0.08),
+                      color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
                     ),
 
                     //Additional Notes
@@ -176,7 +176,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                     Container(
                       height: Dimensions.paddingSizeExtraSmall,
                       margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                      color: Theme.of(context).primaryColor.withOpacity(0.08),
+                      color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
                     ),
 
                     //Bill Details
@@ -191,7 +191,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                     //Terms & Condition
                     Container(height: 65,
                       margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                      color: Theme.of(context).primaryColor.withOpacity(0.02),
+                      color: Theme.of(context).primaryColor.withValues(alpha: 0.02),
                       child: Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text('*', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),),
@@ -232,7 +232,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
             Container(
               decoration: BoxDecoration(
-                boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.2), blurRadius: 10)],
+                boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.2), blurRadius: 10)],
                 color: Theme.of(context).cardColor,
               ),
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),

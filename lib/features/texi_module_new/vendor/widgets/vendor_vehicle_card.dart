@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/texi_module_new/domain/models/vehicle_model.dart';
-import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/screens/vehicle_details_screen.dart';
+import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicles_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
@@ -28,7 +28,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-        border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5), width: 0.5),
+        border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
       ),
       child: CustomInkWell(
         onTap: () {

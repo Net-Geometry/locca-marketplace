@@ -230,7 +230,7 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
     List<Widget> contents = [
       Container(
         decoration: BoxDecoration(
-          color: Theme.of(context).disabledColor.withOpacity(0.2),
+          color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
         ),
         padding: const EdgeInsets.symmetric(vertical: 1),
@@ -252,7 +252,7 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
       ),
       Container(
         decoration: BoxDecoration(
-          color: Theme.of(context).disabledColor.withOpacity(0.2),
+          color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
         ),
         padding: const EdgeInsets.symmetric(vertical: 1),
@@ -277,7 +277,7 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
       contents.add(spacer());
       contents.add(Container(
         decoration: BoxDecoration(
-          color: Theme.of(context).disabledColor.withOpacity(0.2),
+          color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
         ),
         padding: const EdgeInsets.symmetric(vertical: 1),
@@ -407,7 +407,7 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
         isScrolling
             ? Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(0),
+              color: Colors.black.withValues(alpha: 0),
             ))
             : Container()
       ],
@@ -436,7 +436,7 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
       },
       child: Container(
         decoration: BoxDecoration(
-          color: Theme.of(context).disabledColor.withOpacity(0.2),
+          color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
         ),
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),

@@ -138,7 +138,7 @@ class _CartScreenState extends State<CartScreen> {
                     child: Container(
                       constraints: const BoxConstraints.expand(height: 30),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).disabledColor.withOpacity(0.5),
+                        color: Theme.of(context).disabledColor.withValues(alpha: 0.5),
                         borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
                       ),
                       child: Icon(Icons.drag_handle, color: Theme.of(context).hintColor, size: 25),
@@ -363,7 +363,7 @@ class _CartScreenState extends State<CartScreen> {
                     onChanged: (bool? value) {
                       cartController.updateCutlery();
                     },
-                    trackColor: Theme.of(context).primaryColor.withOpacity(0.5),
+                    trackColor: Theme.of(context).primaryColor.withValues(alpha: 0.5),
                   ),
                 )
 
@@ -567,7 +567,7 @@ class CheckoutButton extends StatelessWidget {
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                 LinearProgressIndicator(
-                  backgroundColor: Theme.of(context).primaryColor.withOpacity(0.2),
+                  backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
                   value: percentage,
                 ),
               ]) : const SizedBox(),
@@ -614,7 +614,7 @@ class CheckoutButton extends StatelessWidget {
                       onChanged: (bool? value) {
                         cartController.updateCutlery();
                       },
-                      trackColor: Theme.of(context).primaryColor.withOpacity(0.5),
+                      trackColor: Theme.of(context).primaryColor.withValues(alpha: 0.5),
                     ),
                   )
                 ]),

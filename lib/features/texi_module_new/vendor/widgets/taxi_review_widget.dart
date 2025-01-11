@@ -1,7 +1,7 @@
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/readmore_widget.dart';
-import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/domain/models/taxi_provider_review_model.dart';
-import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/widgets/taxi_rating_bar.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_provider_review_model.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/widgets/taxi_rating_bar.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -89,7 +89,7 @@ class TaxiReviewWidget extends StatelessWidget {
 
             ReadMoreText(
               review!.reply ?? '',
-              style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withOpacity(0.7)),
+              style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withValues(alpha: 0.7)),
               trimMode: TrimMode.Line,
               trimLines: 3,
               colorClickableText: Theme.of(context).primaryColor,
@@ -104,7 +104,7 @@ class TaxiReviewWidget extends StatelessWidget {
 
         hasDivider ? Divider(
           height: 40, thickness: 1,
-          color: Theme.of(context).disabledColor.withOpacity(0.5),
+          color: Theme.of(context).disabledColor.withValues(alpha: 0.5),
         ) : const SizedBox(),
 
       ]),

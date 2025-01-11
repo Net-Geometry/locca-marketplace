@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/texi_module_new/taxi_favourite/controllers/taxi_favourite_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/taxi_order/controllers/taxi_order_controller.dart';
-import 'package:sixam_mart/features/texi_module_new/widgets/add_address_widget_new.dart';
 import 'package:sixam_mart/features/texi_module_new/home/widgets/banner_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/widgets/coupons_widget.dart';
 import 'package:sixam_mart/features/texi_module_new/home/widgets/my_address_widget.dart';
@@ -34,6 +34,7 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
       Get.find<TaxiHomeController>().getTaxiCouponList(false);
       // Get.find<TaxiHomeController>().getHistoryTripList(1, false);
       Get.find<TaxiOrderController>().getTripList(1, isRunning: false);
+      Get.find<TaxiFavouriteController>().getFavouriteTaxiList();
     }
   }
 
@@ -44,7 +45,6 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
         child: SafeArea(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-            // Banner Image
             BannerWidget(),
             SizedBox(height: Dimensions.paddingSizeLarge),
 

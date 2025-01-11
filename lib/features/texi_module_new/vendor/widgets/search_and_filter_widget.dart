@@ -10,9 +10,9 @@ import 'package:sixam_mart/util/styles.dart';
 class SearchAndFilterWidget extends StatefulWidget {
   final TaxiVendorController taxiVendorController;
   final int? vendorId;
-  final int? offset;
   final String? searchName;
-  const SearchAndFilterWidget({super.key, required this.taxiVendorController, this.vendorId, this.offset, this.searchName});
+  final Function(String?) searchCallback;
+  const SearchAndFilterWidget({super.key, required this.taxiVendorController, this.vendorId, required this.searchCallback, this.searchName});
 
   @override
   State<SearchAndFilterWidget> createState() => _SearchAndFilterWidgetState();
@@ -32,7 +32,7 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), blurRadius: 10, offset: const Offset(0, 10))],
+        boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.1), blurRadius: 10, offset: const Offset(0, 10))],
       ),
       width: 600,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -50,20 +50,15 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   border: Border.all(color: Theme.of(context).disabledColor, width: 1),
                 ),
-                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                child: GestureDetector(
-                  // onTap: () async {
-                  //   final result = await Get.to(() => SearchVehicleScreen(vendorId: widget.vendorId));
-                  //   if (result != null) {
-                  //     // Refresh vehicle list with search query
-                  //     vendorController.getVendorVehicleList(
-                  //         offset: 1,
-                  //         vendorId: widget.vendorId!,
-                  //         searchName: result
-                  //     );
-                  //   }
-                  // },
-                  onTap: () {/*Get.to(SearchVehicleScreen(vendorId: widget.vendorId))?.then((value) {});*/},
+                child: CustomInkWell(
+                  onTap: () {
+                    Get.to(()=> const SearchVehicleScreen())?.then((value) async {
+                      if(value != null) {
+                        widget.searchCallback(value);
+                      }
+                    });
+                  },
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   child: Icon(Icons.search, size: Dimensions.fontSizeOverLarge, color: Colors.grey,),
                 ),
               ),
@@ -75,14 +70,14 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   border: Border.all(color: Theme.of(context).primaryColor, width: 1),
                 ),
-                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                child: InkWell(
+                child: CustomInkWell(
                   onTap: () {
                     Get.bottomSheet(
-                      const VehicleFilterWidget(searchCarName: '',),
+                      VehicleFilterWidget(searchCarName: widget.searchName??'', vendorId: widget.vendorId),
                       backgroundColor: Colors.transparent, isScrollControlled: true,
                     );
                   },
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   child: Icon(Icons.filter_list_outlined, size: Dimensions.fontSizeOverLarge, color: Theme.of(context).primaryColor),
                 ),
               )

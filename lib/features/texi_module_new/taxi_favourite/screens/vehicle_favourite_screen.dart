@@ -46,8 +46,6 @@ class VehicleFavouriteScreenState extends State<VehicleFavouriteScreen> with Sin
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: AuthHelper.isLoggedIn() ? SafeArea(child: Column(children: [
 
-        WebScreenTitleWidget(title: 'favourite'.tr),
-
         SizedBox(
           width: Dimensions.webMaxWidth,
           child: Container(

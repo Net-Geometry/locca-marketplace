@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/review/widgets/rating_progress_widget.dart';
-import 'package:sixam_mart/features/texi_module_new/vehicle_details_screen/widgets/taxi_rating_bar.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/widgets/taxi_rating_bar.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/util/styles.dart';

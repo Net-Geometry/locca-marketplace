@@ -544,7 +544,7 @@ class TaxiLocationController extends GetxController implements GetxService {
             points: zonesLatLng,
             strokeWidth: 2,
             strokeColor: Get.theme.colorScheme.primary,
-            fillColor: Get.theme.colorScheme.primary.withOpacity(.2),
+            fillColor: Get.theme.colorScheme.primary.withValues(alpha: .2),
           ),
         );
       }

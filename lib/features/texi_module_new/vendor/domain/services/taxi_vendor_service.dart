@@ -1,4 +1,5 @@
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
+import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_provider_review_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicle_category_model.dart';
 import 'package:sixam_mart/features/texi_module_new/vendor/domain/models/vendor_vehicles_model.dart';
@@ -17,13 +18,25 @@ class TaxiVendorService implements TaxiVendorServiceInterface {
   }
 
   @override
-  Future<VendorVehiclesModel?> getVendorVehicleList({required int offset, required int providerId, int? categoryId, String? searchName}) async{
-    return await taxiVendorRepositoryInterface.getVendorVehicleList(offset: offset, providerId: providerId, categoryId: categoryId, searchName: searchName);
+  Future<VendorVehiclesModel?> getVendorVehicleList({
+    required int offset, required int providerId, int? categoryId, String? searchName,
+    double? minPrice, double? maxPrice, List<int>? brandIds, List<int>? seatingCapacity,
+    bool? airCondition, bool? nonAirCondition}) async{
+    return await taxiVendorRepositoryInterface.getVendorVehicleList(
+        offset: offset, providerId: providerId, categoryId: categoryId, searchName: searchName,
+      minPrice: minPrice, maxPrice: maxPrice, brandIds: brandIds, seatingCapacity: seatingCapacity,
+      airCondition: airCondition, nonAirCondition: nonAirCondition,
+    );
   }
 
   @override
   Future<VendorVehicleCategoryModel?> getVendorVehicleCategoryList() async{
     return await taxiVendorRepositoryInterface.getVendorVehicleCategoryList();
+  }
+
+  @override
+  Future<TaxiProviderReviewModel?> getTaxiProviderReviewDetails({int? offset, required int id}) async{
+    return await taxiVendorRepositoryInterface.getTaxiProviderReviewDetails(id: id);
   }
 
   // @override

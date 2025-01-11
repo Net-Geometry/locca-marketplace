@@ -49,7 +49,7 @@ class _AnimatedMapIconMinimisedState extends State<AnimatedMapIconMinimised> wit
                   crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.end, mainAxisSize: MainAxisSize.min,
                   children: List.generate(9, (index){
                     return  Icon(Icons.circle, size: index == 8 ? Dimensions.pickMapIconSize * 0.06 : Dimensions.pickMapIconSize * 0.03,
-                      color: Theme.of(context).colorScheme.primary.withOpacity(value),
+                      color: Theme.of(context).colorScheme.primary.withValues(alpha: value),
                     );
                   }),
                 ),

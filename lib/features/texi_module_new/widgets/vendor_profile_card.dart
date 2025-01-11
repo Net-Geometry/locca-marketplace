@@ -20,7 +20,7 @@ class VendorProfileCard extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(50),
                 border: Border.all(color: Theme.of(context).cardColor, width: 2),
-                boxShadow: [BoxShadow(color: Colors.grey.shade50.withOpacity(1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
+                boxShadow: [BoxShadow(color: Colors.grey.shade50.withValues(alpha: 1), blurRadius: 1, offset: const Offset(0.005, 0.005))],
               ),
               child: ClipRRect(borderRadius: BorderRadius.circular(50), child: Image.asset(Images.carToyota, fit: BoxFit.cover),),
             ),

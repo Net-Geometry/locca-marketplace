@@ -6,6 +6,7 @@ import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_loader.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
+import 'package:sixam_mart/features/address/screens/address_screen.dart';
 import 'package:sixam_mart/features/home/widgets/module_view.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/common/widgets/headers_title_widget.dart';
@@ -50,7 +51,7 @@ class MyAddressWidget extends StatelessWidget {
                 child: HeadersTitleWidget(
                   title: "my_address".tr,
                   onSeeAllPressed: (){
-
+                    Get.to(()=> const AddressScreen());
                   },
                 ),
               ),

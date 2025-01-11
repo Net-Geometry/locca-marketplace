@@ -9,23 +9,22 @@ import 'package:sixam_mart/common/widgets/no_data_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class TaxiView extends StatefulWidget {
+class FavouriteTaxiView extends StatefulWidget {
   final List<VehicleModel?>? vehicles;
-  // final List<Provider?>? providers;
   final List<TaxiVendorModel?>? providers;
   final bool isProvider;
   final EdgeInsetsGeometry padding;
   final bool isScrollable;
   final int shimmerLength;
   final String? noDataText;
-  const TaxiView({super.key, required this.providers, required this.vehicles, required this.isProvider, this.isScrollable = false,
+  const FavouriteTaxiView({super.key, required this.providers, required this.vehicles, required this.isProvider, this.isScrollable = false,
     this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.paddingSizeDefault), this.noDataText});
 
   @override
-  State<TaxiView> createState() => _TaxiViewState();
+  State<FavouriteTaxiView> createState() => _FavouriteTaxiViewState();
 }
 
-class _TaxiViewState extends State<TaxiView> {
+class _FavouriteTaxiViewState extends State<FavouriteTaxiView> {
   @override
   Widget build(BuildContext context) {
     bool isNull = true;
@@ -48,11 +47,8 @@ class _TaxiViewState extends State<TaxiView> {
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           mainAxisSpacing: Dimensions.paddingSizeSmall,
-          // childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.isProvider ? (1/0.6)
-          //     : ResponsiveHelper.isMobile(context) ? widget.providers != null && widget.isProvider ? 2 : 3.8
-          //     : 3.3,
           mainAxisExtent: widget.isProvider ? 280 : 350,
-          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.providers != null  ? 3 : 3,
+          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
         shrinkWrap: widget.isScrollable ? false : true,
@@ -61,7 +57,7 @@ class _TaxiViewState extends State<TaxiView> {
         itemBuilder: (context, index) {
           return widget.providers != null && widget.isProvider
               ? FavouriteVendorCard(provider: widget.providers![index]!)
-              : VehicleCard(vehicle: widget.vehicles![index]!, index: index);
+              : VehicleCard(vehicle: widget.vehicles![index]!, index: index, fromFavourite: true);
         },
       ) : NoDataScreen(text: widget.noDataText ?? 'no_vehicle_available'.tr,)
           : GridView.builder(
@@ -106,14 +102,14 @@ class NewOnShimmerView extends StatelessWidget {
                 child: Stack(clipBehavior: Clip.none, children: [
                   Container(
                     height: double.infinity, width: double.infinity,
-                    color: Theme.of(context).primaryColor.withOpacity(0.1),
+                    color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                   ),
 
                   Positioned(
                     top: 15, right: 15,
                     child: Container(
                       padding: const EdgeInsets.all(2),
-                      decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).cardColor.withOpacity(0.8)),
+                      decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).cardColor.withValues(alpha: 0.8)),
                       child: Icon(Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
                     ),
                   ),
@@ -158,7 +154,7 @@ class NewOnShimmerView extends StatelessWidget {
                       Container(
                         height: 10, width: 70,
                         padding: const EdgeInsets.symmetric(vertical: 3, horizontal: Dimensions.paddingSizeSmall),
-                        decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                        decoration: BoxDecoration(color: Theme.of(context).primaryColor.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
                       ),
 
                       Container(

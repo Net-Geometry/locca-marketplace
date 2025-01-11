@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/features/texi_module_new/common/models/taxi_brand_model.dart';
 import 'package:sixam_mart/features/texi_module_new/common/models/trip_model.dart';
 import 'package:sixam_mart/features/texi_module_new/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/texi_module_new/home/domain/models/selected_cars_model.dart';
@@ -62,6 +63,9 @@ class TaxiHomeController extends GetxController implements GetxService {
 
   TripModel? _tripHistory;
   TripModel? get tripHistory => _tripHistory;
+
+  TaxiBrandModel? _taxiBrandModel;
+  TaxiBrandModel? get taxiBrandModel => _taxiBrandModel;
 
   void initFilterSetup() {
     _tripType = 'hourly';
@@ -203,6 +207,26 @@ class TaxiHomeController extends GetxController implements GetxService {
     update();
   }
 
+  Future<void> getTaxiBrandList(int offset, {bool reload = true}) async {
+    if(reload) {
+      _taxiBrandModel = null;
+      update();
+    }
+    TaxiBrandModel? brand;
+    brand = await taxiHomeServiceInterface.getTaxiBrandList(offset);
+    if (brand != null) {
+      if (offset == 1) {
+        _taxiBrandModel = brand;
+      }else {
+        _taxiBrandModel!.totalSize = brand.totalSize;
+        _taxiBrandModel!.offset = brand.offset;
+        _taxiBrandModel!.brands!.addAll(brand.brands!);
+      }
+      update();
+    }
+
+  }
+
   void selectTripFilter(String type) {
     _tripType = type;
     update();
@@ -214,8 +238,8 @@ class TaxiHomeController extends GetxController implements GetxService {
     update();
   }
 
-  void addBrand(int id, {bool isRemove = false}) {
-    if(isRemove) {
+  void addOrRemoveBrand(int id, {bool isRemove = false}) {
+    if(_brandIds.contains(id)) {
       _brandIds.removeWhere((i)=> (i==id));
     } else {
       _brandIds.add(id);
