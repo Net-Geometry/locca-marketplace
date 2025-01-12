@@ -207,7 +207,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
                           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                            Text('By placing the booking you are agreed to the', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),),
+                            Text('by_placing_the_booking_you_are_agreed_to_the'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),),
 
                             InkWell(
                               onTap: (){
@@ -217,7 +217,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                                 );
                               },
                               child: Row(children: [
-                                Text('Terms & Conditions', style: robotoRegular.copyWith(
+                                Text('terms_and_conditions'.tr, style: robotoRegular.copyWith(
                                   fontSize: Dimensions.fontSizeSmall,
                                   color: Theme.of(context).primaryColor,
                                   decoration: TextDecoration.underline,

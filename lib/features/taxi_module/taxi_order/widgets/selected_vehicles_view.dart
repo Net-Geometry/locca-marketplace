@@ -174,20 +174,23 @@ class _TripVehicleCardState extends State<TripVehicleCard> {
           ),
           const SizedBox(width: Dimensions.paddingSizeSmall),
 
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-            Padding(padding: const EdgeInsets.only(bottom: 8),
-              child: Text('${widget.tripDetails.vehicleDetails!.name}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis,),
-            ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text('${widget.tripDetails.vehicleDetails!.name}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis,),
+              ),
 
-            RichText(text: TextSpan(children: <TextSpan>[
+              RichText(text: TextSpan(children: <TextSpan>[
 
-              TextSpan(text: '${'quantity'.tr}: ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey.shade800)),
+                TextSpan(text: '${'quantity'.tr}: ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey.shade800)),
 
-              TextSpan(text: '${widget.tripDetails.quantity}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.black))
-            ]))
+                TextSpan(text: '${widget.tripDetails.quantity}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.black))
+              ]))
 
-          ]),
+            ]),
+          ),
         ]),
 
         if(widget.tripDetails.licensePlateNumber != null && widget.tripDetails.licensePlateNumber!.isNotEmpty)
