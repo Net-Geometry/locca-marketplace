@@ -91,6 +91,9 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
             },
             selectionMode: DateRangePickerSelectionMode.single,
             initialSelectedDate: selectTripDate ?? DateTime.now(),
+            selectableDayPredicate: (DateTime val) {
+              return val.isAfter(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day-1));
+            }
           ),
         ),
 
