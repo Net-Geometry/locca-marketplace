@@ -3,12 +3,14 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/checkout_vehicle_card.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/taxi_coupon_bottom_sheet.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/checkout_terms_and_condition.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/confirm_booking_request_bottom_sheet.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -29,6 +31,7 @@ class TaxiCheckoutScreen extends StatefulWidget {
 
 class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
   TextEditingController couponTextController = TextEditingController();
+  TextEditingController noteTextController = TextEditingController();
 
   @override
   void initState() {
@@ -97,7 +100,20 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
                         Text('promo_code'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
 
-                        Text('${'add_voucher'.tr} +', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey),),
+                        CustomInkWell(
+                          onTap: () {
+                            Get.bottomSheet(
+                              const CheckoutCouponBottomSheet(),
+                              backgroundColor: Colors.transparent, isScrollControlled: true,
+                            ).then((val) {
+                              if(val != null) {
+                                couponTextController.text = val;
+                              }
+                            });
+                          },
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                          child: Text('${'add_voucher'.tr} +', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey),),
+                        ),
                       ]),
 
                       Padding(
@@ -149,26 +165,17 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                     //Additional Notes
                     Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      Text('Additional Notes', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                      Text('additional_note'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
 
                       Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                        child: TextField(
+                        child: CustomTextField(
+                          controller: noteTextController,
+                          titleText: 'ex_please_provide_good_conditioned_vehicle'.tr,
+                          showLabelText: false,
                           maxLines: 3,
-                          decoration: InputDecoration(
-                            hintText: 'Ex: Please provide good conditioned vehicle',
-                            hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault,),
-                            filled: true,
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              borderSide: const BorderSide(color: Color(0xff039d5533), width: 1,),
-                            ),
-                            enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              borderSide: BorderSide(color: Colors.grey[300]!, width: 1,),
-                            ),
-                            focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              borderSide: BorderSide(color: Colors.grey[400]!, width: 1.5,),
-                            ),
-                            contentPadding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-                          ),
+                          inputType: TextInputType.multiline,
+                          inputAction: TextInputAction.done,
+                          capitalization: TextCapitalization.sentences,
                         ),
                       )
                     ]),
