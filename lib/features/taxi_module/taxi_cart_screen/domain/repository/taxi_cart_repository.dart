@@ -27,7 +27,7 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
   }
 
   @override
-  Future<Response> tripBook({required double tripAmount, required String tripType, required int providerId}) async {
+  Future<Response> tripBook({required double tripAmount, required String tripType, required int providerId, required String note, String? guestName, String? guestPhone, String? guestEmail}) async {
     Map<String, dynamic> data = {
       "trip_amount": tripAmount,
       "trip_type": tripType,
@@ -35,7 +35,15 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
       "coupon_code": '',
       "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude??0,
       "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude??0,
+      "order_note": note,
     };
+    if(!AuthHelper.isLoggedIn()) {
+      data.addAll({
+        "contact_person_name": guestName,
+        "contact_person_number": guestPhone,
+        "contact_person_email": guestEmail,
+      });
+    }
     Response response = await apiClient.postData('${AppConstants.tripBookingUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', data);
     return response;
   }

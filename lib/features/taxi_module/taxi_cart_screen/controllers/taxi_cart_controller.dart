@@ -186,11 +186,11 @@ class TaxiCartController extends GetxController implements GetxService {
   }
 
 
-  Future<bool> tripBook({required double tripAmount, required String tripType, required int providerId}) async {
+  Future<bool> tripBook({required double tripAmount, required String tripType, required int providerId, required String note, String? guestName, String? guestPhone, String? guestEmail}) async {
     _isLoading = true;
     bool success = false;
     update();
-    Response response = await taxiCartServiceInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId);
+    Response response = await taxiCartServiceInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId, note: note, guestName: guestName, guestPhone: guestPhone, guestEmail: guestEmail);
     if(response.statusCode == 200) {
       success = true;
       if(response.body != null) {

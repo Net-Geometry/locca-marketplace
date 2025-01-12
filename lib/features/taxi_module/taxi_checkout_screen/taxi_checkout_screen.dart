@@ -1,9 +1,12 @@
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/custom/taxi_common_button.dart';
@@ -12,9 +15,9 @@ import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/c
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/checkout_vehicle_card.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/taxi_coupon_bottom_sheet.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/checkout_terms_and_condition.dart';
-import 'package:sixam_mart/features/taxi_module/widgets/confirm_booking_request_bottom_sheet.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/images.dart';
 
 import '../../../util/dimensions.dart';
@@ -32,6 +35,14 @@ class TaxiCheckoutScreen extends StatefulWidget {
 class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
   TextEditingController couponTextController = TextEditingController();
   TextEditingController noteTextController = TextEditingController();
+
+  TextEditingController guestNameTextEditingController = TextEditingController();
+  TextEditingController guestNumberTextEditingController = TextEditingController();
+  TextEditingController guestEmailController = TextEditingController();
+  FocusNode guestNameNode = FocusNode();
+  FocusNode guestNumberNode = FocusNode();
+  FocusNode guestEmailNode = FocusNode();
+  String? countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode ?? Get.find<LocalizationController>().locale.countryCode;
 
   @override
   void initState() {
@@ -61,100 +72,158 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
           return Column(children: [
             Expanded(
               child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                  padding: const EdgeInsets.symmetric(/*horizontal: Dimensions.paddingSizeLarge, */vertical: Dimensions.paddingSizeSmall),
                   child: Column(children: [
 
                     //Selected Vehicle
-                    Column(children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                      child: Column(children: [
 
-                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                        Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                          Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
-                        CustomInkWell(
-                          onTap: ()=> Get.back(),
-                          radius: Dimensions.radiusSmall,
-                          child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
+                          CustomInkWell(
+                            onTap: ()=> Get.back(),
+                            radius: Dimensions.radiusSmall,
+                            child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
+                          ),
+                        ]),
+
+                        ListView.builder(
+                          itemCount: taxiCartController.cartList.length,
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            return CheckoutVehicleCard(cart: taxiCartController.cartList[index]);
+                          },
                         ),
                       ]),
-
-                      ListView.builder(
-                        itemCount: taxiCartController.cartList.length,
-                        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemBuilder: (context, index) {
-                          return CheckoutVehicleCard(cart: taxiCartController.cartList[index]);
-                        },
-                      ),
-                    ]),
+                    ),
 
                     Container(height: Dimensions.paddingSizeExtraSmall,
                       margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                       color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
                     ),
 
-                    //promo code
-                    Column(children: [
-                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    if(AuthHelper.isGuestLoggedIn())
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('delivery_information'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor)),
 
-                        Text('promo_code'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
+                          CustomTextField(
+                            labelText: 'contact_person_name'.tr,
+                            titleText: 'write_name'.tr,
+                            inputType: TextInputType.name,
+                            controller: guestNameTextEditingController,
+                            nextFocus: guestNumberNode,
+                            capitalization: TextCapitalization.words,
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                        CustomInkWell(
-                          onTap: () {
-                            Get.bottomSheet(
-                              const CheckoutCouponBottomSheet(),
-                              backgroundColor: Colors.transparent, isScrollControlled: true,
-                            ).then((val) {
-                              if(val != null) {
-                                couponTextController.text = val;
-                              }
-                            });
-                          },
-                          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                          child: Text('${'add_voucher'.tr} +', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey),),
+                          CustomTextField(
+                            labelText: 'contact_person_number'.tr,
+                            titleText: 'write_number'.tr,
+                            controller: guestNumberTextEditingController,
+                            focusNode: guestNumberNode,
+                            nextFocus: guestEmailNode,
+                            inputType: TextInputType.phone,
+                            isPhone: true,
+                            onCountryChanged: (CountryCode countryCode) {
+                              countryDialCode = countryCode.dialCode;
+                            },
+                            countryDialCode: countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                          CustomTextField(
+                            titleText: 'enter_email'.tr,
+                            labelText: 'email'.tr,
+                            controller: guestEmailController,
+                            focusNode: guestEmailNode,
+                            inputAction: TextInputAction.done,
+                            inputType: TextInputType.emailAddress,
+                            prefixIcon: Icons.mail,
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
+                        ]),
+                      ),
+
+                    if(AuthHelper.isLoggedIn())
+                      Column(children: [
+                        Container(
+                          height: Dimensions.paddingSizeExtraSmall,
+                          margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                          color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                          child: Column(children: [
+                            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                              Text('promo_code'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+
+                              CustomInkWell(
+                                onTap: () {
+                                  Get.bottomSheet(
+                                    const CheckoutCouponBottomSheet(),
+                                    backgroundColor: Colors.transparent, isScrollControlled: true,
+                                  ).then((val) {
+                                    if(val != null) {
+                                      couponTextController.text = val;
+                                    }
+                                  });
+                                },
+                                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                child: Text('${'add_voucher'.tr} +', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey),),
+                              ),
+                            ]),
+
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                              child: SizedBox(height: 46,
+                                child: TextField(
+                                  controller: couponTextController,
+                                  decoration: InputDecoration(
+                                    prefixIcon: Icon(Icons.discount_outlined, size: Dimensions.fontSizeLarge,),
+                                    hintText: 'enter_promo_code'.tr,
+                                    hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault),
+                                    filled: true,
+                                    suffixIcon: Padding(padding: const EdgeInsets.only(right: 6, top: 6, bottom: 6),
+                                      child: !taxiCartController.isCouponLoading ? TaxiCommonButton(
+                                        label: 'apply'.tr,
+                                        color: Theme.of(context).primaryColor,
+                                        onPressed: () {
+                                          taxiCartController.applyTaxiCoupon(couponTextController.text, subtotal, providerId);
+                                          // showModalBottomSheet(
+                                          //   context: context,
+                                          //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: true, isBooking: true,),
+                                          // );
+                                        },
+                                        minWidth: 77, minHeight: 34,
+                                      ) : const Center(child: SizedBox(height: 20, width: 20, child: CircularProgressIndicator())),
+                                    ),
+                                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                      borderSide: const BorderSide(color: Color(0xff039d5533), width: 1,),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                      borderSide: BorderSide(color: Colors.grey[300]!, width: 1,),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                      borderSide: BorderSide(color: Colors.grey[400]!, width: 1.5,),
+                                    ),
+                                    contentPadding: const EdgeInsets.symmetric(horizontal: 13),
+                                  ),
+                                ),
+                              ),
+                            )
+                          ]),
                         ),
                       ]),
-
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-                        child: SizedBox(height: 46,
-                          child: TextField(
-                            controller: couponTextController,
-                            decoration: InputDecoration(
-                              prefixIcon: Icon(Icons.discount_outlined, size: Dimensions.fontSizeLarge,),
-                              hintText: 'enter_promo_code'.tr,
-                              hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault),
-                              filled: true,
-                              suffixIcon: Padding(padding: const EdgeInsets.only(right: 6, top: 6, bottom: 6),
-                                child: !taxiCartController.isCouponLoading ? TaxiCommonButton(
-                                  label: 'apply'.tr,
-                                  color: Theme.of(context).primaryColor,
-                                  onPressed: () {
-                                    taxiCartController.applyTaxiCoupon(couponTextController.text, subtotal, providerId);
-                                    // showModalBottomSheet(
-                                    //   context: context,
-                                    //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: true, isBooking: true,),
-                                    // );
-                                  },
-                                  minWidth: 77, minHeight: 34,
-                                ) : const Center(child: SizedBox(height: 20, width: 20, child: CircularProgressIndicator())),
-                              ),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                borderSide: const BorderSide(color: Color(0xff039d5533), width: 1,),
-                              ),
-                              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                borderSide: BorderSide(color: Colors.grey[300]!, width: 1,),
-                              ),
-                              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                borderSide: BorderSide(color: Colors.grey[400]!, width: 1.5,),
-                              ),
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 13),
-                            ),
-                          ),
-                        ),
-                      )
-                    ]),
 
                     Container(
                       height: Dimensions.paddingSizeExtraSmall,
@@ -163,22 +232,25 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                     ),
 
                     //Additional Notes
-                    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      Text('additional_note'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                        Text('additional_note'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
 
-                      Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                        child: CustomTextField(
-                          controller: noteTextController,
-                          titleText: 'ex_please_provide_good_conditioned_vehicle'.tr,
-                          showLabelText: false,
-                          maxLines: 3,
-                          inputType: TextInputType.multiline,
-                          inputAction: TextInputAction.done,
-                          capitalization: TextCapitalization.sentences,
-                        ),
-                      )
-                    ]),
+                        Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                          child: CustomTextField(
+                            controller: noteTextController,
+                            titleText: 'ex_please_provide_good_conditioned_vehicle'.tr,
+                            showLabelText: false,
+                            maxLines: 3,
+                            inputType: TextInputType.multiline,
+                            inputAction: TextInputAction.done,
+                            capitalization: TextCapitalization.sentences,
+                          ),
+                        )
+                      ]),
+                    ),
 
                     Container(
                       height: Dimensions.paddingSizeExtraSmall,
@@ -188,7 +260,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
                     //Bill Details
                     Padding(
-                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
                       child: BillDetailsWidget(
                         tripCost: tripCost, tripDiscountCost: tripDiscount, couponDiscountCost: couponDiscount,
                         subtotal: subtotal, vat: vat, serviceFee: serviceFee,
@@ -256,16 +328,34 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                   child: CustomButton(
                     buttonText: 'confirm_booking'.tr,
                     isLoading: taxiCartController.isLoading,
-                    onPressed: () {
-                      taxiCartController.tripBook(tripAmount: total, tripType: rentalType, providerId: providerId).then((success) {
-                        if(success) {
-                          // Get.offAllNamed(RouteHelper.getInitialRoute());
-                          // showModalBottomSheet(
-                          //   context: Get.context!,
-                          //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: false),
-                          // );
-                        }
-                      });
+                    onPressed: () async {
+                      String numberWithCountryCode = countryDialCode! + guestNumberTextEditingController.text;
+                      PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
+                      numberWithCountryCode = phoneValid.phone;
+
+                      if(AuthHelper.isGuestLoggedIn() && guestNameTextEditingController.text.isEmpty) {
+                        showCustomSnackBar('please_enter_contact_person_name'.tr);
+                      } else if(AuthHelper.isGuestLoggedIn() && guestNumberTextEditingController.text.isEmpty) {
+                        showCustomSnackBar('please_enter_contact_person_number'.tr);
+                      } else if(!phoneValid.isValid) {
+                        showCustomSnackBar('invalid_phone_number'.tr);
+                      } else if (AuthHelper.isGuestLoggedIn() && guestEmailController.text.isEmpty) {
+                        showCustomSnackBar('please_enter_contact_person_email'.tr);
+                      } else {
+                        taxiCartController.tripBook(
+                          tripAmount: total, tripType: rentalType, providerId: providerId, note: noteTextController.text,
+                          guestName: guestNameTextEditingController.text, guestPhone: numberWithCountryCode,
+                          guestEmail: guestEmailController.text,
+                        ).then((success) {
+                          if(success) {
+                            // Get.offAllNamed(RouteHelper.getInitialRoute());
+                            // showModalBottomSheet(
+                            //   context: Get.context!,
+                            //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: false),
+                            // );
+                          }
+                        });
+                      }
                     },
                   ),
                 ),

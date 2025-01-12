@@ -4,6 +4,7 @@ import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/domain/repository/taxi_order_repository_interface.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
@@ -19,7 +20,7 @@ class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
 
   @override
   Future delete(int? id) async {
-    Response response = await apiClient.putData('${AppConstants.tripCancelUri}?trip_id=$id', {'_method': 'put'});
+    Response response = await apiClient.putData('${AppConstants.tripCancelUri}?trip_id=$id${!AuthHelper.isLoggedIn() ? '&guest_id=${AuthHelper.getGuestId()}' : ''}', {'_method': 'put'});
     return response.statusCode == 200;
   }
 
@@ -44,7 +45,7 @@ class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
   Future<TripDetailsModel?> getTripDetails({required int id}) async {
     TripDetailsModel? tripDetailsModel;
 
-    Response response = await apiClient.getData('${AppConstants.tripDetailsUri}?trip_id=$id');
+    Response response = await apiClient.getData('${AppConstants.tripDetailsUri}?trip_id=$id${!AuthHelper.isLoggedIn() ? '&guest_id=${AuthHelper.getGuestId()}' : ''}');
     if (response.statusCode == 200) {
       tripDetailsModel = TripDetailsModel.fromJson(response.body);
     }
@@ -65,7 +66,7 @@ class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
         "payment_platform": 'app'
       });
     }
-    return await apiClient.postData(AppConstants.tripPaymentUri, body);
+    return await apiClient.postData('${AppConstants.tripPaymentUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', body);
   }
 
   @override
@@ -89,7 +90,7 @@ class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
       "rating": rating,
       "comment": comment,
     };
-    Response response = await apiClient.postData(AppConstants.addTaxiReviewUri, data);
+    Response response = await apiClient.postData('${AppConstants.addTaxiReviewUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', data);
     return response.statusCode == 200;
   }
   
