@@ -1,0 +1,399 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
+import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
+import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/common/widgets/quantity_button.dart';
+import 'package:sixam_mart/features/taxi_module/common/widgets/rant_cart_widget.dart';
+import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/taxi_module/custom/taxi_common_button.dart';
+import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
+import 'package:sixam_mart/features/taxi_module/vendor/screens/vendor_detail_screen.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/trip_type_card.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/vehicle_details_banner.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/vehicle_grid_item.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+
+class VehicleDetailsScreen extends StatefulWidget {
+  final int? vehicleId;
+  const VehicleDetailsScreen({super.key, required this.vehicleId});
+
+  @override
+  State<VehicleDetailsScreen> createState() => _VehicleDetailsScreenState();
+}
+
+class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
+
+  List<CategoryModel> _categoryList = [];
+  int cartQuantity = 1;
+
+  @override
+  void initState() {
+    super.initState();
+
+    Get.find<TaxiHomeController>().getVehicleDetails(widget.vehicleId!);
+    int isExistInCartPosition = Get.find<TaxiCartController>().isExistInCart(widget.vehicleId!);
+    if(isExistInCartPosition != -1) {
+      cartQuantity = Get.find<TaxiCartController>().getCartQuantity(isExistInCartPosition);
+    }
+
+  }
+
+  void generateCategories(VehicleModel? vehicle) {
+    _categoryList = [];
+    if(vehicle != null) {
+      if(vehicle.avgRating != '0') {
+        _categoryList.add(CategoryModel(icon: Images.taxiStarIcon, name: vehicle.avgRating!));
+      }
+      if(vehicle.type != null) {
+        _categoryList.add(CategoryModel(icon: Images.taxiCarSideIcon, name: vehicle.type!));
+      }
+      if(vehicle.seatingCapacity != null) {
+        _categoryList.add(CategoryModel(icon: Images.taxiSeatIcon, name: vehicle.seatingCapacity!));
+      }
+      if(vehicle.airCondition!) {
+        _categoryList.add(CategoryModel(icon: Images.taxiACIcon, name: 'AC'));
+      }
+      if(vehicle.transmissionType != null) {
+        _categoryList.add(CategoryModel(icon: Images.taxiAutomaticIcon, name: vehicle.transmissionType!));
+      }
+      if(vehicle.engineCapacity != null) {
+        _categoryList.add(CategoryModel(icon: Images.taxiLiterIcon, name: '${vehicle.engineCapacity!} L'));
+      }
+      if(vehicle.fuelType != null) {
+        _categoryList.add(CategoryModel(icon: Images.taxiPetrolIcon, name: vehicle.fuelType!));
+      }
+
+    }
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+
+    return Scaffold(
+      // appBar: CustomAppBar(title: 'vehicle_details'.tr),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios),
+          onPressed: () => Get.back(),
+        ),
+        title: Text('vehicle_details'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        centerTitle: true,
+        actions: const [RantCartWidget(), SizedBox(width: Dimensions.paddingSizeSmall)],
+      ),
+      body: GetBuilder<TaxiHomeController>(
+        builder: (taxiHomeController) {
+          VehicleModel? vehicle = taxiHomeController.vehicleDetailsModel;
+          generateCategories(vehicle);
+
+          return vehicle != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                  VehicleDetailsBanner(taxiHomeController: taxiHomeController),
+                  const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Container(
+                        margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
+                        ),
+
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                            Text(vehicle.name??'', style: robotoBold),
+
+                            Container(
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                border: Border.all(color: Theme.of(context).disabledColor, width: 0.3),
+                                color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+                              ),
+                              child: Row(children: [
+
+                                Text('similar_vehicle'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                    color: Theme.of(context).cardColor,
+                                  ),
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                  child: Text(
+                                    '${vehicle.vehicleIdentitiesCount??0}',
+                                    style: robotoMedium.copyWith(fontSize: 14),
+                                  ),
+                                ),
+                              ]),
+                            ),
+                          ]),
+
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                            child: Text(
+                              vehicle.description??'',
+                              textAlign: TextAlign.start,
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                            ),
+                          ),
+
+                          GridView.builder(
+                            shrinkWrap: true,
+                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              mainAxisSpacing: 8,
+                              crossAxisSpacing: 8,
+                              childAspectRatio: 3,
+                            ),
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount: _categoryList.length,
+                            itemBuilder: (context, index) {
+                              return VehicleGridItem(
+                                label: _categoryList[index].name,
+                                assetImage: _categoryList[index].icon,
+                              );
+                            }),
+                        ]),
+                      ),
+
+                      //Trip Type
+                      (vehicle.tripHourly! || vehicle.tripDistance!) ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+
+                          Padding(
+                            padding: const EdgeInsets.only(top: 19, bottom: 10),
+                            child: Text("trip_type".tr, style: robotoBold.copyWith(fontSize: 14)),
+                          ),
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                            Expanded(child: vehicle.tripHourly! ? TripTypeCard(
+                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked,
+                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
+                            ) : const SizedBox()),
+                            SizedBox(width: vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
+
+                            Expanded(child: vehicle.tripDistance! ? TripTypeCard(
+                              tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0), fareType: ' /km', indicatorIcon: Icons.radio_button_off,
+                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
+                            ) : const SizedBox()),
+                          ]),
+                        ],
+                      ) : const SizedBox(),
+
+                      //provider
+                      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 19, bottom: 10),
+                          child: Text("vendor1".tr, style: robotoBold.copyWith(fontSize: 14)),
+                        ),
+
+                        vehicle.provider != null ? Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.2), blurRadius: 10, )],
+                            border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
+                          ),
+                          child: CustomInkWell(
+                            onTap: () {
+                              Get.to(()=> VendorDetailScreen(vendorId: vehicle.providerId));
+                            },
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+                            radius: Dimensions.radiusDefault,
+                            child: Row(children: [
+
+                              Container(
+                                height: 55, width: 55,
+                                decoration: BoxDecoration(borderRadius: BorderRadius.circular(50), border: Border.all(color: Colors.grey.shade200, width: 1)),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(50),
+                                  child: CustomImage(image: vehicle.provider!.logoFullUrl??'', width: double.infinity, fit: BoxFit.cover),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+
+                              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                                Text(vehicle.provider!.name??'', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+
+                                Row(mainAxisAlignment: MainAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                                  const Icon(Icons.star, color: Colors.amber, size: 12),
+                                  Text('${vehicle.provider!.avgRating??0}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                  Text(' (${vehicle.provider!.ratingCount??0}+)', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                ]),
+                              ]),
+                            ]),
+                          ),
+                        ) : const SizedBox(),
+                      ]),
+
+
+                      const SizedBox(height: 15),
+                    ]),
+                  ),
+
+                ]),
+              ),
+            ),
+
+            GetBuilder<TaxiCartController>(builder: (taxiCartController) {
+              return GetBuilder<TaxiLocationController>(builder: (locationController) {
+                double durationOrTime = locationController.tripType == 'hourly' ? double.tryParse(locationController.estimateTimeController.text)??0 : locationController.distance??0;
+                int isExistInCartPosition = taxiCartController.isExistInCart(vehicle.id);
+                int quantity = 1;
+                int cartId = 0;
+                if(isExistInCartPosition != -1) {
+                  quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
+                  cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
+                  // cartQuantity = quantity;
+                }
+
+                return Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), blurRadius: 10)],
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
+                  child: Column(children: [
+
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                      Text('${'estimated'.tr} ${durationOrTime.toStringAsFixed(2)} ${locationController.tripType == 'hourly' ? 'hr'.tr : 'min'.tr}', style: robotoRegular.copyWith(fontSize: 14),),
+
+                      Text(PriceConverter.convertPrice((locationController.tripType == 'hourly' ? vehicle.hourlyPrice??0 : vehicle.distancePrice??0) * durationOrTime), style: robotoBold.copyWith(fontSize: 18))
+                    ]),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    SafeArea(child: Row(children: [
+
+                      isExistInCartPosition != -1 ? Expanded(flex: 2, child: Row(children: [
+                        QuantityButton(
+                          onTap: taxiCartController.isLoading ? null : () {
+                            if (quantity > 1) {
+                              setState(() {
+                                cartQuantity--;
+                              });
+                              // taxiCartController.setQuantity(false, isExistInCartPosition, 5);
+                            }else {
+                              taxiCartController.removeFromCart(cartId);
+                            }
+                          },
+                          isIncrement: false,
+                          showRemoveIcon: quantity == 1,
+                        ),
+
+                        Text(
+                          cartQuantity.toString(),
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                        ),
+
+                        QuantityButton(
+                          onTap: taxiCartController.isLoading ? null : () {
+                            setState(() {
+                              cartQuantity++;
+                            });
+                            // taxiCartController.setQuantity(true, isExistInCartPosition, 5);
+                          },
+                          isIncrement: true,
+                          color: taxiCartController.isLoading ? Theme.of(context).disabledColor : null,
+                        ),
+                      ])) : const SizedBox(),
+                      SizedBox(width: isExistInCartPosition != -1 ? Dimensions.paddingSizeSmall : 0),
+
+                      Expanded(flex: 5, child: CustomButton(
+                        buttonText: isExistInCartPosition != -1 ? 'update_in_cart'.tr : 'rent_this_vehicle'.tr,
+                        isLoading: taxiCartController.isLoading,
+                        onPressed: () {
+                          if(isExistInCartPosition != -1) {
+                            taxiCartController.setQuantity(true, isExistInCartPosition, count: cartQuantity);
+                          } else {
+                            _addToCart(taxiCartController, vehicle);
+                          }
+                        },
+                      )),
+
+                    ])),
+
+                  ]),
+                );
+              });
+            }),
+
+          ]) : const Center(child: CircularProgressIndicator());
+        }
+      ),
+    );
+  }
+
+  void _addToCart(TaxiCartController taxiCartController, VehicleModel vehicle) {
+    if(taxiCartController.cartList.isEmpty) {
+      Get.to(()=> TaxiLocationScreen(riderType: 'initial', vehicle: vehicle));
+    } else {
+
+      // TaxiLocationController locationController = Get.find<TaxiLocationController>();
+      CartLocation pick = CartLocation(lat: taxiCartController.carCartModel!.userData!.pickupLocation!.lat, lng: taxiCartController.carCartModel!.userData!.pickupLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName);
+      CartLocation destination = CartLocation(lat: taxiCartController.carCartModel!.userData!.destinationLocation!.lat, lng: taxiCartController.carCartModel!.userData!.destinationLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.destinationLocation!.locationName);
+
+      CarCart cart = CarCart(
+        vehicleId: vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
+        pickupTime: taxiCartController.carCartModel!.userData!.pickupTime,
+        rentalType: taxiCartController.carCartModel!.userData!.rentalType, estimatedHour: taxiCartController.carCartModel!.userData!.estimatedHours.toString(),
+        destinationTime: taxiCartController.carCartModel!.userData!.destinationTime, distance: taxiCartController.carCartModel!.userData!.distance,
+      );
+
+      if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != vehicle.providerId) {
+        Get.dialog(ConfirmationDialog(
+          icon: Images.warning,
+          title: 'are_you_sure_to_reset'.tr,
+          description: 'another_vendors_car_exist_in_your_cart'.tr,
+          onYesPressed: () {
+            Get.back();
+            Get.find<TaxiCartController>().clearTaxiCart().then((success) async {
+              if(success) {
+                await taxiCartController.addToCart(cart).then((success) {
+                  if(success) {
+                    taxiCartController.getCarCartList();
+                  }
+                });
+                // Get.back();
+              }
+            });
+
+          },
+        ), barrierDismissible: false);
+      } else {
+        taxiCartController.addToCart(cart);
+      }
+
+    }
+  }
+}
+
+class CategoryModel {
+  String icon;
+  String name;
+  CategoryModel({required this.icon, required this.name});
+}
