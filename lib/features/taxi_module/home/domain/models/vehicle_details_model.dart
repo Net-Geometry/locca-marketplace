@@ -27,7 +27,7 @@ class VehicleModel {
   int? status;
   int? newTag;
   int? totalTrip;
-  String? avgRating;
+  double? avgRating;
   int? totalReviews;
   String? createdAt;
   String? updatedAt;
@@ -110,7 +110,7 @@ class VehicleModel {
     status = json['status'];
     newTag = json['new_tag'];
     totalTrip = json['total_trip'];
-    avgRating = json['avg_rating'];
+    avgRating = json['avg_rating']?.toDouble();
     totalReviews = json['total_reviews'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -126,7 +126,7 @@ class VehicleModel {
         }
       });
     }
-    brand = json['brand'] != null ? new Brand.fromJson(json['brand']) : null;
+    brand = json['brand'] != null ? Brand.fromJson(json['brand']) : null;
     provider = json['provider'] != null
         ? Provider.fromJson(json['provider'])
         : null;

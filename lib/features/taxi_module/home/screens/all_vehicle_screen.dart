@@ -40,7 +40,7 @@ class _AllVehicleScreenState extends State<AllVehicleScreen> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: taxiHomeController.topRatedCarsModel!.vehicles!.length,
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, bottom: 50),
                   itemBuilder: (context, index) {
                     return VehicleCard(vehicle: taxiHomeController.topRatedCarsModel!.vehicles![index], index: index, fromFavourite: true);
                     },

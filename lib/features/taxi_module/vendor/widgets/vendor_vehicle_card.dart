@@ -5,6 +5,7 @@ import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/taxi_module/domain/models/vehicle_model.dart';
 import 'package:sixam_mart/features/taxi_module/vehicle_details_screen/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/vendor_vehicles_model.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
 import '../../../../util/styles.dart';
@@ -42,12 +43,12 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(widget.vehicle.name ?? '', overflow: TextOverflow.ellipsis,
-                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
+                  maxLines: 1, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
                 ),
 
                 Padding(
                   padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
-                  child: Text(widget.vehicle.provider?.name ?? '',
+                  child: Text(widget.vehicle.provider?.name ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
                     style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                   ),
                 )],
@@ -57,14 +58,17 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
             if ((widget.vehicle.tripDistance == 1 && widget.vehicle.tripHourly == 0) ||
                 (widget.vehicle.tripDistance == 1 && widget.vehicle.tripHourly == 1 &&
                     (widget.vehicle.distancePrice ?? 0) > (widget.vehicle.hourlyPrice ?? 0)))
-              Text('\$${widget.vehicle.distancePrice}', style: robotoRegular.copyWith(fontSize: 16, color: const Color(0xFF039D55))),
+            RichText(text: TextSpan(children: <TextSpan>[
+              TextSpan(text: PriceConverter.convertPrice(widget.vehicle.distancePrice), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+              TextSpan(text: ' /km', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
+            ])),
 
             if ((widget.vehicle.tripHourly == 1 && widget.vehicle.tripDistance == 0) ||
                 (widget.vehicle.tripDistance == 1 && widget.vehicle.tripHourly == 1 &&
                     (widget.vehicle.hourlyPrice ?? 0) > (widget.vehicle.distancePrice ?? 0)))
               RichText(text: TextSpan(children: <TextSpan>[
-                TextSpan(text: '\$${widget.vehicle.hourlyPrice}.00', style: robotoBold.copyWith(fontSize: 16, color: const Color(0xFF039D55))),
-                TextSpan(text: ' /hr', style: robotoRegular.copyWith(fontSize: 12, color: const Color(0xFF039D55)))
+                TextSpan(text: PriceConverter.convertPrice(widget.vehicle.hourlyPrice), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                TextSpan(text: ' /hr', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
               ])),
 
           ]),
@@ -99,7 +103,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(children: [
-                FeatureItem(icon: Icons.star, text: widget.vehicle.avgRating ?? '', iconColor: Colors.amber,),
+                FeatureItem(icon: Icons.star, text: widget.vehicle.avgRating?.toStringAsFixed(2)??'', iconColor: Colors.amber,),
                 const SizedBox(width: 16),
 
                 FeatureItem(icon: Icons.ac_unit, text: '${widget.vehicle.airCondition}', iconColor: Colors.grey),

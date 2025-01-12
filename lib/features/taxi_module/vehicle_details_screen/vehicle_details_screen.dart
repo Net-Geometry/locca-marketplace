@@ -52,8 +52,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
   void generateCategories(VehicleModel? vehicle) {
     _categoryList = [];
     if(vehicle != null) {
-      if(vehicle.avgRating != '0') {
-        _categoryList.add(CategoryModel(icon: Images.taxiStarIcon, name: vehicle.avgRating!));
+      if(vehicle.avgRating != 0) {
+        _categoryList.add(CategoryModel(icon: Images.taxiStarIcon, name: vehicle.avgRating!.toStringAsFixed(2)));
       }
       if(vehicle.type != null) {
         _categoryList.add(CategoryModel(icon: Images.taxiCarSideIcon, name: vehicle.type!));

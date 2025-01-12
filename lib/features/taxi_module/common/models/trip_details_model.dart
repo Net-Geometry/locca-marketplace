@@ -367,7 +367,7 @@ class VehicleDetails {
   String? createdAt;
   String? updatedAt;
   int? zoneId;
-  int? rating;
+  // int? rating;
   String? thumbnailFullUrl;
   List<String>? imagesFullUrl;
   List<String>? documentsFullUrl;
@@ -406,7 +406,7 @@ class VehicleDetails {
         this.createdAt,
         this.updatedAt,
         this.zoneId,
-        this.rating,
+        // this.rating,
         this.thumbnailFullUrl,
         this.imagesFullUrl,
         this.documentsFullUrl,
@@ -487,7 +487,7 @@ class VehicleDetails {
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     data['zone_id'] = this.zoneId;
-    data['rating'] = this.rating;
+    // data['rating'] = this.rating;
     data['thumbnail_full_url'] = this.thumbnailFullUrl;
     data['images_full_url'] = this.imagesFullUrl;
     data['documents_full_url'] = this.documentsFullUrl;

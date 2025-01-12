@@ -100,7 +100,6 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                           child: TaxiAddFavouriteView(
                             favIconSize: 20,
-                            right: 8, top: 8,
                             providerId: vendor.id,
                           ),
                         ),

@@ -56,10 +56,12 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                 freeDelivery: false, isFloating: false,
               ),
 
-              TaxiAddFavouriteView(
-                favIconSize: 20,
+              Positioned(
                 right: 8, top: 8,
-                vehicle: widget.vehicleModel,
+                child: TaxiAddFavouriteView(
+                  favIconSize: 20,
+                  vehicle: widget.vehicleModel,
+                ),
               ),
 
               Positioned(
@@ -100,7 +102,11 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               SizedBox(
                 width: double.infinity,
-                child: Text('${widget.vehicleModel.name}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.left,),
+                child: Text(
+                  '${widget.vehicleModel.name}',
+                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
+                  textAlign: TextAlign.left, maxLines: 1, overflow: TextOverflow.ellipsis,
+                ),
               ),
 
               CustomInkWell(
@@ -111,7 +117,11 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                   padding: const EdgeInsets.only(top: 4, bottom: 4),
                   child: SizedBox(
                     width: double.infinity,
-                    child: Text('${widget.vehicleModel.provider?.name}', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: 10,), textAlign: TextAlign.left,),
+                    child: Text(
+                      '${widget.vehicleModel.provider?.name}',
+                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: 10,),
+                      textAlign: TextAlign.left, maxLines: 1, overflow: TextOverflow.ellipsis,
+                    ),
 
                   ),
                 ),
@@ -126,7 +136,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(children: [
 
-                  FeatureItem(icon: Icons.star, text: '${widget.vehicleModel.avgRating}', iconColor: Colors.amber),
+                  FeatureItem(icon: Icons.star, text: '${widget.vehicleModel.avgRating?.toStringAsFixed(2)}', iconColor: Colors.amber),
                   const SizedBox(width: 16),
 
                   widget.vehicleModel.airCondition! ? const FeatureItem(icon: Icons.ac_unit, text: 'AC', iconColor: Colors.grey) : const SizedBox(),
