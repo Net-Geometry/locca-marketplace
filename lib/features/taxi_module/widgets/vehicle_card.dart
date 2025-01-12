@@ -74,7 +74,7 @@ class _VehicleCardState extends State<VehicleCard> {
 
             SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
 
-              FeatureItem(icon: Icons.star, text: '${widget.vehicle.avgRating}', iconColor: Colors.amber),
+              FeatureItem(icon: Icons.star, text: '${widget.vehicle.avgRating?.toStringAsFixed(2)}', iconColor: Colors.amber),
               const SizedBox(width: 16),
 
               widget.vehicle.airCondition! ? const FeatureItem(icon: Icons.ac_unit, text: 'AC', iconColor: Colors.grey) : const SizedBox(),

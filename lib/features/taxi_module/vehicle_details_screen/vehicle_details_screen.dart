@@ -120,18 +120,18 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                            Text(vehicle.name??'', style: robotoBold),
+                            Expanded(child: Text(vehicle.name??'', style: robotoBold, maxLines: 2, overflow: TextOverflow.ellipsis)),
 
                             Container(
                               padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                 border: Border.all(color: Theme.of(context).disabledColor, width: 0.3),
-                                color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+                                color: Theme.of(context).disabledColor.withValues(alpha: 0.15),
                               ),
                               child: Row(children: [
 
-                                Text('similar_vehicle'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                Text('similar_vehicle'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5))),
                                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                                 Container(

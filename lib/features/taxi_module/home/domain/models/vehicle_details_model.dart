@@ -110,7 +110,8 @@ class VehicleModel {
     status = json['status'];
     newTag = json['new_tag'];
     totalTrip = json['total_trip'];
-    avgRating = json['avg_rating']?.toDouble();
+    // avgRating = json['avg_rating']?.toDouble();
+    avgRating = json['avg_rating'] != null ? double.parse(json['avg_rating'].toString()) : null;
     totalReviews = json['total_reviews'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];

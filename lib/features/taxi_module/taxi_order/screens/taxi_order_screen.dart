@@ -23,8 +23,10 @@ class _TaxiOrderScreenState extends State<TaxiOrderScreen> with TickerProviderSt
 
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
 
-    Get.find<TaxiOrderController>().getTripList(1, isRunning: true);
-    Get.find<TaxiOrderController>().getTripList(1, isRunning: false);
+    if(AuthHelper.isLoggedIn()) {
+      Get.find<TaxiOrderController>().getTripList(1, isRunning: true);
+      Get.find<TaxiOrderController>().getTripList(1, isRunning: false);
+    }
   }
 
   @override
