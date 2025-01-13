@@ -26,7 +26,8 @@ import 'package:sixam_mart/util/styles.dart';
 
 class VehicleDetailsScreen extends StatefulWidget {
   final int? vehicleId;
-  const VehicleDetailsScreen({super.key, required this.vehicleId});
+  final bool? fromHome;
+  const VehicleDetailsScreen({super.key, required this.vehicleId, this.fromHome = false});
 
   @override
   State<VehicleDetailsScreen> createState() => _VehicleDetailsScreenState();
@@ -46,6 +47,10 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
     if(isExistInCartPosition != -1) {
       cartQuantity = Get.find<TaxiCartController>().getCartQuantity(isExistInCartPosition);
     }
+
+    // if(widget.fromHome!) {
+    //   Get.find<TaxiLocationController>().initialSetup();
+    // }
 
   }
 
@@ -350,9 +355,9 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
   void _addToCart(TaxiCartController taxiCartController, VehicleModel vehicle) {
     // print('===s=s====> ${Get.find<TaxiLocationController>().fromAddress} && ${Get.find<TaxiLocationController>().toAddress}');
     // return;
-    if(taxiCartController.cartList.isEmpty && Get.find<TaxiLocationController>().toAddress == null) {
+    if((taxiCartController.cartList.isEmpty && Get.find<TaxiLocationController>().toAddress == null)) {
       Get.to(()=> TaxiLocationScreen(riderType: 'initial', vehicle: vehicle));
-    } else {
+    }  else if (taxiCartController.cartList.isNotEmpty) {
 
       CartLocation pick = CartLocation(lat: taxiCartController.carCartModel!.userData!.pickupLocation!.lat, lng: taxiCartController.carCartModel!.userData!.pickupLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName);
       CartLocation destination = CartLocation(lat: taxiCartController.carCartModel!.userData!.destinationLocation!.lat, lng: taxiCartController.carCartModel!.userData!.destinationLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.destinationLocation!.locationName);
@@ -364,29 +369,54 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
         destinationTime: taxiCartController.carCartModel!.userData!.destinationTime, distance: taxiCartController.carCartModel!.userData!.distance,
       );
 
-      if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != vehicle.providerId) {
-        Get.dialog(ConfirmationDialog(
-          icon: Images.warning,
-          title: 'are_you_sure_to_reset'.tr,
-          description: 'another_vendors_car_exist_in_your_cart'.tr,
-          onYesPressed: () {
-            Get.back();
-            Get.find<TaxiCartController>().clearTaxiCart().then((success) async {
-              if(success) {
-                await taxiCartController.addToCart(cart).then((success) {
-                  if(success) {
-                    taxiCartController.getCarCartList();
-                  }
-                });
-              }
-            });
+      decideAddToCart(taxiCartController, cart, vehicle);
 
-          },
-        ), barrierDismissible: false);
-      } else {
-        taxiCartController.addToCart(cart);
-      }
+    } else {
 
+      CartLocation pick = CartLocation(
+        lat: Get.find<TaxiLocationController>().fromAddress!.latitude,
+        lng: Get.find<TaxiLocationController>().fromAddress!.longitude,
+        locationName: Get.find<TaxiLocationController>().fromAddress!.address,
+      );
+      CartLocation destination = CartLocation(
+        lat: Get.find<TaxiLocationController>().toAddress!.latitude,
+        lng: Get.find<TaxiLocationController>().toAddress!.longitude,
+        locationName: Get.find<TaxiLocationController>().toAddress!.address,
+      );
+
+      CarCart cart = CarCart(
+        vehicleId: vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
+        pickupTime: DateConverter.formatDate(Get.find<TaxiLocationController>().finalTripDateTime!),
+        rentalType: Get.find<TaxiLocationController>().tripType, estimatedHour: Get.find<TaxiLocationController>().estimateTimeController.text,
+        destinationTime: Get.find<TaxiLocationController>().duration, distance: Get.find<TaxiLocationController>().distance,
+      );
+
+      taxiCartController.addToCart(cart);
+    }
+  }
+
+  void decideAddToCart(TaxiCartController taxiCartController, CarCart cart, VehicleModel vehicle) {
+    if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != vehicle.providerId) {
+      Get.dialog(ConfirmationDialog(
+        icon: Images.warning,
+        title: 'are_you_sure_to_reset'.tr,
+        description: 'another_vendors_car_exist_in_your_cart'.tr,
+        onYesPressed: () {
+          Get.back();
+          Get.find<TaxiCartController>().clearTaxiCart().then((success) async {
+            if(success) {
+              await taxiCartController.addToCart(cart).then((success) {
+                if(success) {
+                  taxiCartController.getCarCartList();
+                }
+              });
+            }
+          });
+
+        },
+      ), barrierDismissible: false);
+    } else {
+      taxiCartController.addToCart(cart);
     }
   }
 }

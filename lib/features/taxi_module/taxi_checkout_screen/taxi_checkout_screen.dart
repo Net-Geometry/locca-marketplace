@@ -348,6 +348,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                           guestEmail: guestEmailController.text,
                         ).then((success) {
                           if(success) {
+
                             // Get.offAllNamed(RouteHelper.getInitialRoute());
                             // showModalBottomSheet(
                             //   context: Get.context!,
