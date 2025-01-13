@@ -37,7 +37,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
           // border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
         ),
         child: CustomInkWell(
-          onTap: ()=> Get.to(() => VehicleDetailsScreen(vehicleId: widget.vehicleModel.id, fromHome: true)),
+          onTap: ()=> Get.to(() => VehicleDetailsScreen(vehicleId: widget.vehicleModel.id,)),
           radius: Dimensions.radiusDefault,
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: Column(children: [

@@ -26,8 +26,7 @@ import 'package:sixam_mart/util/styles.dart';
 
 class VehicleDetailsScreen extends StatefulWidget {
   final int? vehicleId;
-  final bool? fromHome;
-  const VehicleDetailsScreen({super.key, required this.vehicleId, this.fromHome = false});
+  const VehicleDetailsScreen({super.key, required this.vehicleId});
 
   @override
   State<VehicleDetailsScreen> createState() => _VehicleDetailsScreenState();
@@ -47,10 +46,6 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
     if(isExistInCartPosition != -1) {
       cartQuantity = Get.find<TaxiCartController>().getCartQuantity(isExistInCartPosition);
     }
-
-    // if(widget.fromHome!) {
-    //   Get.find<TaxiLocationController>().initialSetup();
-    // }
 
   }
 
