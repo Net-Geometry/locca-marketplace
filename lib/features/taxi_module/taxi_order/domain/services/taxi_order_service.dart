@@ -15,8 +15,8 @@ class TaxiOrderService implements TaxiOrderServiceInterface {
   }
 
   @override
-  Future<TripDetailsModel?> getTripDetails({required int id}) async {
-    return await taxiOrderRepositoryInterface.getTripDetails(id: id);
+  Future<TripDetailsModel?> getTripDetails({required int id, String? phone}) async {
+    return await taxiOrderRepositoryInterface.getTripDetails(id: id, phone: phone);
   }
 
   @override

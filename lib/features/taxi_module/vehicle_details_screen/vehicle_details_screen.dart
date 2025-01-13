@@ -189,16 +189,16 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                            Expanded(child: vehicle.tripHourly! ? TripTypeCard(
+                            vehicle.tripHourly! ? Expanded(child: TripTypeCard(
                               tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked,
                               isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
-                            ) : const SizedBox()),
+                            )) : const SizedBox(),
                             SizedBox(width: vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
 
-                            Expanded(child: vehicle.tripDistance! ? TripTypeCard(
+                            vehicle.tripDistance! ? Expanded(child: TripTypeCard(
                               tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0), fareType: ' /km', indicatorIcon: Icons.radio_button_off,
                               isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
-                            ) : const SizedBox()),
+                            )) : const SizedBox(),
                           ]),
                         ],
                       ) : const SizedBox(),
@@ -349,11 +349,12 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
   }
 
   void _addToCart(TaxiCartController taxiCartController, VehicleModel vehicle) {
-    if(taxiCartController.cartList.isEmpty) {
+    // print('===s=s====> ${Get.find<TaxiLocationController>().fromAddress} && ${Get.find<TaxiLocationController>().toAddress}');
+    // return;
+    if(taxiCartController.cartList.isEmpty && Get.find<TaxiLocationController>().toAddress == null) {
       Get.to(()=> TaxiLocationScreen(riderType: 'initial', vehicle: vehicle));
     } else {
 
-      // TaxiLocationController locationController = Get.find<TaxiLocationController>();
       CartLocation pick = CartLocation(lat: taxiCartController.carCartModel!.userData!.pickupLocation!.lat, lng: taxiCartController.carCartModel!.userData!.pickupLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName);
       CartLocation destination = CartLocation(lat: taxiCartController.carCartModel!.userData!.destinationLocation!.lat, lng: taxiCartController.carCartModel!.userData!.destinationLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.destinationLocation!.locationName);
 
@@ -378,7 +379,6 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                     taxiCartController.getCarCartList();
                   }
                 });
-                // Get.back();
               }
             });
 

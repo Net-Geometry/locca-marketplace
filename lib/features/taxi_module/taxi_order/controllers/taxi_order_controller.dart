@@ -86,14 +86,17 @@ class TaxiOrderController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getTripDetails(int id, {bool willUpdate = true}) async {
+  Future<bool> getTripDetails(int id, {bool willUpdate = true, String? phone}) async {
+    _isLoading = true;
     _tripDetailsModel = null;
     if(willUpdate) {
       update();
     }
-    _tripDetailsModel = await taxiOrderServiceInterface.getTripDetails(id: id);
+    _tripDetailsModel = await taxiOrderServiceInterface.getTripDetails(id: id, phone: phone);
 
+    _isLoading = false;
     update();
+    return _tripDetailsModel != null;
   }
 
   Future<bool> cancelTrip({required int id}) async {

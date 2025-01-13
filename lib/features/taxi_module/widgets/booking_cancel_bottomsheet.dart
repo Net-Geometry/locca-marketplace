@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/features/taxi_module/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/controllers/taxi_order_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
 import '../../../util/images.dart';
@@ -69,7 +70,9 @@ class BookingCancelBottomSheet extends StatelessWidget {
                               if(success) {
                                 Get.back();
                                 Get.back();
-                                taxiOrderController.getTripList(1);
+                                if(AuthHelper.isLoggedIn()) {
+                                  taxiOrderController.getTripList(1);
+                                }
                               }
                             });
                           },

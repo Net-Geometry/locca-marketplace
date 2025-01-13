@@ -42,10 +42,10 @@ class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
   }
 
   @override
-  Future<TripDetailsModel?> getTripDetails({required int id}) async {
+  Future<TripDetailsModel?> getTripDetails({required int id, String? phone}) async {
     TripDetailsModel? tripDetailsModel;
 
-    Response response = await apiClient.getData('${AppConstants.tripDetailsUri}?trip_id=$id${!AuthHelper.isLoggedIn() ? '&guest_id=${AuthHelper.getGuestId()}' : ''}');
+    Response response = await apiClient.getData('${AppConstants.tripDetailsUri}?trip_id=$id${!AuthHelper.isLoggedIn() ? '&guest_id=${AuthHelper.getGuestId()}' : phone != null ? '&contact_number=$phone' : ''}');
     if (response.statusCode == 200) {
       tripDetailsModel = TripDetailsModel.fromJson(response.body);
     }

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
-import 'package:sixam_mart/features/order/widgets/guest_track_order_input_view_widget.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/controllers/taxi_order_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/taxi_guest_track_order_input_view_widget.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/trip_order_view_widget.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
+
 class TaxiOrderScreen extends StatefulWidget {
   const TaxiOrderScreen({super.key});
 
@@ -59,7 +60,7 @@ class _TaxiOrderScreenState extends State<TaxiOrderScreen> with TickerProviderSt
           ],
         )),
 
-      ]) : const GuestTrackOrderInputViewWidget(),
+      ]) : const TaxiGuestTrackOrderInputViewWidget(),
     );
   }
 }
