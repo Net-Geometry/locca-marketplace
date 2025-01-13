@@ -11,17 +11,18 @@ import '../../../util/images.dart';
 
 class CouponCard extends StatelessWidget {
   final TaxiCouponModel couponModel;
+  final bool? fromCouponScreen;
 
-  const CouponCard({super.key, required this.couponModel});
+  const CouponCard({super.key, required this.couponModel, this.fromCouponScreen = false});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
+      padding: EdgeInsets.only(right: fromCouponScreen! ? 0 :Dimensions.paddingSizeDefault, bottom: fromCouponScreen! ? Dimensions.paddingSizeSmall : 0),
       child: Stack(children: [
 
         Container(
-          height: 80, width: 250,
+          height: 80, width: fromCouponScreen! ? double.infinity : 250,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             image: const DecorationImage(image: AssetImage(Images.tripCouponBgLight), fit: BoxFit.cover),
