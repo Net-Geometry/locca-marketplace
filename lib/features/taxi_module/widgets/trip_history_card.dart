@@ -72,10 +72,10 @@ class TripHistoryCard extends StatelessWidget {
             Expanded(flex: 1,
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 7),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor,
                   shape: BoxShape.circle,
-                  boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))],
+                  boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2))],
                 ),
                 child: CustomInkWell(
                   onTap: () {

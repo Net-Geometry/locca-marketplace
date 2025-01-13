@@ -82,7 +82,6 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      // appBar: CustomAppBar(title: 'vehicle_details'.tr),
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios),

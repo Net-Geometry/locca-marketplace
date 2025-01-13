@@ -146,6 +146,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                           hintText: 'Ex: 5',
                           labelText: 'estimate_time'.tr,
                           isNumber: true,
+                          inputType: TextInputType.number,
                         ) : const SizedBox(),
                         const SizedBox(height: 70),
                       ]),

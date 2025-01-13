@@ -57,15 +57,15 @@ class TripTypeCard extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                  Text('start_from'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFF868FA1))),
+                  Text('start_from'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
 
                   RichText(text: TextSpan(children: <TextSpan>[
 
                     // TextSpan(text: '\$ ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black)),
 
-                    TextSpan(text: amount, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.black)),
+                    TextSpan(text: amount, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
 
-                    TextSpan(text: fareType.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFF868FA1)))
+                    TextSpan(text: fareType.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
 
                   ]))
                 ]),

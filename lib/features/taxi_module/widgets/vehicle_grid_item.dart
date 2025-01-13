@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 
 import '../../../util/styles.dart';
 
@@ -18,7 +19,7 @@ class VehicleGridItem extends StatelessWidget {
 
       Flexible(child: Text(
         label, maxLines: 1, overflow: TextOverflow.ellipsis,
-        style: robotoRegular.copyWith(fontSize: 12, color: const Color(0xFF313F38)),
+        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
       )),
 
     ]);

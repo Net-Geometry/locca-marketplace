@@ -15,7 +15,8 @@ class CouponWidget extends StatelessWidget {
     return GetBuilder<TaxiHomeController>(
         builder: (taxiHomeController) {
         return taxiHomeController.taxiCouponList != null && taxiHomeController.taxiCouponList!.isNotEmpty ? Container(
-          color: const Color(0xFFF6F6F6),
+          color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+          // color: const Color(0xFFF6F6F6),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
