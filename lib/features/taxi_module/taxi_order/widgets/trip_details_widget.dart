@@ -61,7 +61,6 @@ class TripDetailsWidget extends StatelessWidget {
 
                   Text(
                     DateConverter.dateTimeStringToDateOnly(tripDetailsModel.scheduleAt!),
-                    // '22 Aug 2024, 6:30 pm',
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                   ),
                 ]),
@@ -89,10 +88,10 @@ class TripDetailsWidget extends StatelessWidget {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                  Text('rent_type'.tr, style: robotoMedium.copyWith(fontSize: 12, color: Colors.black,)),
+                  Text('rent_type'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                   const SizedBox(height: 5),
 
-                  Text(tripDetailsModel.tripType!.tr, style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey.shade800),),
+                  Text(tripDetailsModel.tripType!.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),),
 
                 ]),
               ),

@@ -184,9 +184,9 @@ class _TripVehicleCardState extends State<TripVehicleCard> {
 
               RichText(text: TextSpan(children: <TextSpan>[
 
-                TextSpan(text: '${'quantity'.tr}: ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey.shade800)),
+                TextSpan(text: '${'quantity'.tr}: ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
 
-                TextSpan(text: '${widget.tripDetails.quantity}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.black))
+                TextSpan(text: '${widget.tripDetails.quantity}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor))
               ]))
 
             ]),
