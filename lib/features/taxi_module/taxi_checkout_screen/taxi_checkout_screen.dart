@@ -337,7 +337,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                         showCustomSnackBar('please_enter_contact_person_name'.tr);
                       } else if(AuthHelper.isGuestLoggedIn() && guestNumberTextEditingController.text.isEmpty) {
                         showCustomSnackBar('please_enter_contact_person_number'.tr);
-                      } else if(!phoneValid.isValid) {
+                      } else if(AuthHelper.isGuestLoggedIn() && !phoneValid.isValid) {
                         showCustomSnackBar('invalid_phone_number'.tr);
                       } else if (AuthHelper.isGuestLoggedIn() && guestEmailController.text.isEmpty) {
                         showCustomSnackBar('please_enter_contact_person_email'.tr);

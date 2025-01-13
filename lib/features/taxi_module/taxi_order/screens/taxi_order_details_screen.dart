@@ -52,7 +52,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
   void initState() {
     super.initState();
 
-    if(widget.phone != null) {
+    if(widget.phone == null) {
       Get.find<TaxiOrderController>().getTripDetails(widget.tripId, willUpdate: false);
     }
     if(widget.fromCheckout!) {
