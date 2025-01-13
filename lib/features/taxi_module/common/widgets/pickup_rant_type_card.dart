@@ -18,6 +18,7 @@ class PickupRantTypeCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
       decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
       ),

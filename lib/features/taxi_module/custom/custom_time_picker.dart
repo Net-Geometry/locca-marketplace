@@ -31,8 +31,8 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
       child: TimePickerSpinner(
         time: widget.selectTripTime,
         is24HourMode: false,
-        normalTextStyle: robotoRegular.copyWith(color: Colors.black54, fontSize: Dimensions.fontSizeSmall),
-        highlightedTextStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge*1, color: Colors.black,),
+        normalTextStyle: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5), fontSize: Dimensions.fontSizeSmall),
+        highlightedTextStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge*1, color: Theme.of(context).textTheme.bodyLarge!.color),
         spacing: Dimensions.paddingSizeDefault,
         itemHeight: Dimensions.fontSizeLarge + 2,
         itemWidth: 50,

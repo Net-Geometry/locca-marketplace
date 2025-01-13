@@ -118,10 +118,8 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
   bool isSecondsScrolling = false;
   bool isAPScrolling = false;
 
-  TextStyle defaultHighlightTextStyle =
-  const TextStyle(fontSize: 32, color: Colors.black);
-  TextStyle defaultNormalTextStyle =
-  const TextStyle(fontSize: 32, color: Colors.black54);
+  TextStyle defaultHighlightTextStyle = const TextStyle(fontSize: 32, color: Colors.black);
+  TextStyle defaultNormalTextStyle = const TextStyle(fontSize: 32, color: Colors.black54);
   double defaultItemHeight = 60;
   double defaultItemWidth = 45;
   double defaultSpacing = 20;

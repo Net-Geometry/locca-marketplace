@@ -75,7 +75,7 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
           height: 250,
           padding: const EdgeInsets.only(top: 15, right: 15, left: 15),
           child: SfDateRangePicker(
-            backgroundColor: Colors.white,
+            backgroundColor: Theme.of(context).cardColor,
             headerStyle: DateRangePickerHeaderStyle(
               backgroundColor: Colors.transparent,
               textAlign: TextAlign.center,
@@ -148,7 +148,7 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
 
               TextButton(
                 onPressed: () => Get.back(),
-                child: Text('cancel'.tr, style: robotoRegular.copyWith(fontSize:14, color: Colors.black),),
+                child: Text('cancel'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color),),
               ),
               const SizedBox(width: 9),
 

@@ -199,11 +199,15 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                   },
                 ),
 
-                Container(width: 50, height: 50,
-                  decoration: BoxDecoration(shape: BoxShape.circle,
+                Container(
+                  width: 50, height: 50,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Theme.of(context).cardColor,
                     boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 6, spreadRadius: 0.5, offset: const Offset(0, 4))],
                   ),
-                  child: FloatingActionButton(backgroundColor: Colors.white,
+                  child: FloatingActionButton(
+                    backgroundColor: Theme.of(context).cardColor,
                     onPressed: () {
                       _checkPermission(() {
                         taxiLocationController.getCurrentLocation(_mapController);
@@ -226,12 +230,10 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 child: SafeArea(
                   child: Builder(
                     builder: (context) {
-                      print('======from to addedss: ${taxiLocationController.fromAddress} // ${taxiLocationController.toAddress} // user data : ${widget.userData}');
                       return CustomButton(
                         buttonText: 'confirm'.tr,
                         onPressed: (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null) || (/*taxiLocationController.buttonDisabled ||*/ taxiLocationController.isLoading)
                             ? null : () {
-                          print('=========uuuuu===> ${widget.userData}');
                             taxiLocationController.setFromToMarker(
                               _mapController,
                               from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
