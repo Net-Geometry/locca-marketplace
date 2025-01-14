@@ -572,7 +572,7 @@ class Module {
     orderAttachment = json['order_attachment'];
     showRestaurantText = json['show_restaurant_text'];
     isParcel = json['is_parcel'];
-    isTaxi = json['is_taxi'];
+    isTaxi = json['is_taxi']?? false;
     newVariation = json['new_variation'];
     description = json['description'];
   }

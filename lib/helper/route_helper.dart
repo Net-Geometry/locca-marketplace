@@ -28,16 +28,9 @@ import 'package:sixam_mart/features/auth/screens/store_registration_screen.dart'
 import 'package:sixam_mart/features/category/screens/category_screen.dart';
 import 'package:sixam_mart/features/location/screens/map_screen.dart';
 import 'package:sixam_mart/features/store/screens/campaign_screen.dart';
-import 'package:sixam_mart/features/taxi_module/select_vehicle_screen/search_vehicle_screen.dart';
-import 'package:sixam_mart/features/taxi_module/select_vehicle_screen/select_vehicle_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/taxi_cart_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/taxi_checkout_screen.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_order/screens/taxi_order_details_screen.dart';
-import 'package:sixam_mart/features/taxi_module/vehicle_details_screen/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/taxi_module/home/screens/taxi_home_screen.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_result_screen.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
-import 'package:sixam_mart/features/taxi_module/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -160,17 +153,17 @@ class RouteHelper {
   static const String subscriptionPayment = '/subscription-payment';
   static const String newUserSetupScreen = '/new-user-setup-screen';
 
-  static const String newHome = '/new-home';
-  static const String taxiModuleLocation = '/texi-module-location';
-  static const String taxiLocationResult = '/texi-module-location-result';
-  static const String selectVehicle = '/select-vehicle';
-  static const String searchVehicle = '/search-vehicle';
-  static const String cartVehicle = '/cart-vehicle';
-  static const String texiCheckout = '/texi-checkout';
-  static const String taxiOrderPage = '/taxi-order-page';
-  static const String vehicleDetails = '/vehicle-details';
-  static const String vehicleProviderDetails = '/vehicle-provider-details';
-  static const String reviewDetailsScreen = '/review-details-screen';
+  // static const String newHome = '/new-home';
+  // static const String taxiModuleLocation = '/texi-module-location';
+  // static const String taxiLocationResult = '/texi-module-location-result';
+  // static const String selectVehicle = '/select-vehicle';
+  // static const String searchVehicle = '/search-vehicle';
+  // static const String cartVehicle = '/cart-vehicle';
+  // static const String texiCheckout = '/texi-checkout';
+  // static const String taxiOrderPage = '/taxi-order-page';
+  // static const String vehicleDetails = '/vehicle-details';
+  // static const String vehicleProviderDetails = '/vehicle-provider-details';
+  // static const String reviewDetailsScreen = '/review-details-screen';
 
 
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
@@ -338,34 +331,34 @@ class RouteHelper {
     return '$newUserSetupScreen?name=$name&login_type=$loginType&phone=$phone&email=$email';
   }
 
-  static String getNewHomeRoute() => newHome;
-  static String getTaxiModuleLocationRoute(String riderType, AddressModel? addressModel) {
-    String riderType0 = base64Url.encode(utf8.encode(jsonEncode(riderType)));
-    String address = 'null';
-    if(addressModel != null){
-      address = base64Url.encode(utf8.encode(jsonEncode(addressModel)));
-    }
-    return '$taxiModuleLocation?rider_type=$riderType0&address=$address';
-  }
-  static String getTaxiLocationResultRoute() => taxiLocationResult;
-  static String getSelectVehicleRoute({required AddressModel? fromAddress, required AddressModel? toAddress}) {
-    String fromAddress0 = 'null';
-    String toAddress0 = 'null';
-    if(fromAddress != null) {
-      fromAddress0 = base64Url.encode(utf8.encode(jsonEncode(fromAddress.toJson())));
-    }
-    if(toAddress != null) {
-    toAddress0 = base64Url.encode(utf8.encode(jsonEncode(toAddress.toJson())));
-    }
-    return '$selectVehicle?from=$fromAddress0&to=$toAddress0';
-  }
-  static String getSearchVehicleRoute() => searchVehicle;
-  static String getCartVehicleRoute() => cartVehicle;
-  static String getTextCheckoutRoute() => texiCheckout;
-  static String getTaxiOrderPageRoute() => taxiOrderPage;
-  static String getVehicleDetailsPageRoute() => vehicleDetails;
-  static String getVehicleProviderDetailsRoute() => vehicleProviderDetails;
-  static String getReviewDetailsScreenRoute() => reviewDetailsScreen;
+  // static String getNewHomeRoute() => newHome;
+  // static String getTaxiModuleLocationRoute(String riderType, AddressModel? addressModel) {
+  //   String riderType0 = base64Url.encode(utf8.encode(jsonEncode(riderType)));
+  //   String address = 'null';
+  //   if(addressModel != null){
+  //     address = base64Url.encode(utf8.encode(jsonEncode(addressModel)));
+  //   }
+  //   return '$taxiModuleLocation?rider_type=$riderType0&address=$address';
+  // }
+  // static String getTaxiLocationResultRoute() => taxiLocationResult;
+  // static String getSelectVehicleRoute({required AddressModel? fromAddress, required AddressModel? toAddress}) {
+  //   String fromAddress0 = 'null';
+  //   String toAddress0 = 'null';
+  //   if(fromAddress != null) {
+  //     fromAddress0 = base64Url.encode(utf8.encode(jsonEncode(fromAddress.toJson())));
+  //   }
+  //   if(toAddress != null) {
+  //   toAddress0 = base64Url.encode(utf8.encode(jsonEncode(toAddress.toJson())));
+  //   }
+  //   return '$selectVehicle?from=$fromAddress0&to=$toAddress0';
+  // }
+  // static String getSearchVehicleRoute() => searchVehicle;
+  // static String getCartVehicleRoute() => cartVehicle;
+  // static String getTextCheckoutRoute() => texiCheckout;
+  // static String getTaxiOrderPageRoute() => taxiOrderPage;
+  // static String getVehicleDetailsPageRoute() => vehicleDetails;
+  // static String getVehicleProviderDetailsRoute() => vehicleProviderDetails;
+  // static String getReviewDetailsScreenRoute() => reviewDetailsScreen;
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
@@ -640,35 +633,35 @@ class RouteHelper {
       email: Get.parameters['email'] != '' && Get.parameters['email'] != 'null' ? Get.parameters['email']!.replaceAll(' ', '+') : null,
     )),
 
-    GetPage(name: newHome, page: () => getRoute(const TaxiHomeScreen())),
-    GetPage(name: taxiModuleLocation, page: () {
-      AddressModel? addressModel;
-      if(Get.parameters['address'] != 'null') {
-        addressModel = AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['address']!.replaceAll(' ', '+')))));
-      }
-      return getRoute(TaxiLocationScreen(
-        riderType: jsonDecode(utf8.decode(base64Url.decode(Get.parameters['rider_type']!.replaceAll(' ', '+')))),
-        fromAddress: addressModel,
-      ));
-    }),
-    GetPage(name: taxiLocationResult, page: () => getRoute(const TaxiLocationResultScreen())),
-    GetPage(name: selectVehicle, page: () {
-      AddressModel? from;
-      AddressModel? to;
-      if(Get.parameters['from'] != 'null') {
-        from = AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['from']!.replaceAll(' ', '+')))));
-      }
-      if(Get.parameters['to'] != 'null') {
-        from = AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['to']!.replaceAll(' ', '+')))));
-      }
-
-      return getRoute(SelectVehicleScreen(fromAddress: from, toAddress: to));
-    }),
-    GetPage(name: searchVehicle, page: () => const SearchVehicleScreen()),
-    GetPage(name: cartVehicle, page: () => getRoute(const TaxiCartScreen())),
-    GetPage(name: texiCheckout, page: () => getRoute(const TaxiCheckoutScreen())),
+    // GetPage(name: newHome, page: () => getRoute(const TaxiHomeScreen())),
+    // GetPage(name: taxiModuleLocation, page: () {
+    //   AddressModel? addressModel;
+    //   if(Get.parameters['address'] != 'null') {
+    //     addressModel = AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['address']!.replaceAll(' ', '+')))));
+    //   }
+    //   return getRoute(TaxiLocationScreen(
+    //     riderType: jsonDecode(utf8.decode(base64Url.decode(Get.parameters['rider_type']!.replaceAll(' ', '+')))),
+    //     fromAddress: addressModel,
+    //   ));
+    // }),
+    // GetPage(name: taxiLocationResult, page: () => getRoute(const TaxiLocationResultScreen())),
+    // GetPage(name: selectVehicle, page: () {
+    //   AddressModel? from;
+    //   AddressModel? to;
+    //   if(Get.parameters['from'] != 'null') {
+    //     from = AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['from']!.replaceAll(' ', '+')))));
+    //   }
+    //   if(Get.parameters['to'] != 'null') {
+    //     from = AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['to']!.replaceAll(' ', '+')))));
+    //   }
+    //
+    //   return getRoute(SelectVehicleScreen(fromAddress: from, toAddress: to));
+    // }),
+    // GetPage(name: searchVehicle, page: () => const SearchVehicleScreen()),
+    // GetPage(name: cartVehicle, page: () => getRoute(const TaxiCartScreen())),
+    // GetPage(name: texiCheckout, page: () => getRoute(const TaxiCheckoutScreen())),
     // GetPage(name: taxiOrderPage, page: () => getRoute(const TaxiOrderDetailsScreen(isOrderScreen: true,))),
-    GetPage(name: vehicleDetails, page: () => getRoute(const VehicleDetailsScreen(vehicleId: null,))),
+    // GetPage(name: vehicleDetails, page: () => getRoute(const VehicleDetailsScreen(vehicleId: null,))),
     // GetPage(name: vehicleProviderDetails, page: () => getRoute(const VendorDetailScreen(vendorId: null,))),
   ];
 

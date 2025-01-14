@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
@@ -14,9 +15,9 @@ class LocalClient {
     switch(source) {
       case DataSourceEnum.client:
         try{
-          print('==========cache data : endpoint banner=${cacheId}, '
-              'header= ${header.toString()}, '
-              'response= ${responseBody}');
+          // print('==========cache data : endpoint banner=${cacheId}, '
+          //     'header= ${header.toString()}, '
+          //     'response= ${responseBody}');
 
           if(GetPlatform.isWeb) {
             await sharedPreferences.setString(cacheId, responseBody??'');
@@ -31,7 +32,9 @@ class LocalClient {
             );
           }
         } catch(e) {
-          print('=====error occure in repo api bannaer add: $e');
+          if (kDebugMode) {
+            print('=====error occure in repo api bannaer add: $e');
+          }
         }
       case DataSourceEnum.local:
         try {
@@ -44,7 +47,9 @@ class LocalClient {
           }
 
         } catch (e) {
-          print('=====error occur in repo local banner: $e');
+          if (kDebugMode) {
+            print('=====error occur in repo local banner: $e');
+          }
         }
     }
     return null;
