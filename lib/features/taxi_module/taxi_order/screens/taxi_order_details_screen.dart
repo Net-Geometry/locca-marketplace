@@ -172,7 +172,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
             RichText(text: TextSpan(children: <TextSpan>[
-              TextSpan(text: 'estimated'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+              TextSpan(text: 'estimated'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color)),
               TextSpan(text: '(inc. VAT/TAX)', style: robotoMedium.copyWith(fontSize: 10, color: Theme.of(context).disabledColor))
             ])),
 
@@ -187,7 +187,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFF4F4F4),
+              backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.3),
               minimumSize: const Size(double.infinity, 45),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
               elevation: 0,

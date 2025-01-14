@@ -14,8 +14,9 @@ import '../../../util/images.dart';
 class CouponCard extends StatelessWidget {
   final TaxiCouponModel couponModel;
   final bool? fromCouponScreen;
+  final bool? showOverlapSnackBar;
 
-  const CouponCard({super.key, required this.couponModel, this.fromCouponScreen = false});
+  const CouponCard({super.key, required this.couponModel, this.fromCouponScreen = false, this.showOverlapSnackBar = false});
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +38,7 @@ class CouponCard extends StatelessWidget {
                 highlightColor: Colors.transparent,
                 onTap: () {
                   Clipboard.setData(ClipboardData(text: couponModel.code!));
-                  showCustomSnackBar('coupon_code_copied'.tr, isError: false);
+                  showCustomSnackBar('coupon_code_copied'.tr, isError: false, getXSnackBar: showOverlapSnackBar!);
                 },
                 child: Row(children: [
 

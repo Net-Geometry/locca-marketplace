@@ -13,7 +13,7 @@ void showCustomSnackBar(String? message, {bool isError = true, bool getXSnackBar
         duration: const Duration(seconds: 3),
         snackStyle: SnackStyle.FLOATING,
         margin: const EdgeInsets.only(left: Dimensions.paddingSizeSmall, right:  Dimensions.paddingSizeSmall, bottom:  100),
-        borderRadius: Dimensions.radiusSmall,
+        borderRadius: 50,
         isDismissible: true,
         dismissDirection: DismissDirection.horizontal,
       ));
