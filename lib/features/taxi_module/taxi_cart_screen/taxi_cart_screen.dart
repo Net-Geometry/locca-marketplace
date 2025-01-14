@@ -7,8 +7,10 @@ import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/pickup_rant_type_card.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/pickup_time_card.dart';
+import 'package:sixam_mart/features/taxi_module/helper/taxi_price_helper.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/taxi_checkout_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/trip_from_to_card.dart';
@@ -43,6 +45,14 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
     return Scaffold(
       appBar: CustomAppBar(title: 'cart'.tr),
       body: GetBuilder<TaxiCartController>(builder: (taxiCartController) {
+
+        double totalPrice = 0;
+        double discountPrice = 0;
+        if(taxiCartController.cartList.isNotEmpty && taxiCartController.carCartModel != null && taxiCartController.carCartModel!.userData != null) {
+          totalPrice = TaxiPriceHelper.calculateTripCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
+          discountPrice = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
+        }
+        totalPrice = totalPrice - discountPrice;
 
         return taxiCartController.cartList.isNotEmpty ? Column(children: [
           Expanded(
@@ -109,8 +119,11 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
-                    return VehicleCard(vehicle: taxiCartController.cartList[index].vehicle!,
-                        index: index, carts: taxiCartController.cartList[index]);
+                    return VehicleCard(
+                      vehicle: taxiCartController.cartList[index].vehicle!,
+                      index: index, carts: taxiCartController.cartList[index],
+                      isCartHourly: taxiCartController.carCartModel?.userData?.rentalType == 'hourly',
+                    );
                   },
                 ) : Center(child: Text('cart_is_empty'.tr)),
 
@@ -135,8 +148,14 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
             child: Column(children: [
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.estimatedHours??0} ${'hrs'.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                Text(PriceConverter.convertPrice(taxiCartController.carCartModel?.userData?.totalCartPrice), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+                Text(
+                  '${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'
+                      ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0
+                      : taxiCartController.carCartModel?.userData?.estimatedHours??0}'
+                      ' ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'? 'km'.tr : 'hrs'.tr}',
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
+                ),
+                Text(PriceConverter.convertPrice(totalPrice), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -154,5 +173,22 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
         ]) : const NoDataScreen(isCart: true, text: '', showFooter: true);
       }),
     );
+  }
+
+  double _calculateTripCost(List<Carts> cartList, UserData userData) {
+    double tripCost = 0;
+    String rentalType = userData.rentalType!;
+    double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : userData.distance??1;
+    for (Carts cart in cartList) {
+      double p = 0;
+      if(rentalType == 'hourly') {
+        p = cart.vehicle!.hourlyPrice! * cart.quantity!;
+      } else {
+        p = cart.vehicle!.distancePrice! * cart.quantity!;
+      }
+      tripCost = tripCost + p;
+    }
+    tripCost = tripCost * distanceOrHour;
+    return tripCost;
   }
 }

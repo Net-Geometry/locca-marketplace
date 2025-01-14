@@ -29,6 +29,11 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
     double discount = widget.vehicleModel.discountPrice ?? 0;
     String discountType = widget.vehicleModel.discountType ?? 'percent';
 
+    if(widget.vehicleModel.provider != null && widget.vehicleModel.provider!.discount != null) {
+      discount = widget.vehicleModel.provider!.discount!.discount??0;
+      discountType = widget.vehicleModel.provider!.discount!.discountType??'percent';
+    }
+
     return Container(
         width: 240,
         decoration: BoxDecoration(

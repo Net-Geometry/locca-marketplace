@@ -13,7 +13,15 @@ class TripCalculationView extends StatelessWidget {
   final double total;
   final double serviceFee;
   final bool isCompleted;
-  const TripCalculationView({super.key, required this.tripCost, required this.discount, required this.couponDiscount, required this.subTotal, required this.tax, required this.total, this.isCompleted = false, required this.serviceFee});
+  final bool? taxInclude;
+  final double? taxPercent;
+  final double? walletPay;
+  final double? duePay;
+  const TripCalculationView({
+    super.key, required this.tripCost, required this.discount, required this.couponDiscount, required this.subTotal,
+    required this.tax, required this.total, this.isCompleted = false, required this.serviceFee, this.taxInclude,
+    this.taxPercent, this.walletPay, this.duePay,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,21 +41,25 @@ class TripCalculationView extends StatelessWidget {
           subtotal: subTotal,
           vat: tax,
           isCompleted: isCompleted,
+          taxPercent: taxPercent,
+          taxInclude: taxInclude,
         ),
         const Divider(),
 
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Text('total'.tr, style: robotoRegular),
-          Text('- ${PriceConverter.convertPrice(total)}', style: robotoRegular, textDirection: TextDirection.ltr),
+          Text('total'.tr, style: robotoMedium),
+          Text('- ${PriceConverter.convertPrice(total)}', style: robotoMedium, textDirection: TextDirection.ltr),
         ]),
         const SizedBox(height: Dimensions.paddingSizeSmall),
 
+        if(walletPay != null && walletPay! > 0)
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Text('wallet_payment'.tr, style: robotoRegular),
           Text('- ${PriceConverter.convertPrice(0)}', style: robotoRegular, textDirection: TextDirection.ltr),
         ]),
-        const SizedBox(height: Dimensions.paddingSizeSmall),
+        SizedBox(height: (walletPay != null && walletPay! > 0) ?Dimensions.paddingSizeSmall : 0),
 
+        if(duePay != null && duePay! > 0)
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Text('due_payment'.tr, style: robotoRegular),
           Text('- ${PriceConverter.convertPrice(0)}', style: robotoRegular, textDirection: TextDirection.ltr),

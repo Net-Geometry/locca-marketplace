@@ -10,6 +10,7 @@ import 'package:sixam_mart/features/language/controllers/language_controller.dar
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/custom/taxi_common_button.dart';
+import 'package:sixam_mart/features/taxi_module/helper/taxi_price_helper.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/checkout_vehicle_card.dart';
@@ -60,8 +61,8 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
           bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
           String rentalType = taxiCartController.carCartModel!.userData!.rentalType!;
-          double tripCost = _calculateTripCost(taxiCartController.cartList, rentalType);
-          double tripDiscount = _calculateDiscountCost(taxiCartController.cartList, rentalType);
+          double tripCost = TaxiPriceHelper.calculateTripCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
+          double tripDiscount = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
           double couponDiscount = taxiCartController.couponDiscount;
           double subtotal = tripCost - tripDiscount - couponDiscount;
           double vat = _calculateTax(taxIncluded: taxIncluded, orderAmount: subtotal, taxPercent: taxiCartController.cartList[0].provider!.tax);
@@ -369,48 +370,53 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
     );
   }
 
-  double _calculateTripCost(List<Carts> cartList, String rentalType) {
-    double tripCost = 0;
-    for (Carts cart in cartList) {
-      double p = 0;
-      if(rentalType == 'hourly') {
-        p = cart.vehicle!.hourlyPrice! * cart.quantity!;
-      } else {
-        p = cart.vehicle!.hourlyPrice! * cart.quantity!;
-      }
-      tripCost = tripCost + p;
-    }
-    return tripCost;
-  }
-
-  double _calculateDiscountCost(List<Carts> cartList, String rentalType) {
-    double tripDiscountCost = 0;
-    double discountPrice = 0;
-    String discountType = '';
-    for (Carts cart in cartList) {
-      double p = 0;
-      if(cart.provider!.discount != null) {
-        discountPrice = cart.provider!.discount!.discount!;
-        discountType = cart.provider!.discount!.discountType!;
-      } else {
-        discountPrice = cart.vehicle!.discountPrice!;
-        discountType = cart.vehicle!.discountType!;
-      }
-      if(rentalType == 'hourly') {
-        p = PriceConverter.calculation(cart.vehicle!.hourlyPrice!, discountPrice, discountType, cart.quantity!);
-      } else {
-        p = PriceConverter.calculation(cart.vehicle!.distancePrice!, discountPrice, discountType, cart.quantity!);
-      }
-      tripDiscountCost = tripDiscountCost + p;
-    }
-
-    // print('===final=> $tripDiscountCost /// ${cartList[0].provider!.discount!.maxDiscount!}');
-
-    if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
-      tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
-    }
-    return tripDiscountCost;
-  }
+  // double _calculateTripCost(List<Carts> cartList, UserData userData) {
+  //   double tripCost = 0;
+  //   String rentalType = userData.rentalType!;
+  //   double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : userData.distance??1;
+  //
+  //   for (Carts cart in cartList) {
+  //     double p = 0;
+  //     if(rentalType == 'hourly') {
+  //       p = cart.vehicle!.hourlyPrice! * cart.quantity!;
+  //     } else {
+  //       p = cart.vehicle!.distancePrice! * cart.quantity!;
+  //     }
+  //     tripCost = tripCost + p;
+  //   }
+  //   tripCost = tripCost * distanceOrHour;
+  //   print('=====final : $tripCost');
+  //   return tripCost;
+  // }
+  //
+  // double _calculateDiscountCost(List<Carts> cartList, String rentalType) {
+  //   double tripDiscountCost = 0;
+  //   double discountPrice = 0;
+  //   String discountType = '';
+  //   for (Carts cart in cartList) {
+  //     double p = 0;
+  //     if(cart.provider!.discount != null) {
+  //       discountPrice = cart.provider!.discount!.discount!;
+  //       discountType = cart.provider!.discount!.discountType!;
+  //     } else {
+  //       discountPrice = cart.vehicle!.discountPrice!;
+  //       discountType = cart.vehicle!.discountType!;
+  //     }
+  //     if(rentalType == 'hourly') {
+  //       p = PriceConverter.calculation(cart.vehicle!.hourlyPrice!, discountPrice, discountType, cart.quantity!);
+  //     } else {
+  //       p = PriceConverter.calculation(cart.vehicle!.distancePrice!, discountPrice, discountType, cart.quantity!);
+  //     }
+  //     tripDiscountCost = tripDiscountCost + p;
+  //   }
+  //
+  //   // print('===final=> $tripDiscountCost /// ${cartList[0].provider!.discount!.maxDiscount!}');
+  //
+  //   if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
+  //     tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
+  //   }
+  //   return tripDiscountCost;
+  // }
 
   double _calculateTax({required bool taxIncluded, required double orderAmount, required double? taxPercent}) {
     double tax = 0;

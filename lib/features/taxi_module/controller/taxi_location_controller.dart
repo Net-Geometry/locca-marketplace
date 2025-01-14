@@ -186,6 +186,8 @@ class TaxiLocationController extends GetxController implements GetxService {
     _toAddress = null;
     _formTextEditingController.text = '';
     _toTextEditingController.text = '';
+    estimateTimeController.text = '';
+    _finalTripDateTime = null;
     _showFromToMarker = false;
     _markers.clear();
     _polyLines.clear();

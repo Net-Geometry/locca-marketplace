@@ -76,6 +76,8 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
         double discount = 0;
         double couponDiscount = 0;
         double tax = 0;
+        double taxPercent = 0;
+        bool taxInclude = true;
         double additionalCharge = 0;
         double tripCost = 0;
         double subTotal = 0;
@@ -86,6 +88,8 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
           discount = tripDetailsModel.discountOnTrip??0;
           couponDiscount = tripDetailsModel.couponDiscountAmount??0;
           tax = tripDetailsModel.taxAmount??0;
+          taxPercent = tripDetailsModel.taxPercentage??0;
+          taxInclude = tripDetailsModel.taxStatus == 'include';
           additionalCharge = tripDetailsModel.additionalCharge??0;
           total = tripDetailsModel.tripAmount??0;
           tripCost = total + discount;
@@ -126,7 +130,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                   TripCalculationView(
                     tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
                     subTotal: subTotal, tax: tax, total: total, isCompleted: halfCompleted,
-                    serviceFee: additionalCharge,
+                    serviceFee: additionalCharge, taxPercent: taxPercent, taxInclude: taxInclude,
                   ),
 
                 if(!halfCompleted)
@@ -147,12 +151,13 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                   TripCalculationView(
                     tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
                     subTotal: subTotal, tax: tax, total: total, serviceFee: additionalCharge,
+                    taxPercent: taxPercent, taxInclude: taxInclude,
                   ),
 
               ]),
             )),
 
-            bottomView(tripDetailsModel, total),
+            bottomView(tripDetailsModel, total, taxInclude),
           ]),
 
         ) : const Center(child: CircularProgressIndicator());
@@ -160,7 +165,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
     );
   }
 
-  Widget bottomView(TripDetailsModel tripDetailsModel, double total) {
+  Widget bottomView(TripDetailsModel tripDetailsModel, double total, bool taxInclude) {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -173,7 +178,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
 
             RichText(text: TextSpan(children: <TextSpan>[
               TextSpan(text: 'estimated'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color)),
-              TextSpan(text: '(inc. VAT/TAX)', style: robotoMedium.copyWith(fontSize: 10, color: Theme.of(context).disabledColor))
+              TextSpan(text: taxInclude ? '(inc. VAT/TAX)' : '', style: robotoMedium.copyWith(fontSize: 10, color: Theme.of(context).disabledColor))
             ])),
 
             Text(PriceConverter.convertPrice(total), style: robotoBold.copyWith(fontSize: 18)),
