@@ -50,7 +50,7 @@ class RiderAddressInputField extends StatelessWidget {
                     textCapitalization: TextCapitalization.words,
                     keyboardType: TextInputType.streetAddress,
                     decoration: InputDecoration(
-                      hintText: 'enter_pickup'.tr,
+                      hintText: isFormAddress ? 'enter_pickup'.tr : 'enter_destination'.tr,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: const BorderSide(style: BorderStyle.none, width: 0),

@@ -1,5 +1,4 @@
 import 'dart:collection';
-import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
@@ -8,7 +7,6 @@ import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
@@ -23,7 +21,6 @@ import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/tax
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_result_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
 
@@ -47,7 +44,7 @@ class TaxiLocationController extends GetxController implements GetxService {
   Set<Polygon> _polygons = {};
   Set<Polygon> get polygons => _polygons;
 
-  Map<PolylineId, Polyline> _polyLines = {};
+  final Map<PolylineId, Polyline> _polyLines = {};
   Map<PolylineId, Polyline> get polyLines => _polyLines;
 
   AddressModel? _fromAddress;
@@ -63,10 +60,10 @@ class TaxiLocationController extends GetxController implements GetxService {
   final MarkerId _fromMarkerId = const MarkerId('from_marker');
   final MarkerId _toMarkerId = const MarkerId('to_marker');
 
-  TextEditingController _formTextEditingController = TextEditingController();
+  final TextEditingController _formTextEditingController = TextEditingController();
   TextEditingController get formTextEditingController => _formTextEditingController;
 
-  TextEditingController _toTextEditingController = TextEditingController();
+  final TextEditingController _toTextEditingController = TextEditingController();
   TextEditingController get toTextEditingController => _toTextEditingController;
 
   TextEditingController estimateTimeController = TextEditingController();
@@ -415,12 +412,13 @@ class TaxiLocationController extends GetxController implements GetxService {
   }
 
   Future<void> _setAddressesInSharedPref(AddressModel address) async {
-    List<AddressModel> localAddressList = [];
-    _historyAddress!.add(address);
-    for(int i=0; i < (_historyAddress!.length > 5 ? 5 : _historyAddress!.length); i++) {
-      localAddressList.add(_historyAddress![i]);
+    _historyAddress ??= [];
+    _historyAddress!.insert(0, address);
+
+    if (_historyAddress!.length > 5) {
+      _historyAddress!.removeLast();
     }
-    await taxiLocationServiceInterface.saveSearchAddress(localAddressList);
+    await taxiLocationServiceInterface.saveSearchAddress(_historyAddress!);
   }
 
   Future<List<LatLng>> generatePolyLines({required LatLng from, required LatLng to}) async {
