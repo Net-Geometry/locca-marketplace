@@ -1,0 +1,246 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_swipe_button/flutter_swipe_button.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
+import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
+import 'package:sixam_mart/features/address/domain/models/address_model.dart';
+import 'package:sixam_mart/features/taxi_module/common/enums/trip_status_enum.dart';
+import 'package:sixam_mart/features/taxi_module/common/models/trip_details_model.dart';
+import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/taxi_module/custom/custom_icon_layout.dart';
+import 'package:sixam_mart/features/taxi_module/custom/taxi_common_button.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/controllers/taxi_order_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/additional_note.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/deliveryman_view.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/provider_view.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/selected_vehicles_view.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/trip_calculation_view.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/trip_details_widget.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/trip_status_view.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/bill_details_widget.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/booking_cancel_bottomsheet.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/taxi_payment_bottom_sheet.dart';
+import 'package:sixam_mart/features/taxi_module/common/widgets/pickup_time_card.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/confirm_booking_request_bottom_sheet.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/rent_type_card.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/review_bottom_sheet.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/trip_from_to_card.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/vendor_profile_card.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+
+import '../../../../util/dimensions.dart';
+import '../../../../util/images.dart';
+import '../../../../util/styles.dart';
+import '../../widgets/overflow_container_widget.dart';
+
+class TaxiOrderDetailsScreen extends StatefulWidget {
+  final int tripId;
+  final bool? fromCheckout;
+  final String? phone;
+  const TaxiOrderDetailsScreen({super.key, required this.tripId, this.fromCheckout = false, this.phone});
+
+  @override
+  State<TaxiOrderDetailsScreen> createState() => _TaxiOrderDetailsScreenState();
+}
+
+class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    if(widget.phone == null) {
+      Get.find<TaxiOrderController>().getTripDetails(widget.tripId, willUpdate: false);
+    }
+    if(widget.fromCheckout!) {
+      Future.delayed(const Duration(microseconds: 600), () {
+        showModalBottomSheet(
+          context: Get.context!,
+          builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: true),
+        );
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<TaxiOrderController>(
+      builder: (taxiOrderController) {
+        TripDetailsModel? tripDetailsModel = taxiOrderController.tripDetailsModel;
+        bool tripCompleted = false;
+        bool halfCompleted = false;
+        bool tripCanceled = tripDetailsModel?.tripStatus == TripStatusEnum.canceled.name;
+        double discount = 0;
+        double couponDiscount = 0;
+        double tax = 0;
+        double additionalCharge = 0;
+        double tripCost = 0;
+        double subTotal = 0;
+        double total = 0;
+        if(tripDetailsModel != null) {
+          halfCompleted = tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus != 'paid';
+          tripCompleted = tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid';
+          discount = tripDetailsModel.discountOnTrip??0;
+          couponDiscount = tripDetailsModel.couponDiscountAmount??0;
+          tax = tripDetailsModel.taxAmount??0;
+          additionalCharge = tripDetailsModel.additionalCharge??0;
+          total = tripDetailsModel.tripAmount??0;
+          tripCost = total + discount;
+          subTotal = tripCost - discount;
+        }
+
+        return tripDetailsModel != null ? Scaffold(
+          appBar: AppBar(
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back_ios),
+              onPressed: () {
+                if(widget.fromCheckout!) {
+                  Get.offAllNamed(RouteHelper.getInitialRoute());
+                } else {
+                  Navigator.pop(context);
+                }
+              },
+            ),
+            title: Column(children: [
+              Text('${'order'.tr} # ${widget.tripId}', style: robotoMedium),
+              Text(
+                tripDetailsModel.tripStatus == TripStatusEnum.completed.name
+                  ? tripDetailsModel.paymentStatus != 'paid' ? 'trip_cost'.tr : tripDetailsModel.tripStatus!.tr
+                  : tripDetailsModel.tripStatus!.tr, style: robotoMedium,
+              ),
+            ]),
+            centerTitle: true,
+          ),
+
+          body: Column(children: [
+            Expanded(child: SingleChildScrollView(
+              child: Column(spacing: Dimensions.paddingSizeSmall, children: [
+
+                TripStatusView(tripDetailsModel: tripDetailsModel),
+                SizedBox(height: tripCanceled ? 0 : Dimensions.paddingSizeLarge),
+
+                if(halfCompleted)
+                  TripCalculationView(
+                    tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
+                    subTotal: subTotal, tax: tax, total: total, isCompleted: halfCompleted,
+                    serviceFee: additionalCharge,
+                  ),
+
+                if(!halfCompleted)
+                  SelectedVehiclesView(tripDetailsList: tripDetailsModel.tripDetails!),
+
+                if(!halfCompleted)
+                  ProviderView(provider: tripDetailsModel.provider!, tripId: tripDetailsModel.id!),
+
+                TripDetailsWidget(tripDetailsModel: tripDetailsModel),
+
+                if(tripDetailsModel.tripNote != null)
+                  AdditionalNote(note: tripDetailsModel.tripNote),
+
+                if(!halfCompleted && tripDetailsModel.vehicleIdentity != null && tripDetailsModel.vehicleIdentity!.isNotEmpty)
+                  DeliverymanView(vehicleIdentity: tripDetailsModel.vehicleIdentity),
+
+                if(!halfCompleted)
+                  TripCalculationView(
+                    tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
+                    subTotal: subTotal, tax: tax, total: total, serviceFee: additionalCharge,
+                  ),
+
+              ]),
+            )),
+
+            bottomView(tripDetailsModel, total),
+          ]),
+
+        ) : const Center(child: CircularProgressIndicator());
+      }
+    );
+  }
+
+  Widget bottomView(TripDetailsModel tripDetailsModel, double total) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.3), blurRadius: 10)],
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+      child: SafeArea(
+        child: tripDetailsModel.tripStatus == TripStatusEnum.pending.name ? Column(spacing: Dimensions.paddingSizeSmall, children: [
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+            RichText(text: TextSpan(children: <TextSpan>[
+              TextSpan(text: 'estimated'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+              TextSpan(text: '(inc. VAT/TAX)', style: robotoMedium.copyWith(fontSize: 10, color: Theme.of(context).disabledColor))
+            ])),
+
+            Text(PriceConverter.convertPrice(total), style: robotoBold.copyWith(fontSize: 18)),
+          ]),
+
+          //Cancel Booking Button
+          ElevatedButton(
+            onPressed: () {
+              showModalBottomSheet(context: context,
+                builder: (BuildContext context) => BookingCancelBottomSheet(tripId: tripDetailsModel.id!),
+              );
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFF4F4F4),
+              minimumSize: const Size(double.infinity, 45),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
+              elevation: 0,
+            ),
+            child: Text('cancel_booking'.tr, style: robotoBold.copyWith(color: Colors.grey.shade700)),
+          ),
+        ]) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus != 'paid' ? CustomButton(
+          buttonText: 'pay_now'.tr,
+          onPressed: (){
+            showModalBottomSheet(
+              isScrollControlled: true,
+              context: context,
+              builder: (BuildContext context) => TaxiPaymentBottomSheet(id: tripDetailsModel.id!, totalPrice: total),
+            ).then((success) {
+              if(success != null && success) {
+                Get.find<TaxiOrderController>().getTripDetails(tripDetailsModel.id!, willUpdate: false);
+              }
+            });
+          },
+        ) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid'? Row(children: [
+          Expanded(
+            child: ElevatedButton(
+              onPressed: () {
+                if(tripDetailsModel.vehicleIdentity!.isNotEmpty) {
+                  showModalBottomSheet(
+                    isScrollControlled: true,
+                    context: context,
+                    builder: (BuildContext context) => ReviewBottomSheet(vehicleList: tripDetailsModel.vehicleIdentity!),
+                  );
+                } else {
+                  showCustomSnackBar('not_found_any_assigned_vehicle'.tr);
+                }
+
+              },
+              style: ElevatedButton.styleFrom(
+                minimumSize: const Size(174, 45),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5), side: BorderSide(color: Theme.of(context).primaryColor, width: 1.0),),
+              ),
+              child: Text('give_review'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: 16)),
+            ),
+          ),
+          // const SizedBox(width: Dimensions.paddingSizeSmall),
+          //
+          // Expanded(
+          //   child: CustomButton(
+          //     height: 45, radius: Dimensions.radiusSmall,
+          //     buttonText: 'book_again'.tr,
+          //     onPressed: (){},
+          //   ),
+          // )
+        ]) : const SizedBox(width: double.infinity),
+      ),
+    );
+  }
+
+}
