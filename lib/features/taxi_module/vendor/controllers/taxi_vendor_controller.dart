@@ -33,8 +33,8 @@ class TaxiVendorController extends GetxController implements GetxService {
   double _maxPrice = 1000;
   double get maxPrice => _maxPrice;
 
-  List<int> _selectedSeatingCapacity = [];
-  List<int> get selectedSeatingCapacity => _selectedSeatingCapacity;
+  List<String> _selectedSeatingCapacity = [];
+  List<String> get selectedSeatingCapacity => _selectedSeatingCapacity;
 
   List<int> _selectedBrands = [];
   List<int> get selectedBrands => _selectedBrands;
@@ -98,12 +98,16 @@ class TaxiVendorController extends GetxController implements GetxService {
   }
 
 
-  void initFilterSetup() {
+  void initFilterSetup({bool willUpdate = true}) {
     _minPrice = 0;
+    _maxPrice = 1000;
     _selectedBrands = [];
     _selectedSeatingCapacity = [];
     _airCondition = false;
     _nonAirCondition = false;
+    if(willUpdate) {
+      update();
+    }
   }
 
   void setMinAndMaxPrice(double lower, double upper) {
@@ -112,7 +116,7 @@ class TaxiVendorController extends GetxController implements GetxService {
     update();
   }
 
-  void addOrRemoveSeatingCapacity(int count) {
+  void addOrRemoveSeatingCapacity(String count) {
     if(_selectedSeatingCapacity.contains(count)) {
       _selectedSeatingCapacity.removeWhere((i)=> (i==count));
     } else {

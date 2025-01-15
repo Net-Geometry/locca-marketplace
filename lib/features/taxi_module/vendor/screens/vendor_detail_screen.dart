@@ -37,7 +37,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
     Get.find<TaxiVendorController>().getTaxiVendorDetails(widget.vendorId!);
     Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: '', canUpdate: false);
     Get.find<TaxiVendorController>().getVendorVehicleCategoryList();
-    Get.find<TaxiVendorController>().initFilterSetup();
+    Get.find<TaxiVendorController>().initFilterSetup(willUpdate: false);
   }
 
   @override

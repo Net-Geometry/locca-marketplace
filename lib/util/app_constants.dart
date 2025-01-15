@@ -322,6 +322,6 @@ class AppConstants {
   ];
 
   //taxi seats..
-  static List<int> seats = [2, 4, 6, 10, 15];
+  static List<String> seats = ['1-4', '5-8', '9-13', '14+'];
 
 }

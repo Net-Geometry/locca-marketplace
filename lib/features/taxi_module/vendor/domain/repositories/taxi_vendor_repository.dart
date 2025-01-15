@@ -25,7 +25,7 @@ class TaxiVendorRepository implements TaxiVendorRepositoryInterface {
 
   @override
   Future<VendorVehiclesModel?> getVendorVehicleList({required int offset, required int providerId, int? categoryId,
-    String? searchName, double? minPrice, double? maxPrice, List<int>? brandIds, List<int>? seatingCapacity,
+    String? searchName, double? minPrice, double? maxPrice, List<int>? brandIds, List<String>? seatingCapacity,
     bool? airCondition, bool? nonAirCondition}) async{
 
     VendorVehiclesModel? vendorVehiclesModel;

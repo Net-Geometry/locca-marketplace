@@ -4,7 +4,6 @@ import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_brand_model.dart';
-import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/controllers/taxi_vendor_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -129,20 +128,6 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                             },
                           ),
 
-                          // RangeSlider(
-                          //   values: RangeValues(40, 100),
-                          //   max: 200,
-                          //   min: 0,
-                          //   divisions: 200,
-                          //   activeColor: Theme.of(context).primaryColor,
-                          //   inactiveColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
-                          //   // labels: RangeLabels(searchController.lowerValue.toString(), searchController.upperValue.toString()),
-                          //   onChanged: (RangeValues rangeValues) {
-                          //     print('=======range: $rangeValues');
-                          //     // searchController.setLowerAndUpperValue(rangeValues.start, rangeValues.end);
-                          //   },
-                          // ),
-
                           taxiHomeController.taxiBrandModel != null && taxiHomeController.taxiBrandModel!.brands != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text('brands'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -175,8 +160,13 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                                         },
                                         radius: Dimensions.radiusDefault,
                                         child: Stack(children: [
-                                          SizedBox(
+                                          Container(
                                             width: 65, height: 60,
+                                            decoration: BoxDecoration(
+                                              color: Theme.of(context).cardColor,
+                                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                              border: Border.all(color: Theme.of(context).textTheme.bodyLarge!.color!, width: 0.2),
+                                            ),
                                             child: ClipRRect(
                                               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                               child: CustomImage(image: brand.imageFullUrl??'', fit: BoxFit.fill),
@@ -262,19 +252,23 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                               itemCount: AppConstants.seats.length,
                               itemBuilder: (context, index) {
                                 bool selected = false;
+                                String seat = AppConstants.seats[index];
+                                if(AppConstants.seats[index] == '14+') {
+                                  seat = '14-1000';
+                                }
                                 if(fromVendor) {
-                                  selected = taxiVendorController.selectedSeatingCapacity.contains(AppConstants.seats[index]);
+                                  selected = taxiVendorController.selectedSeatingCapacity.contains(seat);
                                 } else {
-                                  selected = taxiHomeController.selectedSeatingCapacity.contains(AppConstants.seats[index]);
+                                  selected = taxiHomeController.selectedSeatingCapacity.contains(seat);
                                 }
                                 return Padding(
                                   padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                                   child: CustomInkWell(
                                     onTap: (){
                                       if(fromVendor) {
-                                        taxiVendorController.addOrRemoveSeatingCapacity(AppConstants.seats[index]);
+                                        taxiVendorController.addOrRemoveSeatingCapacity(seat);
                                       } else {
-                                        taxiHomeController.addOrRemoveSeatingCapacity(AppConstants.seats[index]);
+                                        taxiHomeController.addOrRemoveSeatingCapacity(seat);
                                       }
                                     },
                                     radius: 5,
@@ -387,17 +381,40 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
             child: SafeArea(
-              child: CustomButton(
-                buttonText: 'apply_filter'.tr, height: 40,
-                onPressed: () {
-                  if(fromVendor) {
-                    Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: widget.searchCarName);
-                  } else {
-                    Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: widget.searchCarName, reload: true);
-                  }
-                  Get.back();
-                },
-              ),
+              child: Row(children: [
+
+                Expanded(
+                  child: CustomButton(
+                    buttonText: 'reset'.tr, height: 40,
+                    color: Theme.of(context).disabledColor,
+                    onPressed: () {
+                      if(fromVendor) {
+                        Get.find<TaxiVendorController>().initFilterSetup();
+                        Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: widget.searchCarName);
+                      } else {
+                        Get.find<TaxiHomeController>().resetFilter();
+                        Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: widget.searchCarName, reload: true);
+                      }
+                      Get.back();
+                    },
+                  ),
+                ),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                Expanded(
+                  child: CustomButton(
+                    buttonText: 'apply_filter'.tr, height: 40,
+                    onPressed: () {
+                      if(fromVendor) {
+                        Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: widget.searchCarName);
+                      } else {
+                        Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: widget.searchCarName, reload: true);
+                      }
+                      Get.back();
+                    },
+                  ),
+                ),
+              ]),
             ),
           )
           // Padding(padding: const EdgeInsets.all(16),

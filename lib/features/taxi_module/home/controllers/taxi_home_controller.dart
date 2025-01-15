@@ -49,8 +49,8 @@ class TaxiHomeController extends GetxController implements GetxService {
   List<int> _brandIds = [];
   List<int> get brandIds => _brandIds;
 
-  List<int> _selectedSeatingCapacity = [];
-  List<int> get selectedSeatingCapacity => _selectedSeatingCapacity;
+  List<String> _selectedSeatingCapacity = [];
+  List<String> get selectedSeatingCapacity => _selectedSeatingCapacity;
 
   List<int> _selectedCategoryIds = [];
   List<int> get selectedCategoryIds => _selectedCategoryIds;
@@ -75,6 +75,17 @@ class TaxiHomeController extends GetxController implements GetxService {
     _selectedCategoryIds = [];
     _airCondition = false;
     _nonAirCondition = false;
+  }
+
+  void resetFilter() {
+    _minPrice = 0;
+    _maxPrice = 1000;
+    _brandIds = [];
+    _selectedSeatingCapacity = [];
+    _selectedCategoryIds = [];
+    _airCondition = false;
+    _nonAirCondition = false;
+    update();
   }
 
   Future<void> getTopRatedCarList(int offset, bool reload, {DataSourceEnum source = DataSourceEnum.local}) async {
@@ -247,7 +258,7 @@ class TaxiHomeController extends GetxController implements GetxService {
     update();
   }
 
-  void addOrRemoveSeatingCapacity(int count) {
+  void addOrRemoveSeatingCapacity(String count) {
     if(_selectedSeatingCapacity.contains(count)) {
       _selectedSeatingCapacity.removeWhere((i)=> (i==count));
     } else {
