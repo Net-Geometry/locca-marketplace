@@ -21,7 +21,6 @@ import 'package:sixam_mart/util/images.dart';
 
 import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';
-import '../texi_module_repository/vehicle_repository.dart';
 
 class TaxiCartScreen extends StatefulWidget {
   const TaxiCartScreen({super.key});

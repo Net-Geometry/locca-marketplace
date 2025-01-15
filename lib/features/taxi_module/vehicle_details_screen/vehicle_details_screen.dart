@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
-import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/quantity_button.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/rant_cart_widget.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
-import 'package:sixam_mart/features/taxi_module/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';

@@ -5,7 +5,6 @@ import 'package:sixam_mart/util/dimensions.dart';
 
 import '../../../util/images.dart';
 import '../../../util/styles.dart';
-import '../custom/taxi_common_button.dart';
 
 class ConfirmBookingRequestBottomSheet extends StatelessWidget {
 

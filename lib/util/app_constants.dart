@@ -95,7 +95,7 @@ class AppConstants {
   static const String loyaltyTransactionUri = '/api/v1/customer/loyalty-point/transactions';
   static const String loyaltyPointTransferUri = '/api/v1/customer/loyalty-point/point-transfer';
   static const String zoneListUri = '/api/v1/zone/list';
-  static const String storeRegisterUri = '/api/v1/auth/vendor1/register';
+  static const String storeRegisterUri = '/api/v1/auth/vendor/register';
   static const String dmRegisterUri = '/api/v1/auth/delivery-man/store';
   static const String refundReasonUri = '/api/v1/customer/order/refund-reasons';
   static const String supportReasonUri = '/api/v1/customer/automated-message';
@@ -150,9 +150,9 @@ class AppConstants {
   static const String firebaseResetPassword = '/api/v1/auth/firebase-reset-password';
 
   ///Subscription
-  static const String businessPlanUri = '/api/v1/vendor1/business_plan';
-  static const String businessPlanPaymentUri = '/api/v1/vendor1/subscription/payment/api';
-  static const String storePackagesUri = '/api/v1/vendor1/package-view';
+  static const String businessPlanUri = '/api/v1/vendor/business_plan';
+  static const String businessPlanPaymentUri = '/api/v1/vendor/subscription/payment/api';
+  static const String storePackagesUri = '/api/v1/vendor/package-view';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';

@@ -9,10 +9,8 @@ import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
-import 'package:sixam_mart/features/taxi_module/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/taxi_module/helper/taxi_price_helper.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/checkout_vehicle_card.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/taxi_coupon_bottom_sheet.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/checkout_terms_and_condition.dart';
@@ -195,9 +193,8 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                                     hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault),
                                     filled: true,
                                     suffixIcon: Padding(padding: const EdgeInsets.only(right: 6, top: 6, bottom: 6),
-                                      child: !taxiCartController.isCouponLoading ? TaxiCommonButton(
-                                        label: 'apply'.tr,
-                                        color: Theme.of(context).primaryColor,
+                                      child: !taxiCartController.isCouponLoading ? CustomButton(
+                                        buttonText: 'apply'.tr,
                                         onPressed: () {
                                           taxiCartController.applyTaxiCoupon(couponTextController.text, subtotal, providerId);
                                           // showModalBottomSheet(
@@ -205,7 +202,6 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                                           //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: true, isBooking: true,),
                                           // );
                                         },
-                                        minWidth: 77, minHeight: 34,
                                       ) : const Center(child: SizedBox(height: 20, width: 20, child: CircularProgressIndicator())),
                                     ),
                                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),

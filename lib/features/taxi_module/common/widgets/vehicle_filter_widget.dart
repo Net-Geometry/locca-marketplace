@@ -5,9 +5,7 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_brand_model.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
-import 'package:sixam_mart/features/taxi_module/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
-import 'package:sixam_mart/features/taxi_module/texi_module_repository/vehicle_repository.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/controllers/taxi_vendor_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -43,8 +41,6 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
 
   @override
   Widget build(BuildContext context) {
-
-    final carBrands = VehicleListRepository().getVehicleList();
 
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.7),

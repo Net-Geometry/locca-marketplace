@@ -5,7 +5,6 @@ import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_contr
 import 'package:sixam_mart/features/taxi_module/home/screens/taxi_coupon_screen.dart';
 import 'coupon_card.dart';
 import '../common/widgets/headers_title_widget.dart';
-import '../texi_module_repository/coupons_repository_new.dart';
 
 class CouponWidget extends StatelessWidget {
   const CouponWidget({super.key});

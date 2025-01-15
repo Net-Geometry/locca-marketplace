@@ -8,8 +8,6 @@ import 'package:sixam_mart/features/taxi_module/select_vehicle_screen/widgets/se
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
-import '../texi_module_repository/last_and_popular_search_repository.dart';
-
 class SearchVehicleScreen extends StatefulWidget {
 
   const SearchVehicleScreen({super.key});
@@ -23,9 +21,6 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
   final CustomDebounceWidget customDebounceWidget = CustomDebounceWidget(milliseconds: 500);
   List<String> _vehicles = <String>[];
   bool _showSuggestion = false;
-
-  final lastSearch = LastSearchRepository().getLastSearch();
-  final popularSearch = PopularSearchRepository().getPopularSearch();
 
 
 
@@ -224,28 +219,28 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
             ),
             const SizedBox(height: Dimensions.paddingSizeDefault),
 
-            Wrap(
-              spacing: 8, runSpacing: Dimensions.paddingSizeSmall,
-              direction: Axis.horizontal,
-              children: List.generate(popularSearch.length, (index) => CustomInkWell(
-                onTap: () {
-                  setState(() {
-                    textSearchController.text = popularSearch[index].carName;
-                  });
-                },
-                radius: Dimensions.radiusExtraLarge,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                    color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
-                  ),
-                  child: Text(popularSearch[index].carName,
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFF313F38)),
-                  ),
-                ),
-              )),
-            ),
+            // Wrap(
+            //   spacing: 8, runSpacing: Dimensions.paddingSizeSmall,
+            //   direction: Axis.horizontal,
+            //   children: List.generate(popularSearch.length, (index) => CustomInkWell(
+            //     onTap: () {
+            //       setState(() {
+            //         textSearchController.text = popularSearch[index].carName;
+            //       });
+            //     },
+            //     radius: Dimensions.radiusExtraLarge,
+            //     child: Container(
+            //       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+            //       decoration: BoxDecoration(
+            //         borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+            //         color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
+            //       ),
+            //       child: Text(popularSearch[index].carName,
+            //         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFF313F38)),
+            //       ),
+            //     ),
+            //   )),
+            // ),
 
             const SizedBox(height: Dimensions.paddingSizeLarge),
 

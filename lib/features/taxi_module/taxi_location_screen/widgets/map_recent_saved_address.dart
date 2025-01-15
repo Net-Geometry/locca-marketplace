@@ -12,8 +12,6 @@ import 'package:sixam_mart/features/taxi_module/widgets/saved_address_card.dart'
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import '../../texi_module_repository/recent_address_repository.dart';
-import '../../texi_module_repository/saved_address_repository.dart';
 
 class MapRecentSavedAddress extends StatelessWidget {
   final GoogleMapController? mapController;
@@ -48,7 +46,7 @@ class MapRecentSavedAddress extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                        Text(taxiLocationController.historyAddress![index].addressType!.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                        Text(taxiLocationController.historyAddress![index].addressType?.tr??'other'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                         Text(
                           taxiLocationController.historyAddress![index].address??'', maxLines: 2, overflow: TextOverflow.ellipsis,
                           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),

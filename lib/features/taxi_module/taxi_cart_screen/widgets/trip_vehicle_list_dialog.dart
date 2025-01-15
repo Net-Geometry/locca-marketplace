@@ -2,16 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
-import 'package:sixam_mart/features/taxi_module/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-
-import '../../../../util/dimensions.dart';
-import '../../../../util/images.dart';
-import '../../texi_module_repository/vehicle_repository.dart';
 
 class TripVehicleListDialog extends StatelessWidget {
   final String rentalType;
@@ -21,7 +17,7 @@ class TripVehicleListDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tripVehicleDialog = tripVehicleDialogRepository().getTripVehicleDialog();
+    // final tripVehicleDialog = tripVehicleDialogRepository().getTripVehicleDialog();
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
       insetPadding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
@@ -81,9 +77,12 @@ class TripVehicleListDialog extends StatelessWidget {
                             Text('${taxiCartController.cartList[index].vehicle!.tripHourly! ? '${'hourly'.tr},' : ''} ${taxiCartController.cartList[index].vehicle!.tripDistance! ? 'distance_wise'.tr : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey.shade700),),
 
                             Row(spacing: Dimensions.paddingSizeExtraSmall, children: [
-                              Text(PriceConverter.convertPrice(taxiCartController.cartList[index].vehicle!.tripHourly! ?taxiCartController.cartList[index].vehicle!.hourlyPrice : taxiCartController.cartList[index].vehicle!.distancePrice!), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, decoration: TextDecoration.lineThrough, color: Colors.grey)),
+                              Text(
+                                PriceConverter.convertPrice(taxiCartController.cartList[index].vehicle!.tripHourly! ? taxiCartController.cartList[index].vehicle!.hourlyPrice : taxiCartController.cartList[index].vehicle!.distancePrice!),
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, decoration: TextDecoration.lineThrough, color: Colors.grey),
+                              ),
 
-                              Text('\$${tripVehicleDialog[index].currentPrice}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall))
+                              // Text('\$${tripVehicleDialog[index].currentPrice}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall))
                             ]),
                           ]),
                         ),
