@@ -31,6 +31,9 @@ class TaxiCartController extends GetxController implements GetxService {
   double _couponDiscount = 0;
   double get couponDiscount => _couponDiscount;
 
+  String _couponCode = '';
+  String get couponCode => _couponCode;
+
   void initSetup() {
     _couponDiscount = 0;
   }
@@ -165,6 +168,7 @@ class TaxiCartController extends GetxController implements GetxService {
     update();
     TaxiCouponModel? taxiCouponModel = await taxiCartServiceInterface.applyTaxiCoupon(coupon, providerId);
     if (taxiCouponModel != null) {
+      _couponCode = coupon;
       if (taxiCouponModel.minPurchase != null && taxiCouponModel.minPurchase! < orderAmount) {
         if (taxiCouponModel.discountType == 'percent') {
           if (taxiCouponModel.maxDiscount != null && taxiCouponModel.maxDiscount! > 0) {
@@ -179,6 +183,7 @@ class TaxiCartController extends GetxController implements GetxService {
       } else {
         showCustomSnackBar('${'need_minimum_purchase_is'.tr} ${PriceConverter.convertPrice(taxiCouponModel.minPurchase)}');
         _couponDiscount = 0.0;
+        _couponCode = '';
       }
     }
     _isCouponLoading = false;
@@ -187,11 +192,11 @@ class TaxiCartController extends GetxController implements GetxService {
   }
 
 
-  Future<bool> tripBook({required double tripAmount, required String tripType, required int providerId, required String note, String? guestName, String? guestPhone, String? guestEmail}) async {
+  Future<bool> tripBook({required double tripAmount, required String tripType, required int providerId, required String note, String? guestName, String? guestPhone, String? guestEmail, String? couponCode}) async {
     _isLoading = true;
     bool success = false;
     update();
-    Response response = await taxiCartServiceInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId, note: note, guestName: guestName, guestPhone: guestPhone, guestEmail: guestEmail);
+    Response response = await taxiCartServiceInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId, note: note, guestName: guestName, guestPhone: guestPhone, guestEmail: guestEmail, couponCode: couponCode);
     if(response.statusCode == 200) {
       success = true;
       if(response.body != null) {

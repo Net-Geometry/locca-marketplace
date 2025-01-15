@@ -346,7 +346,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                         taxiCartController.tripBook(
                           tripAmount: total, tripType: rentalType, providerId: providerId, note: noteTextController.text,
                           guestName: guestNameTextEditingController.text, guestPhone: numberWithCountryCode,
-                          guestEmail: guestEmailController.text,
+                          guestEmail: guestEmailController.text, couponCode: taxiCartController.couponCode,
                         ).then((success) {
                           if(success) {
 

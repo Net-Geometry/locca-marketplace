@@ -72,7 +72,7 @@ class BillDetailsWidget extends StatelessWidget {
               Text(' (${taxInclude! ? '${'included'.tr} $taxPercent%' : '$taxPercent%'})', style: robotoRegular),
             ]),
 
-            Text('+ ${PriceConverter.convertPrice(taxInclude! ? 0 : vat)}', style: robotoRegular, textDirection: TextDirection.ltr),
+            Text(' ${PriceConverter.convertPrice(/*taxInclude! ? 0 :*/ vat)}', style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
           // Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

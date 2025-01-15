@@ -306,9 +306,10 @@ class TripDetails {
   int? tripId;
   int? quantity;
   VehicleDetails? vehicleDetails;
+  double? calculatedPrice;
   List<String>? licensePlateNumber;
 
-  TripDetails({this.id, this.tripId, this.quantity, this.vehicleDetails, this.licensePlateNumber});
+  TripDetails({this.id, this.tripId, this.quantity, this.vehicleDetails, this.calculatedPrice, this.licensePlateNumber});
 
   TripDetails.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -317,6 +318,7 @@ class TripDetails {
     vehicleDetails = json['vehicle_details'] != null
         ? new VehicleDetails.fromJson(json['vehicle_details'])
         : null;
+    calculatedPrice = json['calculated_price']?.toDouble();
     licensePlateNumber = json['license_plate_number'].cast<String>();
   }
 
@@ -328,6 +330,7 @@ class TripDetails {
     if (this.vehicleDetails != null) {
       data['vehicle_details'] = this.vehicleDetails!.toJson();
     }
+    data['calculated_price'] = this.calculatedPrice;
     data['license_plate_number'] = this.licensePlateNumber;
     return data;
   }

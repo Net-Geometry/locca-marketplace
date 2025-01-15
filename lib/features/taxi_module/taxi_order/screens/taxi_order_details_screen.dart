@@ -1,16 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_swipe_button/flutter_swipe_button.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
-import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/enums/trip_status_enum.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_details_model.dart';
-import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
-import 'package:sixam_mart/features/taxi_module/custom/custom_icon_layout.dart';
-import 'package:sixam_mart/features/taxi_module/custom/taxi_common_button.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/controllers/taxi_order_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/additional_note.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/deliveryman_view.dart';
@@ -19,22 +12,15 @@ import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/selected_vehi
 import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/trip_calculation_view.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/trip_details_widget.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/trip_status_view.dart';
-import 'package:sixam_mart/features/taxi_module/widgets/bill_details_widget.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/booking_cancel_bottomsheet.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/taxi_payment_bottom_sheet.dart';
-import 'package:sixam_mart/features/taxi_module/common/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/confirm_booking_request_bottom_sheet.dart';
-import 'package:sixam_mart/features/taxi_module/widgets/rent_type_card.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/review_bottom_sheet.dart';
-import 'package:sixam_mart/features/taxi_module/widgets/trip_from_to_card.dart';
-import 'package:sixam_mart/features/taxi_module/widgets/vendor_profile_card.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 
 import '../../../../util/dimensions.dart';
-import '../../../../util/images.dart';
 import '../../../../util/styles.dart';
-import '../../widgets/overflow_container_widget.dart';
 
 class TaxiOrderDetailsScreen extends StatefulWidget {
   final int tripId;
@@ -70,7 +56,6 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
     return GetBuilder<TaxiOrderController>(
       builder: (taxiOrderController) {
         TripDetailsModel? tripDetailsModel = taxiOrderController.tripDetailsModel;
-        bool tripCompleted = false;
         bool halfCompleted = false;
         bool tripCanceled = tripDetailsModel?.tripStatus == TripStatusEnum.canceled.name;
         double discount = 0;
@@ -84,16 +69,15 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
         double total = 0;
         if(tripDetailsModel != null) {
           halfCompleted = tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus != 'paid';
-          tripCompleted = tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid';
           discount = tripDetailsModel.discountOnTrip??0;
           couponDiscount = tripDetailsModel.couponDiscountAmount??0;
           tax = tripDetailsModel.taxAmount??0;
           taxPercent = tripDetailsModel.taxPercentage??0;
-          taxInclude = tripDetailsModel.taxStatus == 'include';
+          taxInclude = tripDetailsModel.taxStatus == 'included';
           additionalCharge = tripDetailsModel.additionalCharge??0;
           total = tripDetailsModel.tripAmount??0;
-          tripCost = total + discount;
-          subTotal = tripCost - discount;
+          tripCost = calculateTripCost(tripDetailsModel.tripDetails);
+          subTotal = tripCost - discount - couponDiscount;
         }
 
         return tripDetailsModel != null ? Scaffold(
@@ -246,6 +230,16 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
         ]) : const SizedBox(width: double.infinity),
       ),
     );
+  }
+
+  double calculateTripCost(List<TripDetails>? tripDetails) {
+    double tripCost = 0;
+    if(tripDetails != null) {
+      for (var trip in tripDetails) {
+        tripCost += trip.calculatedPrice??0;
+      }
+    }
+    return tripCost;
   }
 
 }

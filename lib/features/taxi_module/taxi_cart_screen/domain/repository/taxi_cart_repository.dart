@@ -27,12 +27,12 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
   }
 
   @override
-  Future<Response> tripBook({required double tripAmount, required String tripType, required int providerId, required String note, String? guestName, String? guestPhone, String? guestEmail}) async {
+  Future<Response> tripBook({required double tripAmount, required String tripType, required int providerId, required String note, String? guestName, String? guestPhone, String? guestEmail, String? couponCode}) async {
     Map<String, dynamic> data = {
       "trip_amount": tripAmount,
       "trip_type": tripType,
       "provider_id": providerId,
-      "coupon_code": '',
+      "coupon_code": couponCode ?? '',
       "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude??0,
       "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude??0,
       "order_note": note,
