@@ -1421,5 +1421,6 @@
   "included": "Included",
   "ex_please_provide_good_conditioned_vehicle": "Ex: Please provide good conditioned vehicle",
   "by_placing_the_booking_you_are_agreed_to_the": "By placing the booking you are agreed to the",
-  "other": "Other"
+  "other": "Other",
+  "zone_already_added_please_select_another": "Zone already added please select another"
 }
