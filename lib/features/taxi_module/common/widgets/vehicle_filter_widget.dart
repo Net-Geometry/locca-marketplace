@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
@@ -252,9 +254,9 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                               itemCount: AppConstants.seats.length,
                               itemBuilder: (context, index) {
                                 bool selected = false;
-                                String seat = AppConstants.seats[index];
+                                String seat = jsonEncode(AppConstants.seats[index]);
                                 if(AppConstants.seats[index] == '14+') {
-                                  seat = '14-1000';
+                                  seat = jsonEncode('14-1000');
                                 }
                                 if(fromVendor) {
                                   selected = taxiVendorController.selectedSeatingCapacity.contains(seat);
