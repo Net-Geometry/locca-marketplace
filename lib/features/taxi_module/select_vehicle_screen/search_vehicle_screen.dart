@@ -41,6 +41,9 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
     super.initState();
 
     Get.find<TaxiHomeController>().getSearchHistoryList();
+    if(Get.find<TaxiHomeController>().popularCarSuggestionModelList != null && Get.find<TaxiHomeController>().popularCarSuggestionModelList!.isEmpty) {
+      Get.find<TaxiHomeController>().getPopularSearchList();
+    }
   }
 
   @override
@@ -214,33 +217,39 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
 
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            Align(alignment: Alignment.topLeft,
-              child: Text('popular_search'.tr, style: robotoBold.copyWith(fontSize: 14)),
-            ),
-            const SizedBox(height: Dimensions.paddingSizeDefault),
+            if(taxiHomeController.popularCarSuggestionModelList != null)
+            Column(children: [
 
-            // Wrap(
-            //   spacing: 8, runSpacing: Dimensions.paddingSizeSmall,
-            //   direction: Axis.horizontal,
-            //   children: List.generate(popularSearch.length, (index) => CustomInkWell(
-            //     onTap: () {
-            //       setState(() {
-            //         textSearchController.text = popularSearch[index].carName;
-            //       });
-            //     },
-            //     radius: Dimensions.radiusExtraLarge,
-            //     child: Container(
-            //       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-            //       decoration: BoxDecoration(
-            //         borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-            //         color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
-            //       ),
-            //       child: Text(popularSearch[index].carName,
-            //         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFF313F38)),
-            //       ),
-            //     ),
-            //   )),
-            // ),
+              Text('popular_search'.tr, style: robotoBold.copyWith(fontSize: 14)),
+
+              const SizedBox(height: Dimensions.paddingSizeDefault),
+
+              Wrap(
+                spacing: 8, runSpacing: Dimensions.paddingSizeSmall,
+                direction: Axis.horizontal,
+                children: List.generate(taxiHomeController.popularCarSuggestionModelList!.length, (index) => CustomInkWell(
+                  onTap: () {
+                    setState(() {
+                      textSearchController.text = taxiHomeController.popularCarSuggestionModelList![index].name!;
+                    });
+                  },
+                  radius: Dimensions.radiusExtraLarge,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                      color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
+                    ),
+                    child: Text(
+                      taxiHomeController.popularCarSuggestionModelList![index].name!,
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFF313F38)),
+                    ),
+                  ),
+                )),
+              ),
+
+            ]),
+
 
             const SizedBox(height: Dimensions.paddingSizeLarge),
 

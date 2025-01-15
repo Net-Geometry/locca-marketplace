@@ -8,6 +8,7 @@ import 'package:sixam_mart/api/local_client.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_brand_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_model.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/popular_car_suggestion_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_coupon_model.dart';
@@ -163,6 +164,20 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
       taxiBrandModel = TaxiBrandModel.fromJson(response.body);
     }
     return taxiBrandModel;
+  }
+
+  @override
+  Future<List<PopularCarSuggestionModel>?> getPopularSearchList() async {
+    List<PopularCarSuggestionModel>? popularCarSearchModel;
+
+    Response response = await apiClient.getData(AppConstants.getPopularTaxiSuggestionUri);
+    if (response.statusCode == 200) {
+      popularCarSearchModel = [];
+      response.body.forEach((vehicle) {
+        popularCarSearchModel!.add(PopularCarSuggestionModel.fromJson(vehicle));
+      });
+    }
+    return popularCarSearchModel;
   }
 
   @override

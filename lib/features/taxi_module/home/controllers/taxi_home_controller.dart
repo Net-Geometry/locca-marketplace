@@ -3,6 +3,8 @@ import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_brand_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_model.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/taxi_module/domain/models/last_and_popular_search_model.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/popular_car_suggestion_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_coupon_model.dart';
@@ -66,6 +68,9 @@ class TaxiHomeController extends GetxController implements GetxService {
 
   TaxiBrandModel? _taxiBrandModel;
   TaxiBrandModel? get taxiBrandModel => _taxiBrandModel;
+
+  List<PopularCarSuggestionModel>? _popularCarSuggestionModelList = [];
+  List<PopularCarSuggestionModel>? get popularCarSuggestionModelList => _popularCarSuggestionModelList;
 
   void initFilterSetup() {
     _tripType = 'hourly';
@@ -284,6 +289,13 @@ class TaxiHomeController extends GetxController implements GetxService {
   void toggleNonAirCondition() {
     _nonAirCondition = !_nonAirCondition;
     update();
+  }
+
+  Future<void> getPopularSearchList() async {
+    _popularCarSuggestionModelList = [];
+    _popularCarSuggestionModelList = await taxiHomeServiceInterface.getPopularSearchList();
+    update();
+
   }
 
   // Future<void> getHistoryTripList(int offset, bool reload) async {
