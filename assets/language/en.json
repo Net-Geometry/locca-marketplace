@@ -658,7 +658,7 @@
   "where_to_go": "Where to go?",
   "trip_history": "Trip history",
   "type_or_select_from_map": "Type or select from map",
-  "top_rated_cars": "Top rated cars",
+  "top_rated_vehicles": "Top Rated Vehicles",
   "enter_destination": "Enter destination",
   "trip_info": "Trip info",
   "start_form": "Start form",
@@ -1422,5 +1422,6 @@
   "ex_please_provide_good_conditioned_vehicle": "Ex: Please provide good conditioned vehicle",
   "by_placing_the_booking_you_are_agreed_to_the": "By placing the booking you are agreed to the",
   "other": "Other",
-  "zone_already_added_please_select_another": "Zone already added please select another"
+  "zone_already_added_please_select_another": "Zone already added please select another",
+  "providers" : "Providers"
 }

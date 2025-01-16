@@ -658,7 +658,7 @@
   "where_to_go": "¿A dónde ir?",
   "trip_history": "Historial de viaje",
   "type_or_select_from_map": "Escriba o seleccione del mapa",
-  "top_rated_cars": "Coches mejor valorados",
+  "top_rated_vehicles": "Vehículos mejor valorados",
   "enter_destination": "Introduce el destino",
   "trip_info": "Información de viaje",
   "start_form": "Formulario de inicio",
@@ -1318,5 +1318,6 @@
   "password_reset_successfully": "Restablecimiento de contraseña exitoso",
   "enter_name": "Introduzca el nombre",
   "timed_out_please_try_again_after_few_minutes": "Se agotó el tiempo. Inténtalo de nuevo después de unos minutos.",
-  "from_you": "de ti"
+  "from_you": "de ti",
+  "providers" : "Proveedores"
 }
