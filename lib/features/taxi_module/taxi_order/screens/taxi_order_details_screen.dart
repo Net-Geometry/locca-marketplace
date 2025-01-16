@@ -196,7 +196,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               }
             });
           },
-        ) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid'? Row(children: [
+        ) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid' && _canReview(tripDetailsModel.vehicleIdentity??[]) ? Row(children: [
           Expanded(
             child: ElevatedButton(
               onPressed: () {
@@ -218,15 +218,6 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               child: Text('give_review'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: 16)),
             ),
           ),
-          // const SizedBox(width: Dimensions.paddingSizeSmall),
-          //
-          // Expanded(
-          //   child: CustomButton(
-          //     height: 45, radius: Dimensions.radiusSmall,
-          //     buttonText: 'book_again'.tr,
-          //     onPressed: (){},
-          //   ),
-          // )
         ]) : const SizedBox(width: double.infinity),
       ),
     );
@@ -240,6 +231,15 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
       }
     }
     return tripCost;
+  }
+
+  bool _canReview(List<VehicleIdentity> vehicleList) {
+    for (int i=0; i<vehicleList.length; i++) {
+      if(vehicleList[i].rating == null) {
+        return true;
+      }
+    }
+    return false;
   }
 
 }

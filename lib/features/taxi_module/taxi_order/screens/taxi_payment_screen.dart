@@ -2,19 +2,12 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/order/controllers/order_controller.dart';
-import 'package:sixam_mart/features/order/domain/models/order_model.dart';
-import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/controllers/taxi_order_controller.dart';
-import 'package:sixam_mart/helper/address_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/cancel_payment_dialog_widget.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:sixam_mart/features/checkout/widgets/payment_failed_dialog.dart';
-import 'package:sixam_mart/features/wallet/widgets/fund_payment_dialog_widget.dart';
 
 class TaxiPaymentScreen extends StatefulWidget {
   final String? paymentUrl;
@@ -31,7 +24,6 @@ class TaxiPaymentScreenState extends State<TaxiPaymentScreen> {
   final bool _isLoading = true;
   PullToRefreshController? pullToRefreshController;
   late MyInAppBrowser browser;
-  double? _maximumCodOrderAmount;
 
   @override
   void initState() {
@@ -46,17 +38,6 @@ class TaxiPaymentScreenState extends State<TaxiPaymentScreen> {
   }
 
   void _initData() async {
-
-    // if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty && widget.subscriptionUrl == '' && widget.subscriptionUrl!.isEmpty){
-    //   for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
-    //     for(Modules m in zData.modules!) {
-    //       if(m.id == Get.find<SplashController>().module!.id) {
-    //         _maximumCodOrderAmount = m.pivot!.maximumCodOrderAmount;
-    //         break;
-    //       }
-    //     }
-    //   }
-    // }
 
     browser = MyInAppBrowser(orderID: widget.orderId, guestId: '2334');
 
@@ -116,7 +97,7 @@ class TaxiPaymentScreenState extends State<TaxiPaymentScreen> {
   }
 
   Future<bool?> _exitApp() async {
-    return Get.dialog(const FundPaymentDialogWidget(isSubscription: false));
+    return Get.dialog(const CancelPaymentDialogWidget());
   }
 
 }
@@ -158,22 +139,6 @@ class MyInAppBrowser extends InAppBrowser {
     }
     _redirect(url.toString());
   }
-
-  // @override
-  // Future<ServerTrustAuthResponse?>? onReceivedServerTrustAuthRequest(URLAuthenticationChallenge challenge) async {
-  //   if (kDebugMode) {
-  //     print("\n\n onReceivedServerTrustAuthRequest: ${challenge.toString()}\n\n");
-  //   }
-  //   return ServerTrustAuthResponse(action: ServerTrustAuthResponseAction.PROCEED);
-  // }
-  //
-  // @override
-  // Future<ShouldAllowDeprecatedTLSAction?>? shouldAllowDeprecatedTLS(URLAuthenticationChallenge challenge) async {
-  //   if (kDebugMode) {
-  //     print("\n\n shouldAllowDeprecatedTLS: ${challenge.protectionSpace.host}\n\n");
-  //   }
-  //   return ShouldAllowDeprecatedTLSAction.ALLOW;
-  // }
 
   @override
   void onLoadError(url, code, message) {

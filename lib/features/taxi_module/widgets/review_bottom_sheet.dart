@@ -21,29 +21,22 @@ class ReviewBottomSheet extends StatefulWidget {
 class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
   PageController pageController = PageController(initialPage: 0);
   List<int> ratingList = [];
-  List<bool> enableList = [];
   List<TextEditingController> commentList = [];
   int _currentCarouselIndex = 0;
+
+  List<VehicleIdentity> formatedVehicleList = [];
 
   @override
   void initState() {
     super.initState();
 
     for (int i=0; i<widget.vehicleList.length; i++) {
-      if(widget.vehicleList[i].rating != null) {
-        ratingList.add(widget.vehicleList[i].rating!);
-        enableList.add(false);
-      } else {
+      if(widget.vehicleList[i].rating == null) {
+        formatedVehicleList.add(widget.vehicleList[i]);
         ratingList.add(0);
-        enableList.add(true);
-      }
-      if(widget.vehicleList[i].comment != null) {
-        commentList.add(TextEditingController(text: widget.vehicleList[i].comment));
-      } else {
         commentList.add(TextEditingController());
       }
     }
-    // print('====init: ${ratingList} // $commentList');
   }
 
   @override
@@ -69,7 +62,6 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
           child: Column(children: [
 
             Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                        // Title
               Text('how_was_your_trip'.tr, style: robotoMedium),
 
               Padding(
@@ -80,7 +72,7 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
               SizedBox(
                 height: 360,
                 child: PageView.builder(
-                  itemCount: widget.vehicleList.length, // Number of pages
+                  itemCount: formatedVehicleList.length, // Number of pages
                   controller: pageController,
                   scrollDirection: Axis.horizontal,
                   physics: const NeverScrollableScrollPhysics(),
@@ -106,18 +98,18 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                           child: CustomImage(
                             height: 100, width: 200, fit: BoxFit.cover,
-                            image: widget.vehicleList[index].vehicleThumbnail ??'',
+                            image: formatedVehicleList[index].vehicleThumbnail ??'',
                           ),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
                         Text(
-                          widget.vehicleList[index].vehicleName??'',
+                          formatedVehicleList[index].vehicleName??'',
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
                         ),
 
-                        Text('${'license_no'.tr}: ${widget.vehicleList[index].licensePlateNumber}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5))),
+                        Text('${'license_no'.tr}: ${formatedVehicleList[index].licensePlateNumber}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5))),
 
 
                         const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -136,11 +128,9 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
                                       : Theme.of(context).primaryColor,
                                 ),
                                 onTap: () {
-                                  if(enableList[index]) {
-                                    setState(() {
-                                      ratingList[index] = i + 1;
-                                    });
-                                  }
+                                  setState(() {
+                                    ratingList[index] = i + 1;
+                                  });
                                 },
                               );
                             },
@@ -164,7 +154,6 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
                             maxLines: 3,
                             capitalization: TextCapitalization.sentences,
                             controller: commentList[index],
-                            isEnabled: enableList[index],
                             labelText: '${'review'.tr}...',
                           ),
                         ),
@@ -180,7 +169,7 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
                 child: Center(
                   child: AnimatedSmoothIndicator(
                     activeIndex: _currentCarouselIndex,
-                    count: widget.vehicleList.length,
+                    count: formatedVehicleList.length,
                     effect: ExpandingDotsEffect(
                       dotHeight: 6, dotWidth: 6, activeDotColor: Theme.of(context).primaryColor,
                       dotColor: Theme.of(context).disabledColor, spacing: 5,
@@ -201,10 +190,9 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
               GetBuilder<TaxiOrderController>(
                 builder: (taxiOrderController) {
                   return CustomButton(
-                    buttonText: enableList.isNotEmpty && enableList[_currentCarouselIndex] ? _currentCarouselIndex < widget.vehicleList.length-1 ? 'submit_and_next'.tr : 'submit'.tr : 'skip'.tr,
+                    buttonText: _currentCarouselIndex < formatedVehicleList.length-1 ? 'submit_and_next'.tr : 'submit'.tr,
                     isLoading: taxiOrderController.isLoading,
                     onPressed: (){
-                      print('===trip id: ${widget.vehicleList[_currentCarouselIndex].tripId}, vehicle_identity id: ${widget.vehicleList[_currentCarouselIndex].vehicleIdentityId} , ratting: ${ratingList[_currentCarouselIndex]}, comment: ${commentList[_currentCarouselIndex].text}');
                       int rating = ratingList[_currentCarouselIndex];
                       String comment = commentList[_currentCarouselIndex].text;
                       if(rating == 0) {
@@ -221,69 +209,39 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
 
               TextButton(
                   onPressed: (){
-                    if(_currentCarouselIndex < widget.vehicleList.length-1) {
+                    if(_currentCarouselIndex < formatedVehicleList.length-1) {
                       pageController.jumpToPage(_currentCarouselIndex + 1);
                     } else {
                       Get.back();
                     }
                   },
                   child: Text(
-                    _currentCarouselIndex < widget.vehicleList.length-1 ? 'skip_for_now'.tr : 'cancel'.tr,
+                    _currentCarouselIndex < formatedVehicleList.length-1 ? 'skip_for_now'.tr : 'cancel'.tr,
                     style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),
                   ),
               ),
             ]),
           ),
         ),
-
-        //Buttons
-        // Padding(padding: const EdgeInsets.all(16),
-        //   child: Column(children: [
-        //
-        //     TaxiCommonButton(label: 'Submit & Next', color: Theme.of(context).primaryColor, onPressed: () {}),
-        //
-        //     TextButton(
-        //         onPressed: (){},
-        //         child: Text('Skip for Now', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: 14))
-        //     ),
-        //
-        //     TaxiCommonButton(label: 'Submit', color: Theme.of(context).primaryColor, onPressed: () { }),
-        //
-        //     TextButton(
-        //         onPressed: (){},
-        //         child: Text('Cancel', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: 14))
-        //     ),
-        //
-        //   ]),
-        // ),
       ]),
     );
   }
 
   void submitOrSkip(TaxiOrderController taxiOrderController, int rating, String comment) {
-    if(enableList[_currentCarouselIndex]){
-      taxiOrderController.addVehicleReview(
-        tripId: widget.vehicleList[_currentCarouselIndex].tripId!,
-        vehicleId: widget.vehicleList[_currentCarouselIndex].vehicleId!,
-        vehicleIdentityId: widget.vehicleList[_currentCarouselIndex].vehicleIdentityId!,
-        rating: rating, comment: comment,
-      ).then((success) {
-        if(success) {
-          taxiOrderController.getTripDetails(widget.vehicleList[_currentCarouselIndex].tripId!);
-          enableList[_currentCarouselIndex] = false;
-          if(_currentCarouselIndex < widget.vehicleList.length-1) {
-            pageController.jumpToPage(_currentCarouselIndex + 1);
-          } else {
-            Get.back();
-          }
+    taxiOrderController.addVehicleReview(
+      tripId: formatedVehicleList[_currentCarouselIndex].tripId!,
+      vehicleId: formatedVehicleList[_currentCarouselIndex].vehicleId!,
+      vehicleIdentityId: formatedVehicleList[_currentCarouselIndex].vehicleIdentityId!,
+      rating: rating, comment: comment,
+    ).then((success) {
+      if(success) {
+        taxiOrderController.getTripDetails(formatedVehicleList[_currentCarouselIndex].tripId!);
+        if(_currentCarouselIndex < formatedVehicleList.length-1) {
+          pageController.jumpToPage(_currentCarouselIndex + 1);
+        } else {
+          Get.back();
         }
-      });
-    } else {
-      if(_currentCarouselIndex < widget.vehicleList.length-1) {
-        pageController.jumpToPage(_currentCarouselIndex + 1);
-      } else {
-        Get.back();
       }
-    }
+    });
   }
 }
