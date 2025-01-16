@@ -26,8 +26,8 @@ import 'package:sixam_mart/features/home/screens/modules/grocery_home_screen.dar
 import 'package:sixam_mart/features/home/screens/modules/pharmacy_home_screen.dart';
 import 'package:sixam_mart/features/home/screens/modules/shop_home_screen.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
-import 'package:sixam_mart/features/texi_module_new/home/controllers/taxi_home_controller.dart';
-import 'package:sixam_mart/features/texi_module_new/home/screens/taxi_home_screen.dart';
+import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/taxi_module/home/screens/taxi_home_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -59,7 +59,7 @@ class HomeScreen extends StatefulWidget {
     if(AuthHelper.isLoggedIn()) {
       Get.find<StoreController>().getVisitAgainStoreList(fromModule: fromModule);
     }
-    if(Get.find<SplashController>().module != null && !Get.find<SplashController>().configModel!.moduleConfig!.module!.isParcel!) {
+    if(Get.find<SplashController>().module != null && !Get.find<SplashController>().configModel!.moduleConfig!.module!.isParcel! && !Get.find<SplashController>().configModel!.moduleConfig!.module!.isTaxi!) {
       Get.find<BannerController>().getBannerList(reload);
       Get.find<StoreController>().getRecommendedStoreList();
       if(Get.find<SplashController>().module!.moduleType.toString() == AppConstants.grocery) {

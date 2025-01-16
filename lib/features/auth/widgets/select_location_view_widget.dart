@@ -8,6 +8,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/features/auth/widgets/pickup_zone_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/zone_selection_widget.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart';
@@ -88,6 +89,11 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
 
               widget.fromView ? const ModuleViewWidget() : const SizedBox(),
               widget.fromView ? const SizedBox(height: Dimensions.paddingSizeExtremeLarge) : const SizedBox(),
+
+              widget.fromView && storeRegController.moduleList != null && storeRegController.selectedModuleIndex != -1 &&
+                  storeRegController.moduleList![storeRegController.selectedModuleIndex!].moduleType == 'rental' ? const PickupZoneWidget() : const SizedBox(),
+              widget.fromView && storeRegController.moduleList != null && storeRegController.selectedModuleIndex != -1 &&
+                  storeRegController.moduleList![storeRegController.selectedModuleIndex!].moduleType == 'rental' ? const SizedBox(height: Dimensions.paddingSizeExtremeLarge) : const SizedBox(),
 
               mapView(storeRegController),
               SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0),

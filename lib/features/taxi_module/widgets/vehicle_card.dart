@@ -1,0 +1,263 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
+import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/common/widgets/discount_tag.dart';
+import 'package:sixam_mart/common/widgets/quantity_button.dart';
+import 'package:sixam_mart/features/taxi_module/common/widgets/taxi_add_favourite_view.dart';
+import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
+import 'package:sixam_mart/features/taxi_module/vehicle_details_screen/vehicle_details_screen.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/featured_item.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+
+class VehicleCard extends StatefulWidget {
+  final VehicleModel vehicle;
+  final Carts? carts;
+  final int index;
+  final bool? fromFavourite;
+  final bool? isCartHourly;
+  const VehicleCard({super.key, required this.vehicle, this.carts, required this.index, this.fromFavourite = false, this.isCartHourly});
+
+  @override
+  State<VehicleCard> createState() => _VehicleCardState();
+}
+
+class _VehicleCardState extends State<VehicleCard> {
+  bool isInfoExpanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    double discount = widget.vehicle.discountPrice ?? 0;
+    String discountType = widget.vehicle.discountType ?? 'percent';
+    bool tripHourly = widget.vehicle.tripHourly ?? false;
+    int quantity = 1;
+    double priceWithoutDiscount = 0;
+    double priceWithDiscount = 0;
+
+    if(widget.isCartHourly != null) {
+      tripHourly = widget.isCartHourly!;
+    }
+    if(widget.carts != null && widget.carts!.provider != null && widget.carts!.provider!.discount != null) {
+      discount = widget.carts!.provider!.discount!.discount!/* * widget.carts!.quantity!*/;
+      discountType = widget.carts!.provider!.discount!.discountType!;
+    }
+    if(widget.carts != null) {
+      quantity = widget.carts!.quantity!;
+    }
+    priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
+    priceWithDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
+
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      height: 320,
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
+      ),
+      child: CustomInkWell(
+        onTap: () {
+          Get.to(() => VehicleDetailsScreen(vehicleId: widget.vehicle.id!));
+        },
+        radius: Dimensions.radiusDefault,
+        child: Padding(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(widget.carts != null ? widget.carts?.provider?.name??'' : widget.vehicle.provider?.name??'', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10,), textAlign: TextAlign.left,),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+              Text(widget.vehicle.name??'', style: robotoMedium.copyWith(fontSize: 14, fontWeight: FontWeight.bold,), textAlign: TextAlign.left,),
+            ]),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+            SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
+
+              FeatureItem(icon: Icons.star, text: '${widget.vehicle.avgRating?.toStringAsFixed(2)}', iconColor: Colors.amber),
+              const SizedBox(width: 16),
+
+              widget.vehicle.airCondition! ? const FeatureItem(icon: Icons.ac_unit, text: 'AC', iconColor: Colors.grey) : const SizedBox(),
+              SizedBox(width: widget.vehicle.airCondition! ? 16 : 0),
+
+              FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicle.type}', iconColor: Colors.grey),
+              const SizedBox(width: 16),
+
+              FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicle.seatingCapacity??0} ${'seats'.tr}', iconColor: Colors.grey),
+              const SizedBox(width: 16),
+
+              FeatureItem(icon: Icons.local_gas_station_sharp, text: '${widget.vehicle.fuelType}', iconColor: Colors.grey),
+
+            ])),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+            Expanded(
+              child: Stack(children: [
+
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  child: CustomImage(image: widget.vehicle.thumbnailFullUrl??'', fit: BoxFit.cover, width: double.infinity,),
+                ),
+
+                DiscountTag(
+                  discount: discount, discountType: discountType,
+                  freeDelivery: false, isFloating: false,
+                ),
+
+                Positioned(
+                  bottom: 10, right: 10,
+                  child: Row(children: [
+
+                    AnimatedContainer(
+                      width: isInfoExpanded ? 160 : 0,
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                      duration: const Duration(milliseconds: 600),
+                      child: Text(
+                        '${'same_vehicle'.tr} ${widget.vehicle.vehicleIdentitiesCount??0} ${'quantity_available'.tr}',
+                        maxLines: 1, overflow: TextOverflow.ellipsis,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                      ),
+                    ),
+                    const SizedBox(width: 2),
+
+                    CustomInkWell(
+                      onTap: () {
+                        setState(() {
+                          isInfoExpanded = !isInfoExpanded;
+                        });
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                        child: Icon(Icons.info, size: 18, color: Colors.blue.shade200),
+                      ),
+                    ),
+
+                  ]),
+                ),
+              ]),
+            ),
+            const SizedBox(height: 10),
+
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                Text(
+                  PriceConverter.convertPrice(priceWithoutDiscount),
+                  style: robotoRegular.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
+                ),
+                const SizedBox(height: 2),
+
+                Row(children: [
+                  Text(
+                    PriceConverter.convertPrice(priceWithDiscount, discount: discount, discountType: discountType),
+                    style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
+                  ),
+
+                  Text(tripHourly ? ' /hr' : ' /km', style: robotoMedium.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                ]),
+              ]),
+
+             widget.fromFavourite! ? TaxiAddFavouriteView(
+               favIconSize: 25,
+               vehicle: widget.vehicle,
+             ) : GetBuilder<TaxiCartController>(
+                builder: (taxiCartController) {
+                  int isExistInCartPosition = taxiCartController.isExistInCart(widget.vehicle.id);
+                  int quantity = 1;
+                  int cartId = 0;
+                  if(isExistInCartPosition != -1) {
+                    quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
+                    cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
+                  }
+                  return isExistInCartPosition == -1 ? CustomButton(
+                    buttonText: 'rent_this'.tr,
+                    width: 100, height: 40,
+                    onPressed: (){
+                      if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != widget.vehicle.providerId) {
+                        print('==Not same provider==');
+
+                        Get.dialog(ConfirmationDialog(
+                          icon: Images.warning,
+                          title: 'are_you_sure_to_reset'.tr,
+                          description: 'another_vendors_car_exist_in_your_cart'.tr,
+                          onYesPressed: () {
+                            Get.back();
+                            Get.find<TaxiCartController>().clearTaxiCart().then((success) async {
+                              if(success) {
+                                await _addToCart(taxiCartController);
+                                // Get.back();
+                              }
+                            });
+
+                          },
+                        ), barrierDismissible: false);
+
+                      } else {
+                        _addToCart(taxiCartController);
+                      }
+                    },
+                  ) : Padding(
+                    padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault+2),
+                    child: Row(children: [
+                      QuantityButton(
+                        onTap: taxiCartController.isLoading ? null : () {
+                          if (quantity > 1) {
+                            taxiCartController.setQuantity(false, isExistInCartPosition);
+                          }else {
+                            taxiCartController.removeFromCart(cartId);
+                          }
+                        },
+                        isIncrement: false,
+                        showRemoveIcon: quantity == 1,
+                      ),
+
+                      Text(
+                        quantity.toString(),
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                      ),
+
+                      QuantityButton(
+                        onTap: taxiCartController.isLoading ? null : () {
+                          taxiCartController.setQuantity(true, isExistInCartPosition);
+                        },
+                        isIncrement: true,
+                        color: taxiCartController.isLoading ? Theme.of(context).disabledColor : null,
+                      ),
+                    ]),
+                  );
+                }
+              ),
+
+            ]),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _addToCart(TaxiCartController taxiCartController) async {
+    TaxiLocationController locationController = Get.find<TaxiLocationController>();
+    CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
+    CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
+
+    CarCart cart = CarCart(
+      vehicleId: widget.vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
+      pickupTime: DateConverter.formatDate(locationController.finalTripDateTime!),
+      rentalType: locationController.tripType, estimatedHour: locationController.estimateTimeController.text,
+      destinationTime: locationController.duration, distance: locationController.distance,
+    );
+
+    await taxiCartController.addToCart(cart);
+  }
+}

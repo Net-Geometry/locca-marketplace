@@ -13,8 +13,8 @@ class AppConstants {
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'http://192.168.50.168/mart';
-  // static const String baseUrl = 'https://6ammart-test.6amdev.xyz';
+  // static const String baseUrl = 'http://192.168.50.168/mart';
+  static const String baseUrl = 'https://6ammart-test.6amdev.xyz';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
@@ -95,7 +95,7 @@ class AppConstants {
   static const String loyaltyTransactionUri = '/api/v1/customer/loyalty-point/transactions';
   static const String loyaltyPointTransferUri = '/api/v1/customer/loyalty-point/point-transfer';
   static const String zoneListUri = '/api/v1/zone/list';
-  static const String storeRegisterUri = '/api/v1/auth/vendor1/register';
+  static const String storeRegisterUri = '/api/v1/auth/vendor/register';
   static const String dmRegisterUri = '/api/v1/auth/delivery-man/store';
   static const String refundReasonUri = '/api/v1/customer/order/refund-reasons';
   static const String supportReasonUri = '/api/v1/customer/automated-message';
@@ -150,9 +150,9 @@ class AppConstants {
   static const String firebaseResetPassword = '/api/v1/auth/firebase-reset-password';
 
   ///Subscription
-  static const String businessPlanUri = '/api/v1/vendor1/business_plan';
-  static const String businessPlanPaymentUri = '/api/v1/vendor1/subscription/payment/api';
-  static const String storePackagesUri = '/api/v1/vendor1/package-view';
+  static const String businessPlanUri = '/api/v1/vendor/business_plan';
+  static const String businessPlanPaymentUri = '/api/v1/vendor/subscription/payment/api';
+  static const String storePackagesUri = '/api/v1/vendor/package-view';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';
@@ -196,6 +196,8 @@ class AppConstants {
   static const String getTaxiWishListUri = '/api/v1/rental/user/wish-list';
   static const String getTaxiBrandListUri = '/api/v1/rental/vehicle/brand-list';
   static const String getTaxiProviderReviewUri = '/api/v1/rental/provider/get-provider-reviews';
+  static const String addTaxiReviewUri = '/api/v1/rental/user/review/add';
+  static const String getPopularTaxiSuggestionUri = '/api/v1/rental/vehicle/popular-suggestion/';
 
   /// Shared Key
   static const String theme = '6ammart_theme';
@@ -321,6 +323,6 @@ class AppConstants {
   ];
 
   //taxi seats..
-  static List<int> seats = [2, 4, 6, 10, 15];
+  static List<String> seats = ['1-4', '5-8', '9-13', '14+'];
 
 }

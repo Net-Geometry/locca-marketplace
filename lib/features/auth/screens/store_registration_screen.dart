@@ -1431,6 +1431,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 deliveryTimeType: storeRegController.storeTimeUnit,
                 businessPlan: storeRegController.businessIndex == 0 ? 'commission' : 'subscription',
                 packageId: storeRegController.businessIndex == 0 ? '' : storeRegController.packageModel!.packages![storeRegController.activeSubscriptionIndex].id!.toString(),
+                pickUpZoneIds: storeRegController.pickupZoneIdList.map((e) => e.toString()).toList(),
               ));
 
 
