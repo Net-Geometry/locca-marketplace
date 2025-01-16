@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/controllers/taxi_order_controller.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/taxi_shimmer_view.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
 import '../common/widgets/headers_title_widget.dart';
@@ -14,7 +15,7 @@ class TripHistoryWidget extends StatelessWidget {
 
     return GetBuilder<TaxiOrderController>(
       builder: (taxiOrderController) {
-        return taxiOrderController.tripHistoryModel != null && taxiOrderController.tripHistoryModel!.trips != null && taxiOrderController.tripHistoryModel!.trips!.isNotEmpty ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        return taxiOrderController.tripHistoryModel != null && taxiOrderController.tripHistoryModel!.trips != null ? taxiOrderController.tripHistoryModel!.trips!.isNotEmpty ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
@@ -33,7 +34,7 @@ class TripHistoryWidget extends StatelessWidget {
                 return TripHistoryCard(trip: taxiOrderController.tripHistoryModel!.trips![index]);
               },
             )]
-        ) : const SizedBox();
+        ) : const SizedBox() : const TopHistoryWidgetShimmerView();
       }
     );
   }

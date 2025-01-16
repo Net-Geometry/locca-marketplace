@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_common/get_reset.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/screens/taxi_coupon_screen.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/taxi_shimmer_view.dart';
 import 'coupon_card.dart';
 import '../common/widgets/headers_title_widget.dart';
 
@@ -14,7 +14,7 @@ class CouponWidget extends StatelessWidget {
 
     return GetBuilder<TaxiHomeController>(
         builder: (taxiHomeController) {
-        return taxiHomeController.taxiCouponList != null && taxiHomeController.taxiCouponList!.isNotEmpty ? Container(
+        return taxiHomeController.taxiCouponList != null ? taxiHomeController.taxiCouponList!.isNotEmpty ? Container(
           color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Padding(
@@ -41,7 +41,7 @@ class CouponWidget extends StatelessWidget {
             ),
 
           ]),
-        ) : const SizedBox();
+        ) : const SizedBox() : const CouponsWidgetShimmerView();
       }
     );
   }

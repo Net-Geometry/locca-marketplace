@@ -40,30 +40,35 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    bool isLoggedIn = AuthHelper.isLoggedIn();
+    print('======> $isLoggedIn');
     return Container(color: Theme.of(context).cardColor,
-      child: const SingleChildScrollView(
+      child: SingleChildScrollView(
         child: SafeArea(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             // Banner Image
-            BannerWidget(),
-            SizedBox(height: Dimensions.paddingSizeLarge),
+            const BannerWidget(),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
-            SearchbarWidget(),
-            SizedBox(height: Dimensions.paddingSizeLarge),
+            const SearchbarWidget(),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
-            MyAddressWidget(),
+            if(isLoggedIn)
+              const MyAddressWidget(),
 
-            TripHistoryWidget(),
+            if(isLoggedIn)
+              const TripHistoryWidget(),
 
-            TopRatedVehicleWidget(),
+            const TopRatedVehicleWidget(),
 
-            CouponWidget(),
+            if(isLoggedIn)
+              const CouponWidget(),
 
-            ReferAndEarnCard(),
-            SizedBox(height: 60)
+            const ReferAndEarnCard(),
+            const SizedBox(height: 60)
 
-          ],),
+          ]),
         ),
       ),
     );

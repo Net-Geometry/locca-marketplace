@@ -658,7 +658,7 @@
   "where_to_go": "কোথায় যাবেন?",
   "trip_history": "ট্রিপ হিস্ট্রি",
   "type_or_select_from_map": "মানচিত্র থেকে টাইপ করুন বা নির্বাচন করুন",
-  "top_rated_cars": "শীর্ষ রেটেড গাড়ি",
+  "top_rated_vehicles": "শীর্ষস্থানীয় যানবাহন",
   "enter_destination": "গন্তব্য প্রবেশ করুন",
   "trip_info": "ট্রিপ তথ্য",
   "start_form": "ফর্ম শুরু করুন",
@@ -1318,5 +1318,6 @@
   "password_reset_successfully": "পাসওয়ার্ড সফলভাবে পুনরায় সেট করা হয়েছে",
   "enter_name": "নাম লিখুন",
   "timed_out_please_try_again_after_few_minutes": "সময় উত্তীর্ণ হয়েছে। দয়া করে কয়েক মিনিট পর আবার চেষ্টা করুন",
-  "from_you": "দূরে"
+  "from_you": "দূরে",
+  "providers" : "প্রদানকারী"
 }

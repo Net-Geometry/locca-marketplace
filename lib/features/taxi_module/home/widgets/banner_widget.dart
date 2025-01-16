@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
@@ -78,7 +79,14 @@ class _BannerWidgetState extends State<BannerWidget> {
             ),
 
           ]),
-        ) : const SizedBox() : const CircularProgressIndicator();
+        ) : const SizedBox() : Shimmer(
+          duration: const Duration(seconds: 2),
+          enabled: taxiHomeController.taxiBannerModel?.banners == null,
+          child: Container(margin: const EdgeInsets.symmetric(horizontal: 10), decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+            color: Colors.grey[300],
+          )),
+        );
       }
     );
   }
