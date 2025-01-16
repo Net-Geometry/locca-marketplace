@@ -57,12 +57,7 @@ class CheckoutCouponBottomSheet extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
                   itemBuilder: (context, index) {
 
-                    return InkWell(
-                      onTap: () {
-                        Get.back(result: taxiHomeController.taxiCouponList![index].code??'');
-                      },
-                      child: CouponCard(couponModel: taxiHomeController.taxiCouponList![index], fromCouponScreen: true, showOverlapSnackBar: true),
-                    );
+                    return CouponCard(couponModel: taxiHomeController.taxiCouponList![index], fromCouponScreen: true, fromBottomSheet: true);
 
                   }),
               ) : Column(children: [

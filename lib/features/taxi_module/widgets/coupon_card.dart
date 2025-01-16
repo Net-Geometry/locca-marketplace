@@ -14,9 +14,9 @@ import '../../../util/images.dart';
 class CouponCard extends StatelessWidget {
   final TaxiCouponModel couponModel;
   final bool? fromCouponScreen;
-  final bool? showOverlapSnackBar;
+  final bool? fromBottomSheet;
 
-  const CouponCard({super.key, required this.couponModel, this.fromCouponScreen = false, this.showOverlapSnackBar = false});
+  const CouponCard({super.key, required this.couponModel, this.fromCouponScreen = false, this.fromBottomSheet = false});
 
   @override
   Widget build(BuildContext context) {
@@ -37,8 +37,12 @@ class CouponCard extends StatelessWidget {
               InkWell(
                 highlightColor: Colors.transparent,
                 onTap: () {
-                  Clipboard.setData(ClipboardData(text: couponModel.code!));
-                  showCustomSnackBar('coupon_code_copied'.tr, isError: false, getXSnackBar: showOverlapSnackBar!);
+                  if(fromBottomSheet!) {
+                    Get.back(result: couponModel.code??'');
+                  } else {
+                    Clipboard.setData(ClipboardData(text: couponModel.code!));
+                    showCustomSnackBar('coupon_code_copied'.tr, isError: false, getXSnackBar: fromBottomSheet!);
+                  }
                 },
                 child: Row(children: [
 
@@ -51,13 +55,20 @@ class CouponCard extends StatelessWidget {
                       ]),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                      Text(/*'${couponModel.discount} discount'*/
+                      Text(
                         '${couponModel.discount}${couponModel.discountType == 'percent' ? '%' : Get.find<SplashController>().configModel!.currencySymbol} ${'off'.tr}',
                       style: robotoRegular.copyWith(fontSize: 12, color: Colors.black,), overflow: TextOverflow.ellipsis,
                   ),
                     ]),
                   )),
-                  Expanded(flex: 3,child: Image.asset(Images.taxiCopyIcon, height: 20, width: 20)),
+                  Expanded(flex: 3,child: InkWell(
+                      highlightColor: Colors.transparent,
+                    onTap: () {
+                      Clipboard.setData(ClipboardData(text: couponModel.code!));
+                      showCustomSnackBar('coupon_code_copied'.tr, isError: false, getXSnackBar: fromBottomSheet!);
+                    },
+                    child: Image.asset(Images.taxiCopyIcon, height: 20, width: 20)),
+                  ),
                 ]),
               ),
             ],

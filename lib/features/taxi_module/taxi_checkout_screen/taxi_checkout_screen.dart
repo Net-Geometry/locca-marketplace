@@ -13,15 +13,14 @@ import 'package:sixam_mart/features/taxi_module/helper/taxi_price_helper.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/checkout_vehicle_card.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/taxi_coupon_bottom_sheet.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/bill_details_widget.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/checkout_terms_and_condition.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
-
-import '../../../util/dimensions.dart';
-import '../../../util/styles.dart';
-import '../widgets/bill_details_widget.dart';
+import 'package:sixam_mart/util/styles.dart';
 
 class TaxiCheckoutScreen extends StatefulWidget {
 
@@ -192,17 +191,27 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                                     hintText: 'enter_promo_code'.tr,
                                     hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault),
                                     filled: true,
-                                    suffixIcon: Padding(padding: const EdgeInsets.only(right: 6, top: 6, bottom: 6),
-                                      child: !taxiCartController.isCouponLoading ? CustomButton(
-                                        buttonText: 'apply'.tr,
+                                    suffixIcon: Padding(
+                                      padding: const EdgeInsets.all(5),
+                                      child: !taxiCartController.isCouponLoading ? ElevatedButton(
                                         onPressed: () {
                                           taxiCartController.applyTaxiCoupon(couponTextController.text, subtotal, providerId);
-                                          // showModalBottomSheet(
-                                          //   context: context,
-                                          //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: true, isBooking: true,),
-                                          // );
                                         },
-                                      ) : const Center(child: SizedBox(height: 20, width: 20, child: CircularProgressIndicator())),
+                                        style: ElevatedButton.styleFrom(
+                                          backgroundColor: Theme.of(context).primaryColor,
+                                          foregroundColor: Colors.white,
+                                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(8),
+                                          ),
+                                        ),
+                                        child: Text(
+                                          'apply'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                        ),
+                                      ) : const Padding(
+                                        padding: EdgeInsets.all(8.0),
+                                        child: SizedBox(height: 20, width: 20, child: CircularProgressIndicator()),
+                                      ),
                                     ),
                                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                       borderSide: const BorderSide(color: Color(0xff039d5533), width: 1,),

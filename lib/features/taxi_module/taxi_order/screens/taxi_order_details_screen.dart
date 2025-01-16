@@ -76,7 +76,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
           taxInclude = tripDetailsModel.taxStatus == 'included';
           additionalCharge = tripDetailsModel.additionalCharge??0;
           total = tripDetailsModel.tripAmount??0;
-          tripCost = calculateTripCost(tripDetailsModel.tripDetails);
+          tripCost = _calculateTripCost(tripDetailsModel.tripDetails);
           subTotal = tripCost - discount - couponDiscount;
         }
 
@@ -232,7 +232,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
     );
   }
 
-  double calculateTripCost(List<TripDetails>? tripDetails) {
+  double _calculateTripCost(List<TripDetails>? tripDetails) {
     double tripCost = 0;
     if(tripDetails != null) {
       for (var trip in tripDetails) {

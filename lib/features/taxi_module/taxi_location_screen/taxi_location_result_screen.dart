@@ -78,9 +78,10 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                       padding: EdgeInsets.symmetric(horizontal: widget.fromBottomSheet! ? Dimensions.paddingSizeLarge : 0),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(widget.fromBottomSheet! ? Dimensions.radiusLarge : 0),
-                        child: SizedBox(
+                        child: Container(
                           height: 200, width: double.infinity,
-                          child: Image.memory(taxiLocationController.mapScreenshot!, scale: 1.5, fit: BoxFit.fitWidth,),
+                          color: Colors.black54,
+                          child: Image.memory(taxiLocationController.mapScreenshot!, scale: 1.0, fit: BoxFit.scaleDown,),
                         ),
                       ),
                     ),
@@ -143,8 +144,8 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
                         taxiLocationController.tripType == 'hourly' ? CustomTextField(
                           controller: taxiLocationController.estimateTimeController,
-                          hintText: 'Ex: 5',
-                          labelText: 'estimate_time'.tr,
+                          titleText: 'Ex: 5',
+                          labelText: '${'estimate_time'.tr}(${'hrs'.tr})',
                           isNumber: true,
                           inputType: TextInputType.number,
                         ) : const SizedBox(),
