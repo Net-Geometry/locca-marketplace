@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/common/widgets/demo_reset_dialog_widget.dart';
+import 'package:sixam_mart/common/widgets/taxi_make_payment_bottomsheet.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/notification/controllers/notification_controller.dart';
@@ -79,13 +80,16 @@ class NotificationHelper {
             NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
           }
         }
-      }else if(message.data['type'] == 'message' && Get.currentRoute.startsWith(RouteHelper.conversation)) {
+      } else if(message.data['type'] == 'message' && Get.currentRoute.startsWith(RouteHelper.conversation)) {
         if(AuthHelper.isLoggedIn()) {
           Get.find<ChatController>().getConversationList(1);
         }
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
-      }else if(message.data['type'] == 'demo_reset'){
-      }else {
+      } else if(message.data['type'] == 'demo_reset'){
+      } else if(message.data['type'] == 'trip_status' && message.data['status'] == 'completed' && message.data['order_id'] != '' && message.data['order_id'] != null) {
+        Get.bottomSheet(TaxiMakePaymentBottomSheet(orderId: message.data['order_id']));
+      }
+      else {
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
         if(AuthHelper.isLoggedIn()) {
           Get.find<OrderController>().getRunningOrders(1);

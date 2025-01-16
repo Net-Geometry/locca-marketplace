@@ -1425,5 +1425,9 @@
   "hrs": "hrs",
   "zone_already_added_please_select_another": "Zone already added please select another",
   "select_pick_zone": "Select pick zone",
-  "providers" : "Providers"
+  "providers" : "Providers",
+  "you_have_reached_your_destination" : "You Have Reached your Destination.",
+  "your_last_trip" : "Your last trip",
+  "has_been_completed" : "has been completed recently. Please make the payment for the trip.",
+  "make_payment" : "Make Payment"
 }

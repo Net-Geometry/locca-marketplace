@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
-import '../../../../../util/images.dart';
-import '../../../../../util/styles.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+
 
 class SearchbarWidget extends StatelessWidget {
   const SearchbarWidget({super.key});
