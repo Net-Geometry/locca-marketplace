@@ -29,7 +29,7 @@ class _TaxiCouponScreenState extends State<TaxiCouponScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'coupon'.tr),
-        backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+        backgroundColor: Theme.of(context).colorScheme.surface,
       body: GetBuilder<TaxiHomeController>(
         builder: (taxiHomeController) {
           return taxiHomeController.taxiCouponList != null ? taxiHomeController.taxiCouponList!.isNotEmpty

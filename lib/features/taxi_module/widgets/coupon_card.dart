@@ -28,7 +28,7 @@ class CouponCard extends StatelessWidget {
           height: 80, width: fromCouponScreen! ? double.infinity : 250,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            // image: const DecorationImage(image: AssetImage(Images.tripCouponBgLight), fit: BoxFit.cover),
+            boxShadow: fromCouponScreen! ? [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.2), blurRadius: 10)] : null,
           ),
           child: Stack(
             children: [

@@ -41,7 +41,6 @@ class _TaxiHomeScreenState extends State<TaxiHomeScreen> {
   @override
   Widget build(BuildContext context) {
     bool isLoggedIn = AuthHelper.isLoggedIn();
-    print('======> $isLoggedIn');
     return Container(color: Theme.of(context).cardColor,
       child: SingleChildScrollView(
         child: SafeArea(
