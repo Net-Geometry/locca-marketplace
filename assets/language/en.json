@@ -1423,5 +1423,6 @@
   "by_placing_the_booking_you_are_agreed_to_the": "By placing the booking you are agreed to the",
   "other": "Other",
   "hrs": "hrs",
-  "zone_already_added_please_select_another": "Zone already added please select another"
+  "zone_already_added_please_select_another": "Zone already added please select another",
+  "select_pick_zone": "Select pick zone"
 }

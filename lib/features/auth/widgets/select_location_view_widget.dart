@@ -19,6 +19,7 @@ import 'package:sixam_mart/features/auth/widgets/module_view_widget.dart';
 import 'package:sixam_mart/features/location/widgets/location_search_dialog_widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/validate_check.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -91,9 +92,9 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
               widget.fromView ? const SizedBox(height: Dimensions.paddingSizeExtremeLarge) : const SizedBox(),
 
               widget.fromView && storeRegController.moduleList != null && storeRegController.selectedModuleIndex != -1 &&
-                  storeRegController.moduleList![storeRegController.selectedModuleIndex!].moduleType == 'rental' ? const PickupZoneWidget() : const SizedBox(),
+                  storeRegController.moduleList![storeRegController.selectedModuleIndex!].moduleType == AppConstants.taxi ? const PickupZoneWidget() : const SizedBox(),
               widget.fromView && storeRegController.moduleList != null && storeRegController.selectedModuleIndex != -1 &&
-                  storeRegController.moduleList![storeRegController.selectedModuleIndex!].moduleType == 'rental' ? const SizedBox(height: Dimensions.paddingSizeExtremeLarge) : const SizedBox(),
+                  storeRegController.moduleList![storeRegController.selectedModuleIndex!].moduleType == AppConstants.taxi ? const SizedBox(height: Dimensions.paddingSizeExtremeLarge) : const SizedBox(),
 
               mapView(storeRegController),
               SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0),
