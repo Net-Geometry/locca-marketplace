@@ -2,16 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
+import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_vertical_dotted_line.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/widgets/map_recent_saved_address.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/widgets/rider_address_input_field.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 class TaxiLocationSuggestionScreen extends StatefulWidget {
   final GoogleMapController? mapController;
-  const TaxiLocationSuggestionScreen({super.key, this.mapController});
+  final AddressModel? fromAddress;
+  final AddressModel? toAddress;
+  final UserData? userData;
+  final VehicleModel? vehicle;
+  const TaxiLocationSuggestionScreen({super.key, this.mapController, this.fromAddress, this.toAddress, this.userData, this.vehicle});
 
   @override
   State<TaxiLocationSuggestionScreen> createState() => _TaxiLocationSuggestionScreenState();
@@ -19,9 +27,23 @@ class TaxiLocationSuggestionScreen extends StatefulWidget {
 
 class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScreen> {
 
+  GoogleMapController? _mapController;
+
   @override
   void initState() {
     super.initState();
+
+    print('======map: ${_mapController} // userData: ${widget.userData} // vehicle: ${widget.vehicle}');
+
+    if(widget.mapController != null) {
+      _mapController = widget.mapController;
+    }
+
+    if(widget.mapController == null) {
+      Get.find<TaxiLocationController>().initialSetup();
+      Get.find<TaxiLocationController>().getInitialLocation(AddressHelper.getUserAddressFromSharedPref(), _mapController);
+    }
+    Get.find<TaxiLocationController>().selectLocationType(isForm: false, willUpdate: false);
 
     Get.find<TaxiLocationController>().getHistoryAddresses();
   }
@@ -53,16 +75,16 @@ class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScr
             ),
 
             Expanded(child: Column(children: [
-              RiderAddressInputField(isFormAddress: true, showInMapView: false, mapController: widget.mapController),
+              RiderAddressInputField(isFormAddress: true, showInMapView: false, mapController: _mapController),
 
               const Divider(endIndent: 10),
-              RiderAddressInputField(isFormAddress: false, showInMapView: false, mapController: widget.mapController),
+              RiderAddressInputField(isFormAddress: false, showInMapView: false, mapController: _mapController),
             ])),
 
           ]),
         ),
 
-        Expanded(child: MapRecentSavedAddress(mapController: widget.mapController)),
+        Expanded(child: MapRecentSavedAddress(mapController: _mapController, userData: widget.userData, vehicle: widget.vehicle,)),
         
 
       ]),

@@ -1429,5 +1429,6 @@
   "you_have_reached_your_destination" : "You Have Reached your Destination.",
   "your_last_trip" : "Your last trip",
   "has_been_completed" : "has been completed recently. Please make the payment for the trip.",
-  "make_payment" : "Make Payment"
+  "make_payment" : "Make Payment",
+  "select_from_map" : "Select From Map"
 }

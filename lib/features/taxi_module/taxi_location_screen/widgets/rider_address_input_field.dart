@@ -6,6 +6,9 @@ import 'package:sixam_mart/common/widgets/custom_debounce_widget.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/location/domain/models/prediction_model.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_suggestion_screen.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -14,10 +17,15 @@ class RiderAddressInputField extends StatelessWidget {
   final bool isFormAddress;
   final bool? showInMapView;
   final GoogleMapController? mapController;
-  const RiderAddressInputField({super.key, required this.isFormAddress, required this.mapController, this.showInMapView = true});
+  final UserData? userData;
+  final VehicleModel? vehicle;
+  const RiderAddressInputField({super.key, required this.isFormAddress, required this.mapController,
+    this.showInMapView = true, this.userData, this.vehicle,
+  });
 
   @override
   Widget build(BuildContext context) {
+    print('=====suggestii: ${userData}');
     return GetBuilder<TaxiLocationController>(
       builder: (taxiLocationController) {
         return Container(
@@ -32,13 +40,19 @@ class RiderAddressInputField extends StatelessWidget {
                 child: showInMapView! ? InkWell(
                   onTap: () {
                     taxiLocationController.selectLocationType(isForm: isFormAddress);
-                    Get.to(()=> TaxiLocationSuggestionScreen(mapController: mapController));
+                    Get.to(()=> TaxiLocationSuggestionScreen(mapController: mapController, userData: userData, vehicle: vehicle));
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                     child: Text(
-                        isFormAddress ? taxiLocationController.formTextEditingController.text : taxiLocationController.toTextEditingController.text,
-                      style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.left,
+                        isFormAddress
+                            ? taxiLocationController.formTextEditingController.text.isEmpty ? 'enter_pickup'.tr : taxiLocationController.formTextEditingController.text
+                            : taxiLocationController.toTextEditingController.text.isEmpty ? 'enter_destination'.tr : taxiLocationController.toTextEditingController.text,
+                      style: robotoRegular.copyWith(color: isFormAddress
+                          ? taxiLocationController.formTextEditingController.text.isEmpty ? Theme.of(context).disabledColor : Theme.of(context).textTheme.bodyLarge!.color
+                          : taxiLocationController.toTextEditingController.text.isEmpty ? Theme.of(context).disabledColor : Theme.of(context).textTheme.bodyLarge!.color,
+                      ),
+                      maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.left,
                     ),
                   ),
                 ) : TypeAheadField(
@@ -65,7 +79,11 @@ class RiderAddressInputField extends StatelessWidget {
                     ),
                   ),
                   suggestionsCallback: (pattern) async {
-                    return await Get.find<LocationController>().searchLocation(context, pattern);
+                    if(pattern.isNotEmpty) {
+                      return await Get.find<LocationController>().searchLocation(context, pattern);
+                    } else {
+                      return <PredictionModel>[];
+                    }
                   },
                   itemBuilder: (context, PredictionModel suggestion) {
                     return Padding(
@@ -83,9 +101,24 @@ class RiderAddressInputField extends StatelessWidget {
                       ]),
                     );
                   },
-                  onSuggestionSelected: (PredictionModel suggestion) {
-                    taxiLocationController.setLocationFromPlace(suggestion.placeId, suggestion.description, isFormAddress, mapController);
-                    Get.back();
+                  onSuggestionSelected: (PredictionModel suggestion) async {
+                    await taxiLocationController.setLocationFromPlace(suggestion.placeId, suggestion.description, isFormAddress, mapController);
+                    // Get.back();
+                    if(userData != null) {
+                      Get.back();
+                    }
+
+                    if (!isFormAddress) {
+                      // if(mapController == null) {
+                      //   Get.back();
+                      // }
+                      taxiLocationController.updateCameraMovingStatus(false);
+                      Get.off(() => TaxiLocationScreen(
+                        fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress,
+                        fromSuggestionScreen: userData == null, userData: userData, vehicle: vehicle,
+                      ));
+                    }
+
                   },
                 ),
               ),

@@ -118,9 +118,11 @@ class TaxiLocationController extends GetxController implements GetxService {
   List<ZoneDataModel>? _zoneList;
   List<ZoneDataModel>? get zoneList => _zoneList;
 
-  void selectLocationType({required bool isForm}) {
+  void selectLocationType({required bool isForm, bool willUpdate = true}) {
     _isFormSelected = isForm;
-    update();
+    if(willUpdate) {
+      update();
+    }
   }
 
   void selectTripType(String type, {bool willUpdate = true}) {
@@ -258,7 +260,7 @@ class TaxiLocationController extends GetxController implements GetxService {
     update();
   }
 
-  void setLocationFromPlace(String? placeID, String? address, bool isFrom, GoogleMapController? mapController) async {
+  Future<void> setLocationFromPlace(String? placeID, String? address, bool isFrom, GoogleMapController? mapController) async {
     Response response = await taxiLocationServiceInterface.getPlaceDetails(placeID);
     if(response.statusCode == 200) {
       PlaceDetailsModel placeDetails = PlaceDetailsModel.fromJson(response.body);
@@ -372,7 +374,7 @@ class TaxiLocationController extends GetxController implements GetxService {
     mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 150));
 
     await generatePolyLines(from: from, to: to);
-    print('=======faka : $userData // can update: $canUpdateProfile');
+    print('=======faka : $userData // can update: $canUpdateProfile // clickFromButton: $clickFromButton');
     /// Normal flow for address select.
     if(!canUpdateProfile && clickFromButton) {
       _distance = -1;

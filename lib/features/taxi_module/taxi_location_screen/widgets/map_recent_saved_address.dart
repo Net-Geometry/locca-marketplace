@@ -7,6 +7,9 @@ import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/location/widgets/permission_dialog_widget.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/recent_address_card.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/saved_address_card.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -15,10 +18,13 @@ import 'package:sixam_mart/util/styles.dart';
 
 class MapRecentSavedAddress extends StatelessWidget {
   final GoogleMapController? mapController;
-  const MapRecentSavedAddress({super.key, this.mapController});
+  final UserData? userData;
+  final VehicleModel? vehicle;
+  const MapRecentSavedAddress({super.key, this.mapController, this.userData, this.vehicle});
 
   @override
   Widget build(BuildContext context) {
+    print('-----user : $userData // map: $mapController // ');
 
     return GetBuilder<TaxiLocationController>(
       builder: (taxiLocationController) {
@@ -38,9 +44,26 @@ class MapRecentSavedAddress extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return CustomInkWell(
                     onTap: (){
-                      Get.back();
+                      if(userData != null) {
+                        Get.back();
+                      }
+                      // Get.back();
                       taxiLocationController.setSuggestionAddress(taxiLocationController.historyAddress![index], mapController);
                       // Get.back();
+                      if(!taxiLocationController.isFormSelected) {
+                        // if(userData != null) {
+                        //   Get.back();
+                        // }
+                        taxiLocationController.updateCameraMovingStatus(false);
+                        print('======uuuuuu==> $userData');
+                        Get.off(()=> TaxiLocationScreen(
+                          fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress,
+                          fromSuggestionScreen: userData == null, userData: userData, vehicle: vehicle,
+                        ));
+                      }
+                      // taxiLocationController.updateCameraMovingStatus(false);
+                      // Get.off(()=> TaxiLocationScreen(fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress, fromSuggestionScreen: true));
+
                     },
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
@@ -64,16 +87,31 @@ class MapRecentSavedAddress extends StatelessWidget {
               builder: (addressController) {
                 return addressController.addressList != null && addressController.addressList!.isNotEmpty ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('saved_address'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                  const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   ListView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: addressController.addressList!.length,
+                    padding: EdgeInsets.zero,
                     itemBuilder: (context, index) {
                       return CustomInkWell(
                         onTap: (){
+                          if(userData != null) {
+                            Get.back();
+                          }
                           taxiLocationController.setSuggestionAddress(addressController.addressList![index], mapController);
-                          Get.back();
+                          // Get.back();
+                          if(!taxiLocationController.isFormSelected) {
+                            // if(mapController == null) {
+                            //   Get.back();
+                            // }
+                            taxiLocationController.updateCameraMovingStatus(false);
+                            Get.off(()=> TaxiLocationScreen(
+                              fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress,
+                              fromSuggestionScreen: userData == null, userData: userData, vehicle: vehicle,
+                            ));
+                          }
                         },
                         padding: const EdgeInsets.symmetric(vertical: 8.0),
                         child: Row(children: [
@@ -105,17 +143,24 @@ class MapRecentSavedAddress extends StatelessWidget {
 
             CustomInkWell(
               onTap: () {
-                _checkPermission(() async {
-                  await taxiLocationController.getCurrentLocation(mapController);
+                // _checkPermission(() async {
+                //   await taxiLocationController.getCurrentLocation(mapController);
+                //   Get.back();
+                // });
+                if(userData != null) {
                   Get.back();
-                });
+                } else {
+                  Get.off(()=> TaxiLocationScreen(userData: userData, vehicle: vehicle));
+                }
               },
+              radius: Dimensions.radiusDefault,
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
               child: Row(children: [
-                Icon(Icons.my_location_outlined, color: Theme.of(context).primaryColor, size: 22),
+                Icon(Icons.map_rounded, color: Theme.of(context).primaryColor, size: 22),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                Text('use_current_location'.tr, style: robotoRegular),
+                // Text('use_current_location'.tr, style: robotoRegular),
+                Text('select_from_map'.tr, style: robotoRegular),
               ]),
             ),
           ]),

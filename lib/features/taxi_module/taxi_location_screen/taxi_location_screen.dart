@@ -31,7 +31,9 @@ class TaxiLocationScreen extends StatefulWidget {
   final AddressModel? toAddress;
   final UserData? userData;
   final VehicleModel? vehicle;
-  const TaxiLocationScreen({super.key, this.riderType, this.fromAddress, this.toAddress, this.userData, this.vehicle});
+  final GoogleMapController? mapController;
+  final bool? fromSuggestionScreen;
+  const TaxiLocationScreen({super.key, this.riderType, this.fromAddress, this.toAddress, this.userData, this.vehicle, this.mapController, this.fromSuggestionScreen = false});
 
   @override
   State<TaxiLocationScreen> createState() => _TaxiLocationScreenState();
@@ -43,6 +45,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
   GoogleMapController? _mapController;
   CameraPosition? _cameraPosition;
   double _currentZoomLevel = 16.0;
+  bool _isFirstTime = true;
 
   // Grey theme JSON as a string
   final String _mapStyle = '''
@@ -68,15 +71,34 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
     super.initState();
     print('========user data : ${widget.userData}');
 
+    if(widget.mapController != null) {
+      _mapController = widget.mapController;
+    }
+
     Future.delayed(const Duration(milliseconds: 400), (){
       Get.find<TaxiLocationController>().initialSetup();
-      Get.find<TaxiLocationController>().getHistoryAddresses();
+      // Get.find<TaxiLocationController>().getHistoryAddresses();
       Get.find<TaxiLocationController>().getZoneList();
 
+      print('=====init: ${widget.toAddress == null}, ${widget.fromSuggestionScreen}, showFromToMarker = ${Get.find<TaxiLocationController>().showFromToMarker}');
+
       if(widget.toAddress == null) {
+        print('====it call 1=====');
         Get.find<TaxiLocationController>().selectLocationType(isForm: true);
         Get.find<TaxiLocationController>().getInitialLocation(widget.fromAddress ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
+      } else if(widget.fromSuggestionScreen! && widget.userData == null) {
+        print('====it call 2=====');
+
+        Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
+        Get.find<TaxiLocationController>().setFromToMarker(
+          _mapController,
+          from: LatLng(double.parse(widget.fromAddress!.latitude!), double.parse(widget.fromAddress!.longitude!)),
+          to: LatLng(double.parse(widget.toAddress!.latitude!), double.parse(widget.toAddress!.longitude!)),
+          /*userData: widget.userData, canUpdateProfile: widget.userData != null,*/ clickFromButton: false,
+        );
       } else {
+        print('====it call 3=====');
+
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
         Get.find<TaxiLocationController>().setFromToMarker(
           _mapController,
@@ -125,7 +147,12 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 taxiLocationController.updateCameraMovingStatus(false);
                 try{
                   if(!taxiLocationController.showFromToMarker) {
-                    taxiLocationController.updatePosition(_cameraPosition?.target, taxiLocationController.isFormSelected, _mapController);
+                    print('======sss----- its updating // $_isFirstTime');
+                    if(!_isFirstTime) {
+                      taxiLocationController.updatePosition(_cameraPosition?.target, taxiLocationController.isFormSelected, _mapController);
+                    } else {
+                      _isFirstTime = false;
+                    }
                   }
                 }catch(e){
                   if (kDebugMode) {
@@ -169,10 +196,16 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                     ),
 
                     Expanded(child: Column(children: [
-                      RiderAddressInputField(isFormAddress: true, showInMapView: true, mapController: _mapController),
+                      RiderAddressInputField(
+                        isFormAddress: true, showInMapView: true, mapController: _mapController,
+                        userData: widget.userData, vehicle: widget.vehicle,
+                      ),
 
                       const Divider(endIndent: 10),
-                      RiderAddressInputField(isFormAddress: false, showInMapView: true, mapController: _mapController),
+                      RiderAddressInputField(
+                        isFormAddress: false, showInMapView: true, mapController: _mapController,
+                        userData: widget.userData, vehicle: widget.vehicle,
+                      ),
                     ])),
 
                   ],
