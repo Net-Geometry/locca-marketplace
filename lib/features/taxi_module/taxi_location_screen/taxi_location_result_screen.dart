@@ -74,15 +74,25 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(children: [
-                    Padding(
+                    Container(
                       padding: EdgeInsets.symmetric(horizontal: widget.fromBottomSheet! ? Dimensions.paddingSizeLarge : 0),
+                      margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                        border: Border.all(color: Colors.black, width: 0.3),
+                      ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(widget.fromBottomSheet! ? Dimensions.radiusLarge : 0),
-                        child: Container(
-                          height: 200, width: double.infinity,
-                          color: Colors.black54,
-                          child: Image.memory(taxiLocationController.mapScreenshot!, scale: 1.0, fit: BoxFit.scaleDown,),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                        child: AspectRatio(
+                          aspectRatio: 0.9,
+                            child: Image.memory(taxiLocationController.mapScreenshot!, scale: 1.0, fit: BoxFit.fitWidth,),
                         ),
+
+                        // child: Container(
+                        //   height: 200, width: context.width * 0.7,
+                        //   color: Colors.black54,
+                        //   child: Image.memory(taxiLocationController.mapScreenshot!, scale: 1.0, fit: BoxFit.fitWidth,),
+                        // ),
                       ),
                     ),
 
@@ -135,10 +145,11 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                          showTripTypeHourly ? Expanded(child: TripTypeCard(tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)) : const SizedBox(),
-                          SizedBox(width: showTripTypeHourly ? Dimensions.paddingSizeDefault : 0),
-
                           showTripTypeDistance ? Expanded(child: TripTypeCard(tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), fareType: ' /km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,)) : const SizedBox(),
+
+                          SizedBox(width: showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
+
+                          showTripTypeHourly ? Expanded(child: TripTypeCard(tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)) : const SizedBox(),
                         ]),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 

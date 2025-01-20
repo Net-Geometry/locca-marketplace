@@ -23,6 +23,7 @@ import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_locati
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
+import 'dart:math' as math;
 
 class TaxiLocationController extends GetxController implements GetxService {
   final TaxiLocationServiceInterface taxiLocationServiceInterface;
@@ -91,7 +92,7 @@ class TaxiLocationController extends GetxController implements GetxService {
   Uint8List? _mapScreenshot;
   Uint8List? get mapScreenshot => _mapScreenshot;
 
-  String _tripType = 'hourly';
+  String _tripType = 'distance_wise';
   String get tripType => _tripType;
 
   DateTime? _selectedTripDate;
@@ -100,7 +101,7 @@ class TaxiLocationController extends GetxController implements GetxService {
   DateTime? _selectedTripTime;
   DateTime? get selectedTripTime => _selectedTripTime;
 
-  DateTime? _finalTripDateTime;
+  DateTime? _finalTripDateTime = DateTime.now();
   DateTime? get finalTripDateTime => _finalTripDateTime;
 
   int _filterBrandIndex = -1;
@@ -175,21 +176,13 @@ class TaxiLocationController extends GetxController implements GetxService {
     update();
   }
 
-  // void setMapController(GoogleMapController mapController) {
-  //   _mapController = mapController;
-  // }
-  //
-  // void setCameraPosition(CameraPosition cameraPosition) {
-  //   _cameraPosition = cameraPosition;
-  // }
   void initialSetup() {
-    print('=====initial calling-----------');
     _fromAddress = null;
     _toAddress = null;
     _formTextEditingController.text = '';
     _toTextEditingController.text = '';
     estimateTimeController.text = '';
-    _finalTripDateTime = null;
+    _finalTripDateTime = DateTime.now();
     _showFromToMarker = false;
     _markers.clear();
     _polyLines.clear();
@@ -218,15 +211,6 @@ class TaxiLocationController extends GetxController implements GetxService {
       if(mapController != null) {
         mapController.animateCamera(CameraUpdate.newLatLngZoom(_initialPosition, 17));
       }
-      // _markers[_fromMarkerId] = Marker(markerId: _fromMarkerId, visible: false, position: _initialPosition);
-      // final Uint8List liveMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 70);
-      // Marker marker = Marker(
-      //   markerId: _myMarkerId,
-      //   position: _initialPosition,
-      //   icon: BitmapDescriptor.fromBytes(liveMarkerIcon),
-      // );
-      // _markers = {};
-      // _markers.add(marker);
       update();
     }catch(_){}
     return position;
@@ -256,7 +240,6 @@ class TaxiLocationController extends GetxController implements GetxService {
       _zoneList = [];
       _zoneList!.addAll(zones);
     }
-    print('===zone list : $_zoneList');
     update();
   }
 
@@ -306,20 +289,9 @@ class TaxiLocationController extends GetxController implements GetxService {
   Future<void> setFromAddress(AddressModel addressModel, GoogleMapController? mapController) async {
     _fromAddress = addressModel;
     LatLng from = LatLng(double.parse(_fromAddress!.latitude!), double.parse(_fromAddress!.longitude!));
-    // _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
 
     mapController?.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(target: from, zoom: 17)));
 
-
-    // final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 70);
-    // Marker fromMarker = Marker(
-    //   markerId: _fromMarkerId, position: from, visible: true,
-    //   icon: BitmapDescriptor.fromBytes(fromMarkerIcon),
-    // );
-    // _markers = {};
-
-    // _markers.add(fromMarker);
-    // _markers[_fromMarkerId] = fromMarker;
     update();
   }
 
@@ -327,16 +299,13 @@ class TaxiLocationController extends GetxController implements GetxService {
     _toAddress = addressModel;
     LatLng to = LatLng(double.parse(_toAddress!.latitude!), double.parse(_toAddress!.longitude!));
     mapController?.animateCamera(CameraUpdate.newCameraPosition(CameraPosition(target: to, zoom: 17)));
-    // setFromToMarker(
-    //   from: LatLng(double.parse(_fromAddress!.latitude!), double.parse(_fromAddress!.longitude!)),
-    //   to: LatLng(double.parse(_toAddress!.latitude!), double.parse(_toAddress!.longitude!)),
-    // );
+
     update();
   }
 
   Future<void> getHistoryAddresses() async {
     _historyAddress = await taxiLocationServiceInterface.getSearchAddresses();
-    print('=======history: $_historyAddress');
+
     update();
   }
 
@@ -350,28 +319,46 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
   }
 
-  void setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to, bool canUpdateProfile = false, UserData? userData, clickFromButton = true, VehicleModel? vehicle}) async {
+  Future<void> setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to, bool canUpdateProfile = false, UserData? userData, clickFromButton = true, VehicleModel? vehicle}) async {
     // _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
     _isLoading = true;
     if(clickFromButton) {
       update();
     }
-    final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 100);
-    final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 100);
+    final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 40);
+    final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 40);
 
     _markers = {};
     Marker fromMarker = Marker(
       markerId: _fromMarkerId, position: from, visible: true,
-      icon: BitmapDescriptor.fromBytes(fromMarkerIcon),
+      icon: BitmapDescriptor.bytes(fromMarkerIcon),
     );
     _markers.add(fromMarker);
     Marker toMarker = Marker(
       markerId: _toMarkerId, position: to,
-      icon: BitmapDescriptor.fromBytes(toMarkerIcon),
+      icon: BitmapDescriptor.bytes(toMarkerIcon),
     );
     _markers.add(toMarker);
     _showFromToMarker = true;
-    mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 150));
+    // mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 150));
+
+    try {
+      LatLngBounds? bounds;
+      if(mapController != null) {
+        bounds = _boundWithMaximumLatLngPoint([from, to]);
+      }
+      LatLng centerBounds = LatLng(
+        (bounds!.northeast.latitude + bounds.southwest.latitude)/2,
+        (bounds.northeast.longitude + bounds.southwest.longitude)/2,
+      );
+      double bearing = Geolocator.bearingBetween(from.latitude, from.longitude, to.latitude, to.longitude);
+      mapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(
+        bearing: bearing, target: centerBounds, zoom: 16,
+      )));
+      _zoomToFit(mapController, bounds, centerBounds, bearing, padding: 0.5);
+    }catch(e) {
+      // debugPrint('jhkygutyv' + e.toString());
+    }
 
     await generatePolyLines(from: from, to: to);
     print('=======faka : $userData // can update: $canUpdateProfile // clickFromButton: $clickFromButton');
@@ -387,7 +374,7 @@ class TaxiLocationController extends GetxController implements GetxService {
       }
       update();
 
-      await Future.delayed(const Duration(milliseconds: 1000)).then((value) async{
+      await Future.delayed(const Duration(milliseconds: 600)).then((value) async{
         Uint8List? mapImage = await mapController!.takeSnapshot();
         if(mapImage!= null) {
           _mapScreenshot = mapImage;
@@ -445,21 +432,74 @@ class TaxiLocationController extends GetxController implements GetxService {
     return polylineCoordinates;
   }
 
-  LatLngBounds boundsFromLatLngList(List<LatLng> list) {
-    double? x0, x1, y0, y1;
-    for (LatLng latLng in list) {
-      if (x0 == null) {
-        x0 = x1 = latLng.latitude;
-        y0 = y1 = latLng.longitude;
-      } else {
-        if (latLng.latitude > (x1 ?? 0)) x1 = latLng.latitude;
-        if (latLng.latitude < x0) x0 = latLng.latitude;
-        if (latLng.longitude > (y1 ?? 0)) y1 = latLng.longitude;
-        if (latLng.longitude < (y0 ?? 0)) y0 = latLng.longitude;
+  LatLngBounds _boundWithMaximumLatLngPoint(List<LatLng> list) {
+    assert(list.isNotEmpty);
+    var firstLatLng = list.first;
+    var s = firstLatLng.latitude,
+        n = firstLatLng.latitude,
+        w = firstLatLng.longitude,
+        e = firstLatLng.longitude;
+    for (var i = 1; i < list.length; i++) {
+      var latlng = list[i];
+      s = math.min(s, latlng.latitude);
+      n = math.max(n, latlng.latitude);
+      w = math.min(w, latlng.longitude);
+      e = math.max(e, latlng.longitude);
+    }
+    return LatLngBounds(southwest: LatLng(s, w), northeast: LatLng(n, e));
+  }
+
+  Future<void> _zoomToFit(GoogleMapController? controller, LatLngBounds? bounds, LatLng centerBounds, double bearing, {double padding = 0.5}) async {
+    bool keepZoomingOut = true;
+    while(keepZoomingOut) {
+
+      final LatLngBounds screenBounds = await controller!.getVisibleRegion();
+      if(_fits(bounds!, screenBounds)) {
+        keepZoomingOut = false;
+        final double zoomLevel = await controller.getZoomLevel() - padding;
+        controller.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(
+          target: centerBounds,
+          zoom: zoomLevel,
+          bearing: bearing,
+        )));
+        break;
+      }
+      else {
+        // Zooming out by 0.1 zoom level per iteration
+        final double zoomLevel = await controller.getZoomLevel() - 0.1;
+        controller.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(
+          target: centerBounds,
+          zoom: zoomLevel,
+        )));
       }
     }
-    return LatLngBounds(northeast: LatLng(x1!, y1!), southwest: LatLng(x0!, y0!));
   }
+
+  bool _fits(LatLngBounds fitBounds, LatLngBounds screenBounds) {
+    final bool northEastLatitudeCheck = screenBounds.northeast.latitude >= fitBounds.northeast.latitude;
+    final bool northEastLongitudeCheck = screenBounds.northeast.longitude >= fitBounds.northeast.longitude;
+
+    final bool southWestLatitudeCheck = screenBounds.southwest.latitude <= fitBounds.southwest.latitude;
+    final bool southWestLongitudeCheck = screenBounds.southwest.longitude <= fitBounds.southwest.longitude;
+
+    return northEastLatitudeCheck && northEastLongitudeCheck && southWestLatitudeCheck && southWestLongitudeCheck;
+  }
+
+  // LatLngBounds boundsFromLatLngList(List<LatLng> list) {
+  //   double? x0, x1, y0, y1;
+  //   for (LatLng latLng in list) {
+  //     if (x0 == null) {
+  //       x0 = x1 = latLng.latitude;
+  //       y0 = y1 = latLng.longitude;
+  //     } else {
+  //       if (latLng.latitude > (x1 ?? 0)) x1 = latLng.latitude;
+  //       if (latLng.latitude < x0) x0 = latLng.latitude;
+  //       if (latLng.longitude > (y1 ?? 0)) y1 = latLng.longitude;
+  //       if (latLng.longitude < (y0 ?? 0)) y0 = latLng.longitude;
+  //     }
+  //   }
+  //   return LatLngBounds(northeast: LatLng(x1!, y1!), southwest: LatLng(x0!, y0!));
+  // }
 
   Future<List<LatLng>> _getRouteBetweenCoordinates(LatLng origin, LatLng destination) async {
     List<LatLng> coordinates = [];

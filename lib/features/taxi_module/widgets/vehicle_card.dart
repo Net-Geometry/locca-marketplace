@@ -26,7 +26,8 @@ class VehicleCard extends StatefulWidget {
   final int index;
   final bool? fromFavourite;
   final bool? isCartHourly;
-  const VehicleCard({super.key, required this.vehicle, this.carts, required this.index, this.fromFavourite = false, this.isCartHourly});
+  final bool? fromSelectVehicleScreen;
+  const VehicleCard({super.key, required this.vehicle, this.carts, required this.index, this.fromFavourite = false, this.isCartHourly, this.fromSelectVehicleScreen = false});
 
   @override
   State<VehicleCard> createState() => _VehicleCardState();
@@ -67,7 +68,7 @@ class _VehicleCardState extends State<VehicleCard> {
       ),
       child: CustomInkWell(
         onTap: () {
-          Get.to(() => VehicleDetailsScreen(vehicleId: widget.vehicle.id!));
+          Get.to(() => VehicleDetailsScreen(vehicleId: widget.vehicle.id!, fromSelectVehicleScreen: widget.fromSelectVehicleScreen));
         },
         radius: Dimensions.radiusDefault,
         child: Padding(

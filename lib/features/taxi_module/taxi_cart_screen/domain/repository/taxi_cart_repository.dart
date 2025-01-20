@@ -58,13 +58,13 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
     //   "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude??0,
     //   "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude??0,
     // };
-    Response response = await apiClient.postData('${AppConstants.tripUpdateUserDataUri}/$userId', cart.toJson());
+    Response response = await apiClient.postData('${AppConstants.tripUpdateUserDataUri}/$userId${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', cart.toJson());
     return response;
   }
 
   @override
   Future<bool> clearTaxiCart() async {
-    Response response = await apiClient.deleteData(AppConstants.removeAllCarCartUri);
+    Response response = await apiClient.deleteData('${AppConstants.removeAllCarCartUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}');
     return (response.statusCode == 200);
   }
 

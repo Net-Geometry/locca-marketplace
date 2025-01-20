@@ -159,7 +159,9 @@ class TaxiHomeController extends GetxController implements GetxService {
   }
 
   Future<void> getSelectedCars({String? name, required int offset, bool reload = false}) async {
-    _selectedCarsModel = null;
+    if(offset == 1) {
+      _selectedCarsModel = null;
+    }
     if(reload) {
       update();
     }

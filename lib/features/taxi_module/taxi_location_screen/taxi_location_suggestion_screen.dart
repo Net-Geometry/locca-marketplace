@@ -75,10 +75,16 @@ class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScr
             ),
 
             Expanded(child: Column(children: [
-              RiderAddressInputField(isFormAddress: true, showInMapView: false, mapController: _mapController),
+              RiderAddressInputField(
+                isFormAddress: true, showInMapView: false, mapController: _mapController,
+                vehicle: widget.vehicle, userData: widget.userData,
+              ),
 
               const Divider(endIndent: 10),
-              RiderAddressInputField(isFormAddress: false, showInMapView: false, mapController: _mapController),
+              RiderAddressInputField(
+                isFormAddress: false, showInMapView: false, mapController: _mapController,
+                vehicle: widget.vehicle, userData: widget.userData,
+              ),
             ])),
 
           ]),

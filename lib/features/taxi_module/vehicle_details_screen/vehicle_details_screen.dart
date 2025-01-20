@@ -12,6 +12,7 @@ import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_detai
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_suggestion_screen.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/trip_type_card.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/vehicle_details_banner.dart';
@@ -24,7 +25,8 @@ import 'package:sixam_mart/util/styles.dart';
 
 class VehicleDetailsScreen extends StatefulWidget {
   final int? vehicleId;
-  const VehicleDetailsScreen({super.key, required this.vehicleId});
+  final bool? fromSelectVehicleScreen;
+  const VehicleDetailsScreen({super.key, required this.vehicleId, this.fromSelectVehicleScreen = false});
 
   @override
   State<VehicleDetailsScreen> createState() => _VehicleDetailsScreenState();
@@ -39,6 +41,9 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
   void initState() {
     super.initState();
 
+    if(!widget.fromSelectVehicleScreen!) {
+      Get.find<TaxiLocationController>().initialSetup();
+    }
     Get.find<TaxiHomeController>().getVehicleDetails(widget.vehicleId!);
     int isExistInCartPosition = Get.find<TaxiCartController>().isExistInCart(widget.vehicleId!);
     if(isExistInCartPosition != -1) {
@@ -349,7 +354,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
     // print('===s=s====> ${Get.find<TaxiLocationController>().fromAddress} && ${Get.find<TaxiLocationController>().toAddress}');
     // return;
     if((taxiCartController.cartList.isEmpty && Get.find<TaxiLocationController>().toAddress == null)) {
-      Get.to(()=> TaxiLocationScreen(riderType: 'initial', vehicle: vehicle));
+      // Get.to(()=> TaxiLocationScreen(riderType: 'initial', vehicle: vehicle));
+      Get.to(()=> TaxiLocationSuggestionScreen(vehicle: vehicle));
     }  else if (taxiCartController.cartList.isNotEmpty) {
 
       CartLocation pick = CartLocation(lat: taxiCartController.carCartModel!.userData!.pickupLocation!.lat, lng: taxiCartController.carCartModel!.userData!.pickupLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName);

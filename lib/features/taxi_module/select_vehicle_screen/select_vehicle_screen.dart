@@ -57,6 +57,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
 
             Expanded(
               child: SingleChildScrollView(
+                controller: _scrollController,
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: Column(children: [
 
@@ -158,7 +159,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       itemBuilder: (context, index) {
-                        return VehicleCard(vehicle: taxiHomeController.selectedCarsModel!.vehicles![index], index: index);
+                        return VehicleCard(vehicle: taxiHomeController.selectedCarsModel!.vehicles![index], index: index, fromSelectVehicleScreen: true);
                       },
                     ),
                   ) : Padding(
@@ -166,16 +167,6 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                     child: Text('no_vehicle_available'.tr, style: robotoMedium),
                   ) : const Center(child: CircularProgressIndicator()),
 
-                  // taxiHomeController.selectedCarsModel != null ? taxiHomeController.selectedCarsModel!.vehicles!.isNotEmpty ? ListView.builder(
-                  //   scrollDirection: Axis.vertical,
-                  //   itemCount: taxiHomeController.selectedCarsModel!.vehicles!.length,
-                  //   padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
-                  //   shrinkWrap: true,
-                  //   physics: const NeverScrollableScrollPhysics(),
-                  //   itemBuilder: (context, index) {
-                  //     return VehicleCard(vehicle: taxiHomeController.selectedCarsModel!.vehicles![index]);
-                  //     },
-                  // ) : const SizedBox() : const Center(child: CircularProgressIndicator()),
                 ]),
               ),
             ),
