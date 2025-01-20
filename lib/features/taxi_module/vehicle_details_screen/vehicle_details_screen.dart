@@ -4,6 +4,7 @@ import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/quantity_button.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/rant_cart_widget.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
@@ -18,6 +19,7 @@ import 'package:sixam_mart/features/taxi_module/widgets/vehicle_details_banner.d
 import 'package:sixam_mart/features/taxi_module/widgets/vehicle_grid_item.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/string_extension.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -142,7 +144,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                                   ),
                                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                                   child: Text(
-                                    '${vehicle.totalVehicles!-1}',
+                                    '${vehicle.totalVehicles}',
                                     style: robotoMedium.copyWith(fontSize: 14),
                                   ),
                                 ),
@@ -171,7 +173,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                             itemCount: _categoryList.length,
                             itemBuilder: (context, index) {
                               return VehicleGridItem(
-                                label: _categoryList[index].name,
+                                label: _categoryList[index].name.toTitleCase(),
                                 assetImage: _categoryList[index].icon,
                               );
                             }),
@@ -263,7 +265,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
             GetBuilder<TaxiCartController>(builder: (taxiCartController) {
               return GetBuilder<TaxiLocationController>(builder: (locationController) {
-                double durationOrTime = locationController.tripType == 'hourly' ? double.tryParse(locationController.estimateTimeController.text)??0 : locationController.distance??0;
+                // double durationOrTime = locationController.tripType == 'hourly' ? double.tryParse(locationController.estimateTimeController.text)??0 : locationController.distance??0;
                 int isExistInCartPosition = taxiCartController.isExistInCart(vehicle.id);
                 int quantity = 1;
                 int cartId = 0;
@@ -272,6 +274,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                   cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
                   // cartQuantity = quantity;
                 }
+
+                print('=====available car : ${vehicle.totalVehicles}');
 
                 return Container(
                   decoration: BoxDecoration(
@@ -316,10 +320,13 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
                         QuantityButton(
                           onTap: taxiCartController.isLoading ? null : () {
-                            setState(() {
-                              cartQuantity++;
-                            });
-                            // taxiCartController.setQuantity(true, isExistInCartPosition, 5);
+                            if(vehicle.totalVehicles! > cartQuantity) {
+                              setState(() {
+                                cartQuantity++;
+                              });
+                            } else {
+                              showCustomSnackBar('${'you_can_not_add_more_then'.tr} ${vehicle.totalVehicles} ${'vehicles'.tr}');
+                            }
                           },
                           isIncrement: true,
                           color: taxiCartController.isLoading ? Theme.of(context).disabledColor : null,

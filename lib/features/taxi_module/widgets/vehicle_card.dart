@@ -115,6 +115,7 @@ class _VehicleCardState extends State<VehicleCard> {
                   freeDelivery: false, isFloating: false,
                 ),
 
+                if(widget.vehicle.vehicleIdentitiesCount != null && widget.vehicle.vehicleIdentitiesCount! > 0)
                 Positioned(
                   bottom: 10, right: 10,
                   child: Row(children: [

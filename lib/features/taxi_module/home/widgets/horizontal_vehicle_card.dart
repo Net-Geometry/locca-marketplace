@@ -71,7 +71,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
 
               Positioned(
                 bottom: 5, right: 5,
-                child: widget.vehicleModel.vehicleIdentitiesCount!-1 > 0 ? Row(children: [
+                child: widget.vehicleModel.vehicleIdentitiesCount! > 0 ? Row(children: [
 
                   AnimatedContainer(
                     width: isInfoExpanded ? 160 : 0,
@@ -79,7 +79,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                     decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
                     duration: const Duration(milliseconds: 600),
                     child: Text(
-                      '${'same_vehicle'.tr} ${widget.vehicleModel.vehicleIdentitiesCount!-1} ${'quantity_available'.tr}',
+                      '${'same_vehicle'.tr} ${widget.vehicleModel.vehicleIdentitiesCount!} ${'quantity_available'.tr}',
                       maxLines: 1, overflow: TextOverflow.ellipsis,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                     ),

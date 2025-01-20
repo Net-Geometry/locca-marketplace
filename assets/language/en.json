@@ -1432,5 +1432,6 @@
   "make_payment" : "Make Payment",
   "select_from_map" : "Select From Map",
   "pickup_address" : "Pickup Address",
-  "newly_arrived" : "Newly Arrived"
+  "newly_arrived" : "Newly Arrived",
+  "you_can_not_add_more_then" : "You can not add more then"
 }
