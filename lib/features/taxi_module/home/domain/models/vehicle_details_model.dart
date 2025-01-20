@@ -33,6 +33,7 @@ class VehicleModel {
   String? updatedAt;
   int? zoneId;
   int? vehicleIdentitiesCount;
+  int? totalVehicles;
   String? thumbnailFullUrl;
   List<String>? imagesFullUrl;
   List<String>? documentsFullUrl;
@@ -74,6 +75,7 @@ class VehicleModel {
         this.updatedAt,
         this.zoneId,
         this.vehicleIdentitiesCount,
+        this.totalVehicles,
         this.thumbnailFullUrl,
         this.imagesFullUrl,
         this.documentsFullUrl,
@@ -117,6 +119,7 @@ class VehicleModel {
     updatedAt = json['updated_at'];
     zoneId = json['zone_id'];
     vehicleIdentitiesCount = json['total_vehicle_count'];
+    totalVehicles = json['total_vehicles'];
     thumbnailFullUrl = json['thumbnail_full_url'];
     imagesFullUrl = json['images_full_url'].cast<String>();
     if (json['documents_full_url'] != null) {
@@ -169,6 +172,7 @@ class VehicleModel {
     data['updated_at'] = this.updatedAt;
     data['zone_id'] = this.zoneId;
     data['total_vehicle_count'] = this.vehicleIdentitiesCount;
+    data['total_vehicles'] = this.totalVehicles;
     data['thumbnail_full_url'] = this.thumbnailFullUrl;
     data['images_full_url'] = this.imagesFullUrl;
     if (this.documentsFullUrl != null) {

@@ -25,7 +25,7 @@ class _AllVehicleScreenState extends State<AllVehicleScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'top_rated_cars'.tr),
+      appBar: CustomAppBar(title: 'top_rated_vehicles'.tr),
       body: GetBuilder<TaxiHomeController>(
           builder: (taxiHomeController) {
           return taxiHomeController.topRatedCarsModel != null && taxiHomeController.topRatedCarsModel!.vehicles != null ? taxiHomeController.topRatedCarsModel!.vehicles!.isNotEmpty

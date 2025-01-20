@@ -1430,5 +1430,6 @@
   "your_last_trip" : "Your last trip",
   "has_been_completed" : "has been completed recently. Please make the payment for the trip.",
   "make_payment" : "Make Payment",
-  "select_from_map" : "Select From Map"
+  "select_from_map" : "Select From Map",
+  "pickup_address" : "Pickup Address"
 }

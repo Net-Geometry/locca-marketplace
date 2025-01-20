@@ -517,6 +517,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                               locationController.getCurrentLocation(true, mapController: controller);
                             }
                           },
+                          myLocationButtonEnabled: false,
                           style: Get.isDarkMode ? Get.find<ThemeController>().darkMap : Get.find<ThemeController>().lightMap,
                           gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{
                             Factory<OneSequenceGestureRecognizer>(() => EagerGestureRecognizer()),
@@ -636,7 +637,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                   const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                   CustomTextField(
-                    labelText: 'delivery_address'.tr,
+                    labelText: widget.fromRide ? 'pickup_address'.tr : 'delivery_address'.tr,
                     titleText: 'write_delivery_address'.tr,
                     inputType: TextInputType.streetAddress,
                     controller: _addressController,

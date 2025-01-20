@@ -11,7 +11,6 @@ import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_contr
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_suggestion_screen.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/trip_type_card.dart';
@@ -143,7 +142,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                                   ),
                                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                                   child: Text(
-                                    '${vehicle.vehicleIdentitiesCount??0}',
+                                    '${vehicle.totalVehicles!-1}',
                                     style: robotoMedium.copyWith(fontSize: 14),
                                   ),
                                 ),
@@ -191,16 +190,17 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                            vehicle.tripHourly! ? Expanded(child: TripTypeCard(
-                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked,
-                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
-                            )) : const SizedBox(),
-                            SizedBox(width: vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
-
                             vehicle.tripDistance! ? Expanded(child: TripTypeCard(
                               tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0), fareType: ' /km', indicatorIcon: Icons.radio_button_off,
                               isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
                             )) : const SizedBox(),
+                            SizedBox(width: vehicle.tripDistance! ? Dimensions.paddingSizeDefault : 0),
+
+                            vehicle.tripHourly! ? Expanded(child: TripTypeCard(
+                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked,
+                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
+                            )) : const SizedBox(),
+
                           ]),
                         ],
                       ) : const SizedBox(),
@@ -283,9 +283,10 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                      Text('${'estimated'.tr} ${durationOrTime.toStringAsFixed(2)} ${locationController.tripType == 'hourly' ? 'hr'.tr : 'min'.tr}', style: robotoRegular.copyWith(fontSize: 14),),
+                      Text('${'estimated'.tr} (${locationController.tripType == 'hourly' ? 'hr'.tr : 'km'.tr})', style: robotoRegular.copyWith(fontSize: 14),),
+                      // Text('${'estimated'.tr} ${durationOrTime.toStringAsFixed(2)} ${locationController.tripType == 'hourly' ? 'hr'.tr : 'min'.tr}', style: robotoRegular.copyWith(fontSize: 14),),
 
-                      Text(PriceConverter.convertPrice((locationController.tripType == 'hourly' ? vehicle.hourlyPrice??0 : vehicle.distancePrice??0) * durationOrTime), style: robotoBold.copyWith(fontSize: 18))
+                      Text(PriceConverter.convertPrice((locationController.tripType == 'hourly' ? vehicle.hourlyPrice??0 : vehicle.distancePrice??0) * cartQuantity), style: robotoBold.copyWith(fontSize: 18))
                     ]),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
