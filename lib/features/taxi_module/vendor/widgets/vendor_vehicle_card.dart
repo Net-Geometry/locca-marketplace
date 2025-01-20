@@ -2,7 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/common/widgets/discount_tag.dart';
+import 'package:sixam_mart/features/taxi_module/common/widgets/new_tag.dart';
 import 'package:sixam_mart/features/taxi_module/domain/models/vehicle_model.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/vehicle_details_screen/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/vendor_vehicles_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -12,7 +15,7 @@ import '../../../../util/styles.dart';
 import '../../widgets/featured_item.dart';
 
 class VendorVehicleCard extends StatefulWidget {
-  final Vehicles vehicle;
+  final VehicleModel vehicle;
 
   const VendorVehicleCard({super.key, required this.vehicle});
 
@@ -23,6 +26,13 @@ class VendorVehicleCard extends StatefulWidget {
 class _VendorVehicleCardState extends State<VendorVehicleCard> {
   @override
   Widget build(BuildContext context) {
+    double discount = widget.vehicle.discountPrice ?? 0;
+    String discountType = widget.vehicle.discountType ?? 'percent';
+
+    if(widget.vehicle.provider != null && widget.vehicle.provider!.discount != null) {
+      discount = widget.vehicle.provider!.discount!.discount??0;
+      discountType = widget.vehicle.provider!.discount!.discountType??'percent';
+    }
     return Container(
       margin: const EdgeInsets.only(top: 12, left: 20, right: 20),
       height: 270,
@@ -55,21 +65,33 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
               ),
             ),
 
-            if ((widget.vehicle.tripDistance == 1 && widget.vehicle.tripHourly == 0) ||
-                (widget.vehicle.tripDistance == 1 && widget.vehicle.tripHourly == 1 &&
+            if ((widget.vehicle.tripDistance! && !widget.vehicle.tripHourly!) ||
+                (widget.vehicle.tripDistance! && widget.vehicle.tripHourly! &&
                     (widget.vehicle.distancePrice ?? 0) > (widget.vehicle.hourlyPrice ?? 0)))
-            RichText(text: TextSpan(children: <TextSpan>[
-              TextSpan(text: PriceConverter.convertPrice(widget.vehicle.distancePrice), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
-              TextSpan(text: ' /km', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
-            ])),
+              Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-            if ((widget.vehicle.tripHourly == 1 && widget.vehicle.tripDistance == 0) ||
-                (widget.vehicle.tripDistance == 1 && widget.vehicle.tripHourly == 1 &&
+                Text(PriceConverter.convertPrice(widget.vehicle.distancePrice), style: robotoBold.copyWith(decoration: TextDecoration.lineThrough, color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+
+                RichText(text: TextSpan(children: <TextSpan>[
+                  TextSpan(text: PriceConverter.convertPrice(widget.vehicle.distancePrice, discount: discount, discountType: discountType), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                  TextSpan(text: ' /km', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
+                ])),
+
+              ]),
+
+            if ((widget.vehicle.tripHourly! && !widget.vehicle.tripDistance!) ||
+                (widget.vehicle.tripDistance! && widget.vehicle.tripHourly! &&
                     (widget.vehicle.hourlyPrice ?? 0) > (widget.vehicle.distancePrice ?? 0)))
-              RichText(text: TextSpan(children: <TextSpan>[
-                TextSpan(text: PriceConverter.convertPrice(widget.vehicle.hourlyPrice), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
-                TextSpan(text: ' /hr', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
-              ])),
+              Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+
+                Text(PriceConverter.convertPrice(widget.vehicle.hourlyPrice), style: robotoBold.copyWith(decoration: TextDecoration.lineThrough, color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+
+                RichText(text: TextSpan(children: <TextSpan>[
+                  TextSpan(text: PriceConverter.convertPrice(widget.vehicle.hourlyPrice, discount: discount, discountType: discountType), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                  TextSpan(text: ' /hr', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
+                ])),
+
+              ]),
 
           ]),
 
@@ -81,13 +103,15 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
 
                   CustomImage(fit: BoxFit.cover, width: double.infinity, image: widget.vehicle.thumbnailFullUrl ?? ''),
 
-                  Positioned(top: 10, right: 0,
-                    child: Container(width: 47, height: 20,
-                      decoration: BoxDecoration(color: Colors.red[400], borderRadius: const BorderRadius.only(topLeft: Radius.circular(5), bottomLeft: Radius.circular(5),),),
-                      child: Center(
-                        child: Text('-${widget.vehicle.discountPrice ?? ''}', style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall)),
-                      ),
-                    ),
+                  DiscountTag(
+                    inLeft: false,
+                    discount: discount, discountType: discountType,
+                    freeDelivery: false, isFloating: false,
+                  ),
+
+                  Positioned(
+                    left: 0, top: 10,
+                    child: NewTag(isNew: widget.vehicle.newTag),
                   ),
 
                 ]),

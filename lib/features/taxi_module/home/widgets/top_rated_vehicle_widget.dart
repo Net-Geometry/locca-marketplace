@@ -28,20 +28,21 @@ class TopRatedVehicleWidget extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
+
                 SizedBox(
                   height: 210,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    itemCount: taxiHomeController.topRatedCarsModel!.vehicles!
-                        .where((vehicle) => vehicle.status == 1).length,
+                    itemCount: taxiHomeController.topRatedCarsModel!.vehicles!.length,
                     padding: const EdgeInsets.only(left: 16),
                     physics: const BouncingScrollPhysics(),
                     itemBuilder: (context, index) {
-                      final activeVehicles = taxiHomeController.topRatedCarsModel!.vehicles!
-                          .where((vehicle) => vehicle.status == 1).toList();
+                      if(taxiHomeController.topRatedCarsModel!.vehicles![index].status != 1) {
+                        return const SizedBox();
+                      }
                       return Padding(
                         padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
-                        child: HorizontalVehicleCard(vehicleModel: activeVehicles[index]),
+                        child: HorizontalVehicleCard(vehicleModel: taxiHomeController.topRatedCarsModel!.vehicles![index]),
                       );
                     },
                   ),

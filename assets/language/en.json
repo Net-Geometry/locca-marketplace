@@ -1431,5 +1431,6 @@
   "has_been_completed" : "has been completed recently. Please make the payment for the trip.",
   "make_payment" : "Make Payment",
   "select_from_map" : "Select From Map",
-  "pickup_address" : "Pickup Address"
+  "pickup_address" : "Pickup Address",
+  "newly_arrived" : "Newly Arrived"
 }

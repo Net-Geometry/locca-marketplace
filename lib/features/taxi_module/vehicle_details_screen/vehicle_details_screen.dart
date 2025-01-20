@@ -281,13 +281,14 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
                   child: Column(children: [
 
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    if(isExistInCartPosition != -1)
+                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                      Text('${'estimated'.tr} (${locationController.tripType == 'hourly' ? 'hr'.tr : 'km'.tr})', style: robotoRegular.copyWith(fontSize: 14),),
-                      // Text('${'estimated'.tr} ${durationOrTime.toStringAsFixed(2)} ${locationController.tripType == 'hourly' ? 'hr'.tr : 'min'.tr}', style: robotoRegular.copyWith(fontSize: 14),),
+                        Text('${'estimated'.tr} (${locationController.tripType == 'hourly' ? 'hr'.tr : 'km'.tr})', style: robotoRegular.copyWith(fontSize: 14),),
+                        // Text('${'estimated'.tr} ${durationOrTime.toStringAsFixed(2)} ${locationController.tripType == 'hourly' ? 'hr'.tr : 'min'.tr}', style: robotoRegular.copyWith(fontSize: 14),),
 
-                      Text(PriceConverter.convertPrice((locationController.tripType == 'hourly' ? vehicle.hourlyPrice??0 : vehicle.distancePrice??0) * cartQuantity), style: robotoBold.copyWith(fontSize: 18))
-                    ]),
+                        Text(PriceConverter.convertPrice((locationController.tripType == 'hourly' ? vehicle.hourlyPrice??0 : vehicle.distancePrice??0) * (cartQuantity == 0 ? 1 : cartQuantity)), style: robotoBold.copyWith(fontSize: 18))
+                      ]),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     SafeArea(child: Row(children: [
