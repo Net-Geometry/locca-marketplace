@@ -69,7 +69,6 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
               },
               onChange: (value) {
                 customDebounceWidget.run((){
-                  print('=======api call=====');
                   _searchSuggestions(value);
                   // counterController.getCounterList(1, searchText: value);
                 });
@@ -217,8 +216,8 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
 
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            if(taxiHomeController.popularCarSuggestionModelList != null)
-            Column(children: [
+            if(taxiHomeController.popularCarSuggestionModelList != null && taxiHomeController.popularCarSuggestionModelList!.isNotEmpty)
+            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               Text('popular_search'.tr, style: robotoBold.copyWith(fontSize: 14)),
 

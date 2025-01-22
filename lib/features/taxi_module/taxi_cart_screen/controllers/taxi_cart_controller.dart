@@ -206,7 +206,7 @@ class TaxiCartController extends GetxController implements GetxService {
       getCarCartList();
       Get.find<TaxiLocationController>().initialSetup();
     }
-
+    _isLoading = false;
     update();
 
     return success;

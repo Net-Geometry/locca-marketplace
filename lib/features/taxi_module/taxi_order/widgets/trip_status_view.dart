@@ -37,7 +37,16 @@ class TripStatusView extends StatelessWidget {
         TextSpan(text: 'driver_will_arrive_soon_to_the_pickup_location'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor))
 
       ])) : tripDetailsModel.tripStatus == TripStatusEnum.ongoing.name ? Column(spacing: Dimensions.paddingSizeSmall, children: [
-        Text('you_will_be_reached_your_destination_approximately'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey.shade500), textAlign: TextAlign.center,),
+        RichText(textAlign: TextAlign.center, text: TextSpan(children: <TextSpan>[
+
+          TextSpan(text: 'your_trip_is'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
+
+          TextSpan(text: ' ${'ongoing'.tr},\n', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color)),
+
+          TextSpan(text: 'you_will_be_reached_your_destination_approximately'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor))
+
+        ])),
+        // Text('you_will_be_reached_your_destination_approximately'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey.shade500), textAlign: TextAlign.center,),
 
         Text(
           DateConverter.durationFromNow(tripDetailsModel.estimatedTripEndTime!) < 20
@@ -51,25 +60,30 @@ class TripStatusView extends StatelessWidget {
       ]) : (tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus != 'paid') ? Column(children: [
 
         RichText(textAlign: TextAlign.center, text: TextSpan(children: <TextSpan>[
-          TextSpan(text: 'your_trip_has_been'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
+          TextSpan(text: 'your_trip_has_been'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5))),
           TextSpan(text: ' ${'completed'.tr}', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color)),
         ])),
 
         Padding(
           padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
-          child: Text('total_trip_cost'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey.shade600), textAlign: TextAlign.center,),
+          child: Text('total_trip_cost'.tr,
+            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.8)),
+            textAlign: TextAlign.center,
+          ),
         ),
 
         Text(PriceConverter.convertPrice(tripDetailsModel.tripAmount), style: robotoBold.copyWith(fontSize: 26, color: Theme.of(context).primaryColor), textAlign: TextAlign.center,),
 
-        Container(height: Dimensions.paddingSizeExtraLarge,
+        Container(
           margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(3), color: Theme.of(context).primaryColor.withValues(alpha: 0.03)),
-          child: Padding(padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, top: 3),
-            child: Text(
-              '${DateConverter.dateTimeStringToDateTime(tripDetailsModel.scheduleAt!)} - ${DateConverter.dateTimeStringToDateTime(tripDetailsModel.estimatedTripEndTime!)}',
-              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black),
-            ),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(3),
+            color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
+          ),
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
+          child: Text(
+            '${DateConverter.dateTimeStringToDateTime(tripDetailsModel.scheduleAt!)} - ${DateConverter.dateTimeStringToDateTime(tripDetailsModel.estimatedTripEndTime!)}',
+            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black),
           ),
         ),
 
@@ -77,7 +91,7 @@ class TripStatusView extends StatelessWidget {
 
           Icon(Icons.hourglass_empty_outlined, size: Dimensions.fontSizeExtraLarge, color: Colors.grey.shade600),
 
-          Text('total_hour'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey.shade600)),
+          Text('total_hour'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.6))),
 
           Text(' - ${tripDetailsModel.estimatedHours}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black))
 

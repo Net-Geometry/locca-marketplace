@@ -28,6 +28,7 @@ class _TaxiPaymentBottomSheetState extends State<TaxiPaymentBottomSheet> {
   bool? isCashOnDeliveryActive = Get.find<SplashController>().configModel!.cashOnDelivery;
   bool? isDigitalPaymentActive = Get.find<SplashController>().configModel!.digitalPayment;
   double walletBalance = 0;
+
   @override
   void initState() {
     super.initState();
@@ -70,109 +71,111 @@ class _TaxiPaymentBottomSheetState extends State<TaxiPaymentBottomSheet> {
             //title
             Text('choose_payment_method'.tr, style: robotoBold),
 
-            Flexible(child: SingleChildScrollView(
-              child: Column(children: [
+            Flexible(child: Scrollbar(
+              child: SingleChildScrollView(
+                child: Column(children: [
 
-                Padding(
-                  padding: const EdgeInsets.only(top: 10, left: 17, right: 17),
-                  child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10, left: 17, right: 17),
+                    child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center, children: [
 
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 4, top: 13),
-                      child: Text('total_trip_cost'.tr, style: robotoMedium.copyWith(fontSize: 14, color: Colors.grey.shade700)),
-                    ),
-
-                    Text(PriceConverter.convertPrice(widget.totalPrice), style: robotoMedium.copyWith(fontSize: 20, color: Theme.of(context).primaryColor)),
-                    const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                    //Wallet Balance
-                    walletView(taxiOrderController),
-
-                    //Cash Payment
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4, top: 13),
+                        child: Text('total_trip_cost'.tr, style: robotoMedium.copyWith(fontSize: 14, color: Colors.grey.shade700)),
                       ),
-                      margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                      child: CustomInkWell(
-                        onTap: (){
-                          taxiOrderController.setPaymentMethod(1);
-                        },
-                        radius: Dimensions.radiusDefault,
-                        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                        child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                          Text('cash_payment'.tr, style: robotoBold.copyWith(fontSize: 14)),
+                      Text(PriceConverter.convertPrice(widget.totalPrice), style: robotoMedium.copyWith(fontSize: 20, color: Theme.of(context).primaryColor)),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                          Icon(
-                            taxiOrderController.paymentMethodIndex == 1 ? Icons.radio_button_checked : Icons.radio_button_off,
-                            size: 24,
-                            color: taxiOrderController.paymentMethodIndex == 1 ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                      //Wallet Balance
+                      walletView(taxiOrderController),
+
+                      //Cash Payment
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
+                        ),
+                        margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                        child: CustomInkWell(
+                          onTap: (){
+                            taxiOrderController.setPaymentMethod(1);
+                          },
+                          radius: Dimensions.radiusDefault,
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                            Text('cash_payment'.tr, style: robotoBold.copyWith(fontSize: 14)),
+
+                            Icon(
+                              taxiOrderController.paymentMethodIndex == 1 ? Icons.radio_button_checked : Icons.radio_button_off,
+                              size: 24,
+                              color: taxiOrderController.paymentMethodIndex == 1 ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                            ),
+                          ]),
+                        ),
+                      ),
+
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
+                        ),
+                        margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                          Padding(
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                            child: Text('online_payment'.tr,  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                           ),
+
+                          ListView.builder(
+                            physics: const NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            padding: EdgeInsets.zero,
+                            itemCount: Get.find<SplashController>().configModel!.activePaymentMethodList!.length,
+                            itemBuilder: (context, index) {
+                              bool isSelected = taxiOrderController.paymentMethodIndex == 2 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == taxiOrderController.digitalPaymentName;
+                              return CustomInkWell(
+                                onTap: (){
+                                  taxiOrderController.setPaymentMethod(2);
+                                  taxiOrderController.changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!);
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
+                                  child: Row(children: [
+
+                                    CustomImage(
+                                      height: 20, fit: BoxFit.contain,
+                                      image: Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImageFullUrl!,
+                                    ),
+                                    const SizedBox(width: Dimensions.paddingSizeDefault),
+
+                                    Expanded(
+                                      child: Text(
+                                        Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayTitle!,
+                                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
+                                        overflow: TextOverflow.ellipsis, maxLines: 1,
+                                      ),
+                                    ),
+
+                                    Icon(
+                                      isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
+                                      size: 24,
+                                      color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                                    ),
+                                  ]),
+                                ),
+                              );
+                            }),
+
                         ]),
                       ),
-                    ),
 
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
-                      ),
-                      margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                        Padding(
-                          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                          child: Text('online_payment'.tr,  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                        ),
-
-                        ListView.builder(
-                          physics: const NeverScrollableScrollPhysics(),
-                          shrinkWrap: true,
-                          padding: EdgeInsets.zero,
-                          itemCount: Get.find<SplashController>().configModel!.activePaymentMethodList!.length,
-                          itemBuilder: (context, index) {
-                            bool isSelected = taxiOrderController.paymentMethodIndex == 2 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == taxiOrderController.digitalPaymentName;
-                            return CustomInkWell(
-                              onTap: (){
-                                taxiOrderController.setPaymentMethod(2);
-                                taxiOrderController.changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!);
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
-                                child: Row(children: [
-
-                                  CustomImage(
-                                    height: 20, fit: BoxFit.contain,
-                                    image: Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayImageFullUrl!,
-                                  ),
-                                  const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                                  Expanded(
-                                    child: Text(
-                                      Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayTitle!,
-                                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
-                                      overflow: TextOverflow.ellipsis, maxLines: 1,
-                                    ),
-                                  ),
-
-                                  Icon(
-                                    isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
-                                    size: 24,
-                                    color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                                  ),
-                                ]),
-                              ),
-                            );
-                          }),
-
-                      ]),
-                    ),
-
-                  ]),
-                )
-              ]),
+                    ]),
+                  )
+                ]),
+              ),
             )),
 
             Padding(

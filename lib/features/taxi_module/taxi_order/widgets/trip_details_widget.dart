@@ -60,7 +60,7 @@ class TripDetailsWidget extends StatelessWidget {
                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                   Text(
-                    DateConverter.dateTimeStringToDateOnly(tripDetailsModel.scheduleAt!),
+                    DateConverter.dateTimeStringToDateTime(tripDetailsModel.scheduleAt!),
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                   ),
                 ]),
@@ -91,7 +91,7 @@ class TripDetailsWidget extends StatelessWidget {
                   Text('rent_type'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                   const SizedBox(height: 5),
 
-                  Text(tripDetailsModel.tripType!.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),),
+                  Text(tripDetailsModel.tripType == 'hourly' ? '${tripDetailsModel.tripType!.tr} (${tripDetailsModel.estimatedHours} ${'hrs'.tr})' : tripDetailsModel.tripType!.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),),
 
                 ]),
               ),

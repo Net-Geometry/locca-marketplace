@@ -98,7 +98,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               Text(
                 tripDetailsModel.tripStatus == TripStatusEnum.completed.name
                   ? tripDetailsModel.paymentStatus != 'paid' ? 'trip_cost'.tr : tripDetailsModel.tripStatus!.tr
-                  : tripDetailsModel.tripStatus!.tr, style: robotoMedium,
+                  : tripDetailsModel.tripStatus!.tr, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor),
               ),
             ]),
             centerTitle: true,

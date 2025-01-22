@@ -196,7 +196,7 @@ class _TripVehicleCardState extends State<TripVehicleCard> {
         if(widget.tripDetails.licensePlateNumber != null && widget.tripDetails.licensePlateNumber!.isNotEmpty)
         Container(
           decoration: BoxDecoration(
-            color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
+            color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           ),
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),

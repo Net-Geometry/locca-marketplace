@@ -14,11 +14,11 @@ class DeliverymanView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<DmData> dm = [];
+    List<DriverData> dm = [];
     if(vehicleIdentity != null) {
       for (var d in vehicleIdentity!) {
         if(d.driverData != null) {
-          dm.add(DmData('${d.driverData!.firstName} ${d.driverData!.lastName}', d.driverData?.phone??''));
+          dm.add(d.driverData!);
         }
       }
     }
@@ -47,33 +47,33 @@ class DeliverymanView extends StatelessWidget {
     ) : const SizedBox();
   }
 
-  Widget deliverymanCard(BuildContext context, DmData data) {
+  Widget deliverymanCard(BuildContext context, DriverData data) {
     return Row(spacing: Dimensions.paddingSizeSmall, children: [
 
       SizedBox(
         height: 60, width: 60,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(50),
-          child: Image.asset(Images.driverIcon),
+          child: CustomImage(image: data.imageFullUrl??''),
         ),
       ),
 
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: Dimensions.paddingSizeExtraSmall, children: [
 
-          Text(data.name, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis,),
+          Text('${data.firstName} ${data.lastName}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis,),
 
-          Text(data.phoneNumber, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+          Text(data.phone??'', style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
 
         ]),
       ),
 
       CustomInkWell(
         onTap: () async {
-          if(await canLaunchUrlString('tel:${data.phoneNumber}')) {
-            launchUrlString('tel:${data.phoneNumber}', mode: LaunchMode.externalApplication);
+          if(await canLaunchUrlString('tel:${data.phone}')) {
+            launchUrlString('tel:${data.phone}', mode: LaunchMode.externalApplication);
           }else {
-            showCustomSnackBar('${'can_not_launch'.tr} ${data.phoneNumber}');
+            showCustomSnackBar('${'can_not_launch'.tr} ${data.phone}');
           }
         },
         child: Image.asset(Images.phoneOrderDetails, height: 30, width: 30),
