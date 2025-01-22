@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_time_picker.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
@@ -154,15 +155,20 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
                 height: 35, width: 80,
                 onPressed: (){
                   DateTime date = DateConverter.formattingTripDateTime(Get.find<TaxiLocationController>().selectedTripTime!, Get.find<TaxiLocationController>().selectedTripDate!);
-                  print('====date> $date');
+                  print('====date> ${date.isAfter(DateTime.now())}');
 
-                  if(widget.fromCart && widget.userData != null) {
-                    _updateUserData(date);
+                  if(date.isAfter(DateTime.now())) {
+                    if(widget.fromCart && widget.userData != null) {
+                      _updateUserData(date);
+                    } else {
+                      Get.find<TaxiLocationController>().setFinalTripDateTime(date);
+                      Get.back();
+                    }
                   } else {
-                    Get.find<TaxiLocationController>().setFinalTripDateTime(date);
-                    Get.back();
+                    showCustomSnackBar('you_cannot_select_before_current_time'.tr, getXSnackBar: true);
                   }
-                  },
+
+                },
               ),
 
             ]),

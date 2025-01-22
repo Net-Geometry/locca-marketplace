@@ -361,18 +361,19 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
 
     await generatePolyLines(from: from, to: to);
+
+    _distance = -1;
+    _duration = -1;
+    _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
+    _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
+    if (kDebugMode) {
+      print('--------------distance------ : $_distance');
+    }
+    update();
+
     print('=======faka : $userData // can update: $canUpdateProfile // clickFromButton: $clickFromButton');
     /// Normal flow for address select.
     if(!canUpdateProfile && clickFromButton) {
-      _distance = -1;
-      _duration = -1;
-      _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
-      _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
-
-      if (kDebugMode) {
-        print('--------------distance------ : $_distance');
-      }
-      update();
 
       await Future.delayed(const Duration(milliseconds: 600)).then((value) async{
         Uint8List? mapImage = await mapController!.takeSnapshot();
@@ -380,14 +381,13 @@ class TaxiLocationController extends GetxController implements GetxService {
           _mapScreenshot = mapImage;
           await _setAddressesInSharedPref(_fromAddress!);
           Get.to(()=> TaxiLocationResultScreen(vehicle: vehicle));
-          // Get.toNamed(RouteHelper.getTaxiLocationResultRoute());
         }
       });
     } else if(userData != null && clickFromButton) { /// User details update..
       CartLocation pick = CartLocation(lat: _fromAddress!.latitude, lng: _fromAddress!.longitude, locationName: _fromAddress!.address);
       CartLocation destination = CartLocation(lat: _toAddress!.latitude, lng: _toAddress!.longitude, locationName: _toAddress!.address);
       CarCart cart = CarCart(
-        applyMethod: true, distance: userData.distance, destinationTime: userData.destinationTime,
+        applyMethod: true, distance: _distance, destinationTime: userData.destinationTime,
         rentalType: userData.rentalType, estimatedHour: '${userData.estimatedHours??0}',
         pickupLocation: pick, destinationLocation: destination,
       );

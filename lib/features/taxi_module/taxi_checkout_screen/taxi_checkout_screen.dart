@@ -325,7 +325,14 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
               child: Column(children: [
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.estimatedHours} hrs', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                  Text(
+                    '${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'
+                        ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0
+                        : taxiCartController.carCartModel?.userData?.estimatedHours??0}'
+                        ' ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'? 'km'.tr : 'hrs'.tr}',
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
+                  ),
+
                   Text(PriceConverter.convertPrice(total), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),

@@ -1433,5 +1433,6 @@
   "select_from_map" : "Select From Map",
   "pickup_address" : "Pickup Address",
   "newly_arrived" : "Newly Arrived",
-  "you_can_not_add_more_then" : "You can not add more then"
+  "you_can_not_add_more_then" : "You can not add more then",
+  "you_cannot_select_before_current_time" : "You can not select before current time"
 }
