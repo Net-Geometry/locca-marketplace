@@ -41,6 +41,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
     if(widget.phone == null) {
       Get.find<TaxiOrderController>().getTripDetails(widget.tripId, willUpdate: false);
     }
+
     if(widget.fromCheckout!) {
       Future.delayed(const Duration(microseconds: 600), () {
         showModalBottomSheet(

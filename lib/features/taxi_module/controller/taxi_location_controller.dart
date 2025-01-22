@@ -355,7 +355,7 @@ class TaxiLocationController extends GetxController implements GetxService {
       mapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(
         bearing: bearing, target: centerBounds, zoom: 16,
       )));
-      _zoomToFit(mapController, bounds, centerBounds, bearing, padding: 0.5);
+      _zoomToFit(mapController, bounds, centerBounds, bearing, padding: 0.7);
     }catch(e) {
       // debugPrint('jhkygutyv' + e.toString());
     }

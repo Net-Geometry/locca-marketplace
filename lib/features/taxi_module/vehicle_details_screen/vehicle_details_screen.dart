@@ -42,6 +42,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
   void initState() {
     super.initState();
 
+    print('=====from select vehicle screen===> ${!widget.fromSelectVehicleScreen!}');
     if(!widget.fromSelectVehicleScreen!) {
       Get.find<TaxiLocationController>().initialSetup();
     }

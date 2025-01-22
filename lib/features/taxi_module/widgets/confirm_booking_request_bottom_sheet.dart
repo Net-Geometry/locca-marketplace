@@ -20,7 +20,7 @@ class ConfirmBookingRequestBottomSheet extends StatelessWidget {
         color: Theme.of(context).cardColor, borderRadius: const BorderRadius.only(topLeft: Radius.circular(15.0), topRight: Radius.circular(15.0)),
       ),
       padding: const EdgeInsets.only(top: 10),
-      child: Column(children: [
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
 
         Container(width: 33, height: 4.0,
           decoration: BoxDecoration(color: Colors.grey[200], borderRadius: BorderRadius.circular(23.0)),

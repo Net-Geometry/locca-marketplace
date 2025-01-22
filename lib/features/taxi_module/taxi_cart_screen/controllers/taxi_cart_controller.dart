@@ -200,12 +200,13 @@ class TaxiCartController extends GetxController implements GetxService {
     if(response.statusCode == 200) {
       success = true;
       if(response.body != null) {
-        Get.off(() => TaxiOrderDetailsScreen(tripId: int.parse(response.body.toString()), fromCheckout: true));
+        _isLoading = false;
+       await Get.off(() => TaxiOrderDetailsScreen(tripId: int.parse(response.body.toString()), fromCheckout: true), duration: const Duration(milliseconds: 100));
       }
       getCarCartList();
       Get.find<TaxiLocationController>().initialSetup();
     }
-    _isLoading = false;
+
     update();
 
     return success;

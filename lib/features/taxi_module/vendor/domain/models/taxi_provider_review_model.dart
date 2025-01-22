@@ -49,7 +49,7 @@ class Provider {
   Provider.fromJson(Map<String, dynamic> json) {
     name = json['name'];
     ratings = json['ratings'].cast<int>();
-    avgRating = json['avg_rating'];
+    avgRating = json['avg_rating']?.toDouble();
     ratingCount = json['rating_count'];
   }
 
