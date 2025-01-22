@@ -25,6 +25,7 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
   int _currentCarouselIndex = 0;
 
   List<VehicleIdentity> formatedVehicleList = [];
+  bool isKeyboardVisible = false;
 
   @override
   void initState() {
@@ -43,7 +44,11 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
   Widget build(BuildContext context) {
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8, minHeight: 100),
-      child: Column(children: [
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
+      ),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
 
         Container(
           width: 33, height: 5,
@@ -59,7 +64,7 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
         ),
 
         Expanded(child: SingleChildScrollView(
-          child: Column(children: [
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
 
             Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
               Text('how_was_your_trip'.tr, style: robotoMedium),
@@ -150,11 +155,20 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
 
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                          // child: CustomTextField(
+                          //   maxLines: 3,
+                          //   capitalization: TextCapitalization.sentences,
+                          //   controller: commentList[index],
+                          //   labelText: '${'review'.tr}...',
+                          // ),
                           child: CustomTextField(
-                            maxLines: 3,
-                            capitalization: TextCapitalization.sentences,
                             controller: commentList[index],
-                            labelText: '${'review'.tr}...',
+                            titleText: 'type_here'.tr,
+                            showLabelText: false,
+                            maxLines: 3,
+                            inputType: TextInputType.multiline,
+                            inputAction: TextInputAction.done,
+                            capitalization: TextCapitalization.sentences,
                           ),
                         ),
 
@@ -182,6 +196,7 @@ class _ReviewBottomSheetState extends State<ReviewBottomSheet> {
           ]),
         )),
 
+        if(WidgetsBinding.instance.window.viewInsets.bottom == 0.0)
         SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),

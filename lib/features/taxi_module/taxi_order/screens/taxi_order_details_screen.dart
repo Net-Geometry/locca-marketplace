@@ -202,11 +202,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
             child: ElevatedButton(
               onPressed: () {
                 if(tripDetailsModel.vehicleIdentity!.isNotEmpty) {
-                  showModalBottomSheet(
-                    isScrollControlled: true,
-                    context: context,
-                    builder: (BuildContext context) => ReviewBottomSheet(vehicleList: tripDetailsModel.vehicleIdentity!),
-                  );
+                  Get.bottomSheet(ReviewBottomSheet(vehicleList: tripDetailsModel.vehicleIdentity!), isScrollControlled: true);
                 } else {
                   showCustomSnackBar('not_found_any_assigned_vehicle'.tr);
                 }

@@ -78,7 +78,7 @@ class TripStatusView extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(3),
-            color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
+            color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
           ),
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
           child: Text(
