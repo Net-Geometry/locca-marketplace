@@ -41,7 +41,7 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
           padding: const EdgeInsets.only(left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeLarge, top: Dimensions.paddingSizeSmall),
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-            Text('vehicle_list'.tr, style: robotoBold.copyWith(fontSize: 14)),
+            Text('vehicle_list'.tr, style: robotoBold),
 
             Row(children: [
               Container(

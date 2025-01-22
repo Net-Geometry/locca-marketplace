@@ -17,9 +17,7 @@ import 'package:sixam_mart/util/styles.dart';
 
 class VendorDetailScreen extends StatefulWidget {
   final int? vendorId;
-  // final int? vehicleId;
-  // final String? searchName;
-  const VendorDetailScreen({super.key, required this.vendorId/*, this.vehicleId, this.searchName*/});
+  const VendorDetailScreen({super.key, required this.vendorId});
 
   @override
   State<VendorDetailScreen> createState() => _VendorDetailScreenState();
@@ -44,7 +42,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      appBar: CustomAppBar(title: 'vendor_details'.tr),
+      appBar: CustomAppBar(title: 'provider_details'.tr),
       body: GetBuilder <TaxiVendorController>(builder: (vendorController){
         TaxiVendorModel? vendor = vendorController.taxiVendor;
         // VendorVehiclesModel? vehicles = vendorController.taxiVendorVehicleList;
@@ -142,18 +140,51 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                     ),
 
                     //promotion
-                    Container(padding: const EdgeInsets.all(15),
-                      margin: const EdgeInsets.only(bottom: 20, right: 20, left: 20),
-                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: const Color(0xFFFFFFC5)),
-                      child: Row(children: [
+                    // Container(
+                    //   padding: const EdgeInsets.all(15),
+                    //   margin: const EdgeInsets.only(bottom: 20, right: 20, left: 20),
+                    //   decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: const Color(0xFFFFFFC5)),
+                    //   child: Row(children: [
+                    //
+                    //     Image.asset(Images.announcement, height: 20, width: 20),
+                    //     const SizedBox(width: 10),
+                    //
+                    //     Expanded(child: Text('From 1st to 31st December 20% Discount on Hourly trips.', style: robotoRegular.copyWith(fontSize: 12), softWrap: true))
+                    //
+                    //   ]),
+                    // ),
 
-                        Image.asset(Images.announcement, height: 20, width: 20),
-                        const SizedBox(width: 10),
+                    searchName.isNotEmpty ? Container(
+                      margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        color: Colors.white,
+                        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 1))],
+                      ),
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                        Expanded(child: Text('From 1st to 31st December 20% Discount on Hourly trips.', style: robotoRegular.copyWith(fontSize: 12), softWrap: true))
+                        RichText(text: TextSpan(children: <TextSpan>[
 
+                          TextSpan(text: '${vendorController.taxiVendorVehicleList?.totalSize??0} ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black)),
+
+                          TextSpan(text: 'result_found_for'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey)),
+
+                          TextSpan(text: ' $searchName', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black))
+
+                        ])),
+
+                        InkWell(
+                          onTap: () async {
+                            setState(() {
+                              searchName = '';
+                            });
+                            await vendorController.getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: searchName, canUpdate: false);
+                          },
+                          child: Icon(Icons.close, size: Dimensions.fontSizeExtraLarge, color: Colors.grey),
+                        ),
                       ]),
-                    ),
+                    ) : const SizedBox(),
                   ]),
                 ),
               ),

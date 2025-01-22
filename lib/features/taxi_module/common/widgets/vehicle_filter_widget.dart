@@ -114,13 +114,13 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                           // const CustomSlider(),
 
                           RangeSlider(
-                            values: RangeValues(taxiHomeController.minPrice, taxiHomeController.maxPrice),
+                            values: RangeValues(fromVendor ? taxiVendorController.minPrice : taxiHomeController.minPrice, fromVendor ? taxiVendorController.maxPrice : taxiHomeController.maxPrice),
                             max: 10000,
                             min: 0,
                             divisions: 10000,
                             activeColor: Theme.of(context).primaryColor,
                             inactiveColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
-                            labels: RangeLabels(taxiHomeController.minPrice.toString(), taxiHomeController.maxPrice.toString()),
+                            labels: RangeLabels(fromVendor ? taxiVendorController.minPrice.toStringAsFixed(2) : taxiHomeController.minPrice.toStringAsFixed(2), fromVendor ? taxiVendorController.maxPrice.toStringAsFixed(2) : taxiHomeController.maxPrice.toStringAsFixed(2)),
                             onChanged: (RangeValues rangeValues) {
                               if(fromVendor) {
                                 taxiVendorController.setMinAndMaxPrice(rangeValues.start, rangeValues.end);
@@ -129,6 +129,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                               }
                             },
                           ),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
 
                           taxiHomeController.taxiBrandModel != null && taxiHomeController.taxiBrandModel!.brands != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text('brands'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
