@@ -3,7 +3,6 @@ import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_brand_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_model.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
-import 'package:sixam_mart/features/taxi_module/domain/models/last_and_popular_search_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/popular_car_suggestion_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/taxi_banner_model.dart';
@@ -12,6 +11,7 @@ import 'package:sixam_mart/features/taxi_module/home/domain/models/top_rated_car
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_category_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/services/taxi_home_service_interface.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 
 class TaxiHomeController extends GetxController implements GetxService {
   final TaxiHomeServiceInterface taxiHomeServiceInterface;
@@ -172,11 +172,13 @@ class TaxiHomeController extends GetxController implements GetxService {
       taxiHomeServiceInterface.saveSearchHistory(_searchHistoryList);
     }
     _tripType = Get.find<TaxiLocationController>().tripType;
+    String pickupTime = DateConverter.formatDate(Get.find<TaxiLocationController>().finalTripDateTime!);
 
     SelectedCarsModel? carsModel;
     carsModel = await taxiHomeServiceInterface.getSelectedCars(
       name: name, offset: offset, tripType: _tripType, minPrice: _minPrice, maxPrice: _maxPrice,
-      brandIds: _brandIds, seatingCapacity: _selectedSeatingCapacity, airCondition: _airCondition, nonAirCondition: _nonAirCondition, categoryIds: _selectedCategoryIds,
+      brandIds: _brandIds, seatingCapacity: _selectedSeatingCapacity, airCondition: _airCondition,
+      nonAirCondition: _nonAirCondition, categoryIds: _selectedCategoryIds, pickupTime: pickupTime,
     );
 
     if (carsModel != null) {

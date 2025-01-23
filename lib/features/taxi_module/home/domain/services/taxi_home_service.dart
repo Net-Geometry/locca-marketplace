@@ -43,10 +43,10 @@ class TaxiHomeService implements TaxiHomeServiceInterface {
   @override
   Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name, String? tripType,
     double? minPrice, double? maxPrice, List<int>? brandIds, List<String>? seatingCapacity,
-    bool? airCondition, bool? nonAirCondition, List<int>? categoryIds}) async {
+    bool? airCondition, bool? nonAirCondition, List<int>? categoryIds, required String pickupTime}) async {
     return await taxiHomeRepositoryInterface.getSelectedCars(name: name, offset: offset, tripType: tripType,
     minPrice: minPrice, maxPrice: maxPrice, brandIds: brandIds, seatingCapacity: seatingCapacity,
-    airCondition: airCondition, nonAirCondition: nonAirCondition, categoryIds: categoryIds);
+    airCondition: airCondition, nonAirCondition: nonAirCondition, categoryIds: categoryIds, pickupTime: pickupTime);
   }
 
   @override

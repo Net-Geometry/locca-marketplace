@@ -18,7 +18,7 @@ abstract class TaxiHomeServiceInterface {
   Future<VehicleCategoryModel?> getVehicleCategories({required int offset});
   Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name, String? tripType,
     double? minPrice, double? maxPrice, List<int>? brandIds, List<String>? seatingCapacity,
-    bool? airCondition, bool? nonAirCondition, List<int>? categoryIds});
+    bool? airCondition, bool? nonAirCondition, List<int>? categoryIds, required String pickupTime});
   Future<List<String>?> getSearchSuggestions({required String name});
   Future<bool> saveSearchHistory(List<String> searchHistories);
   List<String> getSearchHistory();
