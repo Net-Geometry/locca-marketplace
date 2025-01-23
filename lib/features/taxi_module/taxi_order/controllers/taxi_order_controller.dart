@@ -52,12 +52,14 @@ class TaxiOrderController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getTripList(int offset, {bool isUpdate = false, bool isRunning = true}) async {
+  Future<void> getTripList(int offset, {bool isUpdate = false, bool isRunning = true, bool fromHome = false}) async {
     if(offset == 1) {
       if(isRunning) {
         _tripModel = null;
       } else {
-        _tripHistoryModel = null;
+        if(!fromHome) {
+          _tripHistoryModel = null;
+        }
       }
       if(isUpdate) {
         update();

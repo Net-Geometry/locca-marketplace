@@ -5,7 +5,7 @@ import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/c
 
 abstract class TaxiCartServiceInterface{
   Future<CarCartModel?> addToCart(CarCart cart);
-  Future<Response> tripBook({required double tripAmount, required String tripType, required int providerId, required String note, String? guestName, String? guestPhone, String? guestEmail, String? couponCode});
+  Future<Response> tripBook({required double tripAmount, required String tripType, required int providerId, required String note, String? guestName, String? guestPhone, String? guestEmail, String? couponCode, required String scheduleTime, required bool isSchedule});
   Future<CarCartModel?> updateToCart(int cartId, int quantity);
   Future<CarCartModel?> removeFromCart(int cartId);
   Future<bool> clearTaxiCart();

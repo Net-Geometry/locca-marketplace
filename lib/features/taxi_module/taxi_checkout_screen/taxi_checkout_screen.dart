@@ -17,6 +17,7 @@ import 'package:sixam_mart/features/taxi_module/widgets/bill_details_widget.dart
 import 'package:sixam_mart/features/taxi_module/widgets/checkout_terms_and_condition.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -66,6 +67,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
           double serviceFee = Get.find<SplashController>().configModel!.additionCharge??0;
           double total = subtotal + (taxIncluded ? 0 : vat) + serviceFee;
           int providerId = taxiCartController.cartList[0].provider!.id!;
+          String schedule = taxiCartController.carCartModel!.userData!.pickupTime!;
 
           return Column(children: [
             Expanded(
@@ -355,10 +357,14 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                       } else if (AuthHelper.isGuestLoggedIn() && guestEmailController.text.isEmpty) {
                         showCustomSnackBar('please_enter_contact_person_email'.tr);
                       } else {
+                        String scheduleTime = DateConverter.formatDate(DateConverter.dateTimeStringToDate(schedule));
+                        bool isScheduled = !DateConverter.isSameDate(DateConverter.dateTimeStringToDate(schedule));
+
                         taxiCartController.tripBook(
                           tripAmount: total, tripType: rentalType, providerId: providerId, note: noteTextController.text,
                           guestName: guestNameTextEditingController.text, guestPhone: numberWithCountryCode,
                           guestEmail: guestEmailController.text, couponCode: taxiCartController.couponCode,
+                          scheduleTime: scheduleTime, isSchedule: isScheduled,
                         ).then((success) {
                           if(success) {
 

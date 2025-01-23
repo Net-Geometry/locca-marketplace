@@ -155,9 +155,9 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
                 height: 35, width: 80,
                 onPressed: (){
                   DateTime date = DateConverter.formattingTripDateTime(Get.find<TaxiLocationController>().selectedTripTime!, Get.find<TaxiLocationController>().selectedTripDate!);
-                  print('====date> ${date.isAfter(DateTime.now())}');
+                  print('====date> ${DateConverter.isAfterCurrentDateTime(date)}');
 
-                  if(date.isAfter(DateTime.now())) {
+                  if(DateConverter.isAfterCurrentDateTime(date)) {
                     if(widget.fromCart && widget.userData != null) {
                       _updateUserData(date);
                     } else {

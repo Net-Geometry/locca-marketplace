@@ -6,6 +6,7 @@ import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/c
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/repository/taxi_cart_repository_interface.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
@@ -27,7 +28,7 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
   }
 
   @override
-  Future<Response> tripBook({required double tripAmount, required String tripType, required int providerId, required String note, String? guestName, String? guestPhone, String? guestEmail, String? couponCode}) async {
+  Future<Response> tripBook({required double tripAmount, required String tripType, required int providerId, required String note, String? guestName, String? guestPhone, String? guestEmail, String? couponCode, required String scheduleTime, required bool isSchedule}) async {
     Map<String, dynamic> data = {
       "trip_amount": tripAmount,
       "trip_type": tripType,
@@ -36,6 +37,8 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
       "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude??0,
       "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude??0,
       "order_note": note,
+      "schedule_at": scheduleTime,
+      "scheduled": isSchedule ? 1 : 0,
     };
     if(!AuthHelper.isLoggedIn()) {
       data.addAll({
