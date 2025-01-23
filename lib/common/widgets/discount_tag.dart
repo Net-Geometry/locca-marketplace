@@ -38,7 +38,7 @@ class DiscountTag extends StatelessWidget {
           discount! > 0 ? '${(isRightSide || discountType == 'percent') ? '' : currencySymbol}$discount${discountType == 'percent' ? '%'
               : isRightSide ? currencySymbol : ''} ${'off'.tr}' : 'free_delivery'.tr,
           style: robotoMedium.copyWith(
-            color: Theme.of(context).cardColor,
+            color: Colors.white,
             fontSize: fontSize ?? (ResponsiveHelper.isMobile(context) ? 8 : 12),
           ),
           textAlign: TextAlign.center,

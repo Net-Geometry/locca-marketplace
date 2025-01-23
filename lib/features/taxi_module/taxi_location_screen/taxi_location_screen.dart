@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
@@ -46,25 +47,6 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
   CameraPosition? _cameraPosition;
   double _currentZoomLevel = 16.0;
   bool _isFirstTime = true;
-
-  // Grey theme JSON as a string
-  final String _mapStyle = '''
-  [
-    {"elementType": "geometry", "stylers": [{"color": "#f5f5f5"}]},
-    {"elementType": "labels.icon", "stylers": [{"visibility": "off"}]},
-    {"elementType": "labels.text.fill", "stylers": [{"color": "#616161"}]},
-    {"elementType": "labels.text.stroke", "stylers": [{"color": "#f5f5f5"}]},
-    {"featureType": "administrative.land_parcel", "elementType": "labels.text.fill", "stylers": [{"color": "#bdbdbd"}]},
-    {"featureType": "poi", "elementType": "geometry", "stylers": [{"color": "#eeeeee"}]},
-    {"featureType": "poi", "elementType": "labels.text.fill", "stylers": [{"color": "#757575"}]},
-    {"featureType": "road", "elementType": "geometry", "stylers": [{"color": "#ffffff"}]},
-    {"featureType": "road.arterial", "elementType": "labels.text.fill", "stylers": [{"color": "#757575"}]},
-    {"featureType": "road.highway", "elementType": "geometry", "stylers": [{"color": "#dadada"}]},
-    {"featureType": "road.highway", "elementType": "labels.text.fill", "stylers": [{"color": "#616161"}]},
-    {"featureType": "water", "elementType": "geometry", "stylers": [{"color": "#c9c9c9"}]},
-    {"featureType": "water", "elementType": "labels.text.fill", "stylers": [{"color": "#9e9e9e"}]}
-  ]
-  ''';
 
   @override
   void initState() {
@@ -134,7 +116,6 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
               onMapCreated: (controller) {
                 _mapController = controller;
                 taxiLocationController.getInitialLocation(widget.fromAddress, _mapController);
-                _mapController?.setMapStyle(_mapStyle);
               },
               onCameraMove: (CameraPosition cameraPosition) {
                 _cameraPosition = cameraPosition;
@@ -160,7 +141,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                   }
                 }
               },
-
+              style: Get.isDarkMode ? Get.find<ThemeController>().darkMap : Get.find<ThemeController>().lightMapTaxi,
             ),
 
             // !taxiLocationController.showFromToMarker ? Center(child: !taxiLocationController.isLoading ? Image.asset(Images.taxiMarker, height: 50, width: 50)

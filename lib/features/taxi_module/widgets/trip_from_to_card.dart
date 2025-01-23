@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_common/get_reset.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_vertical_dotted_line.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_result_screen.dart';
@@ -51,14 +52,14 @@ class TripFromToCard extends StatelessWidget {
         ) : const SizedBox(),
 
         Row(children: [
-          const Padding(
-            padding: EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-            child: CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded),
+          Padding(
+            padding: EdgeInsets.only(right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeSmall : 0 , left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeSmall),
+            child: const CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded),
           ),
 
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              // if(fromAddress.addressType != null)
+
               Text(fromAddress.addressType?.tr??'other'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
               Text(
@@ -69,15 +70,16 @@ class TripFromToCard extends StatelessWidget {
           ),
         ]),
 
-        const Padding(padding: EdgeInsets.only(left: 15),
-          child: CustomVerticalDottedLine(),
+        Padding(
+          padding: EdgeInsets.only(left: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0, right: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault),
+          child: const CustomVerticalDottedLine(),
         ),
 
         Row(children: [
 
-          const Padding(
-            padding: EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-            child: CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon, paddingSize: Dimensions.paddingSizeSmall,),
+          Padding(
+            padding: EdgeInsets.only(right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeSmall : 0 , left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeSmall),
+            child: const CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon, paddingSize: Dimensions.paddingSizeSmall,),
           ),
 
           Expanded(

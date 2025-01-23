@@ -425,7 +425,7 @@ class TaxiLocationController extends GetxController implements GetxService {
       polylineId: polyId,
       points: polylineCoordinates,
       width: 3,
-      color: Colors.black,
+      color: Get.isDarkMode ? Theme.of(Get.context!).primaryColor : Colors.black,
     );
     _polyLines[polyId] = polyline;
     update();

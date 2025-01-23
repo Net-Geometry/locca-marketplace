@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/chat/widgets/image_file_view_widget.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart/features/chat/domain/models/chat_model.dart';
@@ -92,9 +93,9 @@ class MessageBubbleWidget extends StatelessWidget {
 
                 (message.message != null && message.message!.isNotEmpty) ? Flexible(
                   child: Container(
-                    decoration: const BoxDecoration(
-                      color: Color(0xffE8EEFA),
-                      borderRadius: BorderRadius.all(Radius.circular(50)),
+                    decoration: BoxDecoration(
+                      color: Get.isDarkMode ? Theme.of(context).primaryColor.withValues(alpha: 0.2) : const Color(0xffE8EEFA),
+                      borderRadius: const BorderRadius.all(Radius.circular(50)),
                     ),
                     child: Container(
                       padding: EdgeInsets.all(message.message != null ? Dimensions.paddingSizeDefault : 0),

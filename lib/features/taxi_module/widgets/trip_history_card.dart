@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_model.dart';
 import 'package:sixam_mart/features/taxi_module/domain/models/trip_history_model_new.dart';
@@ -32,7 +33,7 @@ class TripHistoryCard extends StatelessWidget {
           Get.to(()=> TaxiOrderDetailsScreen(tripId: trip.id!));
         },
         radius: Dimensions.radiusLarge,
-        padding: const EdgeInsets.only(right: 15, top: 9, bottom: 9),
+        padding: EdgeInsets.only(right: Get.find<LocalizationController>().isLtr ? 15 : 0, top: 9, bottom: 9),
         child: Row(children: [
           const SizedBox(width: Dimensions.paddingSizeSmall),
 
@@ -69,7 +70,8 @@ class TripHistoryCard extends StatelessWidget {
               ),
             ),
 
-            Expanded(flex: 1,
+            Expanded(
+              flex: Get.find<LocalizationController>().isLtr ? 1 : 2,
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 7, horizontal: 7),
                 decoration: BoxDecoration(

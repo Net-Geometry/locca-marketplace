@@ -1437,5 +1437,6 @@
   "you_cannot_select_before_current_time" : "You can not select before current time",
   "overall_rating" : "Overall Rating",
   "your_trip_is" : "Your trip is",
-  "proceed" : "Proceed"
+  "proceed" : "Proceed",
+  "code" : "Code"
 }
