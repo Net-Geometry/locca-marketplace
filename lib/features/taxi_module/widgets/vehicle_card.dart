@@ -43,11 +43,15 @@ class _VehicleCardState extends State<VehicleCard> {
     bool tripHourly = widget.vehicle.tripHourly ?? false;
     int quantity = 1;
     double priceWithoutDiscount = 0;
-    double priceWithDiscount = 0;
+
+    if(widget.fromSelectVehicleScreen!) {
+      tripHourly = Get.find<TaxiLocationController>().tripType == 'hourly';
+    }
 
     if(widget.isCartHourly != null) {
       tripHourly = widget.isCartHourly!;
     }
+    print('====3====> $tripHourly');
     if(widget.carts != null && widget.carts!.provider != null && widget.carts!.provider!.discount != null) {
       discount = widget.carts!.provider!.discount!.discount!/* * widget.carts!.quantity!*/;
       discountType = widget.carts!.provider!.discount!.discountType!;
@@ -55,8 +59,10 @@ class _VehicleCardState extends State<VehicleCard> {
     if(widget.carts != null) {
       quantity = widget.carts!.quantity!;
     }
+    print('====quantity====> $quantity // $tripHourly // ${widget.vehicle.distancePrice}');
     priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
-    priceWithDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
+    // priceWithDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
+    print('=========price : ${priceWithoutDiscount}');
 
     return Container(
       margin: const EdgeInsets.only(top: 12),
@@ -162,7 +168,7 @@ class _VehicleCardState extends State<VehicleCard> {
 
                 Row(children: [
                   Text(
-                    PriceConverter.convertPrice(priceWithDiscount, discount: discount, discountType: discountType),
+                    PriceConverter.convertPrice(priceWithoutDiscount, discount: discount, discountType: discountType),
                     style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
                   ),
 
