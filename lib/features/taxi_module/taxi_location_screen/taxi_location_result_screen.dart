@@ -145,11 +145,19 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                          showTripTypeDistance ? Expanded(child: TripTypeCard(tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), fareType: ' /km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,)) : const SizedBox(),
+                          showTripTypeDistance ? Expanded(child: TripTypeCard(
+                            tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0),
+                            fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
+                            haveVehicle: widget.vehicle != null, distance: taxiLocationController.distance,
+                          )) : const SizedBox(),
 
                           SizedBox(width: showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
 
-                          showTripTypeHourly ? Expanded(child: TripTypeCard(tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,)) : const SizedBox(),
+                          showTripTypeHourly ? Expanded(child: TripTypeCard(
+                            tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0),
+                            fareType: 'hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
+                            isClockIcon: false, haveVehicle: widget.vehicle != null, hour: taxiLocationController.duration,
+                          )) : const SizedBox(),
                         ]),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 

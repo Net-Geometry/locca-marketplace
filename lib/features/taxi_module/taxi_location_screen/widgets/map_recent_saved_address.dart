@@ -52,9 +52,7 @@ class MapRecentSavedAddress extends StatelessWidget {
                       taxiLocationController.setSuggestionAddress(taxiLocationController.historyAddress![index], mapController);
 
                       if(taxiLocationController.fromAddress != null && taxiLocationController.toAddress != null) {
-
                         taxiLocationController.updateCameraMovingStatus(false);
-                        print('======uuuuuu==> $userData');
                         Get.to(()=> TaxiLocationScreen(
                           fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress,
                           fromSuggestionScreen: userData == null, userData: userData, vehicle: vehicle,
@@ -102,7 +100,7 @@ class MapRecentSavedAddress extends StatelessWidget {
                             taxiLocationController.updateCameraMovingStatus(false);
                             Get.to(()=> TaxiLocationScreen(
                               fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress,
-                              fromSuggestionMap: userData == null, userData: userData, vehicle: vehicle,
+                              fromSuggestionScreen: userData == null, userData: userData, vehicle: vehicle,
                             ));
                           }
                         },

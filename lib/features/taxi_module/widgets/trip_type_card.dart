@@ -7,7 +7,6 @@ import '../../../util/dimensions.dart';
 import '../../../util/images.dart';
 
 class TripTypeCard extends StatelessWidget {
-
   final String tripType;
   final String amount;
   final String fareType;
@@ -15,8 +14,14 @@ class TripTypeCard extends StatelessWidget {
   final bool isVehicleDetailScene;
   final bool isClockIcon;
   final bool fromVehicleDetails;
+  final bool? haveVehicle;
+  final double? distance;
+  final double? hour;
 
-  const TripTypeCard({super.key, required this.tripType, required this.amount, required this.fareType, required this.indicatorIcon, required this.isVehicleDetailScene, required this.isClockIcon, this.fromVehicleDetails = false});
+  const TripTypeCard({
+    super.key, required this.tripType, required this.amount, required this.fareType, required this.indicatorIcon,
+    required this.isVehicleDetailScene, required this.isClockIcon, this.fromVehicleDetails = false, this.haveVehicle = false, this.distance, this.hour,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +60,7 @@ class TripTypeCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
                 alignment: Alignment.centerLeft,
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                child: haveVehicle! ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                   Text('start_from'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
 
@@ -63,10 +68,18 @@ class TripTypeCard extends StatelessWidget {
 
                     TextSpan(text: amount, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color)),
 
-                    TextSpan(text: fareType.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
+                    TextSpan(text: ' /${fareType.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
 
-                  ]))
-                ]),
+                  ])),
+                ]) : RichText(text: TextSpan(children: <TextSpan>[
+
+                  TextSpan(text: distance != null ? 'your_trip_distance_is'.tr : 'your_trip_duration_is'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
+
+                  TextSpan(text: ' ${distance?.toStringAsFixed(3) ?? hour?.toStringAsFixed(3)} ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color)),
+
+                  TextSpan(text: fareType.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
+
+                ])),
               )
             ]),
           ),
