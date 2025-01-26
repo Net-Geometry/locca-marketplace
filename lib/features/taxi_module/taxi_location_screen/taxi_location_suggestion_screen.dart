@@ -62,16 +62,20 @@ class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScr
           ),
           margin: const EdgeInsets.all(Dimensions.paddingSizeLarge),
           child: Row(children: [
-            const Padding(
-              padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-              child: Column(children: [
+            GetBuilder<TaxiLocationController>(
+              builder: (taxiLocationController) {
+                return Padding(
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  child: Column(children: [
 
-                CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded),
+                    CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded, color: taxiLocationController.isFormSelected ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.4)),
 
-                CustomVerticalDottedLine(dotCount: 6,),
+                    const CustomVerticalDottedLine(dotCount: 6),
 
-                CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon),
-              ]),
+                    CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon, color: !taxiLocationController.isFormSelected ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.4)),
+                  ]),
+                );
+              }
             ),
 
             Expanded(child: Column(children: [

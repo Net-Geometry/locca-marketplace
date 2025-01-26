@@ -1438,5 +1438,8 @@
   "overall_rating" : "Overall Rating",
   "your_trip_is" : "Your trip is",
   "proceed" : "Proceed",
-  "code" : "Code"
+  "code" : "Code",
+  "you_are_not_logged_in_to_explore_feature": "You are not logged in. To explore this feature, please log in.",
+  "set_pickup_location": "Set Pickup Location",
+  "set_destination_location": "Set Destination Location"
 }

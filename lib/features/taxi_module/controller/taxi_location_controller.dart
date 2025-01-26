@@ -33,6 +33,9 @@ class TaxiLocationController extends GetxController implements GetxService {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
+  bool _isButtonClick = false;
+  bool get isButtonClick => _isButtonClick;
+
   LatLng _initialPosition = LatLng(
     double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lat ?? '0'),
     double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
@@ -118,6 +121,11 @@ class TaxiLocationController extends GetxController implements GetxService {
 
   List<ZoneDataModel>? _zoneList;
   List<ZoneDataModel>? get zoneList => _zoneList;
+
+  void buttonClicked(bool status) {
+    _isButtonClick = status;
+    update();
+  }
 
   void selectLocationType({required bool isForm, bool willUpdate = true}) {
     _isFormSelected = isForm;
@@ -340,24 +348,27 @@ class TaxiLocationController extends GetxController implements GetxService {
     );
     _markers.add(toMarker);
     _showFromToMarker = true;
-    // mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 150));
 
-    try {
-      LatLngBounds? bounds;
-      if(mapController != null) {
-        bounds = _boundWithMaximumLatLngPoint([from, to]);
+    if(!clickFromButton) {
+      mapController?.animateCamera(CameraUpdate.newLatLngBounds(_boundsFromLatLngList([from, to]), 150));
+    } else {
+      try {
+        LatLngBounds? bounds;
+        if(mapController != null) {
+          bounds = _boundWithMaximumLatLngPoint([from, to]);
+        }
+        LatLng centerBounds = LatLng(
+          (bounds!.northeast.latitude + bounds.southwest.latitude)/2,
+          (bounds.northeast.longitude + bounds.southwest.longitude)/2,
+        );
+        double bearing = Geolocator.bearingBetween(from.latitude, from.longitude, to.latitude, to.longitude);
+        mapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(
+          bearing: bearing, target: centerBounds, zoom: 16,
+        )));
+        _zoomToFit(mapController, bounds, centerBounds, bearing, padding: 0.7);
+      }catch(e) {
+        // debugPrint('jhkygutyv' + e.toString());
       }
-      LatLng centerBounds = LatLng(
-        (bounds!.northeast.latitude + bounds.southwest.latitude)/2,
-        (bounds.northeast.longitude + bounds.southwest.longitude)/2,
-      );
-      double bearing = Geolocator.bearingBetween(from.latitude, from.longitude, to.latitude, to.longitude);
-      mapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(
-        bearing: bearing, target: centerBounds, zoom: 16,
-      )));
-      _zoomToFit(mapController, bounds, centerBounds, bearing, padding: 0.7);
-    }catch(e) {
-      // debugPrint('jhkygutyv' + e.toString());
     }
 
     await generatePolyLines(from: from, to: to);
@@ -485,21 +496,21 @@ class TaxiLocationController extends GetxController implements GetxService {
     return northEastLatitudeCheck && northEastLongitudeCheck && southWestLatitudeCheck && southWestLongitudeCheck;
   }
 
-  // LatLngBounds boundsFromLatLngList(List<LatLng> list) {
-  //   double? x0, x1, y0, y1;
-  //   for (LatLng latLng in list) {
-  //     if (x0 == null) {
-  //       x0 = x1 = latLng.latitude;
-  //       y0 = y1 = latLng.longitude;
-  //     } else {
-  //       if (latLng.latitude > (x1 ?? 0)) x1 = latLng.latitude;
-  //       if (latLng.latitude < x0) x0 = latLng.latitude;
-  //       if (latLng.longitude > (y1 ?? 0)) y1 = latLng.longitude;
-  //       if (latLng.longitude < (y0 ?? 0)) y0 = latLng.longitude;
-  //     }
-  //   }
-  //   return LatLngBounds(northeast: LatLng(x1!, y1!), southwest: LatLng(x0!, y0!));
-  // }
+  LatLngBounds _boundsFromLatLngList(List<LatLng> list) {
+    double? x0, x1, y0, y1;
+    for (LatLng latLng in list) {
+      if (x0 == null) {
+        x0 = x1 = latLng.latitude;
+        y0 = y1 = latLng.longitude;
+      } else {
+        if (latLng.latitude > (x1 ?? 0)) x1 = latLng.latitude;
+        if (latLng.latitude < x0) x0 = latLng.latitude;
+        if (latLng.longitude > (y1 ?? 0)) y1 = latLng.longitude;
+        if (latLng.longitude < (y0 ?? 0)) y0 = latLng.longitude;
+      }
+    }
+    return LatLngBounds(northeast: LatLng(x1!, y1!), southwest: LatLng(x0!, y0!));
+  }
 
   Future<List<LatLng>> _getRouteBetweenCoordinates(LatLng origin, LatLng destination) async {
     List<LatLng> coordinates = [];

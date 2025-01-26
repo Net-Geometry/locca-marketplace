@@ -28,6 +28,8 @@ class MapRecentSavedAddress extends StatelessWidget {
 
     return GetBuilder<TaxiLocationController>(
       builder: (taxiLocationController) {
+
+        print('=======> from location: ${taxiLocationController.fromAddress} // to address: ${taxiLocationController.toAddress}');
         return SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: Dimensions.paddingSizeSmall, children: [
@@ -47,23 +49,17 @@ class MapRecentSavedAddress extends StatelessWidget {
                       if(userData != null) {
                         Get.back();
                       }
-                      // Get.back();
                       taxiLocationController.setSuggestionAddress(taxiLocationController.historyAddress![index], mapController);
-                      // Get.back();
-                      if(!taxiLocationController.isFormSelected) {
-                        // if(userData != null) {
-                        //   Get.back();
-                        // }
+
+                      if(taxiLocationController.fromAddress != null && taxiLocationController.toAddress != null) {
+
                         taxiLocationController.updateCameraMovingStatus(false);
                         print('======uuuuuu==> $userData');
-                        Get.off(()=> TaxiLocationScreen(
+                        Get.to(()=> TaxiLocationScreen(
                           fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress,
                           fromSuggestionScreen: userData == null, userData: userData, vehicle: vehicle,
                         ));
                       }
-                      // taxiLocationController.updateCameraMovingStatus(false);
-                      // Get.off(()=> TaxiLocationScreen(fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress, fromSuggestionScreen: true));
-
                     },
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
@@ -101,15 +97,12 @@ class MapRecentSavedAddress extends StatelessWidget {
                             Get.back();
                           }
                           taxiLocationController.setSuggestionAddress(addressController.addressList![index], mapController);
-                          // Get.back();
-                          if(!taxiLocationController.isFormSelected) {
-                            // if(mapController == null) {
-                            //   Get.back();
-                            // }
+
+                          if(taxiLocationController.fromAddress != null && taxiLocationController.toAddress != null) {
                             taxiLocationController.updateCameraMovingStatus(false);
-                            Get.off(()=> TaxiLocationScreen(
+                            Get.to(()=> TaxiLocationScreen(
                               fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress,
-                              fromSuggestionScreen: userData == null, userData: userData, vehicle: vehicle,
+                              fromSuggestionMap: userData == null, userData: userData, vehicle: vehicle,
                             ));
                           }
                         },
@@ -129,7 +122,7 @@ class MapRecentSavedAddress extends StatelessWidget {
                               addressController.addressList![index].address??'', maxLines: 1, overflow: TextOverflow.ellipsis,
                               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                             ),
-                          )
+                          ),
 
                         ]),
                       );
@@ -147,10 +140,11 @@ class MapRecentSavedAddress extends StatelessWidget {
                 //   await taxiLocationController.getCurrentLocation(mapController);
                 //   Get.back();
                 // });
+                print('======route : ${Get.routing.previous}');
                 if(userData != null) {
                   Get.back();
                 } else {
-                  Get.off(()=> TaxiLocationScreen(userData: userData, vehicle: vehicle));
+                  Get.to(()=> TaxiLocationScreen(userData: userData, vehicle: vehicle, fromSuggestionMap: true));
                 }
               },
               radius: Dimensions.radiusDefault,
@@ -159,7 +153,6 @@ class MapRecentSavedAddress extends StatelessWidget {
                 Icon(Icons.map_rounded, color: Theme.of(context).primaryColor, size: 22),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                // Text('use_current_location'.tr, style: robotoRegular),
                 Text('select_from_map'.tr, style: robotoRegular),
               ]),
             ),

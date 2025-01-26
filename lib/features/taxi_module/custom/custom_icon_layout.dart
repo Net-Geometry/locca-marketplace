@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
 class CustomIconLayout extends StatelessWidget {
@@ -7,8 +8,9 @@ class CustomIconLayout extends StatelessWidget {
   final double? paddingSize;
   final IconData? icon;
   final String? iconImage;
+  final Color? color;
 
-  const CustomIconLayout({super.key, this.height = 10, this.width = 10, this.icon, this.iconImage, this.paddingSize});
+  const CustomIconLayout({super.key, this.height = 10, this.width = 10, this.icon, this.iconImage, this.paddingSize, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +19,7 @@ class CustomIconLayout extends StatelessWidget {
         color: Theme.of(context).disabledColor.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
       ),
       padding: EdgeInsets.all(paddingSize ?? Dimensions.paddingSizeExtraSmall),
-      child: iconImage != null ? Image.asset(iconImage!, height: height, width: width) : Icon(icon, size: 20),
+      child: iconImage != null ? CustomAssetImageWidget(iconImage!, height: height, width: width, color: color) : Icon(icon, size: 20, color: color),
     );
   }
 }

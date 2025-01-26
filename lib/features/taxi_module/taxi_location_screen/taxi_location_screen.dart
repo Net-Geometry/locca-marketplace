@@ -12,8 +12,6 @@ import 'package:sixam_mart/features/location/widgets/permission_dialog_widget.da
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/widgets/animated_map_icon_extended.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/widgets/animated_map_icon_minimized.dart';
@@ -21,6 +19,7 @@ import 'package:sixam_mart/features/taxi_module/taxi_location_screen/widgets/rid
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
 
 import '../custom/custom_floating_action_button.dart';
 import '../custom/custom_vertical_dotted_line.dart';
@@ -34,7 +33,8 @@ class TaxiLocationScreen extends StatefulWidget {
   final VehicleModel? vehicle;
   final GoogleMapController? mapController;
   final bool? fromSuggestionScreen;
-  const TaxiLocationScreen({super.key, this.riderType, this.fromAddress, this.toAddress, this.userData, this.vehicle, this.mapController, this.fromSuggestionScreen = false});
+  final bool? fromSuggestionMap;
+  const TaxiLocationScreen({super.key, this.riderType, this.fromAddress, this.toAddress, this.userData, this.vehicle, this.mapController, this.fromSuggestionScreen = false, this.fromSuggestionMap = false});
 
   @override
   State<TaxiLocationScreen> createState() => _TaxiLocationScreenState();
@@ -46,7 +46,8 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
   GoogleMapController? _mapController;
   CameraPosition? _cameraPosition;
   double _currentZoomLevel = 16.0;
-  bool _isFirstTime = true;
+  bool _isPicked = false;
+  // bool _isButtonClicked = true;
 
   @override
   void initState() {
@@ -58,7 +59,9 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
     }
 
     Future.delayed(const Duration(milliseconds: 400), (){
-      Get.find<TaxiLocationController>().initialSetup();
+      if(!widget.fromSuggestionMap!) {
+        Get.find<TaxiLocationController>().initialSetup();
+      }
       // Get.find<TaxiLocationController>().getHistoryAddresses();
       Get.find<TaxiLocationController>().getZoneList();
 
@@ -66,7 +69,9 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
 
       if(widget.toAddress == null) {
         print('====it call 1=====');
-        Get.find<TaxiLocationController>().selectLocationType(isForm: true);
+        if(!widget.fromSuggestionMap!) {
+          Get.find<TaxiLocationController>().selectLocationType(isForm: true);
+        }
         Get.find<TaxiLocationController>().getInitialLocation(widget.fromAddress ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
       } else if(widget.fromSuggestionScreen! && widget.userData == null) {
         print('====it call 2=====');
@@ -101,11 +106,13 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(title: 'location'.tr),
-      body: GetBuilder<TaxiLocationController>(
+    return GetBuilder<TaxiLocationController>(
         builder: (taxiLocationController) {
-          return Stack(children: [
+        return Scaffold(
+          appBar: CustomAppBar(title: widget.fromSuggestionMap! && !_isPicked
+              ? taxiLocationController.isFormSelected ? 'set_pickup_location'.tr : 'set_destination_location'.tr
+              : 'location'.tr),
+          body: Stack(children: [
             GoogleMap(
               mapType: MapType.normal,
               markers: taxiLocationController.markers,
@@ -128,12 +135,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 taxiLocationController.updateCameraMovingStatus(false);
                 try{
                   if(!taxiLocationController.showFromToMarker) {
-                    print('======sss----- its updating // $_isFirstTime');
-                    if(!_isFirstTime) {
-                      taxiLocationController.updatePosition(_cameraPosition?.target, taxiLocationController.isFormSelected, _mapController);
-                    } else {
-                      _isFirstTime = false;
-                    }
+                    taxiLocationController.updatePosition(_cameraPosition?.target, taxiLocationController.isFormSelected, _mapController);
                   }
                 }catch(e){
                   if (kDebugMode) {
@@ -162,35 +164,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                   boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.2), spreadRadius: 2, blurRadius: 4, offset: const Offset(0, 2))],
                 ),
-                child: Row(
-                  children: [
-                    const Padding(
-                      padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-                      child: Column(children: [
-
-                        CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded),
-
-                        CustomVerticalDottedLine(dotCount: 6,),
-
-                        CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon),
-                      ]),
-                    ),
-
-                    Expanded(child: Column(children: [
-                      RiderAddressInputField(
-                        isFormAddress: true, showInMapView: true, mapController: _mapController,
-                        userData: widget.userData, vehicle: widget.vehicle,
-                      ),
-
-                      const Divider(endIndent: 10),
-                      RiderAddressInputField(
-                        isFormAddress: false, showInMapView: true, mapController: _mapController,
-                        userData: widget.userData, vehicle: widget.vehicle,
-                      ),
-                    ])),
-
-                  ],
-                ),
+                child: widget.fromSuggestionMap! && !_isPicked ? oneLocationView(taxiLocationController) : doubleLocationView(),
               ),
             ),
 
@@ -243,28 +217,109 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 child: SafeArea(
                   child: Builder(
-                    builder: (context) {
-                      return CustomButton(
-                        buttonText: 'confirm'.tr,
-                        onPressed: (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null) || (/*taxiLocationController.buttonDisabled ||*/ taxiLocationController.isLoading)
-                            ? null : () {
-                            taxiLocationController.setFromToMarker(
-                              _mapController,
-                              from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
-                              to: LatLng(double.parse(taxiLocationController.toAddress!.latitude!), double.parse(taxiLocationController.toAddress!.longitude!)),
-                              userData: widget.userData, canUpdateProfile: widget.toAddress != null && widget.userData != null, vehicle: widget.vehicle,
-                            );
-                        },
-                      );
-                    }
+                      builder: (context) {
+                        print('=====loading : ${taxiLocationController.isButtonClick} && ${taxiLocationController.isLoading}');
+                        print('==s=s==s=s=s====> ${taxiLocationController.fromAddress == null} || ${taxiLocationController.toAddress == null} ||  ${taxiLocationController.isLoading}');
+                        return CustomButton(
+                          buttonText: widget.fromSuggestionMap! && !_isPicked /*&& (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null)*/ ? 'pick_address'.tr : 'confirm'.tr,
+                          isLoading: taxiLocationController.isButtonClick && taxiLocationController.isLoading,
+                          onPressed: taxiLocationController.isLoading ? null : () async {
+                            taxiLocationController.buttonClicked(true);
+
+                            if(widget.fromSuggestionMap! && !_isPicked && taxiLocationController.fromAddress != null && taxiLocationController.toAddress != null) {
+                              setState(() {
+                                _isPicked = true;
+                              });
+                              Get.find<TaxiLocationController>().setFromToMarker(
+                                _mapController,
+                                from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
+                                to: LatLng(double.parse(taxiLocationController.toAddress!.latitude!), double.parse(taxiLocationController.toAddress!.longitude!)),
+                                userData: widget.userData, canUpdateProfile: widget.userData != null, clickFromButton: false,
+                              );
+                            } else if((taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null)) {
+                              Get.back();
+                            } else {
+                              await taxiLocationController.setFromToMarker(
+                                _mapController,
+                                from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
+                                to: LatLng(double.parse(taxiLocationController.toAddress!.latitude!), double.parse(taxiLocationController.toAddress!.longitude!)),
+                                userData: widget.userData, canUpdateProfile: widget.toAddress != null && widget.userData != null, vehicle: widget.vehicle,
+                              );
+                            }
+
+                            taxiLocationController.buttonClicked(false);
+
+                          },
+                        );
+                      }
                   ),
                 ),
               ),
             ),
 
-          ]);
-        }
-      ),
+          ]),
+        );
+      }
+    );
+  }
+
+  Widget oneLocationView(TaxiLocationController taxiLocationController) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 5),
+      child: Row(children: [
+        const CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded),
+
+        const SizedBox(width: Dimensions.paddingSizeSmall),
+
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+            child: Text(
+              taxiLocationController.isFormSelected
+                  ? taxiLocationController.formTextEditingController.text.isEmpty ? 'enter_pickup'.tr : taxiLocationController.formTextEditingController.text
+                  : taxiLocationController.toTextEditingController.text.isEmpty ? 'enter_destination'.tr : taxiLocationController.toTextEditingController.text,
+              style: robotoRegular.copyWith(color: taxiLocationController.isFormSelected
+                  ? taxiLocationController.formTextEditingController.text.isEmpty ? Theme.of(context).disabledColor : Theme.of(context).textTheme.bodyLarge!.color
+                  : taxiLocationController.toTextEditingController.text.isEmpty ? Theme.of(context).disabledColor : Theme.of(context).textTheme.bodyLarge!.color,
+              ),
+              maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.left,
+            ),
+          ),
+        ),
+
+      ]),
+    );
+  }
+
+  Widget doubleLocationView() {
+    return Row(
+      children: [
+        const Padding(
+          padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+          child: Column(children: [
+
+            CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded),
+
+            CustomVerticalDottedLine(dotCount: 6,),
+
+            CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon),
+          ]),
+        ),
+
+        Expanded(child: Column(children: [
+          RiderAddressInputField(
+            isFormAddress: true, showInMapView: true, mapController: _mapController,
+            userData: widget.userData, vehicle: widget.vehicle, fromSuggestionScreen: (widget.fromSuggestionMap! || widget.fromSuggestionScreen!),
+          ),
+
+          const Divider(endIndent: 10),
+          RiderAddressInputField(
+            isFormAddress: false, showInMapView: true, mapController: _mapController,
+            userData: widget.userData, vehicle: widget.vehicle, fromSuggestionScreen: (widget.fromSuggestionMap! || widget.fromSuggestionScreen!),
+          ),
+        ])),
+
+      ],
     );
   }
 

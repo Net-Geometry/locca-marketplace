@@ -53,7 +53,7 @@ class ReferAndEarnCard extends StatelessWidget {
                                 : '${AppConstants.appName} ${'referral_code'.tr}: ${profileController.userInfoModel!.refCode}',
                           );
                         }else {
-                          showCustomSnackBar('you_are_not_logged_in'.tr);
+                          showCustomSnackBar('you_are_not_logged_in_to_explore_feature'.tr);
                         }
                       },
                       child: Text('Invite', style: TextStyle(color: Theme.of(context).primaryColor, fontWeight: FontWeight.bold)),

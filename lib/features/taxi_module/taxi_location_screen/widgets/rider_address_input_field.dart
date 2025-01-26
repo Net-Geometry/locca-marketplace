@@ -19,8 +19,9 @@ class RiderAddressInputField extends StatelessWidget {
   final GoogleMapController? mapController;
   final UserData? userData;
   final VehicleModel? vehicle;
+  final bool? fromSuggestionScreen;
   const RiderAddressInputField({super.key, required this.isFormAddress, required this.mapController,
-    this.showInMapView = true, this.userData, this.vehicle,
+    this.showInMapView = true, this.userData, this.vehicle, this.fromSuggestionScreen = false,
   });
 
   @override
@@ -40,7 +41,13 @@ class RiderAddressInputField extends StatelessWidget {
                 child: showInMapView! ? InkWell(
                   onTap: () {
                     taxiLocationController.selectLocationType(isForm: isFormAddress);
-                    Get.to(()=> TaxiLocationSuggestionScreen(mapController: mapController, userData: userData, vehicle: vehicle));
+                    if(fromSuggestionScreen!) {
+                      print('=====router 1');
+                      Get.back();
+                    } else {
+                      print('=====router 2');
+                      Get.to(() => TaxiLocationSuggestionScreen(mapController: mapController, userData: userData, vehicle: vehicle));
+                    }
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
@@ -103,17 +110,14 @@ class RiderAddressInputField extends StatelessWidget {
                   },
                   onSuggestionSelected: (PredictionModel suggestion) async {
                     await taxiLocationController.setLocationFromPlace(suggestion.placeId, suggestion.description, isFormAddress, mapController);
-                    // Get.back();
+
                     if(userData != null) {
                       Get.back();
                     }
 
-                    if (!isFormAddress) {
-                      // if(mapController == null) {
-                      //   Get.back();
-                      // }
+                    if (taxiLocationController.fromAddress != null && taxiLocationController.toAddress != null) {
                       taxiLocationController.updateCameraMovingStatus(false);
-                      Get.off(() => TaxiLocationScreen(
+                      Get.to(() => TaxiLocationScreen(
                         fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress,
                         fromSuggestionScreen: userData == null, userData: userData, vehicle: vehicle,
                       ));
@@ -127,6 +131,9 @@ class RiderAddressInputField extends StatelessWidget {
                 onTap: () {
                   taxiLocationController.clearAddress(isFormAddress);
                   taxiLocationController.selectLocationType(isForm: isFormAddress);
+                  if(fromSuggestionScreen!) {
+                    Get.back();
+                  }
                 },
                 child: const SizedBox(
                   height: 30, width: 30,

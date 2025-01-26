@@ -344,7 +344,7 @@ class Images {
 
   static const String arrivingGIF = 'assets/image/arriving_gif.gif';
   static const String paymentCompleteGIF = 'assets/image/payment_complete_gif.gif';
-  static const String navigationArrowIcon = 'assets/image/navigation_arrow.png';
+  static const String navigationArrowIcon = 'assets/image/navigation_arrow.svg';
   static const String taxiMarker = 'assets/image/taxi_marker.png';
   static const String taxiPickup = 'assets/image/taxi_pickup.png';
   static const String taxiDestination = 'assets/image/taxi_destination.png';
