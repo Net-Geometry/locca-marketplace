@@ -67,7 +67,9 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
         _categoryList.add(CategoryModel(icon: Images.taxiSeatIcon, name: vehicle.seatingCapacity!));
       }
       if(vehicle.airCondition!) {
-        _categoryList.add(CategoryModel(icon: Images.taxiACIcon, name: 'AC'));
+        _categoryList.add(CategoryModel(icon: Images.taxiACIcon, name: 'ac'.tr));
+      } else {
+        _categoryList.add(CategoryModel(icon: Images.taxiACIcon, name: 'non_ac'.tr));
       }
       if(vehicle.transmissionType != null) {
         _categoryList.add(CategoryModel(icon: Images.taxiAutomaticIcon, name: vehicle.transmissionType!));

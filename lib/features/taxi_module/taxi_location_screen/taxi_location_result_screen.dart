@@ -35,6 +35,13 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
   bool showTripTypeDistance = true;
 
   @override
+  void initState() {
+    super.initState();
+
+    Get.find<TaxiLocationController>().selectTripType('distance_wise', willUpdate: false);
+  }
+
+  @override
   Widget build(BuildContext context) {
     if(widget.vehicle != null) {
       showTripTypeHourly = widget.vehicle!.tripHourly!;
@@ -191,6 +198,8 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                             showCustomSnackBar('please_select_pickup_time'.tr);
                           } else if(taxiLocationController.tripType == 'hourly' && taxiLocationController.estimateTimeController.text.isEmpty) {
                             showCustomSnackBar('please_enter_estimate_time'.tr);
+                          } else if(taxiLocationController.tripType == 'hourly' && double.parse(taxiLocationController.estimateTimeController.text) <= 0) {
+                            showCustomSnackBar('please_enter_valid_estimate_time'.tr);
                           } else {
                             if(widget.fromBottomSheet!) {
                               Get.back();

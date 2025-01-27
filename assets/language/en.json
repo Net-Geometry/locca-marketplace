@@ -745,8 +745,8 @@
   "from": "From",
   "to": "To",
   "seat": "Seat",
-  "ac": "Ac",
-  "non_ac": "Non Ac",
+  "ac": "AC",
+  "non_ac": "Non AC",
   "completed_trip": "Completed Trip",
   "taxi_coupon": "Taxi Coupon",
   "no_vehicle_available": "No Vehicle Available",
@@ -1444,5 +1444,7 @@
   "set_destination_location": "Set Destination Location",
   "your_trip_distance_is": "Your trip distance is",
   "your_trip_duration_is": "Your trip duration is",
-  "trips": "Trips"
+  "trips": "Trips",
+  "your_cart_is_empty": "Your Cart is Empty",
+  "please_enter_valid_estimate_time": "Please enter valid estimate time"
 }

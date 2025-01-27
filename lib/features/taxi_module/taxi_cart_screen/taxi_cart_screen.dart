@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
+import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/no_data_screen.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
@@ -17,6 +18,7 @@ import 'package:sixam_mart/features/taxi_module/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/vehicle_card.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/images.dart';
 
 import '../../../util/dimensions.dart';
@@ -169,7 +171,25 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
             ]),
           ),
 
-        ]) : const NoDataScreen(isCart: true, text: '', showFooter: true);
+        ]) : Center(
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+
+            const CustomAssetImageWidget(Images.taxiEmptyCart, height: 80),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+            Text('your_cart_is_empty'.tr, style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5))),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
+
+            CustomButton(
+              buttonText: 'explore_more'.tr,
+              width: 200, height: 40,
+              onPressed: () {
+                Get.toNamed(RouteHelper.getInitialRoute());
+              },
+            ),
+
+          ]),
+        );
       }),
     );
   }

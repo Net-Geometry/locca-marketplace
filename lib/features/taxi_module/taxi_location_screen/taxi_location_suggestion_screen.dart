@@ -41,7 +41,7 @@ class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScr
 
     if(widget.mapController == null) {
       Get.find<TaxiLocationController>().initialSetup();
-      Get.find<TaxiLocationController>().getInitialLocation(AddressHelper.getUserAddressFromSharedPref(), _mapController);
+      Get.find<TaxiLocationController>().getInitialLocation(widget.fromAddress ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
     }
     Get.find<TaxiLocationController>().selectLocationType(isForm: false, willUpdate: false);
 

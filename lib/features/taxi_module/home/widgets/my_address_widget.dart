@@ -6,6 +6,7 @@ import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/home/widgets/module_view.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/headers_title_widget.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_suggestion_screen.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/add_address_widget_new.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -59,7 +60,8 @@ class MyAddressWidget extends StatelessWidget {
                       width: 250,
                       padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                       child: addressWidget(context, addressList[index]!, () {
-                        Get.to(()=> TaxiLocationScreen(riderType: 'initial', fromAddress: addressList[index]));
+                        // Get.to(()=> TaxiLocationScreen(riderType: 'initial', fromAddress: addressList[index]));
+                        Get.to(()=> TaxiLocationSuggestionScreen(fromAddress: addressList[index]));
                         // Get.toNamed(RouteHelper.getTaxiModuleLocationRoute('initial', addressList[index]));
                       }),
                     );
