@@ -76,17 +76,20 @@ class CartLocation {
   String? lat;
   String? lng;
   String? locationName;
+  String? locationType;
 
   CartLocation({
     this.lat,
     this.lng,
     this.locationName,
+    this.locationType,
   });
 
   CartLocation.fromJson(Map<String, dynamic> json) {
     lat = json['lat'];
     lng = json['lng'];
     locationName = json['location_name'];
+    locationType = json['location_type'];
   }
 
   Map<String, dynamic> toJson() {
@@ -94,6 +97,7 @@ class CartLocation {
     data['lat'] = lat;
     data['lng'] = lng;
     data['location_name'] = locationName;
+    data['location_type'] = locationType;
     return data;
   }
 }

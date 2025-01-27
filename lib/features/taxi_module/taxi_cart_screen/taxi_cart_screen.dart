@@ -71,11 +71,13 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                     onTap: () {
                       Get.to(()=> TaxiLocationScreen(
                         fromAddress: AddressModel(
+                          addressType: taxiCartController.carCartModel!.userData!.pickupLocation!.locationType,
                           address: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName,
                           latitude: taxiCartController.carCartModel!.userData!.pickupLocation!.lat,
                           longitude: taxiCartController.carCartModel!.userData!.pickupLocation!.lng,
                         ),
                         toAddress: AddressModel(
+                          addressType: taxiCartController.carCartModel!.userData!.destinationLocation!.locationType,
                           address: taxiCartController.carCartModel!.userData!.destinationLocation!.locationName,
                           latitude: taxiCartController.carCartModel!.userData!.destinationLocation!.lat,
                           longitude: taxiCartController.carCartModel!.userData!.destinationLocation!.lng,
@@ -89,8 +91,8 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 TripFromToCard(
-                  fromAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.pickupLocation?.locationName??''),
-                  toAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.destinationLocation?.locationName??''),
+                  fromAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.pickupLocation?.locationName??'', addressType: taxiCartController.carCartModel?.userData?.pickupLocation?.locationType),
+                  toAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.destinationLocation?.locationName??'', addressType:  taxiCartController.carCartModel?.userData?.destinationLocation?.locationType),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 

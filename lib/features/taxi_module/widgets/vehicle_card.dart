@@ -262,8 +262,8 @@ class _VehicleCardState extends State<VehicleCard> {
 
   Future<void> _addToCart(TaxiCartController taxiCartController) async {
     TaxiLocationController locationController = Get.find<TaxiLocationController>();
-    CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
-    CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
+    CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address, locationType: locationController.fromAddress!.addressType);
+    CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address, locationType: locationController.toAddress!.addressType);
 
     CarCart cart = CarCart(
       vehicleId: widget.vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,

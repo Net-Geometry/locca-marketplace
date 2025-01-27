@@ -258,20 +258,23 @@ class PickupLocation {
   String? lat;
   String? lng;
   String? locationName;
+  String? locationType;
 
-  PickupLocation({this.lat, this.lng, this.locationName});
+  PickupLocation({this.lat, this.lng, this.locationName, this.locationType});
 
   PickupLocation.fromJson(Map<String, dynamic> json) {
     lat = json['lat']?.toString();
     lng = json['lng']?.toString();
     locationName = json['location_name'];
+    locationType = json['location_type'];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['lat'] = this.lat;
-    data['lng'] = this.lng;
-    data['location_name'] = this.locationName;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['lat'] = lat;
+    data['lng'] = lng;
+    data['location_name'] = locationName;
+    data['location_type'] = locationType;
     return data;
   }
 }

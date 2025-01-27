@@ -29,7 +29,17 @@ class DateConverter {
   }
 
   static String dateTimeStringToDateTime(String dateTime) {
-    return DateFormat('dd MMM, yyyy,  ${_timeFormatter()}').format(DateFormat('yyyy-MM-dd HH:mm:ss').parse(dateTime));
+    DateTime d;
+    try{
+      d = DateFormat('yyyy-MM-dd HH:mm:ss').parse(dateTime);
+    } catch(_) {
+     d = isoStringToLocalDate(dateTime);
+    }
+    return DateFormat('dd MMM, yyyy,  ${_timeFormatter()}').format(d);
+  }
+
+  static String taxiDateTimeToString(DateTime dateTime) {
+    return DateFormat('dd MMM, yyyy,  ${_timeFormatter()}').format(dateTime);
   }
 
   static String dateTimeStringToUTCTime(String dateTime) {
@@ -218,7 +228,9 @@ class DateConverter {
   }
 
   static bool isAfterCurrentDateTime(DateTime pickedTime) {
-    return pickedTime.year >= DateTime.now().year && pickedTime.month >= DateTime.now().month && pickedTime.day >= DateTime.now().day && pickedTime.hour >= DateTime.now().hour && pickedTime.minute >= DateTime.now().minute;
+    DateTime pick = DateTime(pickedTime.year, pickedTime.month, pickedTime.day, pickedTime.hour, pickedTime.minute);
+    DateTime current = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, DateTime.now().hour, DateTime.now().minute);
+    return pick.isAfter(current);
   }
 
   static int durationFromNow(String time) {

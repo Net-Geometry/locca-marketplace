@@ -42,9 +42,9 @@ class PickupTimeCard extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text(
-              userData != null ? DateConverter.isoStringToReadableString(userData!.pickupTime!)
+              userData != null ? DateConverter.dateTimeStringToDateTime(userData!.pickupTime!)
                   : taxiLocationController.finalTripDateTime != null
-                  ? DateConverter.formatDate(taxiLocationController.finalTripDateTime!) : 'not_set_yet'.tr,
+                  ? DateConverter.taxiDateTimeToString(taxiLocationController.finalTripDateTime!) : 'not_set_yet'.tr,
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
             ),
           ]),

@@ -60,9 +60,8 @@ class TaxiLocationController extends GetxController implements GetxService {
   List<AddressModel>? _historyAddress;
   List<AddressModel>? get historyAddress => _historyAddress;
 
-  final MarkerId _myMarkerId = const MarkerId('my_marker');
-  final MarkerId _fromMarkerId = const MarkerId('from_marker');
-  final MarkerId _toMarkerId = const MarkerId('to_marker');
+  final MarkerId fromMarkerId = const MarkerId('from_marker');
+  final MarkerId toMarkerId = const MarkerId('to_marker');
 
   final TextEditingController _formTextEditingController = TextEditingController();
   TextEditingController get formTextEditingController => _formTextEditingController;
@@ -338,12 +337,25 @@ class TaxiLocationController extends GetxController implements GetxService {
 
     _markers = {};
     Marker fromMarker = Marker(
-      markerId: _fromMarkerId, position: from, visible: true,
+      markerId: fromMarkerId, position: from, visible: true,
+      infoWindow: InfoWindow(
+        title: 'pickup'.tr,
+        onTap: () {
+          print("Tapped on info window of pickup");
+        },
+      ),
+
       icon: BitmapDescriptor.bytes(fromMarkerIcon),
     );
     _markers.add(fromMarker);
     Marker toMarker = Marker(
-      markerId: _toMarkerId, position: to,
+      markerId: toMarkerId, position: to,
+      infoWindow: InfoWindow(
+        title: 'destination'.tr,
+        onTap: () {
+          print("Tapped on info window of destination");
+        },
+      ),
       icon: BitmapDescriptor.bytes(toMarkerIcon),
     );
     _markers.add(toMarker);
@@ -380,6 +392,11 @@ class TaxiLocationController extends GetxController implements GetxService {
     if (kDebugMode) {
       print('--------------distance------ : $_distance');
     }
+
+    Future.delayed(const Duration(milliseconds: 500), () {
+      // mapController?.showMarkerInfoWindow(toMarkerId);
+      mapController?.showMarkerInfoWindow(fromMarkerId);
+    });
     update();
 
     print('=======faka : $userData // can update: $canUpdateProfile // clickFromButton: $clickFromButton');
@@ -395,8 +412,8 @@ class TaxiLocationController extends GetxController implements GetxService {
         }
       });
     } else if(userData != null && clickFromButton) { /// User details update..
-      CartLocation pick = CartLocation(lat: _fromAddress!.latitude, lng: _fromAddress!.longitude, locationName: _fromAddress!.address);
-      CartLocation destination = CartLocation(lat: _toAddress!.latitude, lng: _toAddress!.longitude, locationName: _toAddress!.address);
+      CartLocation pick = CartLocation(lat: _fromAddress!.latitude, lng: _fromAddress!.longitude, locationName: _fromAddress!.address, locationType: _fromAddress!.addressType);
+      CartLocation destination = CartLocation(lat: _toAddress!.latitude, lng: _toAddress!.longitude, locationName: _toAddress!.address, locationType: _toAddress!.addressType);
       CarCart cart = CarCart(
         applyMethod: true, distance: _distance, destinationTime: userData.destinationTime,
         rentalType: userData.rentalType, estimatedHour: '${userData.estimatedHours??0}',
