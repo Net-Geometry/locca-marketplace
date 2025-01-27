@@ -139,20 +139,20 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                       ])
                     ),
 
-                    //promotion
-                    // Container(
-                    //   padding: const EdgeInsets.all(15),
-                    //   margin: const EdgeInsets.only(bottom: 20, right: 20, left: 20),
-                    //   decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: const Color(0xFFFFFFC5)),
-                    //   child: Row(children: [
-                    //
-                    //     Image.asset(Images.announcement, height: 20, width: 20),
-                    //     const SizedBox(width: 10),
-                    //
-                    //     Expanded(child: Text('From 1st to 31st December 20% Discount on Hourly trips.', style: robotoRegular.copyWith(fontSize: 12), softWrap: true))
-                    //
-                    //   ]),
-                    // ),
+
+                    vendor.announcement == 1 ? Container(
+                      padding: const EdgeInsets.all(15),
+                      margin: const EdgeInsets.only(bottom: 20, right: 20, left: 20),
+                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: Colors.orange.withValues(alpha: 0.06)),
+                      child: Row(children: [
+
+                        Image.asset(Images.announcement, height: 20, width: 20, color: Colors.orange),
+                        const SizedBox(width: 10),
+
+                        Expanded(child: Text(vendor.announcementMessage ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), softWrap: true)),
+
+                      ]),
+                    ) : const SizedBox(),
 
                     searchName.isNotEmpty ? Container(
                       margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),

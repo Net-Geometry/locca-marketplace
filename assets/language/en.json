@@ -1446,5 +1446,32 @@
   "your_trip_duration_is": "Your trip duration is",
   "trips": "Trips",
   "your_cart_is_empty": "Your Cart is Empty",
-  "please_enter_valid_estimate_time": "Please enter valid estimate time"
+  "please_enter_valid_estimate_time": "Please enter valid estimate time",
+
+
+  "payment_failed" : "Payment Failed",
+  "vendor_registration" : "Vendor Registration",
+  "vendor_info" : "Vendor Info",
+  "join_as_vendor" : "Join as Vendor",
+  "write_vendor_name" : "Write Vendor Name",
+  "vendor_name" : "Vendor Name",
+  "vendor_name_field_is_required" : "Vendor name field is required",
+  "vendor_logo" : "Vendor Logo",
+  "upload_vendor_logo" : "Upload Vendor Logo",
+  "vendor_cover" : "Vendor Cover",
+  "upload_vendor_cover" : "Upload Vendor Cover",
+  "vendor_preference" : "Vendor Preference",
+  "vendor_vat_tax_field_is_required" : "Vendor VAT Tax field is required",
+  "this_info_will_need_for_vendor_app_and_panel_login" : "This info will need for vendor app and panel login",
+  "vendor_will_pay" : "Vendor will pay",
+  "run_vendor_by_purchasing_subscription_packages" : "Run vendor by purchasing subscription packages. You will have access the features of in vendor panel , app and interaction with user according to the subscription packages.",
+  "vendor_information" : "Vendor Information",
+  "write_vendor_address" : "Write vendor address",
+  "vendor_address_field_is_required" : "Vendor address field is required",
+  "enter_vendor_name" : "Enter vendor name",
+  "select_vendor_logo" : "Select vendor logo",
+  "select_vendor_cover_photo" : "Select vendor cover photo",
+  "set_vendor_location" : "Set vendor location",
+  "provide_vendor_information_to_proceed_next" : "Provide vendor information to proceed next",
+  "open_vendor" : "Open Vendor"
 }

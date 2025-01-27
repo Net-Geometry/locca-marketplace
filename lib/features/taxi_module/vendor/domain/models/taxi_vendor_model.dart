@@ -43,7 +43,7 @@ class TaxiVendorModel {
   // Null? metaDescription;
   // Null? metaImage;
   int? announcement;
-  // Null? announcementMessage;
+  String? announcementMessage;
   String? storeBusinessModel;
   // Null? packageId;
   // Null? pickupZoneId;
@@ -115,7 +115,7 @@ class TaxiVendorModel {
         // this.metaDescription,
         // this.metaImage,
         this.announcement,
-        // this.announcementMessage,
+        this.announcementMessage,
         this.storeBusinessModel,
         // this.packageId,
         // this.pickupZoneId,
@@ -189,7 +189,7 @@ class TaxiVendorModel {
     // metaDescription = json['meta_description'];
     // metaImage = json['meta_image'];
     announcement = json['announcement'];
-    // announcementMessage = json['announcement_message'];
+    announcementMessage = json['announcement_message'];
     storeBusinessModel = json['store_business_model'];
     // packageId = json['package_id'];
     // pickupZoneId = json['pickup_zone_id'];
@@ -283,7 +283,7 @@ class TaxiVendorModel {
     // data['meta_description'] = this.metaDescription;
     // data['meta_image'] = this.metaImage;
     data['announcement'] = announcement;
-    // data['announcement_message'] = this.announcementMessage;
+    data['announcement_message'] = announcementMessage;
     data['store_business_model'] = storeBusinessModel;
     // data['package_id'] = this.packageId;
     // data['pickup_zone_id'] = this.pickupZoneId;
