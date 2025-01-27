@@ -60,20 +60,20 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                     SizedBox(height: 180, child: CustomImage(image: vendor.coverPhotoFullUrl ?? '', width: double.infinity, fit: BoxFit.cover)),
 
                     Container(
-                      height: 95, padding: const EdgeInsets.symmetric(horizontal: 20),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                       child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                        Row(children: [
-
-                          SizedBox(height: 70, width: 70,
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(50),
-                              child: CustomImage(image: vendor.logoFullUrl ?? '', fit: BoxFit.cover,),
-                            ),
+                        SizedBox(
+                          height: 70, width: 70,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(50),
+                            child: CustomImage(image: vendor.logoFullUrl ?? '', fit: BoxFit.cover,),
                           ),
-                          const SizedBox(width: 15),
+                        ),
+                        const SizedBox(width: 15),
 
-                          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Expanded(
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                             Padding(padding: const EdgeInsets.only(top:20),
                               child: Text(vendor.name ?? '', style: robotoBold.copyWith(fontSize: 15, color: Colors.grey.shade700)),
@@ -81,10 +81,10 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
 
                             Padding(
                               padding: const EdgeInsets.symmetric(vertical: 7),
-                              child: Text(vendor.address ?? '', maxLines: 2, style: robotoRegular.copyWith(fontSize: 13, color: Colors.grey.shade700)),
+                              child: Text(vendor.address ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: 13, color: Colors.grey.shade700)),
                             ),
-                          ])
-                        ]),
+                          ]),
+                        ),
 
                         Container(
                           decoration: BoxDecoration(

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/discount_tag.dart';
+import 'package:sixam_mart/features/taxi_module/common/widgets/new_tag.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/vehicle_details_screen/vehicle_details_screen.dart';
@@ -62,6 +63,11 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
               ),
 
               Positioned(
+                left: 0, top: 35,
+                child: NewTag(isNew: widget.vehicleModel.newTag),
+              ),
+
+              Positioned(
                 right: 8, top: 8,
                 child: TaxiAddFavouriteView(
                   favIconSize: 20,
@@ -94,7 +100,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                     },
                     child: Container(
                       decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-                      child: Icon(Icons.info, size: 18, color: Colors.blue.shade200),
+                      child: Icon(Icons.info, size: 18, color: Colors.deepPurpleAccent.shade100),
                     ),
                   ),
 

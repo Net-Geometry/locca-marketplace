@@ -6,6 +6,7 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/discount_tag.dart';
 import 'package:sixam_mart/common/widgets/quantity_button.dart';
+import 'package:sixam_mart/features/taxi_module/common/widgets/new_tag.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
@@ -119,6 +120,11 @@ class _VehicleCardState extends State<VehicleCard> {
                 DiscountTag(
                   discount: discount, discountType: discountType,
                   freeDelivery: false, isFloating: false,
+                ),
+
+                Positioned(
+                  left: 0, top: 35,
+                  child: NewTag(isNew: widget.vehicle.newTag),
                 ),
 
                 if(widget.vehicle.vehicleIdentitiesCount != null && widget.vehicle.vehicleIdentitiesCount! > 0)
