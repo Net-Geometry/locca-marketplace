@@ -7,8 +7,8 @@ void showCustomSnackBar(String? message, {bool isError = true, bool getXSnackBar
   if(message != null && message.isNotEmpty) {
     if(getXSnackBar) {
       Get.showSnackbar(GetSnackBar(
-        backgroundColor: isError ? Colors.red : Colors.green,
-        message: message,
+        backgroundColor: Colors.transparent,
+        messageText: CustomToast(text: message, isError: isError),
         maxWidth: 500,
         duration: const Duration(seconds: 3),
         snackStyle: SnackStyle.FLOATING,

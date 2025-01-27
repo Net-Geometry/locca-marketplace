@@ -45,7 +45,7 @@ class TaxiReviewWidget extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 child: CustomImage(
-                  image: review!.vehicleImageFullUrl ?? '',
+                  image: review?.vehicleImageFullUrl ?? '',
                   height: 40, width: 40, fit: BoxFit.cover,
                 ),
               ),

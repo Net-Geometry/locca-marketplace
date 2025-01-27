@@ -216,7 +216,7 @@ class _MenuScreenState extends State<MenuScreen> {
                       ) : const SizedBox(),
 
                       (Get.find<SplashController>().configModel!.toggleStoreRegistration! && !ResponsiveHelper.isDesktop(context)) ? PortionWidget(
-                          icon: Images.storeIcon, title: 'open_store'.tr, hideDivider: true, route: RouteHelper.getRestaurantRegistrationRoute(),
+                          icon: Images.storeIcon, title: 'open_vendor'.tr, hideDivider: true, route: RouteHelper.getRestaurantRegistrationRoute(),
                       ) : const SizedBox(),
                     ]),
                   )

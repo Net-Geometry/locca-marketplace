@@ -76,7 +76,7 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
 
             taxiLocationController.tripType == 'hourly' ? CustomTextField(
               controller: estimateTimeController,
-              hintText: 'Ex: 5',
+              titleText: 'Ex: 5',
               inputType: TextInputType.number,
               labelText: 'estimate_time'.tr,
               isNumber: true,

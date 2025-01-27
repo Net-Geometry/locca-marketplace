@@ -88,11 +88,6 @@ class DashboardScreenState extends State<DashboardScreen> {
       const OrderScreen(),
       const MenuScreen()
     ];
-
-    Future.delayed(const Duration(seconds: 1), () {
-      setState(() {});
-    });
-
   }
 
   _showRegistrationSuccessBottomSheet() {
