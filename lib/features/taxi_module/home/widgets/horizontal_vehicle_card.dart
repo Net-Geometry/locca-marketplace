@@ -71,7 +71,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
 
               Positioned(
                 bottom: 5, right: 5,
-                child: widget.vehicleModel.vehicleIdentitiesCount! > 0 ? Row(children: [
+                child: widget.vehicleModel.vehicleIdentitiesCount! > 1 ? Row(children: [
 
                   AnimatedContainer(
                     width: isInfoExpanded ? 160 : 0,

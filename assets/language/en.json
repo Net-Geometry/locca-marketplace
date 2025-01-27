@@ -1443,5 +1443,6 @@
   "set_pickup_location": "Set Pickup Location",
   "set_destination_location": "Set Destination Location",
   "your_trip_distance_is": "Your trip distance is",
-  "your_trip_duration_is": "Your trip duration is"
+  "your_trip_duration_is": "Your trip duration is",
+  "trips": "Trips"
 }

@@ -194,14 +194,14 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                             vehicle.tripDistance! ? Expanded(child: TripTypeCard(
-                              tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0), fareType: ' /km', indicatorIcon: Icons.radio_button_off,
-                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
+                              tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0), fareType: 'km', indicatorIcon: Icons.radio_button_off,
+                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
                             )) : const SizedBox(),
                             SizedBox(width: vehicle.tripDistance! ? Dimensions.paddingSizeDefault : 0),
 
                             vehicle.tripHourly! ? Expanded(child: TripTypeCard(
-                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0), fareType: ' /hr', indicatorIcon: Icons.radio_button_checked,
-                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true,
+                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0), fareType: 'hr', indicatorIcon: Icons.radio_button_checked,
+                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
                             )) : const SizedBox(),
 
                           ]),

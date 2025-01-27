@@ -4,7 +4,6 @@ import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
 import '../../../../../util/styles.dart';
 import '../../../util/dimensions.dart';
-import '../../../util/images.dart';
 
 class TripTypeCard extends StatelessWidget {
   final String tripType;

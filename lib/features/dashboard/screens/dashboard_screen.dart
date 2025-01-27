@@ -262,7 +262,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                                         ),
                                         Container(width: size.width * 0.2),
                                         BottomNavItemWidget(
-                                          title: 'orders'.tr, selectedIcon: Images.orderSelect, unSelectedIcon: Images.orderUnselect,
+                                          title: isTaxi ? 'trips'.tr : 'orders'.tr, selectedIcon: Images.orderSelect, unSelectedIcon: Images.orderUnselect,
                                           isSelected: _pageIndex == 3, onTap: () => _setPage(3),
                                         ),
                                         BottomNavItemWidget(

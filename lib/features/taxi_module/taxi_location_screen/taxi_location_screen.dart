@@ -68,7 +68,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
       print('=====init: ${widget.toAddress == null}, ${widget.fromSuggestionScreen}, showFromToMarker = ${Get.find<TaxiLocationController>().showFromToMarker}');
 
       if(widget.toAddress == null) {
-        print('====it call 1=====');
+        print('====it call 1=====> ${Get.find<TaxiLocationController>().isFormSelected}');
         if(!widget.fromSuggestionMap!) {
           Get.find<TaxiLocationController>().selectLocationType(isForm: true);
         }
@@ -267,7 +267,10 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 5),
       child: Row(children: [
-        const CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded),
+        CustomIconLayout(
+          height: 20, width: 20, icon: taxiLocationController.isFormSelected ? Icons.location_on_rounded : null,
+          iconImage: !taxiLocationController.isFormSelected ? Images.navigationArrowIcon : null,
+        ),
 
         const SizedBox(width: Dimensions.paddingSizeSmall),
 
