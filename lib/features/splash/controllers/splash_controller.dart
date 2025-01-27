@@ -19,6 +19,7 @@ import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_favourite/controllers/taxi_favourite_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';
@@ -194,19 +195,24 @@ class SplashController extends GetxController implements GetxService {
   Future<void> setModule(ModuleModel? module, {bool notify = true}) async {
     _module = module;
     splashServiceInterface.setModule(module);
-    if(module != null /*&& module.id != -1*/) {
+    if(module != null) {
       if(_configModel != null) {
         _configModel!.moduleConfig!.module = Module.fromJson(_data!['module_config'][module.moduleType]);
       }
       await splashServiceInterface.setCacheModule(module);
-      if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
+      if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && cacheModule != null) {
         Get.find<CartController>().getCartDataOnline();
       }
     }
-    if(AuthHelper.isLoggedIn() && module?.moduleType.toString() != AppConstants.taxi) {
+
+    if(AuthHelper.isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {
         Get.find<HomeController>().getCashBackOfferList();
-        Get.find<FavouriteController>().getFavouriteList();
+        if(module?.moduleType.toString() == AppConstants.taxi) {
+          Get.find<TaxiFavouriteController>().getFavouriteTaxiList();
+        } else {
+          Get.find<FavouriteController>().getFavouriteList();
+        }
       }
     }
     if(notify) {
@@ -275,6 +281,9 @@ class SplashController extends GetxController implements GetxService {
         }
         HomeScreen.loadData(true, fromModule: true);
       } else {
+        if(AuthHelper.isLoggedIn()) {
+          Get.find<HomeController>().getCashBackOfferList();
+        }
         Get.find<TaxiCartController>().getCarCartList();
       }
     }
