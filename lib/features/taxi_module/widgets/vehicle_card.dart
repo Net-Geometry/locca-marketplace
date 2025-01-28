@@ -17,6 +17,7 @@ import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/c
 import 'package:sixam_mart/features/taxi_module/widgets/featured_item.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/string_extension.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -52,7 +53,7 @@ class _VehicleCardState extends State<VehicleCard> {
     if(widget.isCartHourly != null) {
       tripHourly = widget.isCartHourly!;
     }
-    print('====3====> $tripHourly');
+
     if(widget.carts != null && widget.carts!.provider != null && widget.carts!.provider!.discount != null) {
       discount = widget.carts!.provider!.discount!.discount!/* * widget.carts!.quantity!*/;
       discountType = widget.carts!.provider!.discount!.discountType!;
@@ -60,10 +61,10 @@ class _VehicleCardState extends State<VehicleCard> {
     if(widget.carts != null) {
       quantity = widget.carts!.quantity!;
     }
-    print('====quantity====> $quantity // $tripHourly // ${widget.vehicle.distancePrice}');
+    // print('====quantity====> $quantity // $tripHourly // ${widget.vehicle.distancePrice}');
     priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
     // priceWithDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
-    print('=========price : ${priceWithoutDiscount}');
+    // print('=========price : ${priceWithoutDiscount}');
 
     return Container(
       margin: const EdgeInsets.only(top: 12),
@@ -98,13 +99,13 @@ class _VehicleCardState extends State<VehicleCard> {
               FeatureItem(icon: Icons.ac_unit, text: widget.vehicle.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
               const SizedBox(width: 16),
 
-              FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicle.type}', iconColor: Colors.grey),
+              FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicle.type?.toTitleCase()}', iconColor: Colors.grey),
               const SizedBox(width: 16),
 
               FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicle.seatingCapacity??0} ${'seats'.tr}', iconColor: Colors.grey),
               const SizedBox(width: 16),
 
-              FeatureItem(icon: Icons.local_gas_station_sharp, text: '${widget.vehicle.fuelType}', iconColor: Colors.grey),
+              FeatureItem(icon: Icons.local_gas_station_sharp, text: '${widget.vehicle.fuelType?.toTitleCase()}', iconColor: Colors.grey),
 
             ])),
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
@@ -178,7 +179,7 @@ class _VehicleCardState extends State<VehicleCard> {
                     style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
                   ),
 
-                  Text(tripHourly ? ' /hr' : ' /km', style: robotoMedium.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                  Text(tripHourly ? ' /${'hr'.tr}' : ' /${'km'.tr}', style: robotoMedium.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
                 ]),
               ]),
 
@@ -199,7 +200,6 @@ class _VehicleCardState extends State<VehicleCard> {
                     width: 100, height: 40,
                     onPressed: (){
                       if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != widget.vehicle.providerId) {
-                        print('==Not same provider==');
 
                         Get.dialog(ConfirmationDialog(
                           icon: Images.warning,

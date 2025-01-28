@@ -119,59 +119,64 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
         SafeArea(
           child: Padding(
             padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge),
-            child: Row(children: [
-              TextButton(
-                onPressed: () {
-                  Get.find<TaxiLocationController>().setTripTime(DateTime.now());
-                  Get.find<TaxiLocationController>().setTripDate(DateTime.now());
-                  Get.find<TaxiLocationController>().setFinalTripDateTime(DateTime.now());
+            child: GetBuilder<TaxiCartController>(
+              builder: (taxiCartController) {
+                return !taxiCartController.isLoading ? Row(children: [
+                  TextButton(
+                    onPressed: () {
+                      Get.find<TaxiLocationController>().setTripTime(DateTime.now());
+                      Get.find<TaxiLocationController>().setTripDate(DateTime.now());
+                      Get.find<TaxiLocationController>().setFinalTripDateTime(DateTime.now());
 
-                  if(widget.fromCart) {
-                    _updateUserData(Get.find<TaxiLocationController>().finalTripDateTime!);
-                  } else {
-                    Get.back();
-                  }
-                },
-                style: TextButton.styleFrom(
-                  side: BorderSide(color: Theme.of(context).primaryColor),
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-                ),
-                child: Text(
-                  'pickup_now'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyMedium!.color),
-                ),
-              ),
-              const Spacer(),
+                      if(widget.fromCart) {
+                        _updateUserData(Get.find<TaxiLocationController>().finalTripDateTime!);
+                      } else {
+                        Get.back();
+                      }
+                    },
+                    style: TextButton.styleFrom(
+                      side: BorderSide(color: Theme.of(context).primaryColor),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+                    ),
+                    child: Text(
+                      'pickup_now'.tr,
+                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyMedium!.color),
+                    ),
+                  ),
+                  const Spacer(),
 
-              TextButton(
-                onPressed: () => Get.back(),
-                child: Text('cancel'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color),),
-              ),
-              const SizedBox(width: 9),
+                  TextButton(
+                    onPressed: () => Get.back(),
+                    child: Text('cancel'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color),),
+                  ),
+                  const SizedBox(width: 9),
 
-              CustomButton(
-                buttonText: 'okay'.tr,
-                height: 35, width: 80,
-                onPressed: (){
-                  DateTime date = DateConverter.formattingTripDateTime(Get.find<TaxiLocationController>().selectedTripTime!, Get.find<TaxiLocationController>().selectedTripDate!);
-                  print('====date> $date // ${DateConverter.isAfterCurrentDateTime(date)}');
+                  CustomButton(
+                    buttonText: 'okay'.tr,
+                    height: 35, width: 80,
+                    onPressed: (){
+                      DateTime date = DateConverter.formattingTripDateTime(Get.find<TaxiLocationController>().selectedTripTime!, Get.find<TaxiLocationController>().selectedTripDate!);
+                      print('====date> $date // ${DateConverter.isAfterCurrentDateTime(date)}');
 
-                  if(DateConverter.isAfterCurrentDateTime(date)) {
-                    if(widget.fromCart && widget.userData != null) {
-                      _updateUserData(date);
-                    } else {
-                      Get.find<TaxiLocationController>().setFinalTripDateTime(date);
-                      Get.back();
-                    }
-                  } else {
-                    showCustomSnackBar('you_cannot_select_before_current_time'.tr, getXSnackBar: true);
-                  }
+                      if(DateConverter.isAfterCurrentDateTime(date)) {
+                        if(widget.fromCart && widget.userData != null) {
+                          _updateUserData(date);
+                        } else {
+                          Get.find<TaxiLocationController>().setFinalTripDateTime(date);
+                          Get.back();
+                        }
+                      } else {
+                        showCustomSnackBar('you_cannot_select_before_current_time'.tr, getXSnackBar: true);
+                      }
+                      date = date;
 
-                },
-              ),
+                    },
+                  ),
 
-            ]),
+                ])  : const Center(child: CircularProgressIndicator(strokeWidth: 3));
+              }
+            ),
           ),
         ),
 
