@@ -9,6 +9,7 @@ import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_detai
 import 'package:sixam_mart/features/taxi_module/vehicle_details_screen/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/featured_item.dart';
+import 'package:sixam_mart/helper/string_extension.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
@@ -152,7 +153,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                   FeatureItem(icon: Icons.ac_unit, text: widget.vehicleModel.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
                   const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                  FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicleModel.type}', iconColor: Colors.grey),
+                  FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicleModel.type?.toTitleCase()}', iconColor: Colors.grey),
                   const SizedBox(width: 16),
 
                   FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicleModel.seatingCapacity} ${"seats".tr}', iconColor: Colors.grey),

@@ -33,6 +33,7 @@ class TaxiMakePaymentBottomSheet extends StatelessWidget {
         CustomButton(
           buttonText: 'make_payment'.tr,
           onPressed: () {
+            Get.back();
             Get.to(()=> TaxiOrderDetailsScreen(tripId: int.parse(orderId)));
           },
         ),

@@ -39,14 +39,14 @@ class _TaxiGuestTrackOrderInputViewWidgetState extends State<TaxiGuestTrackOrder
 
   @override
   Widget build(BuildContext context) {
-    return  SingleChildScrollView(
+    return SingleChildScrollView(
       child: Padding(
         padding:  const EdgeInsets.symmetric(horizontal: Dimensions.radiusExtraLarge, vertical: Dimensions.paddingSizeLarge),
         child: Column(children: [
 
           CustomTextField(
-            labelText: 'order_id'.tr,
-            titleText: 'write_order_id'.tr,
+            labelText: 'trip_id'.tr,
+            titleText: 'write_trip_id'.tr,
             controller: _orderIdController,
             focusNode: _orderFocus,
             nextFocus: _phoneFocus,
@@ -77,7 +77,7 @@ class _TaxiGuestTrackOrderInputViewWidgetState extends State<TaxiGuestTrackOrder
 
           GetBuilder<TaxiOrderController>(builder: (taxiOrderController) {
             return CustomButton(
-              buttonText: 'track_order'.tr,
+              buttonText: 'track_trip'.tr,
               isLoading: taxiOrderController.isLoading,
               width: ResponsiveHelper.isDesktop(context) ? 300 : double.infinity,
               onPressed: () async {

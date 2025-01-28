@@ -1473,5 +1473,6 @@
   "select_vendor_cover_photo" : "Select vendor cover photo",
   "set_vendor_location" : "Set vendor location",
   "provide_vendor_information_to_proceed_next" : "Provide vendor information to proceed next",
-  "open_vendor" : "Open Vendor"
+  "open_vendor" : "Open Vendor",
+  "write_trip_id" : "Write Trip ID"
 }
