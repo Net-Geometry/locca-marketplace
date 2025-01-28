@@ -136,7 +136,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             SizedBox(
-                              height: 65,
+                              height: 80,
                               child: ListView.builder(
                                   scrollDirection: Axis.horizontal,
                                   itemCount: taxiHomeController.taxiBrandModel!.brands!.length,
@@ -163,17 +163,21 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                                         },
                                         radius: Dimensions.radiusDefault,
                                         child: Stack(children: [
-                                          Container(
-                                            width: 65, height: 60,
-                                            decoration: BoxDecoration(
-                                              color: Theme.of(context).cardColor,
-                                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                              border: Border.all(color: Theme.of(context).textTheme.bodyLarge!.color!, width: 0.2),
-                                            ),
-                                            child: ClipRRect(
-                                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                              child: CustomImage(image: brand.imageFullUrl??'', fit: BoxFit.fill),
-                                            ),
+                                          SizedBox(
+                                            width: 70, height: 80,
+                                            child: Column(spacing: 2, children: [
+                                              Expanded(
+                                                child: ClipRRect(
+                                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                                  child: CustomImage(image: brand.imageFullUrl??'', fit: BoxFit.fill),
+                                                ),
+                                              ),
+
+                                              Text(
+                                                brand.name??'', maxLines: 1, overflow: TextOverflow.ellipsis,
+                                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                              ),
+                                            ]),
                                           ),
 
                                           if(selected)
