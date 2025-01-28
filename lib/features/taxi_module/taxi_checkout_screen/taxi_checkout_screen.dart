@@ -6,6 +6,7 @@ import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
@@ -42,6 +43,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
   FocusNode guestNumberNode = FocusNode();
   FocusNode guestEmailNode = FocusNode();
   String? countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode ?? Get.find<LocalizationController>().locale.countryCode;
+  double? _payableAmount = 0;
 
   @override
   void initState() {
@@ -68,6 +70,10 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
           double total = subtotal + (taxIncluded ? 0 : vat) + serviceFee;
           int providerId = taxiCartController.cartList[0].provider!.id!;
           String schedule = taxiCartController.carCartModel!.userData!.pickupTime!;
+          if(_payableAmount != total && AuthHelper.isLoggedIn()) {
+            _payableAmount = total;
+            showCashBackSnackBar();
+          }
 
           return Column(children: [
             Expanded(
@@ -445,4 +451,15 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
     }
     return PriceConverter.toFixed(tax);
   }
+
+  Future<void> showCashBackSnackBar() async {
+    await Get.find<HomeController>().getCashBackData(_payableAmount!);
+    double? cashBackAmount = Get.find<HomeController>().cashBackData?.cashbackAmount ?? 0;
+    String? cashBackType = Get.find<HomeController>().cashBackData?.cashbackType ?? '';
+    String text = '${'you_will_get'.tr} ${cashBackType == 'amount' ? PriceConverter.convertPrice(cashBackAmount) : '${cashBackAmount.toStringAsFixed(0)}%'} ${'cash_back_after_completing_order'.tr}';
+    if(cashBackAmount > 0) {
+      showCustomSnackBar(text, isError: false);
+    }
+  }
+
 }
