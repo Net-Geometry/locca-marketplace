@@ -40,7 +40,6 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
-          // border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
         ),
         child: CustomInkWell(
           onTap: ()=> Get.to(() => VehicleDetailsScreen(vehicleId: widget.vehicleModel.id,)),

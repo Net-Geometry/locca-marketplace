@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/common/widgets/discount_tag.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/new_tag.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
@@ -11,7 +12,9 @@ import '../../../../../util/styles.dart';
 
 class VehicleDetailsBanner extends StatefulWidget {
   final TaxiHomeController taxiHomeController;
-  const VehicleDetailsBanner({super.key, required this.taxiHomeController});
+  final double discount;
+  final String discountType;
+  const VehicleDetailsBanner({super.key, required this.taxiHomeController, required this.discount, required this.discountType});
 
   @override
   State<VehicleDetailsBanner> createState() => _VehicleDetailsBannerState();
@@ -52,8 +55,13 @@ class _VehicleDetailsBannerState extends State<VehicleDetailsBanner> {
           ),
         ),
 
+        DiscountTag(
+          discount: widget.discount, discountType: widget.discountType,
+          freeDelivery: false, isFloating: false,
+        ),
+
         Positioned(
-          left: 0, top: 10,
+          left: 0, top: 35,
           child: NewTag(isNew: widget.taxiHomeController.vehicleDetailsModel!.newTag),
         ),
 

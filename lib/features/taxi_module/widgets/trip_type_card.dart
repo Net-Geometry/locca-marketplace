@@ -8,6 +8,7 @@ import '../../../util/dimensions.dart';
 class TripTypeCard extends StatelessWidget {
   final String tripType;
   final String amount;
+  final String discountAmount;
   final String fareType;
   final IconData indicatorIcon;
   final bool isVehicleDetailScene;
@@ -18,7 +19,7 @@ class TripTypeCard extends StatelessWidget {
   final double? hour;
 
   const TripTypeCard({
-    super.key, required this.tripType, required this.amount, required this.fareType, required this.indicatorIcon,
+    super.key, required this.tripType, required this.amount, required this.discountAmount, required this.fareType, required this.indicatorIcon,
     required this.isVehicleDetailScene, required this.isClockIcon, this.fromVehicleDetails = false, this.haveVehicle = false, this.distance, this.hour,
   });
 
@@ -65,17 +66,15 @@ class TripTypeCard extends StatelessWidget {
 
                   RichText(text: TextSpan(children: <TextSpan>[
 
-                    TextSpan(text: amount, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color)),
-
+                    TextSpan(text: discountAmount == amount ? '' : amount, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough)),
+                    TextSpan(text: ' $discountAmount', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color)),
                     TextSpan(text: ' /${fareType.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
 
                   ])),
                 ]) : RichText(text: TextSpan(children: <TextSpan>[
 
                   TextSpan(text: distance != null ? 'your_trip_distance_is'.tr : 'your_trip_duration_is'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
-
                   TextSpan(text: ' ${distance?.toStringAsFixed(3) ?? hour?.toStringAsFixed(3)} ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color)),
-
                   TextSpan(text: fareType.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
 
                 ])),

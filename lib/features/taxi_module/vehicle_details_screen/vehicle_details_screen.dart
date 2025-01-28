@@ -102,13 +102,25 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
         builder: (taxiHomeController) {
           VehicleModel? vehicle = taxiHomeController.vehicleDetailsModel;
           generateCategories(vehicle);
+          double discount = 0;
+          String discountType = 'percent';
+
+          if(vehicle != null) {
+            discount = vehicle.discountPrice ?? 0;
+            discountType = vehicle.discountType ?? 'percent';
+
+            if(vehicle.provider != null && vehicle.provider!.discount != null) {
+              discount = vehicle.provider!.discount!.discount??0;
+              discountType = vehicle.provider!.discount!.discountType??'percent';
+            }
+          }
 
           return vehicle != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(
               child: SingleChildScrollView(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                  VehicleDetailsBanner(taxiHomeController: taxiHomeController),
+                  VehicleDetailsBanner(taxiHomeController: taxiHomeController, discount: discount, discountType: discountType),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   Padding(
@@ -173,6 +185,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                               childAspectRatio: 3,
                             ),
                             physics: const NeverScrollableScrollPhysics(),
+                            padding: EdgeInsets.zero,
                             itemCount: _categoryList.length,
                             itemBuilder: (context, index) {
                               return VehicleGridItem(
@@ -196,13 +209,13 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                             vehicle.tripDistance! ? Expanded(child: TripTypeCard(
-                              tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0), fareType: 'km', indicatorIcon: Icons.radio_button_off,
+                              tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0), discountAmount: PriceConverter.convertPrice(vehicle.distancePrice??0, discount: discount, discountType: discountType), fareType: 'km', indicatorIcon: Icons.radio_button_off,
                               isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
                             )) : const SizedBox(),
-                            SizedBox(width: vehicle.tripDistance! ? Dimensions.paddingSizeDefault : 0),
+                            SizedBox(width: vehicle.tripDistance! && vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
 
                             vehicle.tripHourly! ? Expanded(child: TripTypeCard(
-                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0), fareType: 'hr', indicatorIcon: Icons.radio_button_checked,
+                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0),  discountAmount: PriceConverter.convertPrice(vehicle.hourlyPrice??0, discount: discount, discountType: discountType), fareType: 'hr', indicatorIcon: Icons.radio_button_checked,
                               isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
                             )) : const SizedBox(),
 

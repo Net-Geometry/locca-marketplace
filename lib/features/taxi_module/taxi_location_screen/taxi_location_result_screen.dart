@@ -43,9 +43,20 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
   @override
   Widget build(BuildContext context) {
+    double discount = 0;
+    String discountType = 'percent';
+
     if(widget.vehicle != null) {
       showTripTypeHourly = widget.vehicle!.tripHourly!;
       showTripTypeDistance = widget.vehicle!.tripDistance!;
+
+      discount = widget.vehicle!.discountPrice ?? 0;
+      discountType = widget.vehicle!.discountType ?? 'percent';
+
+      if(widget.vehicle!.provider != null && widget.vehicle!.provider!.discount != null) {
+        discount = widget.vehicle!.provider!.discount!.discount??0;
+        discountType = widget.vehicle!.provider!.discount!.discountType??'percent';
+      }
     }
 
     return Scaffold(
@@ -153,7 +164,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                           showTripTypeDistance ? Expanded(child: TripTypeCard(
-                            tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0),
+                            tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0, discount: discount, discountType: discountType),
                             fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
                             haveVehicle: widget.vehicle != null, distance: taxiLocationController.distance,
                           )) : const SizedBox(),
@@ -161,7 +172,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                           SizedBox(width: showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
 
                           showTripTypeHourly ? Expanded(child: TripTypeCard(
-                            tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0),
+                            tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0, discountType: discountType, discount: discount),
                             fareType: 'hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
                             isClockIcon: false, haveVehicle: widget.vehicle != null, hour: taxiLocationController.duration,
                           )) : const SizedBox(),
