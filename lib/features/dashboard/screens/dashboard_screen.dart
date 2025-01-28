@@ -187,10 +187,9 @@ class DashboardScreenState extends State<DashboardScreen> {
                         child: GetBuilder<SplashController>(
                           builder: (splashController) {
                             bool isParcel = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isParcel!;
-                            bool isTaxi = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi;
+                            bool isTaxi = (splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi) || (splashController.cacheModule != null && splashController.cacheModule!.moduleType.toString() == AppConstants.taxi);
                             isParcel = isParcel && !isTaxi;
 
-                            print('=====is taxi : $isTaxi , is parcel: $isParcel // ${splashController.module?.moduleType}');
                             _screens = [
                               const HomeScreen(),
                               isParcel ? const AddressScreen(fromDashboard: true)

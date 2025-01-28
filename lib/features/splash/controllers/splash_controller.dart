@@ -199,11 +199,13 @@ class SplashController extends GetxController implements GetxService {
       if(_configModel != null) {
         _configModel!.moduleConfig!.module = Module.fromJson(_data!['module_config'][module.moduleType]);
       }
-      await splashServiceInterface.setCacheModule(module);
+      print('========selected module : ${module.toJson()}');
+      _cacheModule = await splashServiceInterface.setCacheModule(module);
       if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && cacheModule != null) {
         Get.find<CartController>().getCartDataOnline();
       }
     }
+    print('========cached module : ${_cacheModule?.toJson()}');
 
     if(AuthHelper.isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {
@@ -217,6 +219,7 @@ class SplashController extends GetxController implements GetxService {
     }
     if(notify) {
       update();
+      print('========cached module notify : ${_cacheModule?.toJson()}');
     }
   }
 
@@ -310,8 +313,8 @@ class SplashController extends GetxController implements GetxService {
     Get.find<CampaignController>().itemAndBasicCampaignNull();
   }
 
-  void removeCacheModule() {
-    splashServiceInterface.setCacheModule(null);
+  Future<void> removeCacheModule() async {
+    _cacheModule = await splashServiceInterface.setCacheModule(null);
   }
 
   Future<bool> subscribeMail(String email) async {
