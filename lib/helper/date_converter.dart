@@ -224,7 +224,9 @@ class DateConverter {
 
   static bool isSameDate(DateTime pickedTime) {
     return pickedTime.year == DateTime.now().year && pickedTime.month == DateTime.now().month && pickedTime.day == DateTime.now().day && pickedTime.hour == DateTime.now().hour && pickedTime.minute == DateTime.now().minute;
-    return pickedTime.isAtSameMomentAs(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, DateTime.now().hour));
+    print('===pickTime : $pickedTime >> current time: ${DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, DateTime.now().hour, DateTime.now().minute)}');
+    print('==result : ${pickedTime.isAtSameMomentAs(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, DateTime.now().hour, DateTime.now().minute))}');
+    return pickedTime.isAtSameMomentAs(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day, DateTime.now().hour, DateTime.now().minute));
   }
 
   static bool isAfterCurrentDateTime(DateTime pickedTime) {

@@ -199,11 +199,11 @@ class TaxiCartController extends GetxController implements GetxService {
     Response response = await taxiCartServiceInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId, note: note, guestName: guestName, guestPhone: guestPhone, guestEmail: guestEmail, couponCode: couponCode, scheduleTime: scheduleTime, isSchedule: isSchedule);
     if(response.statusCode == 200) {
       success = true;
+      getCarCartList();
       if(response.body != null) {
         _isLoading = false;
        await Get.off(() => TaxiOrderDetailsScreen(tripId: int.parse(response.body.toString()), fromCheckout: true), duration: const Duration(milliseconds: 100));
       }
-      getCarCartList();
       Get.find<TaxiLocationController>().initialSetup();
     }
     _isLoading = false;

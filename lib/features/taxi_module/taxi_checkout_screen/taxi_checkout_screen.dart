@@ -363,8 +363,18 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                       } else if (AuthHelper.isGuestLoggedIn() && guestEmailController.text.isEmpty) {
                         showCustomSnackBar('please_enter_contact_person_email'.tr);
                       } else {
-                        String scheduleTime = DateConverter.formatDate(DateConverter.dateTimeStringToDate(schedule));
-                        bool isScheduled = !DateConverter.isSameDate(DateConverter.dateTimeStringToDate(schedule));
+                        DateTime selectedTime = DateConverter.dateTimeStringToDate(schedule);
+                        String scheduleTime = DateConverter.formatDate(selectedTime);
+
+                        print('=====time 1 ::> $scheduleTime // ${DateConverter.isAfterCurrentDateTime(DateConverter.dateTimeStringToDate(schedule))}');
+
+                        if(!DateConverter.isAfterCurrentDateTime(selectedTime)) {
+                          selectedTime = DateTime.now();
+                          scheduleTime = DateConverter.formatDate(DateTime.now());
+                        }
+                        bool isScheduled = !DateConverter.isSameDate(selectedTime);
+
+                        print('=====time 2 ::> $scheduleTime // scheduled: $isScheduled');
 
                         taxiCartController.tripBook(
                           tripAmount: total, tripType: rentalType, providerId: providerId, note: noteTextController.text,

@@ -382,6 +382,10 @@ class TaxiLocationController extends GetxController implements GetxService {
         // debugPrint('jhkygutyv' + e.toString());
       }
     }
+    Future.delayed(const Duration(milliseconds: 500), () {
+      // mapController?.showMarkerInfoWindow(toMarkerId);
+      mapController?.showMarkerInfoWindow(fromMarkerId);
+    });
 
     await generatePolyLines(from: from, to: to);
 
@@ -393,10 +397,6 @@ class TaxiLocationController extends GetxController implements GetxService {
       print('--------------distance------ : $_distance');
     }
 
-    Future.delayed(const Duration(milliseconds: 500), () {
-      // mapController?.showMarkerInfoWindow(toMarkerId);
-      mapController?.showMarkerInfoWindow(fromMarkerId);
-    });
     update();
 
     print('=======faka : $userData // can update: $canUpdateProfile // clickFromButton: $clickFromButton');
