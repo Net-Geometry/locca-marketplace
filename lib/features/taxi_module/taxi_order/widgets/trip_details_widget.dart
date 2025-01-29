@@ -33,7 +33,10 @@ class TripDetailsWidget extends StatelessWidget {
         const SizedBox(height: 8),
 
         Padding(padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeLarge),
-          child: TripFromToCard(fromAddress: AddressModel(address: tripDetailsModel.pickupLocation?.locationName, addressType: tripDetailsModel.pickupLocation?.locationType), toAddress: AddressModel(address: tripDetailsModel.destinationLocation?.locationName, addressType: tripDetailsModel.destinationLocation?.locationType)),
+          child: TripFromToCard(
+            fromAddress: AddressModel(address: tripDetailsModel.pickupLocation?.locationName, addressType: tripDetailsModel.pickupLocation?.locationType),
+            toAddress: AddressModel(address: tripDetailsModel.destinationLocation?.locationName, addressType: tripDetailsModel.destinationLocation?.locationType),
+          ),
         ),
 
         //pickup Now

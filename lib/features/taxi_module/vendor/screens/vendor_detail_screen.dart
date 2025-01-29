@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/common/widgets/no_data_screen.dart';
 import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/rant_cart_widget.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/taxi_add_favourite_view.dart';
@@ -232,13 +233,8 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                         return VendorVehicleCard(vehicle: vendorController.taxiVendorVehicleList!.vehicles![index]);
                       },
                     ),
-                  ) : Center(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge),
-                      child: Text('no_vehicle_available'.tr),
-                    ),
-                  ) : const Center(child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge),
+                  ) : NoDataScreen(text: 'no_vehicle_available'.tr) : const Center(child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 50),
                     child: CircularProgressIndicator(),
                   )),
               ),

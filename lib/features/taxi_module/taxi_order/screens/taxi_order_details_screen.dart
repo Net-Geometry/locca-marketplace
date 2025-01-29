@@ -81,70 +81,84 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
           subTotal = tripCost - discount - couponDiscount;
         }
 
-        return tripDetailsModel != null ? Scaffold(
-          appBar: AppBar(
-            leading: IconButton(
-              icon: const Icon(Icons.arrow_back_ios),
-              onPressed: () {
-                if(widget.fromCheckout!) {
-                  Get.offAllNamed(RouteHelper.getInitialRoute());
-                } else {
-                  Navigator.pop(context);
-                }
-              },
-            ),
-            title: Column(children: [
-              Text('${'order'.tr} # ${widget.tripId}', style: robotoMedium),
-              Text(
-                tripDetailsModel.tripStatus == TripStatusEnum.completed.name
-                  ? tripDetailsModel.paymentStatus != 'paid' ? 'trip_cost'.tr : tripDetailsModel.tripStatus!.tr
-                  : tripDetailsModel.tripStatus!.tr, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor),
+        return tripDetailsModel != null ? PopScope(
+          canPop: Navigator.canPop(context),
+          onPopInvokedWithResult: (didPop, result) async {
+            if(widget.fromCheckout!) {
+              ///TODO: don't remove print..
+              print('=====here=====');
+              Future.delayed(const Duration(milliseconds: 100) , () {
+                Get.offAllNamed(RouteHelper.getInitialRoute());
+              });
+            } else {
+              return;
+            }
+          },
+          child: Scaffold(
+            appBar: AppBar(
+              leading: IconButton(
+                icon: const Icon(Icons.arrow_back_ios),
+                onPressed: () {
+                  if(widget.fromCheckout!) {
+                    Get.offAllNamed(RouteHelper.getInitialRoute());
+                  } else {
+                    Navigator.pop(context);
+                  }
+                },
               ),
-            ]),
-            centerTitle: true,
-          ),
-
-          body: Column(children: [
-            Expanded(child: SingleChildScrollView(
-              child: Column(spacing: Dimensions.paddingSizeSmall, children: [
-
-                TripStatusView(tripDetailsModel: tripDetailsModel),
-                SizedBox(height: tripCanceled ? 0 : Dimensions.paddingSizeLarge),
-
-                if(halfCompleted)
-                  TripCalculationView(
-                    tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
-                    subTotal: subTotal, tax: tax, total: total, isCompleted: halfCompleted,
-                    serviceFee: additionalCharge, taxPercent: taxPercent, taxInclude: taxInclude,
-                  ),
-
-                if(!halfCompleted)
-                  SelectedVehiclesView(tripDetailsList: tripDetailsModel.tripDetails!),
-
-                if(!halfCompleted)
-                  ProviderView(provider: tripDetailsModel.provider!, tripId: tripDetailsModel.id!),
-
-                TripDetailsWidget(tripDetailsModel: tripDetailsModel),
-
-                if(tripDetailsModel.tripNote != null)
-                  AdditionalNote(note: tripDetailsModel.tripNote),
-
-                if(!halfCompleted && tripDetailsModel.vehicleIdentity != null && tripDetailsModel.vehicleIdentity!.isNotEmpty)
-                  DeliverymanView(vehicleIdentity: tripDetailsModel.vehicleIdentity),
-
-                if(!halfCompleted)
-                  TripCalculationView(
-                    tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
-                    subTotal: subTotal, tax: tax, total: total, serviceFee: additionalCharge,
-                    taxPercent: taxPercent, taxInclude: taxInclude,
-                  ),
-
+              title: Column(children: [
+                Text('${'order'.tr} # ${widget.tripId}', style: robotoMedium),
+                Text(
+                  tripDetailsModel.tripStatus == TripStatusEnum.completed.name
+                    ? tripDetailsModel.paymentStatus != 'paid' ? 'trip_cost'.tr : tripDetailsModel.tripStatus!.tr
+                    : tripDetailsModel.tripStatus!.tr, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor),
+                ),
               ]),
-            )),
+              centerTitle: true,
+            ),
 
-            bottomView(tripDetailsModel, total, taxInclude),
-          ]),
+            body: Column(children: [
+              Expanded(child: SingleChildScrollView(
+                child: Column(spacing: Dimensions.paddingSizeSmall, children: [
 
+                  TripStatusView(tripDetailsModel: tripDetailsModel),
+                  SizedBox(height: tripCanceled ? 0 : Dimensions.paddingSizeLarge),
+
+                  if(halfCompleted)
+                    TripCalculationView(
+                      tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
+                      subTotal: subTotal, tax: tax, total: total, isCompleted: halfCompleted,
+                      serviceFee: additionalCharge, taxPercent: taxPercent, taxInclude: taxInclude,
+                    ),
+
+                  if(!halfCompleted)
+                    SelectedVehiclesView(tripDetailsList: tripDetailsModel.tripDetails!),
+
+                  if(!halfCompleted)
+                    ProviderView(provider: tripDetailsModel.provider!, tripId: tripDetailsModel.id!),
+
+                  TripDetailsWidget(tripDetailsModel: tripDetailsModel),
+
+                  if(tripDetailsModel.tripNote != null)
+                    AdditionalNote(note: tripDetailsModel.tripNote),
+
+                  if(!halfCompleted && tripDetailsModel.vehicleIdentity != null && tripDetailsModel.vehicleIdentity!.isNotEmpty)
+                    DeliverymanView(vehicleIdentity: tripDetailsModel.vehicleIdentity),
+
+                  if(!halfCompleted)
+                    TripCalculationView(
+                      tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
+                      subTotal: subTotal, tax: tax, total: total, serviceFee: additionalCharge,
+                      taxPercent: taxPercent, taxInclude: taxInclude,
+                    ),
+
+                ]),
+              )),
+
+              bottomView(tripDetailsModel, total, taxInclude),
+            ]),
+
+          ),
         ) : const Center(child: CircularProgressIndicator());
       }
     );

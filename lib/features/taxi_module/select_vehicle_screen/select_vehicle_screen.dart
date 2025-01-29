@@ -125,15 +125,17 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                      RichText(text: TextSpan(children: <TextSpan>[
+                      Expanded(
+                        child: RichText(maxLines: 1, overflow: TextOverflow.ellipsis, text: TextSpan(children: <TextSpan>[
 
-                        TextSpan(text: '${taxiHomeController.selectedCarsModel?.totalSize??0} ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black)),
+                          TextSpan(text: '${taxiHomeController.selectedCarsModel?.totalSize??0} ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black)),
 
-                        TextSpan(text: 'result_found_for'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey)),
+                          TextSpan(text: 'result_found_for'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey)),
 
-                        TextSpan(text: ' $searchName', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black))
+                          TextSpan(text: ' $searchName', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black))
 
-                      ])),
+                        ])),
+                      ),
 
                       InkWell(
                         onTap: () async {
