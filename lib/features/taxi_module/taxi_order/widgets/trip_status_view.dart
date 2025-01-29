@@ -49,11 +49,13 @@ class TripStatusView extends StatelessWidget {
         // Text('you_will_be_reached_your_destination_approximately'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey.shade500), textAlign: TextAlign.center,),
 
         Text(
+          tripDetailsModel.tripType == 'hourly' ?
           DateConverter.durationFromNow(tripDetailsModel.estimatedTripEndTime!) < 20
               ? DateConverter.durationFromNow(tripDetailsModel.estimatedTripEndTime!) > 0
               ? '${DateConverter.durationFromNow(tripDetailsModel.estimatedTripEndTime!) - 5} - ${DateConverter.durationFromNow(tripDetailsModel.estimatedTripEndTime!)}'
               : '1 - 5 ${'min'.tr}'
-              : DateConverter.dateTimeStringToDateTime(tripDetailsModel.estimatedTripEndTime!),
+              : DateConverter.dateTimeStringToDateTime(tripDetailsModel.estimatedTripEndTime!)
+          : DateConverter.dateTimeStringToDateTime(tripDetailsModel.estimatedTripEndTime!),
           style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
         ),
 
@@ -82,7 +84,7 @@ class TripStatusView extends StatelessWidget {
           ),
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
           child: Text(
-            '${DateConverter.dateTimeStringToDateTime(tripDetailsModel.scheduleAt!)} - ${DateConverter.dateTimeStringToDateTime(tripDetailsModel.estimatedTripEndTime!)}',
+            '${DateConverter.dateTimeStringToDateTime(tripDetailsModel.scheduleAt!)} - ${DateConverter.dateTimeStringToDateTime(tripDetailsModel.completed!)}',
             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black),
           ),
         ),
@@ -101,7 +103,7 @@ class TripStatusView extends StatelessWidget {
 
           Text('total_distance'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey.shade600)),
 
-          Text(' - ${tripDetailsModel.distance?.toStringAsFixed(2)}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black))
+          Text(' - ${tripDetailsModel.distance?.toStringAsFixed(2)} ${'km'.tr}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black))
 
         ]),
       ]) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid' ?  Column(children: [

@@ -196,7 +196,7 @@ class _TripVehicleCardState extends State<TripVehicleCard> {
         if(widget.tripDetails.licensePlateNumber != null && widget.tripDetails.licensePlateNumber!.isNotEmpty)
         Container(
           decoration: BoxDecoration(
-            color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+            color: Theme.of(context).disabledColor.withValues(alpha: 0.15),
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           ),
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -234,7 +234,10 @@ class _TripVehicleCardState extends State<TripVehicleCard> {
                 child: Wrap(
                     alignment: WrapAlignment.start,
                     children: widget.tripDetails.licensePlateNumber!.map((number) {
-                      return Text(' $number ${widget.tripDetails.licensePlateNumber!.indexOf(number) == widget.tripDetails.licensePlateNumber!.length-1 ? '' : ','}');
+                      return Text(
+                        ' $number ${widget.tripDetails.licensePlateNumber!.indexOf(number) == widget.tripDetails.licensePlateNumber!.length-1 ? '' : ','}',
+                        style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5)),
+                      );
                     }).toList()),
               ),
             ),
