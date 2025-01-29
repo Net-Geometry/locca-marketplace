@@ -38,7 +38,13 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
   void initState() {
     super.initState();
 
-    Get.find<TaxiLocationController>().selectTripType('distance_wise', willUpdate: false);
+    String tripType = 'distance_wise';
+
+    if(widget.vehicle != null && !widget.vehicle!.tripDistance!) {
+      tripType = 'hourly';
+    }
+
+    Get.find<TaxiLocationController>().selectTripType(tripType, willUpdate: false);
   }
 
   @override

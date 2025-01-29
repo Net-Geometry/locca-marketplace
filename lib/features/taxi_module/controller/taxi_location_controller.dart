@@ -335,6 +335,8 @@ class TaxiLocationController extends GetxController implements GetxService {
     final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 40);
     final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 40);
 
+    _showFromToMarker = true;
+
     _markers = {};
     Marker fromMarker = Marker(
       markerId: fromMarkerId, position: from, visible: true,
@@ -359,7 +361,7 @@ class TaxiLocationController extends GetxController implements GetxService {
       icon: BitmapDescriptor.bytes(toMarkerIcon),
     );
     _markers.add(toMarker);
-    _showFromToMarker = true;
+
 
     if(!clickFromButton) {
       mapController?.animateCamera(CameraUpdate.newLatLngBounds(_boundsFromLatLngList([from, to]), 150));
