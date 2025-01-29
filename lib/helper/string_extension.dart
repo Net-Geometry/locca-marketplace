@@ -15,7 +15,7 @@ extension StringExtension on String {
       return this;
     }
     // Split string into words and capitalize each word
-    return split(' ')
+    return split('_')
         .map((word) => word.toCapitalized())
         .join(' ');
   }

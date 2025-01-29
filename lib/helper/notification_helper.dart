@@ -9,6 +9,7 @@ import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/screens/taxi_order_details_screen.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -49,6 +50,7 @@ class NotificationHelper {
             NotificationType.cashback: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
             NotificationType.loyalty_point: () => Get.toNamed(RouteHelper.getLoyaltyRoute(fromNotification: true)),
             NotificationType.general: () => Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
+            NotificationType.trip: () => Get.to(()=> TaxiOrderDetailsScreen(tripId: int.parse(payload.orderId.toString()))),
           };
 
           notificationActions[payload.notificationType]?.call();
@@ -134,6 +136,7 @@ class NotificationHelper {
             NotificationType.cashback: () => Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
             NotificationType.loyalty_point: () => Get.toNamed(RouteHelper.getLoyaltyRoute(fromNotification: true)),
             NotificationType.general: () => Get.toNamed(RouteHelper.getNotificationRoute(fromNotification: true)),
+            NotificationType.trip: () => Get.to(()=> TaxiOrderDetailsScreen(tripId: int.parse(message.data['order_id']))),
           };
 
           notificationActions[notificationBody.notificationType]?.call();
@@ -240,6 +243,8 @@ class NotificationHelper {
         return NotificationBodyModel(notificationType: NotificationType.unblock);
       case 'order_status':
         return _handleOrderNotification(data);
+      case 'trip_status':
+        return _handleTripNotification(data);
       case 'message':
         return _handleMessageNotification(data);
       default:
@@ -252,6 +257,14 @@ class NotificationHelper {
     return NotificationBodyModel(
       orderId: int.tryParse(orderId) ?? 0,
       notificationType: NotificationType.order,
+    );
+  }
+
+  static NotificationBodyModel _handleTripNotification(Map<String, dynamic> data) {
+    final orderId = data['order_id'];
+    return NotificationBodyModel(
+      orderId: int.tryParse(orderId) ?? 0,
+      notificationType: NotificationType.trip,
     );
   }
 
