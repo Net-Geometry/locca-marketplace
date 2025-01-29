@@ -32,8 +32,11 @@ class TaxiCartController extends GetxController implements GetxService {
   String _couponCode = '';
   String get couponCode => _couponCode;
 
-  void initSetup() {
+  void removeCoupon({bool willUpdate = true}) {
     _couponDiscount = 0;
+    if(willUpdate) {
+      update();
+    }
   }
 
   Future<bool> addToCart(CarCart cart) async {
@@ -178,6 +181,7 @@ class TaxiCartController extends GetxController implements GetxService {
         } else {
           _couponDiscount = taxiCouponModel.discount!;
         }
+        showCustomSnackBar('coupon_applied_successfully'.tr, isError: false);
       } else {
         showCustomSnackBar('${'need_minimum_purchase_is'.tr} ${PriceConverter.convertPrice(taxiCouponModel.minPurchase)}');
         _couponDiscount = 0.0;
@@ -197,6 +201,8 @@ class TaxiCartController extends GetxController implements GetxService {
     Response response = await taxiCartServiceInterface.tripBook(tripAmount: tripAmount, tripType: tripType, providerId: providerId, note: note, guestName: guestName, guestPhone: guestPhone, guestEmail: guestEmail, couponCode: couponCode, scheduleTime: scheduleTime, isSchedule: isSchedule);
     if(response.statusCode == 200) {
       success = true;
+      _couponDiscount = 0;
+      _couponCode = '';
       getCarCartList();
       if(response.body != null) {
         _isLoading = false;

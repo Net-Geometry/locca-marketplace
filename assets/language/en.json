@@ -1474,5 +1474,6 @@
   "set_vendor_location" : "Set vendor location",
   "provide_vendor_information_to_proceed_next" : "Provide vendor information to proceed next",
   "open_vendor" : "Open Vendor",
-  "write_trip_id" : "Write Trip ID"
+  "write_trip_id" : "Write Trip ID",
+  "coupon_applied_successfully" : "Coupon applied successfully"
 }

@@ -12,6 +12,7 @@ import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/helper/taxi_price_helper.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/taxi_cart_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/checkout_vehicle_card.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/taxi_coupon_bottom_sheet.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/bill_details_widget.dart';
@@ -49,7 +50,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
   void initState() {
     super.initState();
 
-    Get.find<TaxiCartController>().initSetup();
+    // Get.find<TaxiCartController>().removeCoupon();
   }
 
   @override
@@ -92,6 +93,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
                           CustomInkWell(
                             onTap: ()=> Get.back(),
+                            // onTap: ()=> Get.to(()=> const TaxiCartScreen()),
                             radius: Dimensions.radiusSmall,
                             child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
                           ),
@@ -201,7 +203,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                                     filled: true,
                                     suffixIcon: Padding(
                                       padding: const EdgeInsets.all(5),
-                                      child: !taxiCartController.isCouponLoading ? ElevatedButton(
+                                      child: !taxiCartController.isCouponLoading ? taxiCartController.couponDiscount <= 0 ? ElevatedButton(
                                         onPressed: () {
                                           taxiCartController.applyTaxiCoupon(couponTextController.text, subtotal, providerId);
                                         },
@@ -216,6 +218,12 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                                         child: Text(
                                           'apply'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                                         ),
+                                      ) : InkWell(
+                                        onTap: () {
+                                          couponTextController.text = '';
+                                          taxiCartController.removeCoupon(willUpdate: true);
+                                        },
+                                        child: const Icon(Icons.clear, color: Colors.red),
                                       ) : const Padding(
                                         padding: EdgeInsets.all(8.0),
                                         child: SizedBox(height: 20, width: 20, child: CircularProgressIndicator()),

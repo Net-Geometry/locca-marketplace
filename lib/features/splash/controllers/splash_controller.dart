@@ -199,13 +199,11 @@ class SplashController extends GetxController implements GetxService {
       if(_configModel != null) {
         _configModel!.moduleConfig!.module = Module.fromJson(_data!['module_config'][module.moduleType]);
       }
-      print('========selected module : ${module.toJson()}');
       _cacheModule = await splashServiceInterface.setCacheModule(module);
       if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && cacheModule != null) {
         Get.find<CartController>().getCartDataOnline();
       }
     }
-    print('========cached module : ${_cacheModule?.toJson()}');
 
     if(AuthHelper.isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {
@@ -215,6 +213,8 @@ class SplashController extends GetxController implements GetxService {
         } else {
           Get.find<FavouriteController>().getFavouriteList();
         }
+      } else if (_cacheModule != null && _cacheModule!.moduleType.toString() == AppConstants.taxi){
+        Get.find<TaxiCartController>().getCarCartList();
       }
     }
     if(notify) {

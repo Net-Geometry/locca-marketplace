@@ -1,18 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/features/taxi_module/common/models/taxi_coupon_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/coupon_card.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
-class CheckoutCouponBottomSheet extends StatelessWidget {
+class CheckoutCouponBottomSheet extends StatefulWidget {
   const CheckoutCouponBottomSheet({super.key});
+
+  @override
+  State<CheckoutCouponBottomSheet> createState() => _CheckoutCouponBottomSheetState();
+}
+
+class _CheckoutCouponBottomSheetState extends State<CheckoutCouponBottomSheet> {
+  @override
+  void initState() {
+    super.initState();
+
+    if(Get.find<TaxiHomeController>().taxiCouponList == null) {
+      Get.find<TaxiHomeController>().getTaxiCouponList(false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
