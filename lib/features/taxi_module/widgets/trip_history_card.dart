@@ -64,7 +64,7 @@ class TripHistoryCard extends StatelessWidget {
                       maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
                     Text(DateConverter.containTAndZToUTCFormat(trip.updatedAt!), style: robotoRegular.copyWith(fontSize: 11, color: Colors.grey.shade700),),
-                    Text('${PriceConverter.convertPrice(trip.tripAmount??0)} | ${trip.estimatedHours!>0 ? '${trip.estimatedHours} ${'hrs'.tr}' : ''}', style: robotoRegular.copyWith(fontSize: 12),),
+                    Text('${PriceConverter.convertPrice(trip.tripAmount??0)} | ${trip.estimatedHours!>0 ? '${trip.estimatedHours} ${'hrs'.tr}' : '${trip.distance} ${'km'.tr}'}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),),
                   ],
                 ),
               ),
