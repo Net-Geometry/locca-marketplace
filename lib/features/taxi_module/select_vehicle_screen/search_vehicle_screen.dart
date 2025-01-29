@@ -131,13 +131,15 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
               },
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Row(children: [
+                Expanded(
+                  child: Row(children: [
 
-                  Icon(Icons.search, size: Dimensions.fontSizeLarge, color: Colors.grey),
-                  const SizedBox(width: Dimensions.paddingSizeSmall),
+                    Icon(Icons.search, size: Dimensions.fontSizeLarge, color: Colors.grey),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                  Text(_vehicles[index], style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall))
-                ]),
+                    Flexible(child: Text(_vehicles[index], maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)))
+                  ]),
+                ),
 
                 Icon(Icons.arrow_forward, size: Dimensions.fontSizeLarge),
               ]),
