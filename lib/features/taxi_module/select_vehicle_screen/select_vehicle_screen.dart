@@ -74,7 +74,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          border: Border.all(color: Theme.of(context).disabledColor, width: 1),
+                          border: Border.all(color: Theme.of(context).primaryColor, width: 1),
                         ),
                         padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                         child: GestureDetector(
@@ -88,7 +88,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                               }
                             });
                           },
-                          child: Icon(Icons.search, size: Dimensions.fontSizeExtraLarge, color: Colors.grey,),
+                          child: Icon(Icons.search, size: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),
                         ),
                       ),
                       const SizedBox(width: Dimensions.paddingSizeSmall),

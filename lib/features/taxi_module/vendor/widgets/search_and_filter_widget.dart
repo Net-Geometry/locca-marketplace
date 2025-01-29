@@ -48,7 +48,7 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  border: Border.all(color: Theme.of(context).disabledColor, width: 1),
+                  border: Border.all(color: Theme.of(context).primaryColor, width: 1),
                 ),
                 child: CustomInkWell(
                   onTap: () {
@@ -59,7 +59,7 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
                     });
                   },
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  child: Icon(Icons.search, size: Dimensions.fontSizeOverLarge, color: Colors.grey,),
+                  child: Icon(Icons.search, size: Dimensions.fontSizeOverLarge, color: Theme.of(context).primaryColor),
                 ),
               ),
               const SizedBox(width: Dimensions.paddingSizeSmall),
