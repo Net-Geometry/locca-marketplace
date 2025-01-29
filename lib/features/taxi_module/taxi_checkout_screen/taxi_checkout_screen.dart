@@ -15,7 +15,7 @@ import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/tax
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/checkout_vehicle_card.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/taxi_coupon_bottom_sheet.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/bill_details_widget.dart';
-import 'package:sixam_mart/features/taxi_module/widgets/checkout_terms_and_condition.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/checkout_terms_and_condition.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
@@ -297,9 +297,9 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
                             InkWell(
                               onTap: (){
-                                showModalBottomSheet(
-                                  context: context,
-                                  builder: (BuildContext context) => const CheckoutTermsAndCondition(),
+                                Get.bottomSheet(
+                                  const CheckoutTermsAndCondition(),
+                                  backgroundColor: Colors.transparent, isScrollControlled: true,
                                 );
                               },
                               child: Row(children: [
