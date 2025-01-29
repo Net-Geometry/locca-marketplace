@@ -221,9 +221,9 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                         print('=====loading : ${taxiLocationController.isButtonClick} && ${taxiLocationController.isLoading}');
                         print('==s=s==s=s=s====> ${taxiLocationController.fromAddress == null} || ${taxiLocationController.toAddress == null} ||  ${taxiLocationController.isLoading}');
                         return CustomButton(
-                          buttonText: widget.fromSuggestionMap! && !_isPicked /*&& (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null)*/ ? 'pick_address'.tr : 'confirm'.tr,
+                          buttonText: !taxiLocationController.inZone ? 'service_not_available_in_this_area'.tr : widget.fromSuggestionMap! && !_isPicked /*&& (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null)*/ ? 'pick_address'.tr : 'confirm'.tr,
                           isLoading: taxiLocationController.isButtonClick && taxiLocationController.isLoading,
-                          onPressed: taxiLocationController.isLoading ? null : () async {
+                          onPressed: taxiLocationController.isLoading || !taxiLocationController.inZone ? null : () async {
                             taxiLocationController.buttonClicked(true);
 
                             if(widget.fromSuggestionMap! && !_isPicked && taxiLocationController.fromAddress != null && taxiLocationController.toAddress != null) {

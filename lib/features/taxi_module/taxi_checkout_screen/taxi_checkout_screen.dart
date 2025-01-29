@@ -163,11 +163,11 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
                     if(AuthHelper.isLoggedIn())
                       Column(children: [
-                        Container(
-                          height: Dimensions.paddingSizeExtraSmall,
-                          margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                          color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
-                        ),
+                        // Container(
+                        //   height: Dimensions.paddingSizeExtraSmall,
+                        //   margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                        //   color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
+                        // ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                           child: Column(children: [

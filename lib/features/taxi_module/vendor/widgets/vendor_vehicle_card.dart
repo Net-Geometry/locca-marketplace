@@ -9,6 +9,7 @@ import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_detai
 import 'package:sixam_mart/features/taxi_module/vehicle_details_screen/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/vendor_vehicles_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/string_extension.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
 import '../../../../util/styles.dart';
@@ -74,7 +75,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
 
                 RichText(text: TextSpan(children: <TextSpan>[
                   TextSpan(text: PriceConverter.convertPrice(widget.vehicle.distancePrice, discount: discount, discountType: discountType), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
-                  TextSpan(text: ' /km', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
+                  TextSpan(text: ' /${'km'.tr}', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
                 ])),
 
               ]),
@@ -88,7 +89,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
 
                 RichText(text: TextSpan(children: <TextSpan>[
                   TextSpan(text: PriceConverter.convertPrice(widget.vehicle.hourlyPrice, discount: discount, discountType: discountType), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
-                  TextSpan(text: ' /hr', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
+                  TextSpan(text: ' /${'hr'.tr}', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
                 ])),
 
               ]),
@@ -133,7 +134,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
                 FeatureItem(icon: Icons.ac_unit, text: widget.vehicle.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                FeatureItem(icon: Icons.time_to_leave, text: widget.vehicle.type ?? '', iconColor: Colors.grey),
+                FeatureItem(icon: Icons.time_to_leave, text: widget.vehicle.type!.toTitleCase(), iconColor: Colors.grey),
                 const SizedBox(width: 16),
 
                 FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicle.seatingCapacity ?? ''} seats', iconColor: Colors.grey),

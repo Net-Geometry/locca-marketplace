@@ -121,6 +121,9 @@ class TaxiLocationController extends GetxController implements GetxService {
   List<ZoneDataModel>? _zoneList;
   List<ZoneDataModel>? get zoneList => _zoneList;
 
+  bool _inZone = true;
+  bool get inZone => _inZone;
+
   void buttonClicked(bool status) {
     _isButtonClick = status;
     update();
@@ -266,6 +269,7 @@ class TaxiLocationController extends GetxController implements GetxService {
         bool inZone = false;
         if(response0.zoneIds.isNotEmpty && isFrom) {
           inZone = await taxiLocationServiceInterface.checkInZone(address0.latitude.toString(), address0.longitude.toString(), response0.zoneIds[0]);
+          _inZone = inZone;
         }
 
         ///create polygon
@@ -563,6 +567,7 @@ class TaxiLocationController extends GetxController implements GetxService {
       bool inZone = false;
       if(response0.zoneIds.isNotEmpty && fromAddress) {
         inZone = await taxiLocationServiceInterface.checkInZone(address0.latitude.toString(), address0.longitude.toString(), response0.zoneIds[0]);
+        _inZone = inZone;
       }
 
       ///create polygon

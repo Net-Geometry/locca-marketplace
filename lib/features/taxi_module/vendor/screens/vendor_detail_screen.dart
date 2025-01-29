@@ -4,6 +4,7 @@ import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
+import 'package:sixam_mart/features/taxi_module/common/widgets/rant_cart_widget.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/controllers/taxi_vendor_controller.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/taxi_vendor_model.dart';
@@ -42,7 +43,16 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      appBar: CustomAppBar(title: 'provider_details'.tr),
+      // appBar: CustomAppBar(title: 'provider_details'.tr),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios),
+          onPressed: () => Get.back(),
+        ),
+        title: Text('provider_details'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        centerTitle: true,
+        actions: const [RantCartWidget(), SizedBox(width: Dimensions.paddingSizeSmall)],
+      ),
       body: GetBuilder <TaxiVendorController>(builder: (vendorController){
         TaxiVendorModel? vendor = vendorController.taxiVendor;
         // VendorVehiclesModel? vehicles = vendorController.taxiVendorVehicleList;
@@ -63,8 +73,9 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                       child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                        SizedBox(
+                        Container(
                           height: 70, width: 70,
+                          margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(50),
                             child: CustomImage(image: vendor.logoFullUrl ?? '', fit: BoxFit.cover,),
@@ -75,9 +86,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                            Padding(padding: const EdgeInsets.only(top:20),
-                              child: Text(vendor.name ?? '', style: robotoBold.copyWith(fontSize: 15, color: Colors.grey.shade700)),
-                            ),
+                            Text(vendor.name ?? '', style: robotoBold.copyWith(fontSize: 15, color: Colors.grey.shade700)),
 
                             Padding(
                               padding: const EdgeInsets.symmetric(vertical: 7),
