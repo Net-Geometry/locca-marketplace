@@ -9,6 +9,7 @@ import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_order/controllers/taxi_order_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/screens/taxi_order_details_screen.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -59,7 +60,7 @@ class NotificationHelper {
       return;
     });
 
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
       if (kDebugMode) {
         print("onMessage: ${message.data['type']}/${message.data}");
       }
@@ -97,6 +98,15 @@ class NotificationHelper {
           Get.find<OrderController>().getRunningOrders(1);
           Get.find<OrderController>().getHistoryOrders(1);
           Get.find<NotificationController>().getNotificationList(true);
+
+          if(message.data['type'] == 'trip_status' && message.data['order_id'] != '' && message.data['order_id'] != null) {
+            if(Get.currentRoute.contains('/TaxiOrderDetailsScreen')) {
+             await Get.find<TaxiOrderController>().getTripDetails(int.parse(message.data['order_id']), willUpdate: false);
+            }
+            Get.find<TaxiOrderController>().getTripList(1, isRunning: true);
+            Get.find<TaxiOrderController>().getTripList(1, isRunning: false);
+          }
+
         }
       }
 

@@ -48,37 +48,40 @@ class DeliverymanView extends StatelessWidget {
   }
 
   Widget deliverymanCard(BuildContext context, DriverData data) {
-    return Row(spacing: Dimensions.paddingSizeSmall, children: [
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+      child: Row(spacing: Dimensions.paddingSizeSmall, children: [
 
-      SizedBox(
-        height: 60, width: 60,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(50),
-          child: CustomImage(image: data.imageFullUrl??''),
+        SizedBox(
+          height: 60, width: 60,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(50),
+            child: CustomImage(image: data.imageFullUrl??''),
+          ),
         ),
-      ),
 
-      Expanded(
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: Dimensions.paddingSizeExtraSmall, children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: Dimensions.paddingSizeExtraSmall, children: [
 
-          Text('${data.firstName} ${data.lastName}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis,),
+            Text('${data.firstName} ${data.lastName}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis,),
 
-          Text(data.phone??'', style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+            Text(data.phone??'', style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
 
-        ]),
-      ),
+          ]),
+        ),
 
-      CustomInkWell(
-        onTap: () async {
-          if(await canLaunchUrlString('tel:${data.phone}')) {
-            launchUrlString('tel:${data.phone}', mode: LaunchMode.externalApplication);
-          }else {
-            showCustomSnackBar('${'can_not_launch'.tr} ${data.phone}');
-          }
-        },
-        child: Image.asset(Images.phoneOrderDetails, height: 30, width: 30),
-      ),
-    ]);
+        CustomInkWell(
+          onTap: () async {
+            if(await canLaunchUrlString('tel:${data.phone}')) {
+              launchUrlString('tel:${data.phone}', mode: LaunchMode.externalApplication);
+            }else {
+              showCustomSnackBar('${'can_not_launch'.tr} ${data.phone}');
+            }
+          },
+          child: Image.asset(Images.phoneOrderDetails, height: 30, width: 30),
+        ),
+      ]),
+    );
   }
 }
 
