@@ -227,7 +227,7 @@ class _VehicleCardState extends State<VehicleCard> {
                       QuantityButton(
                         onTap: taxiCartController.isLoading ? null : () {
                           if (quantity > 1) {
-                            taxiCartController.setQuantity(false, isExistInCartPosition);
+                            taxiCartController.setQuantity(false, isExistInCartPosition, stock: widget.vehicle.vehicleIdentitiesCount);
                           }else {
                             taxiCartController.removeFromCart(cartId);
                           }
@@ -243,10 +243,10 @@ class _VehicleCardState extends State<VehicleCard> {
 
                       QuantityButton(
                         onTap: taxiCartController.isLoading ? null : () {
-                          taxiCartController.setQuantity(true, isExistInCartPosition);
+                          taxiCartController.setQuantity(true, isExistInCartPosition, stock: widget.vehicle.vehicleIdentitiesCount);
                         },
                         isIncrement: true,
-                        color: taxiCartController.isLoading ? Theme.of(context).disabledColor : null,
+                        color: taxiCartController.isLoading || quantity == widget.vehicle.vehicleIdentitiesCount ? Theme.of(context).disabledColor : null,
                       ),
                     ]),
                   );

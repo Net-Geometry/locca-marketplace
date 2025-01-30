@@ -103,14 +103,14 @@ class TaxiCartController extends GetxController implements GetxService {
   }
 
 
-  Future<void> setQuantity(bool isIncrement, int cartIndex, {int? count}) async {
+  Future<void> setQuantity(bool isIncrement, int cartIndex, {int? count, int? stock}) async {
     _isLoading = true;
     update();
 
     if(count != null) {
       _cartList[cartIndex].quantity = count;
     } else {
-      _cartList[cartIndex].quantity = await taxiCartServiceInterface.decideCarQuantity(isIncrement, _cartList, cartIndex, null);
+      _cartList[cartIndex].quantity = await taxiCartServiceInterface.decideCarQuantity(isIncrement, _cartList, cartIndex, stock);
     }
 
     CarCartModel? cartModel = await taxiCartServiceInterface.updateToCart(_cartList[cartIndex].id!, _cartList[cartIndex].quantity!);

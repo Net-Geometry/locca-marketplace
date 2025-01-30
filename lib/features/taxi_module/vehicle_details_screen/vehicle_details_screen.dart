@@ -345,7 +345,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                             }
                           },
                           isIncrement: true,
-                          color: taxiCartController.isLoading ? Theme.of(context).disabledColor : null,
+                          color: taxiCartController.isLoading || cartQuantity == vehicle.totalVehicles ? Theme.of(context).disabledColor : null,
                         ),
                       ])) : const SizedBox(),
                       SizedBox(width: isExistInCartPosition != -1 ? Dimensions.paddingSizeSmall : 0),
