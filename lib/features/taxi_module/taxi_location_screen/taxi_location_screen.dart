@@ -119,6 +119,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
               polylines: Set<Polyline>.of(taxiLocationController.polyLines.values),
               polygons: taxiLocationController.polygons,
               zoomControlsEnabled: false,
+              scrollGesturesEnabled: !taxiLocationController.isButtonClick,
               initialCameraPosition: CameraPosition(target: Get.find<TaxiLocationController>().initialPosition, zoom: _currentZoomLevel),
               onMapCreated: (controller) {
                 _mapController = controller;
