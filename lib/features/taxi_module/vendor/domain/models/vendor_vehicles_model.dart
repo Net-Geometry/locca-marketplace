@@ -4,14 +4,18 @@ class VendorVehiclesModel {
   int? totalSize;
   int? limit;
   int? offset;
+  double? maxPrice;
+  double? minPrice;
   List<VehicleModel>? vehicles;
 
-  VendorVehiclesModel({this.totalSize, this.limit, this.offset, this.vehicles});
+  VendorVehiclesModel({this.totalSize, this.limit, this.offset, this.maxPrice, this.minPrice, this.vehicles});
 
   VendorVehiclesModel.fromJson(Map<String, dynamic> json) {
     totalSize = json['total_size'];
     limit = json['limit'];
     offset = json['offset'];
+    maxPrice = json['max_price']?.toDouble();
+    minPrice = json['min_price']?.toDouble();
     if (json['vehicles'] != null) {
       vehicles = <VehicleModel>[];
       json['vehicles'].forEach((v) {
@@ -25,6 +29,8 @@ class VendorVehiclesModel {
     data['total_size'] = totalSize;
     data['limit'] = limit;
     data['offset'] = offset;
+    data['max_price'] = maxPrice;
+    data['min_price'] = minPrice;
     if (vehicles != null) {
       data['vehicles'] = vehicles!.map((v) => v.toJson()).toList();
     }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
+import 'package:sixam_mart/common/widgets/no_data_screen.dart';
 import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/rant_cart_widget.dart';
@@ -69,7 +70,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Text('vehicle_list'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
-                    Row(children: [
+                    taxiHomeController.selectedCarsModel != null ? Row(children: [
                       Container(
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
@@ -102,15 +103,16 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                         padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                         child: InkWell(
                           onTap: () {
+                            double? maxPrice = taxiHomeController.selectedCarsModel?.maxPrice??1000;
                             Get.bottomSheet(
-                              VehicleFilterWidget(searchCarName: searchName),
+                              VehicleFilterWidget(searchCarName: searchName, minPrice: taxiHomeController.selectedCarsModel?.minPrice, maxPrice: maxPrice, tripType: taxiHomeController.tripType),
                               backgroundColor: Colors.transparent, isScrollControlled: true,
                             );
                           },
                           child: Icon(Icons.filter_list_outlined, size: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),
                         ),
                       )
-                    ])
+                    ]) : const SizedBox(),
                   ]),
                   const SizedBox(height: 12),
 
@@ -164,10 +166,10 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                         return VehicleCard(vehicle: taxiHomeController.selectedCarsModel!.vehicles![index], index: index, fromSelectVehicleScreen: true);
                       },
                     ),
-                  ) : Padding(
-                    padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraOverLarge),
-                    child: Text('no_vehicle_available'.tr, style: robotoMedium),
-                  ) : const Center(child: CircularProgressIndicator()),
+                  ) : NoDataScreen(text: 'no_vehicle_available'.tr) : const Center(child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 100),
+                    child: CircularProgressIndicator(),
+                  )),
 
                 ]),
               ),

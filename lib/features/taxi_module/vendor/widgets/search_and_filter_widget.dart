@@ -43,7 +43,7 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
 
             Text('vehicle_list'.tr, style: robotoBold),
 
-            Row(children: [
+           widget.taxiVendorController.taxiVendorVehicleList != null ? Row(children: [
               Container(
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
@@ -72,8 +72,9 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
                 ),
                 child: CustomInkWell(
                   onTap: () {
+                    double? maxPrice = widget.taxiVendorController.taxiVendorVehicleList?.maxPrice??1000;
                     Get.bottomSheet(
-                      VehicleFilterWidget(searchCarName: widget.searchName??'', vendorId: widget.vendorId),
+                      VehicleFilterWidget(searchCarName: widget.searchName??'', vendorId: widget.vendorId, minPrice: widget.taxiVendorController.taxiVendorVehicleList?.minPrice??0, maxPrice: maxPrice,),
                       backgroundColor: Colors.transparent, isScrollControlled: true,
                     );
                   },
@@ -81,7 +82,7 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
                   child: Icon(Icons.filter_list_outlined, size: Dimensions.fontSizeOverLarge, color: Theme.of(context).primaryColor),
                 ),
               )
-            ]),
+            ]) : const SizedBox(),
 
           ]),
         ),

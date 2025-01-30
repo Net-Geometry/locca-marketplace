@@ -5,8 +5,10 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_brand_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/controllers/taxi_vendor_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -18,7 +20,10 @@ import 'package:sixam_mart/util/styles.dart';
 class VehicleFilterWidget extends StatefulWidget {
   final String searchCarName;
   final int? vendorId;
-  const VehicleFilterWidget({super.key, required this.searchCarName, this.vendorId});
+  final double? minPrice;
+  final double? maxPrice;
+  final String? tripType;
+  const VehicleFilterWidget({super.key, required this.searchCarName, this.vendorId, this.minPrice, this.maxPrice, this.tripType = 'hourly'});
 
   @override
   State<VehicleFilterWidget> createState() => _VehicleFilterWidgetState();
@@ -28,11 +33,20 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
   
   bool fromVendor = false;
 
+  int digitAfterDecimal = Get.find<SplashController>().configModel!.digitAfterDecimalPoint??0;
+
   @override
   void initState() {
     super.initState();
 
     fromVendor = widget.vendorId != null;
+
+    if(Get.find<TaxiVendorController>().maxPrice == 0) {
+      Get.find<TaxiVendorController>().setMinAndMaxPrice(0, widget.maxPrice??1000 , willUpdate: false);
+    }
+    if(Get.find<TaxiHomeController>().maxPrice == 0) {
+      Get.find<TaxiHomeController>().setMinAndMaxPrice(0, widget.maxPrice ?? 1000, willUpdate: false);
+    }
     
     if(Get.find<TaxiHomeController>().vehicleCategoryModel == null) {
       Get.find<TaxiHomeController>().getVehicleCategoryList();
@@ -43,6 +57,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
   @override
   Widget build(BuildContext context) {
 
+    print('======chekkk: ${widget.maxPrice} // ${Get.find<TaxiVendorController>().maxPrice}');
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.7),
       decoration: const BoxDecoration(
@@ -98,14 +113,14 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
 
                               RichText(text: TextSpan(children: <TextSpan>[
                                 TextSpan(text: PriceConverter.convertPrice(taxiHomeController.minPrice), style: robotoRegular.copyWith(color: Colors.black, fontSize: 14)),
-                                TextSpan(text: '/hr', style: robotoRegular.copyWith(color: Colors.grey.shade600, fontSize: 14))])
+                                TextSpan(text: '/${widget.tripType == 'hourly' ? 'hr'.tr : 'km'.tr}', style: robotoRegular.copyWith(color: Colors.grey.shade600, fontSize: 14))])
                               ),
 
-                              Container(width: 1, height: 23, color: const Color(0xFFCFD6E4),),
+                              Container(width: 1, height: 23, color: const Color(0xFFCFD6E4)),
 
                               RichText(text: TextSpan(children: <TextSpan>[
                                 TextSpan(text: PriceConverter.convertPrice(taxiHomeController.maxPrice), style: robotoRegular.copyWith(color: Colors.black, fontSize: 14)),
-                                TextSpan(text: '/hr', style: robotoRegular.copyWith(color: Colors.grey.shade600, fontSize: 14))])
+                                TextSpan(text: '/${widget.tripType == 'hourly' ? 'hr'.tr : 'km'.tr}', style: robotoRegular.copyWith(color: Colors.grey.shade600, fontSize: 14))])
                               )],
                             ),
                           ),
@@ -115,12 +130,12 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
 
                           RangeSlider(
                             values: RangeValues(fromVendor ? taxiVendorController.minPrice : taxiHomeController.minPrice, fromVendor ? taxiVendorController.maxPrice : taxiHomeController.maxPrice),
-                            max: 10000,
+                            max: widget.maxPrice!.toInt().toDouble(),
                             min: 0,
-                            divisions: 10000,
+                            divisions: widget.maxPrice!.toInt(),
                             activeColor: Theme.of(context).primaryColor,
                             inactiveColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
-                            labels: RangeLabels(fromVendor ? taxiVendorController.minPrice.toStringAsFixed(2) : taxiHomeController.minPrice.toStringAsFixed(2), fromVendor ? taxiVendorController.maxPrice.toStringAsFixed(2) : taxiHomeController.maxPrice.toStringAsFixed(2)),
+                            labels: RangeLabels(fromVendor ? taxiVendorController.minPrice.toStringAsFixed(digitAfterDecimal) : taxiHomeController.minPrice.toStringAsFixed(digitAfterDecimal), fromVendor ? taxiVendorController.maxPrice.toStringAsFixed(digitAfterDecimal) : taxiHomeController.maxPrice.toStringAsFixed(digitAfterDecimal)),
                             onChanged: (RangeValues rangeValues) {
                               if(fromVendor) {
                                 taxiVendorController.setMinAndMaxPrice(rangeValues.start, rangeValues.end);
@@ -128,6 +143,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                                 taxiHomeController.setMinAndMaxPrice(rangeValues.start, rangeValues.end);
                               }
                             },
+
                           ),
                           const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -136,7 +152,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             SizedBox(
-                              height: 80,
+                              height: 60,
                               child: ListView.builder(
                                   scrollDirection: Axis.horizontal,
                                   itemCount: taxiHomeController.taxiBrandModel!.brands!.length,
@@ -164,7 +180,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                                         radius: Dimensions.radiusDefault,
                                         child: Stack(children: [
                                           SizedBox(
-                                            width: 70, height: 80,
+                                            width: 60, height: 60,
                                             child: Column(spacing: 2, children: [
                                               Expanded(
                                                 child: ClipRRect(
@@ -396,10 +412,10 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                     color: Theme.of(context).disabledColor,
                     onPressed: () {
                       if(fromVendor) {
-                        Get.find<TaxiVendorController>().initFilterSetup();
+                        Get.find<TaxiVendorController>().initFilterSetup(maxPrice: widget.maxPrice);
                         Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: widget.searchCarName);
                       } else {
-                        Get.find<TaxiHomeController>().resetFilter();
+                        Get.find<TaxiHomeController>().resetFilter(widget.maxPrice);
                         Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: widget.searchCarName, reload: true);
                       }
                       Get.back();
