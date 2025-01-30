@@ -95,8 +95,11 @@ class NotificationHelper {
       else {
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
         if(AuthHelper.isLoggedIn()) {
-          Get.find<OrderController>().getRunningOrders(1);
-          Get.find<OrderController>().getHistoryOrders(1);
+          if(message.data['type'] != 'trip_status') {
+            Get.find<OrderController>().getRunningOrders(1);
+            Get.find<OrderController>().getHistoryOrders(1);
+          }
+
           Get.find<NotificationController>().getNotificationList(true);
 
           if(message.data['type'] == 'trip_status' && message.data['order_id'] != '' && message.data['order_id'] != null) {
