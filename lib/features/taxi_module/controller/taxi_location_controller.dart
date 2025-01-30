@@ -199,6 +199,7 @@ class TaxiLocationController extends GetxController implements GetxService {
   }
 
   void setAddressFromUpdate(AddressModel from, AddressModel to) {
+    _showFromToMarker = true;
     _fromAddress = from;
     _toAddress = to;
     _formTextEditingController.text = from.address??'';
@@ -343,14 +344,13 @@ class TaxiLocationController extends GetxController implements GetxService {
 
     _markers = {};
     Marker fromMarker = Marker(
-      markerId: fromMarkerId, position: from, visible: true,
+      markerId: fromMarkerId, position: from,
       infoWindow: InfoWindow(
         title: 'pickup'.tr,
         onTap: () {
           print("Tapped on info window of pickup");
         },
       ),
-
       icon: BitmapDescriptor.bytes(fromMarkerIcon),
     );
     _markers.add(fromMarker);
@@ -368,9 +368,11 @@ class TaxiLocationController extends GetxController implements GetxService {
 
 
     if(!clickFromButton) {
-      mapController?.animateCamera(CameraUpdate.newLatLngBounds(_boundsFromLatLngList([from, to]), 150));
+      print('=======e=e=e==here 1');
+      await mapController?.animateCamera(CameraUpdate.newLatLngBounds(_boundsFromLatLngList([from, to]), 150));
     } else {
       try {
+        print('=======e=e=e==here 2');
         LatLngBounds? bounds;
         if(mapController != null) {
           bounds = _boundWithMaximumLatLngPoint([from, to]);

@@ -1476,5 +1476,6 @@
   "open_vendor" : "Open Vendor",
   "write_trip_id" : "Write Trip ID",
   "coupon_applied_successfully" : "Coupon applied successfully",
-  "trip_booking" : "Trip booking"
+  "trip_booking" : "Trip booking",
+  "pickup" : "Pickup"
 }

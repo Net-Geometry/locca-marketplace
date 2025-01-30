@@ -122,7 +122,7 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
     SelectedCarsModel? selectedCarsModel;
 
     Response response = await apiClient.getData('${AppConstants.getSelectVehiclesUri}?name=${name??''}&offset=$offset&limit=10'
-        '&trip_typ=$tripType&min_price=$minPrice&max_price=$maxPrice&brand_ids=$brandIds&seating_capacity=$seatingCapacity'
+        '&trip_type=$tripType&min_price=$minPrice&max_price=$maxPrice&brand_ids=$brandIds&seating_capacity=$seatingCapacity'
         '&air_condition=${airCondition! ? 'true' : ''}&no_air_condition=${nonAirCondition! ? 'true' : ''}&category_ids=$categoryIds&pickup_time=$pickupTime');
     if (response.statusCode == 200) {
       selectedCarsModel = SelectedCarsModel.fromJson(response.body);
