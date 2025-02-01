@@ -174,7 +174,7 @@ class TaxiLocationController extends GetxController implements GetxService {
     update();
   }
 
-  void clearAddress(bool isFrom){
+  Future<void> clearAddress(bool isFrom) async{
     if(isFrom){
       _formTextEditingController.text = '';
       _fromAddress = null;
@@ -341,8 +341,8 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
     // final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 40);
     // final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 40);
-    final BitmapDescriptor fromMarkerIcon = await MarkerHelper.convertAssetToBitmapDescriptor(imagePath: Images.taxiPickup, height: 40);
-    final BitmapDescriptor toMarkerIcon = await MarkerHelper.convertAssetToBitmapDescriptor(imagePath: Images.taxiDestination, height: 40);
+    final BitmapDescriptor fromMarkerIcon = await MarkerHelper.convertAssetToBitmapDescriptor(imagePath: Images.taxiPickup, height: clickFromButton ? 30 : 40);
+    final BitmapDescriptor toMarkerIcon = await MarkerHelper.convertAssetToBitmapDescriptor(imagePath: Images.taxiDestination, height: clickFromButton ? 30 : 40);
 
 
     _showFromToMarker = true;
@@ -396,7 +396,7 @@ class TaxiLocationController extends GetxController implements GetxService {
         mapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(
           bearing: bearing, target: centerBounds, zoom: 14,
         )));
-        _zoomToFit(mapController, bounds, centerBounds, bearing, padding: 3 /*bearing == 90 ? 2 : 1.5*/);
+        _zoomToFit(mapController, bounds, centerBounds, bearing, padding: 2 /*bearing == 90 ? 2 : 1.5*/);
       }catch(e) {
         debugPrint('bound: $e');
       }

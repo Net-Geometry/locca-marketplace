@@ -39,13 +39,15 @@ class RiderAddressInputField extends StatelessWidget {
 
               Expanded(
                 child: showInMapView! ? InkWell(
-                  onTap: () {
+                  onTap: () async {
                     taxiLocationController.selectLocationType(isForm: isFormAddress);
                     if(fromSuggestionScreen!) {
                       print('=====router 1');
+                      await taxiLocationController.clearAddress(isFormAddress);
                       Get.back();
                     } else {
                       print('=====router 2');
+                      await taxiLocationController.clearAddress(isFormAddress);
                       Get.to(() => TaxiLocationSuggestionScreen(mapController: mapController, userData: userData, vehicle: vehicle));
                     }
                   },
