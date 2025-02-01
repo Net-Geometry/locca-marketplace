@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/api/api_checker.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_coupon_model.dart';
-import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/services/taxi_cart_service_interface.dart';

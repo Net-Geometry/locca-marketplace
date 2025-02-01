@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 
 import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';

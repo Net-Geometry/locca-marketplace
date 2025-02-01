@@ -6,7 +6,7 @@ import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/no_data_screen.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/pickup_rant_type_card.dart';
-import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/taxi_module/helper/taxi_price_helper.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';

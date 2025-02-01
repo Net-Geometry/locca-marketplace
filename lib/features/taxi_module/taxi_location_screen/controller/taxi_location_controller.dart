@@ -15,11 +15,11 @@ import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart'
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/parcel/domain/models/place_details_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/features/taxi_module/domain/services/taxi_location_service_interface.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/domain/models/distance_model.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/domain/services/taxi_location_service_interface.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_result_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/marker_helper.dart';

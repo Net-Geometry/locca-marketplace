@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
-import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/widgets/trip_type_bottom_sheet_widget.dart';

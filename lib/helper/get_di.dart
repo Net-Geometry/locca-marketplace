@@ -161,11 +161,7 @@ import 'package:sixam_mart/features/store/domain/repositories/store_repository.d
 import 'package:sixam_mart/features/store/domain/repositories/store_repository_interface.dart';
 import 'package:sixam_mart/features/store/domain/services/store_service.dart';
 import 'package:sixam_mart/features/store/domain/services/store_service_interface.dart';
-import 'package:sixam_mart/features/taxi_module/controller/taxi_location_controller.dart';
-import 'package:sixam_mart/features/taxi_module/domain/repository/taxi_repository.dart';
-import 'package:sixam_mart/features/taxi_module/domain/repository/taxi_repository_interface.dart';
-import 'package:sixam_mart/features/taxi_module/domain/services/taxi_location_service.dart';
-import 'package:sixam_mart/features/taxi_module/domain/services/taxi_location_service_interface.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/repositories/taxi_home_repository.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/repositories/taxi_home_repository_interface.dart';
@@ -181,6 +177,10 @@ import 'package:sixam_mart/features/taxi_module/taxi_favourite/domain/repositori
 import 'package:sixam_mart/features/taxi_module/taxi_favourite/domain/repositories/taxi_favourite_repository_interface.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_favourite/domain/services/taxi_favourite_service.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_favourite/domain/services/taxi_favourite_service_interface.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/domain/repository/taxi_repository.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/domain/repository/taxi_repository_interface.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/domain/services/taxi_location_service.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/domain/services/taxi_location_service_interface.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/controllers/taxi_order_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/domain/repository/taxi_order_repository.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/domain/repository/taxi_order_repository_interface.dart';

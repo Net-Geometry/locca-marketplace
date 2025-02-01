@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart';
-import 'package:sixam_mart/features/taxi_module/domain/repository/taxi_repository_interface.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/domain/repository/taxi_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 class TaxiRepository implements TaxiRepositoryInterface{
