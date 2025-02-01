@@ -77,22 +77,26 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
         print('====it call 2=====');
 
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
-        Get.find<TaxiLocationController>().setFromToMarker(
-          _mapController,
-          from: LatLng(double.parse(widget.fromAddress!.latitude!), double.parse(widget.fromAddress!.longitude!)),
-          to: LatLng(double.parse(widget.toAddress!.latitude!), double.parse(widget.toAddress!.longitude!)),
-          /*userData: widget.userData, canUpdateProfile: widget.userData != null,*/ clickFromButton: false,
-        );
+        Future.delayed(const Duration(milliseconds: 400) , () async {
+          Get.find<TaxiLocationController>().setFromToMarker(
+            _mapController,
+            from: LatLng(double.parse(widget.fromAddress!.latitude!), double.parse(widget.fromAddress!.longitude!)),
+            to: LatLng(double.parse(widget.toAddress!.latitude!), double.parse(widget.toAddress!.longitude!)),
+            /*userData: widget.userData, canUpdateProfile: widget.userData != null,*/ clickFromButton: false,
+          );
+        });
       } else {
         print('====it call 3=====');
 
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
-        Get.find<TaxiLocationController>().setFromToMarker(
-          _mapController,
-          from: LatLng(double.parse(widget.fromAddress!.latitude!), double.parse(widget.fromAddress!.longitude!)),
-          to: LatLng(double.parse(widget.toAddress!.latitude!), double.parse(widget.toAddress!.longitude!)),
-          userData: widget.userData, canUpdateProfile: widget.userData != null, clickFromButton: false,
-        );
+        Future.delayed(const Duration(milliseconds: 400) , () async {
+          Get.find<TaxiLocationController>().setFromToMarker(
+            _mapController,
+            from: LatLng(double.parse(widget.fromAddress!.latitude!), double.parse(widget.fromAddress!.longitude!)),
+            to: LatLng(double.parse(widget.toAddress!.latitude!), double.parse(widget.toAddress!.longitude!)),
+            userData: widget.userData, canUpdateProfile: widget.userData != null, clickFromButton: false,
+          );
+        });
 
       }
     });

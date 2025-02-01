@@ -143,22 +143,19 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
 
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Row(children: [
+              child: Row(mainAxisAlignment: MainAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
 
-                  FeatureItem(icon: Icons.star, text: '${widget.vehicleModel.avgRating?.toStringAsFixed(2)}', iconColor: Colors.amber),
-                  const SizedBox(width: 16),
+                widget.vehicleModel.avgRating! > 0 ? FeatureItem(icon: Icons.star, text: '${widget.vehicleModel.avgRating?.toStringAsFixed(2)}', iconColor: Colors.amber) : const SizedBox(),
+                SizedBox(width: widget.vehicleModel.avgRating! > 0 ? 16 : 0),
 
-                  FeatureItem(icon: Icons.ac_unit, text: widget.vehicleModel.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
-                  const SizedBox(width: Dimensions.paddingSizeDefault),
+                FeatureItem(icon: Icons.ac_unit, text: widget.vehicleModel.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
+                const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                  FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicleModel.type?.toTitleCase()}', iconColor: Colors.grey),
-                  const SizedBox(width: 16),
+                FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicleModel.type?.toTitleCase()}', iconColor: Colors.grey),
+                const SizedBox(width: 16),
 
-                  FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicleModel.seatingCapacity} ${"seats".tr}', iconColor: Colors.grey),
-                ]),
-              ),
+                FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicleModel.seatingCapacity} ${"seats".tr}', iconColor: Colors.grey),
+              ]),
             ),
           ]),
         )

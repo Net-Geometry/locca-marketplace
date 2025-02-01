@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/features/taxi_module/helper/string_limit_helper.dart';
 import 'package:sixam_mart/features/taxi_module/select_vehicle_screen/search_vehicle_screen.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/vehicle_filter_widget.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/controllers/taxi_vendor_controller.dart';
@@ -97,7 +98,7 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
               physics: const BouncingScrollPhysics(),
               itemBuilder: (context, index) {
                 bool isSelected = selectedIndex == index;
-                
+                String name = StringLimitHelper.limitText(widget.taxiVendorController.categories?[index].name??'', 20);
                 return Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -116,7 +117,7 @@ class _SearchAndFilterWidgetState extends State<SearchAndFilterWidget> {
                     radius: Dimensions.radiusSmall,
                     padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                     child: Text(
-                      widget.taxiVendorController.categories?[index].name??'',
+                      name,
                       style: robotoMedium.copyWith(
                         fontSize: Dimensions.fontSizeSmall,
                         color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyMedium!.color,

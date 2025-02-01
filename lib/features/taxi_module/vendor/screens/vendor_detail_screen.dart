@@ -55,7 +55,6 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
       ),
       body: GetBuilder <TaxiVendorController>(builder: (vendorController){
         TaxiVendorModel? vendor = vendorController.taxiVendor;
-        // VendorVehiclesModel? vehicles = vendorController.taxiVendorVehicleList;
 
         if (vendor == null) {
           return const Center(child: CircularProgressIndicator());
@@ -84,14 +83,10 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                         const SizedBox(width: 15),
 
                         Expanded(
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: Dimensions.paddingSizeExtraSmall, children: [
 
-                            Text(vendor.name ?? '', style: robotoBold.copyWith(fontSize: 15, color: Colors.grey.shade700)),
-
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 7),
-                              child: Text(vendor.address ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: 13, color: Colors.grey.shade700)),
-                            ),
+                            Text(vendor.name ?? '', maxLines: 1, style: robotoBold),
+                            Text(vendor.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                           ]),
                         ),
 
@@ -128,7 +123,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                               TextSpan(text: '${vendor.ratingCount} ', style: robotoMedium.copyWith(fontSize: 14, color: Colors.grey.shade700)),
 
                               TextSpan(text: 'ratings'.tr, style: robotoRegular.copyWith(fontSize: 14, color: Colors.grey.shade600))
-                            ]))
+                            ])),
                           ]),
 
                           TaxiRatingBar(rating: vendor.avgRating?.toDouble(), ratingCount: vendor.ratingCount),
@@ -152,7 +147,11 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                     vendor.announcement == 1 ? Container(
                       padding: const EdgeInsets.all(15),
                       margin: const EdgeInsets.only(bottom: 20, right: 20, left: 20),
-                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: Colors.orange.withValues(alpha: 0.06)),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                        color: Colors.orange.withValues(alpha: 0.06),
+                        border: Border.all(color: Colors.orange, width: 0.1)
+                      ),
                       child: Row(children: [
 
                         Image.asset(Images.announcement, height: 20, width: 20, color: Colors.orange),

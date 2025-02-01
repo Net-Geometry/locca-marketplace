@@ -45,7 +45,7 @@ class PickupTimeCard extends StatelessWidget {
               userData != null ? DateConverter.dateTimeStringToDateTime(userData!.pickupTime!)
                   : taxiLocationController.finalTripDateTime != null
                   ? DateConverter.taxiDateTimeToString(taxiLocationController.finalTripDateTime!) : 'not_set_yet'.tr,
-              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
             ),
           ]),
         ),

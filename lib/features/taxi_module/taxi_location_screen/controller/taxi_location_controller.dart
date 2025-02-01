@@ -376,9 +376,11 @@ class TaxiLocationController extends GetxController implements GetxService {
 
     if(!clickFromButton) {
       print('=======e=e=e==here 1');
-      Future.delayed(const Duration(milliseconds: 400) , () async {
-        await mapController?.animateCamera(CameraUpdate.newLatLngBounds(_boundsFromLatLngList([from, to]), 150));
-      });
+      // Future.delayed(const Duration(milliseconds: 400) , () async {
+      //   await mapController?.animateCamera(CameraUpdate.newLatLngBounds(_boundsFromLatLngList([from, to]), 150));
+      // });
+      await mapController?.animateCamera(CameraUpdate.newLatLngBounds(_boundsFromLatLngList([from, to]), 150));
+
     } else {
       try {
         print('=======e=e=e==here 2');
@@ -394,7 +396,7 @@ class TaxiLocationController extends GetxController implements GetxService {
         mapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(
           bearing: bearing, target: centerBounds, zoom: 14,
         )));
-        _zoomToFit(mapController, bounds, centerBounds, bearing, padding: bearing == 90 ? 2 : 1.5);
+        _zoomToFit(mapController, bounds, centerBounds, bearing, padding: 3 /*bearing == 90 ? 2 : 1.5*/);
       }catch(e) {
         debugPrint('bound: $e');
       }
@@ -467,8 +469,8 @@ class TaxiLocationController extends GetxController implements GetxService {
     double x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dLon);
 
     double bearing = atan2(y, x);
-    print('=====bearing = $bearing // ${(bearing * 90 / pi + 360) % 360}');
-    return (bearing * 90 / pi + 360) % 360; // Convert to degrees (0-360)
+    print('=====bearing = $bearing // ${(bearing * 90 / pi + 180) % 180}');
+    return (bearing * 90 / pi + 180) % 180; // Convert to degrees (0-360)
   }
 
   Future<void> _setAddressesInSharedPref(AddressModel address) async {

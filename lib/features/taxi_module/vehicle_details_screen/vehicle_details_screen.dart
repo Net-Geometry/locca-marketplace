@@ -75,7 +75,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
         _categoryList.add(CategoryModel(icon: Images.taxiAutomaticIcon, name: vehicle.transmissionType!));
       }
       if(vehicle.engineCapacity != null) {
-        _categoryList.add(CategoryModel(icon: Images.taxiLiterIcon, name: '${vehicle.engineCapacity!} L'));
+        _categoryList.add(CategoryModel(icon: Images.taxiLiterIcon, name: '${vehicle.engineCapacity!}_L'));
       }
       if(vehicle.fuelType != null) {
         _categoryList.add(CategoryModel(icon: Images.taxiPetrolIcon, name: vehicle.fuelType!));

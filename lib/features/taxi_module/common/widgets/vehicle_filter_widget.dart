@@ -7,8 +7,8 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_brand_model.dart';
+import 'package:sixam_mart/features/taxi_module/helper/string_limit_helper.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
-import 'package:sixam_mart/features/taxi_module/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/controllers/taxi_vendor_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -226,6 +226,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                                 itemBuilder: (context, index) {
                                   int id = taxiHomeController.vehicleCategoryModel!.vehicles![index].id!;
                                   bool selected = taxiHomeController.selectedCategoryIds.contains(id);
+                                  String name = StringLimitHelper.limitText(taxiHomeController.vehicleCategoryModel!.vehicles![index].name??'', 20);
                                   return Padding(
                                     padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                                     child: CustomInkWell(
@@ -242,7 +243,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                                           ),
                                           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                                           child: Text(
-                                            taxiHomeController.vehicleCategoryModel!.vehicles![index].name??'',
+                                            name,
                                             style: robotoRegular.copyWith(fontSize: 12, fontWeight: selected ? FontWeight.bold : FontWeight.normal),
                                           ),
                                         ),

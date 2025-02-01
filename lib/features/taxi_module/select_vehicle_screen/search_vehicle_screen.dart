@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_debounce_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/features/taxi_module/helper/string_limit_helper.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/taxi_module/select_vehicle_screen/widgets/search_text_field.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -242,7 +243,7 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
                       color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
                     ),
                     child: Text(
-                      taxiHomeController.popularCarSuggestionModelList![index].name!,
+                      StringLimitHelper.limitText(taxiHomeController.popularCarSuggestionModelList![index].name??'', 30),
                       style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFF313F38)),
                     ),
                   ),

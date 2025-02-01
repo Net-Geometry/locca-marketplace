@@ -152,6 +152,37 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                       taxPercent: taxPercent, taxInclude: taxInclude,
                     ),
 
+                  tripDetailsModel.tripStatus == TripStatusEnum.pending.name ? Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+                    child: Column(spacing: Dimensions.paddingSizeSmall, children: [
+                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                        RichText(text: TextSpan(children: <TextSpan>[
+                          TextSpan(text: 'estimated'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color)),
+                          TextSpan(text: taxInclude ? '(inc. VAT/TAX)' : '', style: robotoMedium.copyWith(fontSize: 10, color: Theme.of(context).disabledColor))
+                        ])),
+
+                        Text(PriceConverter.convertPrice(total), style: robotoBold.copyWith(fontSize: 18)),
+                      ]),
+
+                      //Cancel Booking Button
+                      ElevatedButton(
+                        onPressed: () {
+                          showModalBottomSheet(context: context,
+                            builder: (BuildContext context) => BookingCancelBottomSheet(tripId: tripDetailsModel.id!),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.3),
+                          minimumSize: const Size(double.infinity, 45),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
+                          elevation: 0,
+                        ),
+                        child: Text('cancel_booking'.tr, style: robotoBold.copyWith(color: Colors.grey.shade700)),
+                      ),
+                    ]),
+                  ) : const SizedBox(),
+
                 ]),
               )),
 
@@ -170,66 +201,45 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
         color: Theme.of(context).cardColor,
         boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.3), blurRadius: 10)],
       ),
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
       child: SafeArea(
-        child: tripDetailsModel.tripStatus == TripStatusEnum.pending.name ? Column(spacing: Dimensions.paddingSizeSmall, children: [
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-
-            RichText(text: TextSpan(children: <TextSpan>[
-              TextSpan(text: 'estimated'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color)),
-              TextSpan(text: taxInclude ? '(inc. VAT/TAX)' : '', style: robotoMedium.copyWith(fontSize: 10, color: Theme.of(context).disabledColor))
-            ])),
-
-            Text(PriceConverter.convertPrice(total), style: robotoBold.copyWith(fontSize: 18)),
-          ]),
-
-          //Cancel Booking Button
-          ElevatedButton(
-            onPressed: () {
-              showModalBottomSheet(context: context,
-                builder: (BuildContext context) => BookingCancelBottomSheet(tripId: tripDetailsModel.id!),
-              );
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.3),
-              minimumSize: const Size(double.infinity, 45),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-              elevation: 0,
-            ),
-            child: Text('cancel_booking'.tr, style: robotoBold.copyWith(color: Colors.grey.shade700)),
-          ),
-        ]) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus != 'paid' ? CustomButton(
-          buttonText: 'pay_now'.tr,
-          onPressed: (){
-            showModalBottomSheet(
-              isScrollControlled: true,
-              context: context,
-              builder: (BuildContext context) => TaxiPaymentBottomSheet(id: tripDetailsModel.id!, totalPrice: total),
-            ).then((success) {
-              if(success != null && success) {
-                Get.find<TaxiOrderController>().getTripDetails(tripDetailsModel.id!, willUpdate: false);
-              }
-            });
-          },
-        ) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid' && _canReview(tripDetailsModel.vehicleIdentity??[]) ? Row(children: [
-          Expanded(
-            child: ElevatedButton(
-              onPressed: () {
-                if(tripDetailsModel.vehicleIdentity!.isNotEmpty) {
-                  Get.bottomSheet(ReviewBottomSheet(vehicleList: tripDetailsModel.vehicleIdentity!), isScrollControlled: true);
-                } else {
-                  showCustomSnackBar('not_found_any_assigned_vehicle'.tr);
+        child: tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus != 'paid' ? Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+          child: CustomButton(
+            buttonText: 'pay_now'.tr,
+            onPressed: (){
+              showModalBottomSheet(
+                isScrollControlled: true,
+                context: context,
+                builder: (BuildContext context) => TaxiPaymentBottomSheet(id: tripDetailsModel.id!, totalPrice: total),
+              ).then((success) {
+                if(success != null && success) {
+                  Get.find<TaxiOrderController>().getTripDetails(tripDetailsModel.id!, willUpdate: false);
                 }
-
-              },
-              style: ElevatedButton.styleFrom(
-                minimumSize: const Size(174, 45),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5), side: BorderSide(color: Theme.of(context).primaryColor, width: 1.0),),
-              ),
-              child: Text('give_review'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: 16)),
-            ),
+              });
+            },
           ),
-        ]) : const SizedBox(width: double.infinity),
+        ) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid' && _canReview(tripDetailsModel.vehicleIdentity??[]) ? Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+          child: Row(children: [
+            Expanded(
+              child: ElevatedButton(
+                onPressed: () {
+                  if(tripDetailsModel.vehicleIdentity!.isNotEmpty) {
+                    Get.bottomSheet(ReviewBottomSheet(vehicleList: tripDetailsModel.vehicleIdentity!), isScrollControlled: true);
+                  } else {
+                    showCustomSnackBar('not_found_any_assigned_vehicle'.tr);
+                  }
+
+                },
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(174, 45),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5), side: BorderSide(color: Theme.of(context).primaryColor, width: 1.0),),
+                ),
+                child: Text('give_review'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: 16)),
+              ),
+            ),
+          ]),
+        ) : const SizedBox(width: double.infinity),
       ),
     );
   }

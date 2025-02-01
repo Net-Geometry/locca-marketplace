@@ -120,16 +120,17 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
 
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
           // Features
-          SizedBox(
-            height: 20,
+          Container(
+            height: 25,
+            // padding: EdgeInsets.symmetric(vertical: ),
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(children: [
-                FeatureItem(icon: Icons.star, text: widget.vehicle.avgRating?.toStringAsFixed(2)??'', iconColor: Colors.amber,),
-                const SizedBox(width: 16),
+                widget.vehicle.avgRating! > 0 ? FeatureItem(icon: Icons.star, text: widget.vehicle.avgRating?.toStringAsFixed(2)??'', iconColor: Colors.amber) : const SizedBox(),
+                SizedBox(width: widget.vehicle.avgRating! > 0 ? 16 : 0),
 
                 FeatureItem(icon: Icons.ac_unit, text: widget.vehicle.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
@@ -137,10 +138,10 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
                 FeatureItem(icon: Icons.time_to_leave, text: widget.vehicle.type!.toTitleCase(), iconColor: Colors.grey),
                 const SizedBox(width: 16),
 
-                FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicle.seatingCapacity ?? ''} seats', iconColor: Colors.grey),
+                FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicle.seatingCapacity ?? ''} ${'seats'.tr}', iconColor: Colors.grey),
                 const SizedBox(width: 16),
 
-                FeatureItem(icon: Icons.call_split_rounded, text: widget.vehicle.transmissionType ?? '', iconColor: Colors.grey)],
+                FeatureItem(icon: Icons.call_split_rounded, text: widget.vehicle.transmissionType?.toTitleCase() ?? '', iconColor: Colors.grey)],
               ),
             ),
           ),

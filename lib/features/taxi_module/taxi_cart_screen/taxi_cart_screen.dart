@@ -3,19 +3,15 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
-import 'package:sixam_mart/common/widgets/no_data_screen.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/pickup_rant_type_card.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/pickup_time_card.dart';
 import 'package:sixam_mart/features/taxi_module/helper/taxi_price_helper.dart';
-import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/taxi_checkout_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/trip_from_to_card.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/vehicle_card.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -196,20 +192,20 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
     );
   }
 
-  double _calculateTripCost(List<Carts> cartList, UserData userData) {
-    double tripCost = 0;
-    String rentalType = userData.rentalType!;
-    double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : userData.distance??1;
-    for (Carts cart in cartList) {
-      double p = 0;
-      if(rentalType == 'hourly') {
-        p = cart.vehicle!.hourlyPrice! * cart.quantity!;
-      } else {
-        p = cart.vehicle!.distancePrice! * cart.quantity!;
-      }
-      tripCost = tripCost + p;
-    }
-    tripCost = tripCost * distanceOrHour;
-    return tripCost;
-  }
+  // double _calculateTripCost(List<Carts> cartList, UserData userData) {
+  //   double tripCost = 0;
+  //   String rentalType = userData.rentalType!;
+  //   double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : userData.distance??1;
+  //   for (Carts cart in cartList) {
+  //     double p = 0;
+  //     if(rentalType == 'hourly') {
+  //       p = cart.vehicle!.hourlyPrice! * cart.quantity!;
+  //     } else {
+  //       p = cart.vehicle!.distancePrice! * cart.quantity!;
+  //     }
+  //     tripCost = tripCost + p;
+  //   }
+  //   tripCost = tripCost * distanceOrHour;
+  //   return tripCost;
+  // }
 }
