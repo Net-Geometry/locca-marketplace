@@ -39,5 +39,9 @@ class TaxiLocationService implements TaxiLocationServiceInterface{
     return await taxiRepositoryInterface.checkInZone(lat, lng, zoneId);
   }
 
+  @override
+  Future<Response> getDistanceInMeter(LatLng originLatLng, LatLng destinationLatLng) async {
+    return await taxiRepositoryInterface.getDistanceInMeter(originLatLng, destinationLatLng);
+  }
 
 }

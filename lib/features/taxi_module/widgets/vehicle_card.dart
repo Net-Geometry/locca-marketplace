@@ -128,7 +128,7 @@ class _VehicleCardState extends State<VehicleCard> {
                   child: NewTag(isNew: widget.vehicle.newTag),
                 ),
 
-                if(widget.vehicle.vehicleIdentitiesCount != null && widget.vehicle.vehicleIdentitiesCount! > 0)
+                if(widget.vehicle.vehicleIdentitiesCount != null && widget.vehicle.vehicleIdentitiesCount! > 1)
                 Positioned(
                   bottom: 10, right: 10,
                   child: Row(children: [
@@ -154,7 +154,7 @@ class _VehicleCardState extends State<VehicleCard> {
                       },
                       child: Container(
                         decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-                        child: Icon(Icons.info, size: 18, color: Colors.blue.shade200),
+                        child: const Icon(Icons.info, size: 18, color: Colors.purple),
                       ),
                     ),
 

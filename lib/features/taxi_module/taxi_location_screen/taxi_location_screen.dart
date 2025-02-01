@@ -59,7 +59,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
     }
 
     Future.delayed(const Duration(milliseconds: 400), (){
-      if(!widget.fromSuggestionMap!) {
+      if(!widget.fromSuggestionMap! && widget.toAddress == null) {
         Get.find<TaxiLocationController>().initialSetup();
       }
       // Get.find<TaxiLocationController>().getHistoryAddresses();
@@ -93,6 +93,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
           to: LatLng(double.parse(widget.toAddress!.latitude!), double.parse(widget.toAddress!.longitude!)),
           userData: widget.userData, canUpdateProfile: widget.userData != null, clickFromButton: false,
         );
+
       }
     });
   }
@@ -137,6 +138,8 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 try{
                   if(!taxiLocationController.showFromToMarker) {
                     taxiLocationController.updatePosition(_cameraPosition?.target, taxiLocationController.isFormSelected, _mapController);
+                  } else {
+                    taxiLocationController.setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
                   }
                 }catch(e){
                   if (kDebugMode) {
@@ -204,8 +207,8 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                     },
                     child: Icon(Icons.my_location, size: 35, color: Theme.of(context).primaryColor),
                   ),
-                )]
-              ),
+                ),
+              ]),
             ),
 
             Positioned(

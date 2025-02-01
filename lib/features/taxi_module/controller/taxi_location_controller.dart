@@ -19,11 +19,13 @@ import 'package:sixam_mart/features/taxi_module/domain/services/taxi_location_se
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/domain/models/distance_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_result_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
+import 'package:sixam_mart/helper/marker_helper.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
-import 'dart:math' as math;
+import 'dart:math';
 
 class TaxiLocationController extends GetxController implements GetxService {
   final TaxiLocationServiceInterface taxiLocationServiceInterface;
@@ -337,8 +339,11 @@ class TaxiLocationController extends GetxController implements GetxService {
     if(clickFromButton) {
       update();
     }
-    final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 40);
-    final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 40);
+    // final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.taxiPickup, 40);
+    // final Uint8List toMarkerIcon = await getBytesFromAsset(Images.taxiDestination, 40);
+    final BitmapDescriptor fromMarkerIcon = await MarkerHelper.convertAssetToBitmapDescriptor(imagePath: Images.taxiPickup, height: 40);
+    final BitmapDescriptor toMarkerIcon = await MarkerHelper.convertAssetToBitmapDescriptor(imagePath: Images.taxiDestination, height: 40);
+
 
     _showFromToMarker = true;
 
@@ -351,7 +356,8 @@ class TaxiLocationController extends GetxController implements GetxService {
           print("Tapped on info window of pickup");
         },
       ),
-      icon: BitmapDescriptor.bytes(fromMarkerIcon),
+      icon: fromMarkerIcon,
+      // icon: BitmapDescriptor.bytes(fromMarkerIcon),
     );
     _markers.add(fromMarker);
     Marker toMarker = Marker(
@@ -362,14 +368,17 @@ class TaxiLocationController extends GetxController implements GetxService {
           print("Tapped on info window of destination");
         },
       ),
-      icon: BitmapDescriptor.bytes(toMarkerIcon),
+      icon: toMarkerIcon,
+      // icon: BitmapDescriptor.bytes(toMarkerIcon),
     );
     _markers.add(toMarker);
 
 
     if(!clickFromButton) {
       print('=======e=e=e==here 1');
-      await mapController?.animateCamera(CameraUpdate.newLatLngBounds(_boundsFromLatLngList([from, to]), 150));
+      Future.delayed(const Duration(milliseconds: 400) , () async {
+        await mapController?.animateCamera(CameraUpdate.newLatLngBounds(_boundsFromLatLngList([from, to]), 150));
+      });
     } else {
       try {
         print('=======e=e=e==here 2');
@@ -381,13 +390,13 @@ class TaxiLocationController extends GetxController implements GetxService {
           (bounds!.northeast.latitude + bounds.southwest.latitude)/2,
           (bounds.northeast.longitude + bounds.southwest.longitude)/2,
         );
-        double bearing = Geolocator.bearingBetween(from.latitude, from.longitude, to.latitude, to.longitude);
+        double bearing = getBearing(from, to);
         mapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(
-          bearing: bearing, target: centerBounds, zoom: 16,
+          bearing: bearing, target: centerBounds, zoom: 14,
         )));
-        _zoomToFit(mapController, bounds, centerBounds, bearing, padding: 0.7);
+        _zoomToFit(mapController, bounds, centerBounds, bearing, padding: bearing == 90 ? 2 : 1.5);
       }catch(e) {
-        // debugPrint('jhkygutyv' + e.toString());
+        debugPrint('bound: $e');
       }
     }
     Future.delayed(const Duration(milliseconds: 500), () {
@@ -399,14 +408,17 @@ class TaxiLocationController extends GetxController implements GetxService {
 
     _distance = -1;
     _duration = -1;
-    _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
-    _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
+    if(clickFromButton) {
+      _duration = await _getDistanceInKM(from, to, isDuration: true);
+      _distance = await _getDistanceInKM(from, to);
+    }
     if (kDebugMode) {
       print('--------------distance------ : $_distance');
     }
 
     update();
 
+    // return;
     print('=======faka : $userData // can update: $canUpdateProfile // clickFromButton: $clickFromButton');
     /// Normal flow for address select.
     if(!canUpdateProfile && clickFromButton) {
@@ -436,6 +448,27 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
     _isLoading = false;
     update();
+  }
+
+  double getBearing(LatLng start, LatLng end) {
+    double lat1 = start.latitude * pi / 180;
+    double lon1 = start.longitude * pi / 180;
+    double lat2 = end.latitude * pi / 180;
+    double lon2 = end.longitude * pi / 180;
+
+    double dLon = lon2 - lon1;
+
+    if (dLon <= 0 && dLon >= -0.0005) {
+      print('=====dlon = $dLon');
+      return 90; // If longitude is same, force horizontal direction
+    }
+
+    double y = sin(dLon) * cos(lat2);
+    double x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dLon);
+
+    double bearing = atan2(y, x);
+    print('=====bearing = $bearing // ${(bearing * 90 / pi + 360) % 360}');
+    return (bearing * 90 / pi + 360) % 360; // Convert to degrees (0-360)
   }
 
   Future<void> _setAddressesInSharedPref(AddressModel address) async {
@@ -477,10 +510,10 @@ class TaxiLocationController extends GetxController implements GetxService {
         e = firstLatLng.longitude;
     for (var i = 1; i < list.length; i++) {
       var latlng = list[i];
-      s = math.min(s, latlng.latitude);
-      n = math.max(n, latlng.latitude);
-      w = math.min(w, latlng.longitude);
-      e = math.max(e, latlng.longitude);
+      s = min(s, latlng.latitude);
+      n = max(n, latlng.latitude);
+      w = min(w, latlng.longitude);
+      e = max(e, latlng.longitude);
     }
     return LatLngBounds(southwest: LatLng(s, w), northeast: LatLng(n, e));
   }
@@ -682,6 +715,33 @@ class TaxiLocationController extends GetxController implements GetxService {
   void selectColling(int index) {
     _filterColling = index;
     update();
+  }
+
+  Future<double?> _getDistanceInKM(LatLng originLatLng, LatLng destinationLatLng, {bool isDuration = false}) async {
+    _distance = -1;
+    Response response = await taxiLocationServiceInterface.getDistanceInMeter(originLatLng, destinationLatLng);
+    try {
+      if (response.statusCode == 200 && response.body['status'] == 'OK') {
+        if(isDuration){
+          _distance = DistanceModel.fromJson(response.body).rows![0].elements![0].duration!.value! / 3600;
+        }else{
+          _distance = DistanceModel.fromJson(response.body).rows![0].elements![0].distance!.value! / 1000;
+        }
+      } else {
+        if(!isDuration) {
+          _distance = Geolocator.distanceBetween(
+            originLatLng.latitude, originLatLng.longitude, destinationLatLng.latitude, destinationLatLng.longitude,
+          ) / 1000;
+        }
+      }
+    } catch (e) {
+      if(!isDuration) {
+        _distance = Geolocator.distanceBetween(originLatLng.latitude, originLatLng.longitude,
+            destinationLatLng.latitude, destinationLatLng.longitude) / 1000;
+      }
+    }
+    update();
+    return _distance;
   }
 
 }

@@ -107,16 +107,16 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
-                        child: AspectRatio(
-                          aspectRatio: 0.7,
-                          child: Image.memory(taxiLocationController.mapScreenshot!, fit: BoxFit.fitWidth,),
-                        ),
-
-                        // child: Container(
-                        //   height: 200, width: context.width * 0.7,
-                        //   color: Colors.black54,
-                        //   child: Image.memory(taxiLocationController.mapScreenshot!, scale: 1.0, fit: BoxFit.fitWidth,),
+                        // child: AspectRatio(
+                        //   aspectRatio: 0.7,
+                        //   child: Image.memory(taxiLocationController.mapScreenshot!, fit: BoxFit.fitWidth,),
                         // ),
+
+                        child: Container(
+                          height: 200, width: context.width * 0.9,
+                          color: Colors.black54,
+                          child: Image.memory(taxiLocationController.mapScreenshot!, scale: 1.0, fit: BoxFit.fitWidth),
+                        ),
                       ),
                     ),
 

@@ -10,4 +10,5 @@ abstract class TaxiLocationServiceInterface{
   Future<List<AddressModel>> getSearchAddresses();
   Future<List<ZoneDataModel>?> getZoneList();
   Future<bool> checkInZone(String? lat, String? lng, int zoneId);
+  Future<Response> getDistanceInMeter(LatLng originLatLng, LatLng destinationLatLng);
 }
