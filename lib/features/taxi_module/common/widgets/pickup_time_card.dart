@@ -19,7 +19,7 @@ class PickupTimeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(10),
@@ -35,7 +35,7 @@ class PickupTimeCard extends StatelessWidget {
 
             Text(
               taxiLocationController.finalTripDateTime != null ?
-              DateConverter.isSameDate(taxiLocationController.finalTripDateTime!) ? 'pickup_now'.tr : 'custom'.tr
+              DateConverter.isSameDate(taxiLocationController.finalTripDateTime!) || taxiLocationController.pickCurrentTime ? 'pickup_now'.tr : 'custom'.tr
                   : 'pick_time'.tr,
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
             ),

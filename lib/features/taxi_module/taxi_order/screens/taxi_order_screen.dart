@@ -35,7 +35,7 @@ class _TaxiOrderScreenState extends State<TaxiOrderScreen> with TickerProviderSt
     bool isLoggedIn = AuthHelper.isLoggedIn();
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
-      appBar: CustomAppBar(title: 'trip_orders'.tr, backButton: false),
+      appBar: CustomAppBar(title: 'trip'.tr, backButton: false),
       body: isLoggedIn ? Column(children: [
 
         TabBar(

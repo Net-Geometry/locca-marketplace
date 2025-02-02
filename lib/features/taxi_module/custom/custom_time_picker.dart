@@ -20,8 +20,8 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
   void initState() {
     super.initState();
 
-    Get.find<TaxiLocationController>().setTripDate(widget.selectTripTime??DateTime.now(), canUpdate: false);
-    Get.find<TaxiLocationController>().setTripTime(widget.selectTripTime??DateTime.now(), canUpdate: false);
+    Get.find<TaxiLocationController>().setTripDate(widget.selectTripTime??DateTime.now(), willUpdate: false);
+    Get.find<TaxiLocationController>().setTripTime(widget.selectTripTime??DateTime.now(), willUpdate: false);
 
   }
 

@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
+import 'package:sixam_mart/features/taxi_module/common/widgets/rant_cart_widget.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/vehicle_card.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
 class AllVehicleScreen extends StatefulWidget {
   const AllVehicleScreen({super.key});
 
@@ -25,7 +27,16 @@ class _AllVehicleScreenState extends State<AllVehicleScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'top_rated_vehicles'.tr),
+      // appBar: CustomAppBar(title: 'top_rated_vehicles'.tr),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios),
+          onPressed: () => Get.back(),
+        ),
+        title: Text('top_rated_vehicles'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        centerTitle: true,
+        actions: const [RantCartWidget(), SizedBox(width: Dimensions.paddingSizeSmall)],
+      ),
       body: GetBuilder<TaxiHomeController>(
           builder: (taxiHomeController) {
           return taxiHomeController.topRatedCarsModel != null && taxiHomeController.topRatedCarsModel!.vehicles != null ? taxiHomeController.topRatedCarsModel!.vehicles!.isNotEmpty

@@ -108,6 +108,9 @@ class TaxiLocationController extends GetxController implements GetxService {
   DateTime? _finalTripDateTime = DateTime.now();
   DateTime? get finalTripDateTime => _finalTripDateTime;
 
+  bool _pickCurrentTime = true;
+  bool get pickCurrentTime => _pickCurrentTime;
+
   int _filterBrandIndex = -1;
   int get filterBrandIndex => _filterBrandIndex;
 
@@ -125,6 +128,13 @@ class TaxiLocationController extends GetxController implements GetxService {
 
   bool _inZone = true;
   bool get inZone => _inZone;
+
+  void takeCurrentTime(bool val, {bool willUpdate = true}) {
+    _pickCurrentTime = val;
+    if(willUpdate) {
+      update();
+    }
+  }
 
   void buttonClicked(bool status) {
     _isButtonClick = status;
@@ -150,16 +160,16 @@ class TaxiLocationController extends GetxController implements GetxService {
     update();
   }
 
-  void setTripDate(DateTime? date, {bool canUpdate = true}) {
+  void setTripDate(DateTime? date, {bool willUpdate = true}) {
     _selectedTripDate = date;
-    if(canUpdate) {
+    if(willUpdate) {
       update();
     }
   }
 
-  void setTripTime(DateTime? date, {bool canUpdate = true}) {
+  void setTripTime(DateTime? date, {bool willUpdate = true}) {
     _selectedTripTime = date;
-    if(canUpdate) {
+    if(willUpdate) {
       update();
     }
   }

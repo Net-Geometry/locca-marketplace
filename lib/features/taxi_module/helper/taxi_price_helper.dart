@@ -7,6 +7,9 @@ class TaxiPriceHelper {
     double tripCost = 0;
     String rentalType = userData.rentalType!;
     double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : userData.distance??1;
+    if(cartList.isEmpty) {
+      return tripCost;
+    }
 
     for (Carts cart in cartList) {
       double p = 0;
@@ -18,7 +21,6 @@ class TaxiPriceHelper {
       tripCost = tripCost + p;
     }
     tripCost = tripCost * distanceOrHour;
-    print('=====final : $tripCost');
     return tripCost;
   }
 
@@ -28,6 +30,10 @@ class TaxiPriceHelper {
     String discountType = '';
     String rentalType = userData.rentalType!;
     double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : userData.distance??1;
+    if(cartList.isEmpty) {
+      return tripDiscountCost;
+    }
+
     for (Carts cart in cartList) {
       double p = 0;
       if(cart.provider!.discount != null) {
@@ -47,7 +53,6 @@ class TaxiPriceHelper {
     }
 
     tripDiscountCost = tripDiscountCost * distanceOrHour;
-    // print('===final=> $tripDiscountCost /// ${cartList[0].provider!.discount!.maxDiscount!}');
 
     if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
       tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;

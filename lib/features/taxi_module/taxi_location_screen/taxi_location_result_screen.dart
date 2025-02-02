@@ -45,6 +45,9 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
     }
 
     Get.find<TaxiLocationController>().selectTripType(tripType, willUpdate: false);
+    Get.find<TaxiLocationController>().setTripDate(DateTime.now(), willUpdate: false);
+    Get.find<TaxiLocationController>().setTripTime(DateTime.now(), willUpdate: false);
+    Get.find<TaxiLocationController>().takeCurrentTime(true, willUpdate: false);
   }
 
   @override

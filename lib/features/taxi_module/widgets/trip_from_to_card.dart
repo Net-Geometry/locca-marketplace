@@ -80,7 +80,7 @@ class TripFromToCard extends StatelessWidget {
 
           Padding(
             padding: EdgeInsets.only(right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeSmall : 0 , left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeSmall),
-            child: const CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon, paddingSize: Dimensions.paddingSizeExtraSmall),
+            child: const CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon, paddingSize: 7),
           ),
 
           Expanded(

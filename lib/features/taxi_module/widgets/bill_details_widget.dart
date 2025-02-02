@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -33,8 +35,9 @@ class BillDetailsWidget extends StatelessWidget {
 
             Text('bill_details'.tr, style: robotoBold.copyWith(fontSize: 14)),
 
-            GestureDetector(
-              onTap: () {},
+            CustomToolTip(
+              message: 'taxi_bill_info'.tr,
+              preferredDirection: AxisDirection.up,
               child: Icon(Icons.info, size: 18, color: Theme.of(context).primaryColor),
             ),
 

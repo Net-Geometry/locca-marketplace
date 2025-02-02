@@ -128,6 +128,7 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
                       Get.find<TaxiLocationController>().setTripDate(DateTime.now());
                       Get.find<TaxiLocationController>().setFinalTripDateTime(DateTime.now());
 
+                      Get.find<TaxiLocationController>().takeCurrentTime(true);
                       if(widget.fromCart) {
                         _updateUserData(Get.find<TaxiLocationController>().finalTripDateTime!);
                       } else {
@@ -160,6 +161,7 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
                       print('====date> $date // ${DateConverter.isAfterCurrentDateTime(date)}');
 
                       if(DateConverter.isAfterCurrentDateTime(date)) {
+                        Get.find<TaxiLocationController>().takeCurrentTime(DateConverter.isSameDate(date));
                         if(widget.fromCart && widget.userData != null) {
                           _updateUserData(date);
                         } else {
