@@ -239,7 +239,11 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                           ),
                           child: CustomInkWell(
                             onTap: () {
-                              Get.to(()=> VendorDetailScreen(vendorId: vehicle.providerId));
+                              if(Get.previousRoute == '/VendorDetailScreen') {
+                                Get.back();
+                              } else {
+                                Get.to(() => VendorDetailScreen(vendorId: vehicle.providerId));
+                              }
                             },
                             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
                             radius: Dimensions.radiusDefault,

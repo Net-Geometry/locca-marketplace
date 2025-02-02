@@ -46,7 +46,7 @@ class TripHistoryCard extends StatelessWidget {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: CustomImage(image: trip.provider!.logoFullUrl??''),
+              child: CustomImage(image: trip.provider?.logoFullUrl??''),
               // child: Image.asset(trip.provider!.logoFullUrl??'', fit: BoxFit.cover,),
             ),
           ),

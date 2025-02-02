@@ -80,7 +80,7 @@ class TripOrderViewWidget extends StatelessWidget {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             child: CustomImage(
-                              image: tripModel!.trips![index].provider!.logoFullUrl??'',
+                              image: tripModel!.trips![index].provider?.logoFullUrl??'',
                               height: 60, width: 60, fit: BoxFit.cover,
                             ),
                           ),

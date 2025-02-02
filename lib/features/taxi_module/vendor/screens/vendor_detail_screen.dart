@@ -73,12 +73,31 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                       child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                         Container(
-                          height: 70, width: 70,
+                          // height: 70, width: 70,
                           margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(50),
-                            child: CustomImage(image: vendor.logoFullUrl ?? '', fit: BoxFit.cover,),
-                          ),
+                          child: Stack(children: [
+
+                            SizedBox(
+                              height: 70, width: 70,
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(50),
+                                child: CustomImage(image: vendor.logoFullUrl ?? '', fit: BoxFit.cover),
+                              ),
+                            ),
+
+                            vendor.status == 1 ? Positioned(
+                              left: 0, right: 0, top: 0, bottom: 0,
+                              child: Container(
+                                height: 70, width: 70,
+                                decoration: BoxDecoration(
+                                  color: Colors.black45,
+                                  borderRadius: BorderRadius.circular(50),
+                                ),
+                                // padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                child: Center(child: Text('close'.tr, style: robotoMedium.copyWith(color: Colors.white))),
+                              ),
+                            ) : const SizedBox(),
+                          ]),
                         ),
                         const SizedBox(width: 15),
 

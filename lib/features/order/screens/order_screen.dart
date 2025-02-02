@@ -82,6 +82,7 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
                     Text('my_orders'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                     const SizedBox(height: Dimensions.paddingSizeDefault),
 
