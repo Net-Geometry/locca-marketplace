@@ -57,7 +57,11 @@ class TaxiPriceHelper {
     if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
       tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
     }
-    return tripDiscountCost;
+    if(tripDiscountCost > 0) {
+      return tripDiscountCost;
+    } else {
+      return 0;
+    }
   }
 
 
