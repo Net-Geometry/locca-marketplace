@@ -108,20 +108,18 @@ class StoreRegistrationController extends GetxController implements GetxService 
   int? _selectedPickupZoneId;
   int? get selectedPickupZoneId => _selectedPickupZoneId;
 
-  List<String> _pickupZoneList = [];
+  final List<String> _pickupZoneList = [];
   List<String> get pickupZoneList => _pickupZoneList;
 
-  List<int> _pickupZoneIdList = [];
+  final List<int> _pickupZoneIdList = [];
   List<int> get pickupZoneIdList => _pickupZoneIdList;
 
-
   void setSelectedPickupZone(String? zone, int? zoneId) {
-    // _pickupZoneList = [];
-    // _pickupZoneIdList = [];
     if (zone != null && zoneId != null) {
       if (_pickupZoneList.contains(zone) || _pickupZoneIdList.contains(zoneId)) {
         showCustomSnackBar('zone_already_added_please_select_another'.tr);
       } else {
+        _selectedPickupZone = zone;
         _pickupZoneList.add(zone);
         _pickupZoneIdList.add(zoneId);
         update();
@@ -130,6 +128,7 @@ class StoreRegistrationController extends GetxController implements GetxService 
   }
 
   void removePickupZone(String zone, int zoneId) {
+    _selectedPickupZone = null;
     _pickupZoneList.remove(zone);
     _pickupZoneIdList.remove(zoneId);
     update();
@@ -137,6 +136,7 @@ class StoreRegistrationController extends GetxController implements GetxService 
 
   void clearPickupZone() {
     _selectedModuleIndex = -1;
+    _selectedPickupZone = null;
     _pickupZoneList.clear();
     _pickupZoneIdList.clear();
   }

@@ -10,41 +10,46 @@ class PickupZoneWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<StoreRegistrationController>(builder: (storeRegController) {
+    return GetBuilder<StoreRegistrationController>(builder: (storeRegistrationController) {
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         CustomDropdownButton(
-          dropdownMenuItems: storeRegController.zoneList?.map((e) {
+          dropdownMenuItems: storeRegistrationController.zoneList?.map((e) {
+            bool isInPickupZoneList = storeRegistrationController.pickupZoneList.contains(e.name);
             return DropdownMenuItem<String>(
               value: e.name,
-              child: Text(e.name!, style: robotoRegular),
+              child: Row(
+                children: [
+                  Text(e.name!, style: robotoRegular),
+                  const Spacer(),
+                  if (isInPickupZoneList)
+                    const Icon(Icons.check, color: Colors.green),
+                ],
+              ),
             );
           }).toList(),
           showTitle: false,
           hintText: 'select_pick_zone'.tr,
           onChanged: (String? value) {
-            final selectedZone = storeRegController.zoneList?.firstWhere((zone) => zone.name == value);
+            final selectedZone = storeRegistrationController.zoneList?.firstWhere((zone) => zone.name == value);
             if (selectedZone != null) {
-              storeRegController.setSelectedPickupZone(selectedZone.name, selectedZone.id);
+              storeRegistrationController.setSelectedPickupZone(selectedZone.name, selectedZone.id);
             }
           },
-          selectedValue: storeRegController.selectedPickupZone,
+          selectedValue: storeRegistrationController.selectedPickupZone,
         ),
-        SizedBox(height: storeRegController.pickupZoneList.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
+        SizedBox(height: storeRegistrationController.pickupZoneList.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
 
         Wrap(
-          children: List.generate(storeRegController.pickupZoneList.length, (index) {
-            final zoneName = storeRegController.pickupZoneList[index];
-            final zoneId = storeRegController.pickupZoneIdList[index];
+          children: List.generate(storeRegistrationController.pickupZoneList.length, (index) {
+            final zoneName = storeRegistrationController.pickupZoneList[index];
+            final zoneId = storeRegistrationController.pickupZoneIdList[index];
             return Padding(
               padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
               child: Stack(clipBehavior: Clip.none, children: [
                 FilterChip(
                   label: Text(zoneName),
                   selected: false,
-                  onSelected: (bool value) {
-                    // storeRegController.clearZones();
-                    storeRegController.clearPickupZone();
-                  },
+                  onSelected: (bool value) {},
                 ),
 
                 Positioned(
@@ -52,7 +57,7 @@ class PickupZoneWidget extends StatelessWidget {
                   top: 0,
                   child: InkWell(
                     onTap: () {
-                      storeRegController.removePickupZone(zoneName, zoneId);
+                      storeRegistrationController.removePickupZone(zoneName, zoneId);
                     },
                     child: Container(
                       padding: const EdgeInsets.all(1),

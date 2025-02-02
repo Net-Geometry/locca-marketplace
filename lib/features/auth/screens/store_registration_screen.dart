@@ -101,6 +101,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
     }
     Get.find<StoreRegistrationController>().resetBusiness();
     Get.find<StoreRegistrationController>().getPackageList(isUpdate: false);
+    Get.find<StoreRegistrationController>().clearPickupZone();
 
     for (var language in _languageList) {
       _tabs.add(Tab(text: language.value));

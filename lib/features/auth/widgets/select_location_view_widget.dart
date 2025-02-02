@@ -54,6 +54,9 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
 
       bool isDesktop = ResponsiveHelper.isDesktop(context);
 
+      bool isRentalModule = widget.fromView && storeRegController.moduleList != null && storeRegController.selectedModuleIndex != -1 &&
+          storeRegController.moduleList![storeRegController.selectedModuleIndex!].moduleType == AppConstants.taxi;
+
       List<int> zoneIndexList = [];
       List<DropdownItem<int>> zoneList = [];
       if(storeRegController.zoneList != null && storeRegController.zoneIds != null) {
@@ -91,10 +94,8 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
               widget.fromView ? const ModuleViewWidget() : const SizedBox(),
               widget.fromView ? const SizedBox(height: Dimensions.paddingSizeExtremeLarge) : const SizedBox(),
 
-              widget.fromView && storeRegController.moduleList != null && storeRegController.selectedModuleIndex != -1 &&
-                  storeRegController.moduleList![storeRegController.selectedModuleIndex!].moduleType == AppConstants.taxi ? const PickupZoneWidget() : const SizedBox(),
-              widget.fromView && storeRegController.moduleList != null && storeRegController.selectedModuleIndex != -1 &&
-                  storeRegController.moduleList![storeRegController.selectedModuleIndex!].moduleType == AppConstants.taxi ? const SizedBox(height: Dimensions.paddingSizeExtremeLarge) : const SizedBox(),
+              isRentalModule ? const PickupZoneWidget() : const SizedBox(),
+              isRentalModule ? const SizedBox(height: Dimensions.paddingSizeExtremeLarge) : const SizedBox(),
 
               mapView(storeRegController),
               SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0),
