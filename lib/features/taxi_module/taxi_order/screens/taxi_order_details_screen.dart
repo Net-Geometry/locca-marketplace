@@ -44,10 +44,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
 
     if(widget.fromCheckout!) {
       Future.delayed(const Duration(microseconds: 600), () {
-        showModalBottomSheet(
-          context: Get.context!,
-          builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: true),
-        );
+        Get.bottomSheet(const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: true));
       });
     }
   }

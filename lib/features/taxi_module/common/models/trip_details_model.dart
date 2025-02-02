@@ -22,8 +22,8 @@ class TripDetailsModel {
   double? additionalCharge;
   double? partiallyPaidAmount;
   double? distance;
-  int? estimatedHours;
-  int? refBonusAmount;
+  double? estimatedHours;
+  double? refBonusAmount;
   String? canceledBy;
   String? cancellationReason;
   PickupLocation? pickupLocation;
@@ -132,15 +132,15 @@ class TripDetailsModel {
     additionalCharge = json['additional_charge']?.toDouble();
     partiallyPaidAmount = json['partially_paid_amount']?.toDouble();
     distance = json['distance']?.toDouble();
-    estimatedHours = json['estimated_hours'];
-    refBonusAmount = json['ref_bonus_amount'];
+    estimatedHours = json['estimated_hours']?.toDouble();
+    refBonusAmount = json['ref_bonus_amount']?.toDouble();
     canceledBy = json['canceled_by'];
     cancellationReason = json['cancellation_reason'];
     pickupLocation = json['pickup_location'] != null
-        ? new PickupLocation.fromJson(json['pickup_location'])
+        ? PickupLocation.fromJson(json['pickup_location'])
         : null;
     destinationLocation = json['destination_location'] != null
-        ? new PickupLocation.fromJson(json['destination_location'])
+        ? PickupLocation.fromJson(json['destination_location'])
         : null;
     tripNote = json['trip_note'];
     callback = json['callback'];
@@ -163,22 +163,22 @@ class TripDetailsModel {
     pickupZoneId = json['pickup_zone_id'];
     attachment = json['attachment'];
     userInfo = json['user_info'] != null
-        ? new UserInfo.fromJson(json['user_info'])
+        ? UserInfo.fromJson(json['user_info'])
         : null;
     if (json['trip_details'] != null) {
       tripDetails = <TripDetails>[];
       json['trip_details'].forEach((v) {
-        tripDetails!.add(new TripDetails.fromJson(v));
+        tripDetails!.add(TripDetails.fromJson(v));
       });
     }
     if (json['vehicle_identity'] != null) {
       vehicleIdentity = <VehicleIdentity>[];
       json['vehicle_identity'].forEach((v) {
-        vehicleIdentity!.add(new VehicleIdentity.fromJson(v));
+        vehicleIdentity!.add(VehicleIdentity.fromJson(v));
       });
     }
     provider = json['provider'] != null
-        ? new Provider.fromJson(json['provider'])
+        ? Provider.fromJson(json['provider'])
         : null;
   }
 

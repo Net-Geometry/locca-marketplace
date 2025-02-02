@@ -35,11 +35,11 @@ class DateConverter {
     } catch(_) {
      d = isoStringToLocalDate(dateTime);
     }
-    return DateFormat('dd MMM, yyyy,  ${_timeFormatter()}').format(d);
+    return DateFormat('dd MMM yyyy,  ${_timeFormatter()}').format(d);
   }
 
   static String taxiDateTimeToString(DateTime dateTime) {
-    return DateFormat('dd MMM, yyyy,  ${_timeFormatter()}').format(dateTime);
+    return DateFormat('dd MMM yyyy,  ${_timeFormatter()}').format(dateTime);
   }
 
   static String dateTimeStringToUTCTime(String dateTime) {

@@ -109,6 +109,10 @@ class NotificationHelper {
           Get.find<NotificationController>().getNotificationList(true);
 
           if(message.data['type'] == 'trip_status' && message.data['order_id'] != '' && message.data['order_id'] != null) {
+
+            if(Get.isBottomSheetOpen!) {
+              Get.back();
+            }
             if(Get.currentRoute.contains('/TaxiOrderDetailsScreen')) {
              await Get.find<TaxiOrderController>().getTripDetails(int.parse(message.data['order_id']), willUpdate: false);
             }
