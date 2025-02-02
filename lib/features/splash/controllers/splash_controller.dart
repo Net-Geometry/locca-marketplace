@@ -24,6 +24,7 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';
 import 'package:sixam_mart/features/splash/domain/services/splash_service_interface.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/helper/splash_route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -244,16 +245,16 @@ class SplashController extends GetxController implements GetxService {
   }
 
   _prepareModuleList(List<ModuleModel>? moduleList) {
-    // ModuleModel taxiModule = ModuleModel(
-    //   id: -1,
-    //   moduleName: 'Taxi Module',
-    //   moduleType: 'taxi',
-    //   iconFullUrl: 'https://img.freepik.com/premium-vector/drawing-car-with-hood-open-front-windshield-open_1230457-34358.jpg'
-    // );
     if (moduleList != null) {
       _moduleList = [];
-      _moduleList!.addAll(moduleList);
-      // _moduleList!.add(taxiModule);
+      for (var module in moduleList) {
+        if(module.moduleType != AppConstants.taxi && ResponsiveHelper.isDesktop(Get.context)) {
+          _moduleList!.add(module);
+        } else if(!ResponsiveHelper.isDesktop(Get.context)) {
+          _moduleList!.add(module);
+        }
+      }
+      // _moduleList!.addAll(moduleList);
     }
     update();
   }
