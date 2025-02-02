@@ -328,8 +328,8 @@ class StoreRegistrationController extends GetxController implements GetxService 
     _paymentIndex = Get.find<SplashController>().configModel!.subscriptionFreeTrialStatus??false ? 1 : 0;
   }
 
-  Future<void> getPackageList({bool isUpdate = true}) async {
-    _packageModel = await storeRegistrationServiceInterface.getPackageList();
+  Future<void> getPackageList({bool isUpdate = true, int? moduleId}) async {
+    _packageModel = await storeRegistrationServiceInterface.getPackageList(moduleId: moduleId);
     if(isUpdate) {
       update();
     }

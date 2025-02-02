@@ -43,6 +43,7 @@ class ModuleViewWidget extends StatelessWidget {
           child: CustomDropdown<int>(
             onChange: (int? value, int index) {
               storeRegController.selectModuleIndex(value);
+              Get.find<StoreRegistrationController>().getPackageList(moduleId: storeRegController.moduleList![value!].id);
             },
             dropdownButtonStyle: DropdownButtonStyle(
               height: 50,
