@@ -64,7 +64,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
 
                   const SizedBox(height: Dimensions.paddingSizeLarge),
                   //trip info
-                  TripFromToCard(fromAddress: widget.fromAddress!, toAddress: widget.toAddress!, showTitle: true),
+                  TripFromToCard(fromAddress: widget.fromAddress!, toAddress: widget.toAddress!, showTitle: true, searchName: searchName),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

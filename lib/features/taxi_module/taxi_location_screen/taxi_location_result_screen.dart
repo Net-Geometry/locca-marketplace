@@ -5,6 +5,7 @@ import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/select_vehicle_screen/select_vehicle_screen.dart';
@@ -23,7 +24,8 @@ import 'package:sixam_mart/util/styles.dart';
 class TaxiLocationResultScreen extends StatefulWidget {
   final bool? fromBottomSheet;
   final VehicleModel? vehicle;
-  const TaxiLocationResultScreen({super.key, this.fromBottomSheet = false, this.vehicle});
+  final String? searchName;
+  const TaxiLocationResultScreen({super.key, this.fromBottomSheet = false, this.vehicle, this.searchName});
 
   @override
   State<TaxiLocationResultScreen> createState() => _TaxiLocationResultScreenState();
@@ -213,7 +215,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                     builder: (taxiCartController) {
                       return !taxiCartController.isLoading ? CustomButton(
                         buttonText: widget.vehicle != null ? 'add_to_cart'.tr : 'confirm_and_search_vehicle'.tr,
-                        onPressed: () {
+                        onPressed: () async {
                           if(taxiLocationController.finalTripDateTime == null) {
                             showCustomSnackBar('please_select_pickup_time'.tr);
                           } else if(taxiLocationController.tripType == 'hourly' && taxiLocationController.estimateTimeController.text.isEmpty) {
@@ -222,6 +224,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                             showCustomSnackBar('please_enter_valid_estimate_time'.tr);
                           } else {
                             if(widget.fromBottomSheet!) {
+                              Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: widget.searchName);
                               Get.back();
                             } else if(widget.vehicle != null) {
                               _addToCart(taxiLocationController, taxiCartController, widget.vehicle!);

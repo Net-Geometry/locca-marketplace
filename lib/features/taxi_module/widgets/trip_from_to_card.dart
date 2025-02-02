@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_common/get_reset.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_icon_layout.dart';
@@ -9,11 +8,13 @@ import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_locati
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+
 class TripFromToCard extends StatelessWidget {
   final AddressModel fromAddress;
   final AddressModel toAddress;
   final bool showTitle;
-  const TripFromToCard({super.key, required this.fromAddress, required this.toAddress, this.showTitle = false});
+  final String? searchName;
+  const TripFromToCard({super.key, required this.fromAddress, required this.toAddress, this.showTitle = false, this.searchName});
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +42,7 @@ class TripFromToCard extends StatelessWidget {
                       borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusLarge), topRight: Radius.circular(Dimensions.radiusLarge),)
                     ),
                     padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-                    child: const TaxiLocationResultScreen(fromBottomSheet: true),
+                    child: TaxiLocationResultScreen(fromBottomSheet: true, searchName: searchName),
                   ),
                   backgroundColor: Colors.transparent, isScrollControlled: true,
                 );
