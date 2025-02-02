@@ -187,8 +187,9 @@ class DashboardScreenState extends State<DashboardScreen> {
                         child: GetBuilder<SplashController>(
                           builder: (splashController) {
                             bool isParcel = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isParcel!;
-                            bool isTaxi = (splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi) || (splashController.cacheModule != null && splashController.cacheModule!.moduleType.toString() == AppConstants.taxi);
-                            isParcel = isParcel && !isTaxi;
+                            bool isTaxiWithCache = (splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi) || (splashController.cacheModule != null && splashController.cacheModule!.moduleType.toString() == AppConstants.taxi);
+                            bool isTaxi = (splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi);
+                            isParcel = isParcel && !isTaxiWithCache;
 
                             _screens = [
                               const HomeScreen(),
@@ -196,7 +197,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                                   : isTaxi ? const VehicleFavouriteScreen()
                                   : const FavouriteScreen(),
                               const SizedBox(),
-                              isTaxi ? const TaxiOrderScreen() : const OrderScreen(),
+                              OrderScreen(index: isTaxi ? 1 : 0),
                               const MenuScreen()
                             ];
                             return Container(
@@ -226,14 +227,14 @@ class DashboardScreenState extends State<DashboardScreen> {
                                               context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
                                               builder: (con) => ParcelBottomSheetWidget(parcelCategoryList: Get.find<ParcelController>().parcelCategoryList),
                                             );
-                                          } else if(isTaxi) {
+                                          } else if(isTaxiWithCache) {
                                             Get.to(()=> const TaxiCartScreen());
                                           } else {
                                             Get.toNamed(RouteHelper.getCartRoute());
                                           }
                                         },
                                         elevation: 0,
-                                        child: isTaxi ? TaxiCartWidget(color: Theme.of(context).cardColor, size: 22) : isParcel ? Icon(CupertinoIcons.add, size: 34, color: Theme.of(context).cardColor) : CartWidget(color: Theme.of(context).cardColor, size: 22),
+                                        child: isTaxiWithCache ? TaxiCartWidget(color: Theme.of(context).cardColor, size: 22) : isParcel ? Icon(CupertinoIcons.add, size: 34, color: Theme.of(context).cardColor) : CartWidget(color: Theme.of(context).cardColor, size: 22),
                                       ),
                                   ),
                                 ),
