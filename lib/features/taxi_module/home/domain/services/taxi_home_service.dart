@@ -1,3 +1,4 @@
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_brand_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_model.dart';
@@ -43,10 +44,11 @@ class TaxiHomeService implements TaxiHomeServiceInterface {
   @override
   Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name, String? tripType,
     double? minPrice, double? maxPrice, List<int>? brandIds, List<String>? seatingCapacity,
-    bool? airCondition, bool? nonAirCondition, List<int>? categoryIds, required String pickupTime}) async {
+    bool? airCondition, bool? nonAirCondition, List<int>? categoryIds, required String pickupTime, required LatLng pickupLocation}) async {
+
     return await taxiHomeRepositoryInterface.getSelectedCars(name: name, offset: offset, tripType: tripType,
     minPrice: minPrice, maxPrice: maxPrice, brandIds: brandIds, seatingCapacity: seatingCapacity,
-    airCondition: airCondition, nonAirCondition: nonAirCondition, categoryIds: categoryIds, pickupTime: pickupTime);
+    airCondition: airCondition, nonAirCondition: nonAirCondition, categoryIds: categoryIds, pickupTime: pickupTime, pickupLocation: pickupLocation);
   }
 
   @override

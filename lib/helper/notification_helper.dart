@@ -90,8 +90,9 @@ class NotificationHelper {
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
       } else if(message.data['type'] == 'demo_reset'){
       } else if(message.data['type'] == 'trip_status' && message.data['status'] == 'completed' && message.data['order_id'] != '' && message.data['order_id'] != null) {
-        Get.bottomSheet(TaxiMakePaymentBottomSheet(orderId: message.data['order_id']));
-
+        if(!Get.currentRoute.contains('/TaxiOrderDetailsScreen')) {
+          Get.bottomSheet(TaxiMakePaymentBottomSheet(orderId: message.data['order_id']));
+        }
         Get.find<TaxiOrderController>().getTripList(1, isRunning: true);
         Get.find<TaxiOrderController>().getTripList(1, isRunning: false);
         if(Get.currentRoute.contains('/TaxiOrderDetailsScreen')) {

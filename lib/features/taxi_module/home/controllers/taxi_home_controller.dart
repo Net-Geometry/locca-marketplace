@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/taxi_brand_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_model.dart';
@@ -173,12 +174,14 @@ class TaxiHomeController extends GetxController implements GetxService {
     }
     _tripType = Get.find<TaxiLocationController>().tripType;
     String pickupTime = DateConverter.formatDate(Get.find<TaxiLocationController>().finalTripDateTime!);
+    LatLng pickupLocation = LatLng(double.parse(Get.find<TaxiLocationController>().fromAddress!.latitude!.toString()), double.parse(Get.find<TaxiLocationController>().fromAddress!.longitude!.toString()));
 
     SelectedCarsModel? carsModel;
     carsModel = await taxiHomeServiceInterface.getSelectedCars(
       name: name, offset: offset, tripType: _tripType, minPrice: _minPrice, maxPrice: _maxPrice,
       brandIds: _brandIds, seatingCapacity: _selectedSeatingCapacity, airCondition: _airCondition,
       nonAirCondition: _nonAirCondition, categoryIds: _selectedCategoryIds, pickupTime: pickupTime,
+      pickupLocation: pickupLocation,
     );
 
     if (carsModel != null) {

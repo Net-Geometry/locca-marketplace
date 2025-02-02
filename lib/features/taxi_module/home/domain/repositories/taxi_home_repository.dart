@@ -2,6 +2,7 @@
 import 'dart:convert';
 
 import 'package:get/get_connect/http/src/response/response.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/api/local_client.dart';
@@ -117,13 +118,18 @@ class TaxiHomeRepository implements TaxiHomeRepositoryInterface {
   @override
   Future<SelectedCarsModel?> getSelectedCars({required int offset, String? name, String? tripType,
     double? minPrice, double? maxPrice, List<int>? brandIds, List<String>? seatingCapacity,
-    bool? airCondition, bool? nonAirCondition, List<int>? categoryIds, required String pickupTime}) async {
+    bool? airCondition, bool? nonAirCondition, List<int>? categoryIds, required String pickupTime,
+    required LatLng pickupLocation}) async {
 
     SelectedCarsModel? selectedCarsModel;
-
+    Map<String, String> pl = {
+      'lat': pickupLocation.latitude.toString(),
+      'lng': pickupLocation.longitude.toString(),
+    };
     Response response = await apiClient.getData('${AppConstants.getSelectVehiclesUri}?name=${name??''}&offset=$offset&limit=10'
         '&trip_type=$tripType&min_price=$minPrice&max_price=$maxPrice&brand_ids=$brandIds&seating_capacity=$seatingCapacity'
-        '&air_condition=${airCondition! ? 'true' : ''}&no_air_condition=${nonAirCondition! ? 'true' : ''}&category_ids=$categoryIds&pickup_time=$pickupTime');
+        '&air_condition=${airCondition! ? 'true' : ''}&no_air_condition=${nonAirCondition! ? 'true' : ''}&category_ids=$categoryIds'
+        '&pickup_time=$pickupTime&pickup_location=${jsonEncode(pl)}');
     if (response.statusCode == 200) {
       selectedCarsModel = SelectedCarsModel.fromJson(response.body);
     }

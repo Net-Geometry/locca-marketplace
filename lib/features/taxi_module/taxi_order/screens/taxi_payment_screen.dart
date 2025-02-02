@@ -75,7 +75,11 @@ class TaxiPaymentScreenState extends State<TaxiPaymentScreen> {
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
-        _exitApp().then((value) => value!);
+        // print('=====mmmmm.> $didPop // $result');
+        // _exitApp().then((value) {
+        //   print('=====ooooo> $value');
+        //   return value!;
+        // });
       },
       child: Scaffold(
         backgroundColor: Theme.of(context).primaryColor,
