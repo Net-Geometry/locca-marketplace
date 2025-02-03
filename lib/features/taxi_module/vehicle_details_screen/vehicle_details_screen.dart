@@ -322,15 +322,18 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                           onTap: taxiCartController.isLoading ? null : () {
                             if (quantity > 1) {
                               setState(() {
-                                cartQuantity--;
+                                if(cartQuantity > 1) {
+                                  cartQuantity--;
+                                }
                               });
+                              taxiCartController.setQuantity(true, isExistInCartPosition, count: cartQuantity);
                               // taxiCartController.setQuantity(false, isExistInCartPosition, 5);
                             }else {
                               taxiCartController.removeFromCart(cartId);
                             }
                           },
                           isIncrement: false,
-                          showRemoveIcon: quantity == 1,
+                          showRemoveIcon: quantity == 1 || cartQuantity == 1,
                         ),
 
                         Text(
@@ -344,6 +347,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                               setState(() {
                                 cartQuantity++;
                               });
+                              taxiCartController.setQuantity(true, isExistInCartPosition, count: cartQuantity);
                             } else {
                               showCustomSnackBar('${'you_can_not_add_more_then'.tr} ${vehicle.totalVehicles} ${'vehicles'.tr}');
                             }
