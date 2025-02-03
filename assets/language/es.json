@@ -1474,5 +1474,8 @@
   "open_vendor": "Abrir proveedor",
   "write_trip_id": "Escribir ID del viaje",
   "coupon_applied_successfully": "Cupón aplicado con éxito",
-  "trip_booking": "Reserva de viaje"
+  "trip_booking": "Reserva de viaje",
+  "pickup": "Recogida",
+  "trip": "Viaje",
+  "taxi_bill_info": "El precio puede variar según el tiempo o la distancia, y el costo total del viaje se calcula en consecuencia."
 }

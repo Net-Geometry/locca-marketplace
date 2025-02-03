@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/common/widgets/custom_loader.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
@@ -266,6 +267,8 @@ class TaxiLocationController extends GetxController implements GetxService {
   }
 
   Future<void> setLocationFromPlace(String? placeID, String? address, bool isFrom, GoogleMapController? mapController) async {
+    Get.dialog(const CustomLoaderWidget(), barrierDismissible: false);
+
     Response response = await taxiLocationServiceInterface.getPlaceDetails(placeID);
     if(response.statusCode == 200) {
       PlaceDetailsModel placeDetails = PlaceDetailsModel.fromJson(response.body);
@@ -306,6 +309,7 @@ class TaxiLocationController extends GetxController implements GetxService {
         }
       }
     }
+    Get.back();
     update();
   }
 
@@ -393,19 +397,11 @@ class TaxiLocationController extends GetxController implements GetxService {
     } else {
       try {
         print('=======e=e=e==here 2');
-        LatLngBounds? bounds;
-        if(mapController != null) {
-          bounds = _boundWithMaximumLatLngPoint([from, to]);
-        }
-        LatLng centerBounds = LatLng(
-          (bounds!.northeast.latitude + bounds.southwest.latitude)/2,
-          (bounds.northeast.longitude + bounds.southwest.longitude)/2,
-        );
-        double bearing = getBearing(from, to);
-        mapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(
-          bearing: bearing, target: centerBounds, zoom: 14,
-        )));
-        _zoomToFit(mapController, bounds, centerBounds, bearing, padding: 2 /*bearing == 90 ? 2 : 1.5*/);
+
+        // _adjustCameraToFitMarkers1(from: from, to: to, mapController: mapController);
+
+        await _placePositionForScreenshot(from: from, to: to, mapController: mapController);
+
       }catch(e) {
         debugPrint('bound: $e');
       }
@@ -439,7 +435,11 @@ class TaxiLocationController extends GetxController implements GetxService {
         if(mapImage!= null) {
           _mapScreenshot = mapImage;
           await _setAddressesInSharedPref(_fromAddress!);
-          Get.to(()=> TaxiLocationResultScreen(vehicle: vehicle));
+          if(Get.previousRoute == '/TaxiLocationSuggestionScreen') {
+            Get.off(()=> TaxiLocationResultScreen(vehicle: vehicle));
+          } else {
+            Get.to(() => TaxiLocationResultScreen(vehicle: vehicle));
+          }
         }
       });
     } else if(userData != null && clickFromButton) { /// User details update..
@@ -461,7 +461,60 @@ class TaxiLocationController extends GetxController implements GetxService {
     update();
   }
 
-  double getBearing(LatLng start, LatLng end) {
+  // Adjust the camera to fit both markers horizontally using bearing
+  void _adjustCameraToFitMarkers1({required LatLng from, required LatLng to, GoogleMapController? mapController}) async {
+    // Create a LatLngBounds object to include both markers
+    LatLngBounds bounds = LatLngBounds(
+      southwest: LatLng(
+        min(from.latitude, to.latitude),
+        min(from.longitude, to.longitude),
+      ),
+      northeast: LatLng(
+        max(from.latitude, to.latitude),
+        max(from.longitude, to.longitude),
+      ),
+    );
+
+    // Calculate the bearing between the two markers
+    double bearing = _calculateBearing(to, from);
+
+    // Animate the camera to fit the bounds and apply the bearing
+    mapController?.animateCamera(
+      CameraUpdate.newCameraPosition(
+        CameraPosition(
+          target: LatLng(
+            (from.latitude + to.latitude) / 2,
+            (from.longitude + to.longitude) / 2,
+          ),
+          zoom: 10, // Adjust zoom level as needed
+          bearing: bearing, // Apply the calculated bearing
+        ),
+      ),
+    );
+  }
+
+  // Calculate the bearing between two LatLng points
+  double _calculateBearing(LatLng start, LatLng end) {
+    double startLat = start.latitude * (pi / 180);
+    double startLng = start.longitude * (pi / 180);
+    double endLat = end.latitude * (pi / 180);
+    double endLng = end.longitude * (pi / 180);
+
+    double dLng = endLng - startLng;
+
+    double y = sin(dLng) * cos(endLat);
+    double x = cos(startLat) * sin(endLat) - sin(startLat) * cos(endLat) * cos(dLng);
+
+    double bearing = atan2(y, x);
+    bearing = bearing * (180 / pi);
+    bearing = (bearing + 360) % 360;
+    print('===s=s=bearing: $bearing');
+
+    return bearing;
+  }
+
+
+  double _getBearing(LatLng start, LatLng end) {
     double lat1 = start.latitude * pi / 180;
     double lon1 = start.longitude * pi / 180;
     double lat2 = end.latitude * pi / 180;
@@ -470,7 +523,6 @@ class TaxiLocationController extends GetxController implements GetxService {
     double dLon = lon2 - lon1;
 
     if (dLon <= 0 && dLon >= -0.0005) {
-      print('=====dlon = $dLon');
       return 90; // If longitude is same, force horizontal direction
     }
 
@@ -478,17 +530,22 @@ class TaxiLocationController extends GetxController implements GetxService {
     double x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dLon);
 
     double bearing = atan2(y, x);
-    print('=====bearing = $bearing // ${(bearing * 90 / pi + 180) % 180}');
     return (bearing * 90 / pi + 180) % 180; // Convert to degrees (0-360)
   }
 
   Future<void> _setAddressesInSharedPref(AddressModel address) async {
     _historyAddress ??= [];
+
+    // Prevent duplicate entries
+    _historyAddress!.removeWhere((item) => item.address == address.address);
+
+    // Insert at the beginning
     _historyAddress!.insert(0, address);
 
-    if (_historyAddress!.length > 5) {
-      _historyAddress!.removeLast();
-    }
+    // Keep only the last 5 addresses
+    _historyAddress = _historyAddress!.take(5).toList();
+
+    // Save to shared preferences
     await taxiLocationServiceInterface.saveSearchAddress(_historyAddress!);
   }
 
@@ -510,6 +567,22 @@ class TaxiLocationController extends GetxController implements GetxService {
     _polyLines[polyId] = polyline;
     update();
     return polylineCoordinates;
+  }
+
+  Future<void> _placePositionForScreenshot({required LatLng from, required LatLng to, GoogleMapController? mapController}) async {
+    LatLngBounds? bounds;
+    if(mapController != null) {
+      bounds = _boundWithMaximumLatLngPoint([from, to]);
+    }
+    LatLng centerBounds = LatLng(
+      (bounds!.northeast.latitude + bounds.southwest.latitude)/2,
+      (bounds.northeast.longitude + bounds.southwest.longitude)/2,
+    );
+    double bearing = _getBearing(from, to);
+    mapController!.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(
+      bearing: bearing, target: centerBounds, zoom: 14,
+    )));
+    _zoomToFit(mapController, bounds, centerBounds, bearing, padding: 2 /*bearing == 90 ? 2 : 1.5*/);
   }
 
   LatLngBounds _boundWithMaximumLatLngPoint(List<LatLng> list) {

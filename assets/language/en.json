@@ -1479,5 +1479,5 @@
   "trip_booking" : "Trip booking",
   "pickup" : "Pickup",
   "trip" : "Trip",
-  "taxi_bill_info" : "The displayed price is an estimated cost and may vary based on hours or distance traveled. Final charges will be calculated accordingly."
+  "taxi_bill_info" : "Price may vary based on time or distance and total trip cost calculated accordingly."
 }

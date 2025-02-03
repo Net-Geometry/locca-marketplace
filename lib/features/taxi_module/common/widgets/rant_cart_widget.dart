@@ -26,14 +26,14 @@ class RantCartWidget extends StatelessWidget {
               child: Icon(Icons.directions_car, size: 20, color: Theme.of(context).primaryColor),
             ),
 
-            Positioned(
+            taxiCartController.cartList.isNotEmpty ? Positioned(
               right: -5, top: -5,
               child: Container(
                 padding: const EdgeInsets.all(5),
                 decoration: const BoxDecoration(color: Colors.black, shape: BoxShape.circle),
                 child: Text("${taxiCartController.cartList.length}", style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeExtraSmall)),
               ),
-            ),
+            ) : const SizedBox(),
           ]);
         }
       ),

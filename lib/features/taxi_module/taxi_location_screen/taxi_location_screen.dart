@@ -247,6 +247,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                             } else if((taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null)) {
                               Get.back();
                             } else {
+                              print('=====route=====>> ${Get.currentRoute} // ${Get.previousRoute}');
                               await taxiLocationController.setFromToMarker(
                                 _mapController,
                                 from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),

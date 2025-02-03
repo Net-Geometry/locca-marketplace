@@ -183,7 +183,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                     color: Theme.of(context).cardColor,
                     boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), blurRadius: 10)],
                   ),
-                  padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraLarge, left: Dimensions.paddingSizeExtraLarge, top: Dimensions.paddingSizeExtraSmall),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeExtraSmall),
                   child: SafeArea(
                     child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('${taxiCartController.cartList.length} ${'vehicle_selected'.tr}', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
