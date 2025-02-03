@@ -41,11 +41,11 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
 
     fromVendor = widget.vendorId != null;
 
-    if(Get.find<TaxiVendorController>().maxPrice == 0) {
-      Get.find<TaxiVendorController>().setMinAndMaxPrice(0, widget.maxPrice??1000 , willUpdate: false);
+    if(Get.find<TaxiVendorController>().maxPrice == 0 || Get.find<TaxiVendorController>().minPrice == 0) {
+      Get.find<TaxiVendorController>().setMinAndMaxPrice(widget.minPrice??0, widget.maxPrice??1000 , willUpdate: false);
     }
-    if(Get.find<TaxiHomeController>().maxPrice == 0) {
-      Get.find<TaxiHomeController>().setMinAndMaxPrice(0, widget.maxPrice ?? 1000, willUpdate: false);
+    if(Get.find<TaxiHomeController>().maxPrice == 0 || Get.find<TaxiHomeController>().minPrice == 0) {
+      Get.find<TaxiHomeController>().setMinAndMaxPrice(widget.minPrice??0, widget.maxPrice ?? 1000, willUpdate: false);
     }
     
     if(Get.find<TaxiHomeController>().vehicleCategoryModel == null) {
@@ -56,8 +56,6 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
 
   @override
   Widget build(BuildContext context) {
-
-    print('======chekkk: ${widget.maxPrice} // ${Get.find<TaxiVendorController>().maxPrice}');
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.7),
       decoration: const BoxDecoration(

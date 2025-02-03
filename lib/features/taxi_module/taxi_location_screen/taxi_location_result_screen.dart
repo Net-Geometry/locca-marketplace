@@ -117,9 +117,8 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                         //   child: Image.memory(taxiLocationController.mapScreenshot!, fit: BoxFit.fitWidth,),
                         // ),
 
-                        child: Container(
+                        child: SizedBox(
                           height: 200, width: context.width * 0.9,
-                          color: Colors.black54,
                           child: Image.memory(taxiLocationController.mapScreenshot!, scale: 1.0, fit: BoxFit.fitWidth),
                         ),
                       ),

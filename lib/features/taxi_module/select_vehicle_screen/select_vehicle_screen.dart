@@ -104,8 +104,9 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                         child: InkWell(
                           onTap: () {
                             double? maxPrice = taxiHomeController.selectedCarsModel?.maxPrice??1000;
+                            double? minPrice = taxiHomeController.selectedCarsModel?.minPrice??0;
                             Get.bottomSheet(
-                              VehicleFilterWidget(searchCarName: searchName, minPrice: taxiHomeController.selectedCarsModel?.minPrice, maxPrice: maxPrice, tripType: taxiHomeController.tripType),
+                              VehicleFilterWidget(searchCarName: searchName, minPrice: minPrice, maxPrice: maxPrice, tripType: taxiHomeController.tripType),
                               backgroundColor: Colors.transparent, isScrollControlled: true,
                             );
                           },
