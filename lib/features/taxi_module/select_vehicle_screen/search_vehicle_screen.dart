@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_debounce_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
@@ -173,7 +174,9 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
                 Text('last_search'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
                 TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    taxiHomeController.clearSearchHistory();
+                  },
                   child: Text('clear_all'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.redAccent)),
                 )
               ]),
@@ -244,7 +247,7 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
                     ),
                     child: Text(
                       StringLimitHelper.limitText(taxiHomeController.popularCarSuggestionModelList![index].name??'', 30),
-                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: const Color(0xFF313F38)),
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Get.find<ThemeController>().darkTheme ? Colors.white70 : const Color(0xFF313F38)),
                     ),
                   ),
                 )),

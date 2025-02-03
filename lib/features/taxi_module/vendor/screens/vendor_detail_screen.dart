@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/no_data_screen.dart';
@@ -86,7 +87,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                             ),
 
                             vendor.status == 1 ? Positioned(
-                              left: 0, right: 0, top: 0, bottom: 0,
+                              left: 0, right: 0, bottom: 0,
                               child: Container(
                                 height: 70, width: 70,
                                 decoration: BoxDecoration(
@@ -185,7 +186,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                       margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 1))],
                       ),
                       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -193,11 +194,11 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
 
                         RichText(text: TextSpan(children: <TextSpan>[
 
-                          TextSpan(text: '${vendorController.taxiVendorVehicleList?.totalSize??0} ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black)),
+                          TextSpan(text: '${vendorController.taxiVendorVehicleList?.totalSize??0} ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
 
-                          TextSpan(text: 'result_found_for'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey)),
+                          TextSpan(text: 'result_found_for'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
 
-                          TextSpan(text: ' $searchName', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black))
+                          TextSpan(text: ' $searchName', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color))
 
                         ])),
 

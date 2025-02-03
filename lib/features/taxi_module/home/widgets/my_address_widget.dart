@@ -60,9 +60,7 @@ class MyAddressWidget extends StatelessWidget {
                       width: 250,
                       padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                       child: addressWidget(context, addressList[index]!, () {
-                        // Get.to(()=> TaxiLocationScreen(riderType: 'initial', fromAddress: addressList[index]));
                         Get.to(()=> TaxiLocationSuggestionScreen(fromAddress: addressList[index]));
-                        // Get.toNamed(RouteHelper.getTaxiModuleLocationRoute('initial', addressList[index]));
                       }),
                     );
                   },

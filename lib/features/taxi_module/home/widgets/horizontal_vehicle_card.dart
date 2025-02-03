@@ -139,7 +139,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
               ),
 
             ]),
-            const SizedBox(height: Dimensions.paddingSizeSmall-3),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
