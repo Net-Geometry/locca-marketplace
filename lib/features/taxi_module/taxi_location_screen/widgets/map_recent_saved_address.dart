@@ -64,7 +64,7 @@ class MapRecentSavedAddress extends StatelessWidget {
                           Text(taxiLocationController.historyAddress![index].addressType?.tr??'other'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                           Text(
                             taxiLocationController.historyAddress![index].address??'', maxLines: 2, overflow: TextOverflow.ellipsis,
-                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5)),
                           ),
 
                         ]),
@@ -116,7 +116,7 @@ class MapRecentSavedAddress extends StatelessWidget {
                             Flexible(
                               child: Text(
                                 addressController.addressList![index].address??'', maxLines: 1, overflow: TextOverflow.ellipsis,
-                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5)),
                               ),
                             ),
 
@@ -132,11 +132,6 @@ class MapRecentSavedAddress extends StatelessWidget {
 
               CustomInkWell(
                 onTap: () {
-                  // _checkPermission(() async {
-                  //   await taxiLocationController.getCurrentLocation(mapController);
-                  //   Get.back();
-                  // });
-                  print('======route : ${Get.routing.previous}');
                   if(userData != null) {
                     Get.back();
                   } else {
@@ -152,6 +147,8 @@ class MapRecentSavedAddress extends StatelessWidget {
                   Text('select_from_map'.tr, style: robotoRegular),
                 ]),
               ),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+
             ]),
           );
         }

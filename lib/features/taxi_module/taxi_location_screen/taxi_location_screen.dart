@@ -52,14 +52,14 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
   @override
   void initState() {
     super.initState();
-    print('========user data : ${widget.userData}');
+    print('========user data : ${widget.userData} // ${widget.mapController}');
 
     if(widget.mapController != null) {
       _mapController = widget.mapController;
     }
 
     Future.delayed(const Duration(milliseconds: 400), (){
-      if(!widget.fromSuggestionMap! && widget.toAddress == null) {
+      if(widget.toAddress == null) {
         Get.find<TaxiLocationController>().initialSetup();
       }
       // Get.find<TaxiLocationController>().getHistoryAddresses();
@@ -195,7 +195,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                   },
                 ),
 
-                Container(
+                widget.fromSuggestionMap! && !_isPicked ? Container(
                   width: 50, height: 50,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
@@ -211,7 +211,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                     },
                     child: Icon(Icons.my_location, size: 35, color: Theme.of(context).primaryColor),
                   ),
-                ),
+                ) : const SizedBox(),
               ]),
             ),
 
@@ -278,7 +278,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
       child: Row(children: [
         CustomIconLayout(
           height: 20, width: 20, icon: taxiLocationController.isFormSelected ? Icons.location_on_rounded : null,
-          iconImage: !taxiLocationController.isFormSelected ? Images.navigationArrowIcon : null,
+          iconImage: !taxiLocationController.isFormSelected ? Images.navigationArrowIcon : null, color: Theme.of(context).primaryColor,
         ),
 
         const SizedBox(width: Dimensions.paddingSizeSmall),

@@ -104,7 +104,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                 },
               ),
               title: Column(children: [
-                Text('${'order'.tr} # ${widget.tripId}', style: robotoMedium),
+                Text('${'trip'.tr} # ${widget.tripId}', style: robotoMedium),
                 Text(
                   tripDetailsModel.tripStatus == TripStatusEnum.completed.name
                     ? tripDetailsModel.paymentStatus != 'paid' ? 'trip_cost'.tr : tripDetailsModel.tripStatus!.tr

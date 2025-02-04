@@ -33,8 +33,6 @@ class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScr
   void initState() {
     super.initState();
 
-    print('======map: ${_mapController} // userData: ${widget.userData} // vehicle: ${widget.vehicle}');
-
     if(widget.mapController != null) {
       _mapController = widget.mapController;
     }
@@ -68,11 +66,11 @@ class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScr
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Column(children: [
 
-                    CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded, color: taxiLocationController.isFormSelected ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.4)),
+                    CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded, color: taxiLocationController.isFormSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.4)),
 
                     const CustomVerticalDottedLine(dotCount: 6),
 
-                    CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon, color: !taxiLocationController.isFormSelected ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.4)),
+                    CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon, color: !taxiLocationController.isFormSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.4)),
                   ]),
                 );
               }
