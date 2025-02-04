@@ -61,6 +61,8 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
     Future.delayed(const Duration(milliseconds: 400), (){
       if(widget.toAddress == null) {
         Get.find<TaxiLocationController>().initialSetup();
+      } else {
+        Get.find<TaxiLocationController>().initialSetup(isFormTo: true);
       }
       // Get.find<TaxiLocationController>().getHistoryAddresses();
       Get.find<TaxiLocationController>().getZoneList();
@@ -142,7 +144,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 try{
                   if(!taxiLocationController.showFromToMarker) {
                     taxiLocationController.updatePosition(_cameraPosition?.target, taxiLocationController.isFormSelected, _mapController);
-                  } else {
+                  } else if(widget.userData == null) {
                     taxiLocationController.setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
                   }
                 }catch(e){
@@ -247,7 +249,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                             } else if((taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null)) {
                               Get.back();
                             } else {
-                              print('=====route=====>> ${Get.currentRoute} // ${Get.previousRoute}');
+                              print('=====route=====>> ${Get.currentRoute} // ${Get.previousRoute} // ${taxiLocationController.fromAddress!.address} // ${taxiLocationController.toAddress!.address}');
                               await taxiLocationController.setFromToMarker(
                                 _mapController,
                                 from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),

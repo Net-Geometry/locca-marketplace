@@ -1480,5 +1480,6 @@
   "pickup" : "Pickup",
   "trip" : "Trip",
   "taxi_bill_info" : "Price may vary based on time or distance and total trip cost calculated accordingly.",
-  "clear_filter" : "Clear Filter"
+  "clear_filter" : "Clear Filter",
+  "route_not_found" : "Route not found"
 }
