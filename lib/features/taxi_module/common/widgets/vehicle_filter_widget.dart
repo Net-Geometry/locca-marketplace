@@ -410,7 +410,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
 
                 Expanded(
                   child: CustomButton(
-                    buttonText: 'reset'.tr, height: 40,
+                    buttonText: 'clear_filter'.tr, height: 40,
                     color: Theme.of(context).disabledColor,
                     onPressed: () {
                       if(fromVendor) {

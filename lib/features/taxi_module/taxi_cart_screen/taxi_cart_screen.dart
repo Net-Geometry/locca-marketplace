@@ -121,15 +121,17 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                   },
                 ) : Center(child: Text('cart_is_empty'.tr)),
 
-                InkWell(
-                  onTap: (){
-                    if(taxiCartController.cartList.isNotEmpty) {
-                      Get.to(() => VendorDetailScreen(vendorId: taxiCartController.cartList[0].vehicle!.providerId));
-                    } else {
-                      Get.back();
-                    }
-                  },
-                  child: Text('add_more_vehicle'.tr, style: robotoBold.copyWith(fontSize: 14, color: Theme.of(context).primaryColor)),
+                Center(
+                  child: InkWell(
+                    onTap: (){
+                      if(taxiCartController.cartList.isNotEmpty) {
+                        Get.to(() => VendorDetailScreen(vendorId: taxiCartController.cartList[0].vehicle!.providerId));
+                      } else {
+                        Get.back();
+                      }
+                    },
+                    child: Text('add_more_vehicle'.tr, style: robotoBold.copyWith(fontSize: 14, color: Theme.of(context).primaryColor)),
+                  ),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
               ]),
