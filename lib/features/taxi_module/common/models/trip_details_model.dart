@@ -740,6 +740,8 @@ class Provider {
   int? ratingCount;
   bool? gstStatus;
   String? gstCode;
+  bool? chat;
+  bool? reviewSection;
   String? logoFullUrl;
   String? coverPhotoFullUrl;
   String? metaImageFullUrl;
@@ -758,6 +760,8 @@ class Provider {
         this.ratingCount,
         this.gstStatus,
         this.gstCode,
+        this.chat,
+        this.reviewSection,
         this.logoFullUrl,
         this.coverPhotoFullUrl,
         this.metaImageFullUrl,
@@ -777,6 +781,9 @@ class Provider {
     avgRating = json['avg_rating']?.toDouble();
     ratingCount = json['rating_count'];
     gstStatus = json['gst_status'];
+    gstCode = json['gst_code'];
+    chat = json['chat'] == 1;
+    reviewSection = json['reviews_section'];
     gstCode = json['gst_code'];
     logoFullUrl = json['logo_full_url'];
     coverPhotoFullUrl = json['cover_photo_full_url'];
@@ -807,6 +814,8 @@ class Provider {
     data['avg_rating'] = this.avgRating;
     data['rating_count'] = this.ratingCount;
     data['gst_status'] = this.gstStatus;
+    data['chat'] = this.chat;
+    data['reviews_section'] = this.reviewSection;
     data['gst_code'] = this.gstCode;
     data['logo_full_url'] = this.logoFullUrl;
     data['cover_photo_full_url'] = this.coverPhotoFullUrl;

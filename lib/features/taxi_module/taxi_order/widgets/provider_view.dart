@@ -53,7 +53,7 @@ class ProviderView extends StatelessWidget {
             ]),
           ),
 
-          CustomInkWell(
+          provider.chat! ? CustomInkWell(
             onTap: () async {
               await Get.toNamed(RouteHelper.getChatRoute(
                 notificationBody: NotificationBodyModel(orderId: tripId, restaurantId: provider.id),
@@ -61,7 +61,7 @@ class ProviderView extends StatelessWidget {
               ));
             },
             child: Image.asset(Images.chatOrderDetails, height: 30, width: 30),
-          ),
+          ) : const SizedBox(),
 
           CustomInkWell(
             onTap: () async {
