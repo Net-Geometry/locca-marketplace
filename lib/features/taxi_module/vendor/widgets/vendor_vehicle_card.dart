@@ -4,16 +4,14 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/discount_tag.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/new_tag.dart';
-import 'package:sixam_mart/features/taxi_module/domain/models/vehicle_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/vehicle_details_screen/vehicle_details_screen.dart';
-import 'package:sixam_mart/features/taxi_module/vendor/domain/models/vendor_vehicles_model.dart';
+import 'package:sixam_mart/features/taxi_module/widgets/featured_item.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/string_extension.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
 
-import '../../../../util/styles.dart';
-import '../../widgets/featured_item.dart';
 
 class VendorVehicleCard extends StatefulWidget {
   final VehicleModel vehicle;
@@ -25,6 +23,8 @@ class VendorVehicleCard extends StatefulWidget {
 }
 
 class _VendorVehicleCardState extends State<VendorVehicleCard> {
+  bool isInfoExpanded = false;
+
   @override
   Widget build(BuildContext context) {
     double discount = widget.vehicle.discountPrice ?? 0;
@@ -115,6 +115,38 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
                     child: NewTag(isNew: widget.vehicle.newTag),
                   ),
 
+                  Positioned(
+                    bottom: 5, right: 5,
+                    child: widget.vehicle.vehicleIdentitiesCount! > 1 ? Row(children: [
+
+                      AnimatedContainer(
+                        width: isInfoExpanded ? 160 : 0,
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                        duration: const Duration(milliseconds: 600),
+                        child: Text(
+                          '${'same_vehicle'.tr} ${widget.vehicle.vehicleIdentitiesCount!} ${'quantity_available'.tr}',
+                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+
+                      CustomInkWell(
+                        onTap: () {
+                          setState(() {
+                            isInfoExpanded = !isInfoExpanded;
+                          });
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                          child: Icon(Icons.info, size: 18, color: Colors.deepPurpleAccent.shade100),
+                        ),
+                      ),
+
+                    ]) : const SizedBox(),
+                  ),
+
                 ]),
               ),
 
@@ -123,7 +155,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
           const SizedBox(height: Dimensions.paddingSizeSmall),
 
           // Features
-          Container(
+          SizedBox(
             height: 25,
             // padding: EdgeInsets.symmetric(vertical: ),
             child: SingleChildScrollView(

@@ -5,6 +5,7 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/no_data_screen.dart';
 import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
+import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/rant_cart_widget.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/taxi_add_favourite_view.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/controllers/taxi_vendor_controller.dart';
@@ -73,32 +74,39 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                       child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                        Container(
-                          // height: 70, width: 70,
-                          margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                          child: Stack(children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(50),
+                          child: Container(
+                            height: 70, width: 70,
+                            margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                            child: Stack(children: [
 
-                            SizedBox(
-                              height: 70, width: 70,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(50),
-                                child: CustomImage(image: vendor.logoFullUrl ?? '', fit: BoxFit.cover),
-                              ),
-                            ),
-
-                            vendor.status == 1 ? Positioned(
-                              left: 0, right: 0, bottom: 0,
-                              child: Container(
+                              SizedBox(
                                 height: 70, width: 70,
-                                decoration: BoxDecoration(
-                                  color: Colors.black45,
+                                child: ClipRRect(
                                   borderRadius: BorderRadius.circular(50),
+                                  child: CustomImage(image: vendor.logoFullUrl ?? '', fit: BoxFit.cover),
                                 ),
-                                // padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                child: Center(child: Text('close'.tr, style: robotoMedium.copyWith(color: Colors.white))),
                               ),
-                            ) : const SizedBox(),
-                          ]),
+
+                              vendorController.isProviderOpenNow(vendor.status == 1, vendor.schedules) ? const SizedBox() : Positioned(
+                                bottom: 0, left: 0, right: 0,
+                                child: Container(
+                                  height: 30,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    borderRadius: const BorderRadius.vertical(bottom: Radius.circular(60)),
+                                    color: Colors.black.withValues(alpha: 0.6),
+                                  ),
+                                  child: Text(
+                                    'close'.tr, textAlign: TextAlign.center,
+                                    style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall),
+                                  ),
+                                ),
+                              ),
+
+                            ]),
+                          ),
                         ),
                         const SizedBox(width: 15),
 

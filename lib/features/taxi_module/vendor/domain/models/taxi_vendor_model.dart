@@ -68,7 +68,7 @@ class TaxiVendorModel {
   List<Translations>? translations;
   List<Storage>? storage;
   Module? module;
-  List<Null>? schedules;
+  List<Schedules>? schedules;
 
   TaxiVendorModel(
       {this.id,
@@ -223,19 +223,17 @@ class TaxiVendorModel {
         storage!.add(Storage.fromJson(v));
       });
     }
-    module =
-    json['module'] != null ? Module.fromJson(json['module']) : null;
-    // if (json['schedules'] != null) {
-    //   schedules = <Null>[];
-    //   json['schedules'].forEach((v) {
-    //     schedules!.add(Null.fromJson(v));
-    //   }
-    //   );
-    // }
+    module = json['module'] != null ? Module.fromJson(json['module']) : null;
+    if (json['schedules'] != null) {
+      schedules = <Schedules>[];
+      json['schedules'].forEach((v) {
+        schedules!.add(Schedules.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['name'] = name;
     data['phone'] = phone;
@@ -314,9 +312,50 @@ class TaxiVendorModel {
     if (module != null) {
       data['module'] = module!.toJson();
     }
-    // if (schedules != null) {
-    //   data['schedules'] = schedules!.map((v) => v.toJson()).toList();
-    // }
+    if (schedules != null) {
+      data['schedules'] = schedules!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
+class Schedules {
+  int? id;
+  int? storeId;
+  int? day;
+  String? openingTime;
+  String? closingTime;
+  String? createdAt;
+  String? updatedAt;
+
+  Schedules(
+      {this.id,
+        this.storeId,
+        this.day,
+        this.openingTime,
+        this.closingTime,
+        this.createdAt,
+        this.updatedAt});
+
+  Schedules.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    storeId = json['store_id'];
+    day = json['day'];
+    openingTime = json['opening_time'];
+    closingTime = json['closing_time'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = Map<String, dynamic>();
+    data['id'] = id;
+    data['store_id'] = storeId;
+    data['day'] = day;
+    data['opening_time'] = openingTime;
+    data['closing_time'] = closingTime;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }
@@ -354,7 +393,7 @@ class Translations {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['translationable_type'] = translationableType;
     data['translationable_id'] = translationableId;

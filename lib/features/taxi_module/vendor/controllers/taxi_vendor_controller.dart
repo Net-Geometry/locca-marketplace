@@ -6,6 +6,7 @@ import 'package:sixam_mart/features/taxi_module/vendor/domain/models/taxi_vendor
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/vendor_vehicle_category_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/vendor_vehicles_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/services/taxi_vendor_service_interface.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 
 class TaxiVendorController extends GetxController implements GetxService {
   final TaxiVendorServiceInterface taxiVendorServiceInterface;
@@ -151,6 +152,43 @@ class TaxiVendorController extends GetxController implements GetxService {
     _providerReviewDetails = await taxiVendorServiceInterface.getTaxiProviderReviewDetails(id: providerId);
     update();
     _providerReviewList = _providerReviewDetails!.reviews;
+  }
+
+  bool isProviderOpenNow(bool active, List<Schedules>? schedules) {
+    if(isProviderClosed(true, active, schedules)) {
+      return false;
+    }
+    int weekday = DateTime.now().weekday;
+    if(weekday == 7) {
+      weekday = 0;
+    }
+    for(int index=0; index<schedules!.length; index++) {
+      if(weekday == schedules[index].day
+          && DateConverter.isAvailable(schedules[index].openingTime, schedules[index].closingTime)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  bool isProviderClosed(bool today, bool active, List<Schedules>? schedules) {
+    if(!active) {
+      return true;
+    }
+    DateTime date = DateTime.now();
+    if(!today) {
+      date = date.add(const Duration(days: 1));
+    }
+    int weekday = date.weekday;
+    if(weekday == 7) {
+      weekday = 0;
+    }
+    for(int index=0; index<schedules!.length; index++) {
+      if(weekday == schedules[index].day) {
+        return false;
+      }
+    }
+    return true;
   }
 
   // Future<void> getVehicleSearchItemList({required String searchText, required int offset, required int? vendorId}) async {
