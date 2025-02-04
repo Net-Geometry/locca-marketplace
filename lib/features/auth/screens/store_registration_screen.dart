@@ -27,6 +27,7 @@ import 'package:sixam_mart/features/auth/widgets/pass_view_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/select_location_view_widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/validate_check.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -688,6 +689,10 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                               itemCount: storeRegController.packageModel!.packages!.length,
                               viewportFraction: 0.60,
                               itemBuilder: (context, index) {
+
+                                bool isRental = storeRegController.moduleList != null && storeRegController.selectedModuleIndex != -1 &&
+                                    storeRegController.moduleList![storeRegController.selectedModuleIndex!].moduleType == AppConstants.taxi;
+
                                 return PackageCardWidget(
                                   canSelect: storeRegController.activeSubscriptionIndex == index,
                                   packages: storeRegController.packageModel!.packages![index],

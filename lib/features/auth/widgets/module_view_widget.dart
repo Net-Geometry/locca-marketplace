@@ -59,7 +59,7 @@ class ModuleViewWidget extends StatelessWidget {
             items: moduleList,
             child: Padding(
               padding: const EdgeInsets.only(left: 8),
-              child: Text('select_module_type'.tr),
+              child: Text(storeRegController.selectedModuleIndex == -1 ? 'select_module_type'.tr : storeRegController.moduleList![storeRegController.selectedModuleIndex!].moduleName.toString()),
             ),
           ),
         ),
