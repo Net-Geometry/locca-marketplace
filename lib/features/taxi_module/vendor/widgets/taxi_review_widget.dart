@@ -32,14 +32,18 @@ class TaxiReviewWidget extends StatelessWidget {
               TaxiRatingBar(rating: review?.rating?.toDouble() ?? 0, ratingCount: null, size: 15),
               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-              Text(DateConverter.stringToLocalDateOnly(review!.createdAt ?? ''), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey.shade700)),
+              Text(DateConverter.stringToLocalDateOnly(review!.createdAt!), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
 
             ]),
           ),
 
-          Container(width: 140,
+          Container(
+            width: 140,
             padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusDefault), border: Border.all(color: Colors.grey.shade200, width: 1)),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+              border: Border.all(color: Colors.grey.shade200, width: 1),
+            ),
             child: Row(children: [
 
               ClipRRect(
@@ -51,7 +55,12 @@ class TaxiReviewWidget extends StatelessWidget {
               ),
               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-              Expanded(child: Text(review!.vehicleName ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), softWrap: true))
+              Expanded(
+                child: Text(
+                  review?.vehicleName ?? '',
+                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), maxLines: 2, overflow: TextOverflow.ellipsis, softWrap: true,
+                ),
+              )
 
             ]),
           ),
@@ -70,7 +79,7 @@ class TaxiReviewWidget extends StatelessWidget {
           trimExpandedText: ' ${'show_less'.tr}',
           moreStyle: robotoBold.copyWith(color: Theme.of(context).primaryColor),
         ),
-        const SizedBox(height: Dimensions.paddingSizeSmall),
+        SizedBox(height: review!.reply != null ? Dimensions.paddingSizeSmall : 0),
 
         review!.reply != null ? Container(
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -104,7 +113,7 @@ class TaxiReviewWidget extends StatelessWidget {
 
         hasDivider ? Divider(
           height: 40, thickness: 1,
-          color: Theme.of(context).disabledColor.withValues(alpha: 0.5),
+          color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
         ) : const SizedBox(),
 
       ]),

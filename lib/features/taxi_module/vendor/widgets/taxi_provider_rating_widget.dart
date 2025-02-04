@@ -38,13 +38,13 @@ class TaxiProviderRatingWidget extends StatelessWidget {
       Expanded(
         flex: 2,
         child: Column(children: [
-          Text('overall_rating'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
+          Text('overall_rating'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
           Padding(
             padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall, top: Dimensions.paddingSizeSmall),
             child: Text(
-                averageRating?.toStringAsFixed(1) ?? '0.0',
-                style: robotoBold.copyWith(fontSize: 30, color: Theme.of(context).primaryColor)
+              averageRating?.toStringAsFixed(1) ?? '0.0',
+              style: robotoBold.copyWith(fontSize: 30, color: Theme.of(context).primaryColor),
             ),
           ),
 
@@ -67,7 +67,7 @@ class TaxiProviderRatingWidget extends StatelessWidget {
       Container(
         margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
         width: 1, height: 100,
-        color: Theme.of(context).hintColor.withOpacity(0.5),
+        color: Theme.of(context).hintColor.withValues(alpha: 0.5),
       ),
 
       Expanded(
