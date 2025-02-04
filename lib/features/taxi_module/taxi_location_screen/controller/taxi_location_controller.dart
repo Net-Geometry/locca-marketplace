@@ -198,16 +198,20 @@ class TaxiLocationController extends GetxController implements GetxService {
     update();
   }
 
-  void initialSetup({bool isFormTo = false}) {
+  void initialSetup() {
     _fromAddress = null;
     _toAddress = null;
     _formTextEditingController.text = '';
     _toTextEditingController.text = '';
     estimateTimeController.text = '';
     _finalTripDateTime = DateTime.now();
-    _showFromToMarker = isFormTo;
+    _showFromToMarker = false;
     _markers.clear();
     _polyLines.clear();
+  }
+
+  void fromToEnable() {
+    _showFromToMarker = true;
   }
 
   void setAddressFromUpdate(AddressModel from, AddressModel to) {

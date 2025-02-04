@@ -59,21 +59,22 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
     }
 
     Future.delayed(const Duration(milliseconds: 400), (){
-      if(widget.toAddress == null) {
+      if(!widget.fromSuggestionScreen! && widget.toAddress == null) {
         Get.find<TaxiLocationController>().initialSetup();
       } else {
-        Get.find<TaxiLocationController>().initialSetup(isFormTo: true);
+        Get.find<TaxiLocationController>().fromToEnable();
       }
       // Get.find<TaxiLocationController>().getHistoryAddresses();
       Get.find<TaxiLocationController>().getZoneList();
 
-      print('=====init: ${widget.toAddress == null}, ${widget.fromSuggestionScreen}, showFromToMarker = ${Get.find<TaxiLocationController>().showFromToMarker}');
+      print('=====init: ${widget.toAddress == null} , ${widget.fromAddress == null}, ${widget.fromSuggestionScreen}, showFromToMarker = ${Get.find<TaxiLocationController>().showFromToMarker}');
 
       if(widget.toAddress == null) {
         print('====it call 1=====> ${Get.find<TaxiLocationController>().isFormSelected}');
-        if(!widget.fromSuggestionMap!) {
-          Get.find<TaxiLocationController>().selectLocationType(isForm: true);
-        }
+        // if(!widget.fromSuggestionMap!) {
+        //   print('====set from : ');
+        //   Get.find<TaxiLocationController>().selectLocationType(isForm: true);
+        // }
         Get.find<TaxiLocationController>().getInitialLocation(widget.fromAddress ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
       } else if(widget.fromSuggestionScreen! && widget.userData == null) {
         print('====it call 2=====');
@@ -144,9 +145,9 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 try{
                   if(!taxiLocationController.showFromToMarker) {
                     taxiLocationController.updatePosition(_cameraPosition?.target, taxiLocationController.isFormSelected, _mapController);
-                  } else if(widget.userData == null) {
+                  }/* else if(widget.userData == null) {
                     taxiLocationController.setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
-                  }
+                  }*/
                 }catch(e){
                   if (kDebugMode) {
                     print(e);
