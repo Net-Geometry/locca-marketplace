@@ -25,6 +25,7 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
 
   DateTime? selectTripDate;
   DateTime? selectTripTime;
+  bool canUpdate = true;
 
   @override
   void initState() {
@@ -32,10 +33,12 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
 
     selectTripDate = widget.userData != null ? DateConverter.dateTimeStringToDate(widget.userData!.pickupTime!) : Get.find<TaxiLocationController>().selectedTripDate;
     selectTripTime = widget.userData != null ? DateConverter.dateTimeStringToDate(widget.userData!.pickupTime!) :Get.find<TaxiLocationController>().selectedTripTime;
+    print('=====init : date: $selectTripDate , / time: $selectTripTime');
   }
 
   @override
   Widget build(BuildContext context) {
+    print('=====trip date: $selectTripDate // trip time: $selectTripTime');
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
       decoration: BoxDecoration(
@@ -82,7 +85,7 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
             onSelectionChanged: (DateRangePickerSelectionChangedArgs args) {
               DateTime selectedDate = DateConverter.dateTimeStringToDate(args.value.toString());
               print('=====selected date: $selectedDate');
-              Get.find<TaxiLocationController>().setTripDate(selectedDate);
+              // Get.find<TaxiLocationController>().setTripDate(selectedDate);
               setState(() {
                 selectTripDate = selectedDate;
               });
@@ -110,7 +113,22 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
 
             Text('time'.tr, style: robotoMedium),
 
-            CustomTimePicker(selectTripTime: selectTripTime),
+            CustomTimePicker(
+              selectTripTime: selectTripTime,
+              callback: (DateTime time) {
+                  print('=====time : ${time.hour}:${time.minute}:${time.second} // => $time');
+
+                  setState(() {
+                    selectTripTime = time;
+                  });
+                  // Get.find<TaxiLocationController>().setTripTime(time);
+              },
+              scrollOff: (status) {
+                setState(() {
+                  canUpdate = status;
+                });
+              },
+            ),
 
           ]),
         ),
@@ -156,7 +174,9 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
                   CustomButton(
                     buttonText: 'okay'.tr,
                     height: 35, width: 80,
-                    onPressed: (){
+                    onPressed: canUpdate ? (){
+                      Get.find<TaxiLocationController>().setTripDate(selectTripDate);
+                      Get.find<TaxiLocationController>().setTripTime(selectTripTime);
                       DateTime date = DateConverter.formattingTripDateTime(Get.find<TaxiLocationController>().selectedTripTime!, Get.find<TaxiLocationController>().selectedTripDate!);
                       print('====date> $date // ${DateConverter.isAfterCurrentDateTime(date)}');
 
@@ -173,7 +193,7 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
                       }
                       date = date;
 
-                    },
+                    } : null,
                   ),
 
                 ])  : const Center(child: CircularProgressIndicator(strokeWidth: 3));

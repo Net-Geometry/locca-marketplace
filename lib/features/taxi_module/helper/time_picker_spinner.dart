@@ -80,6 +80,7 @@ class TimePickerSpinner extends StatefulWidget {
   final double? spacing;
   final bool isForce2Digits;
   final TimePickerCallback? onTimeChange;
+  final Function(bool) scrollOff;
 
   const TimePickerSpinner(
       {super.key,
@@ -96,6 +97,7 @@ class TimePickerSpinner extends StatefulWidget {
         this.spacing,
         this.isForce2Digits = false,
         this.onTimeChange,
+        required this.scrollOff,
       })
   ;
 
@@ -331,14 +333,12 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
     Widget spinner = NotificationListener<ScrollNotification>(
       onNotification: (scrollNotification) {
         if (scrollNotification is UserScrollNotification) {
-          if (scrollNotification.direction.toString() ==
-              "ScrollDirection.idle") {
+          if (scrollNotification.direction.toString() == "ScrollDirection.idle") {
             if (isLoop(max)) {
               int segment = (selectedIndex / max).floor();
               if (segment == 0) {
                 onUpdateSelectedIndex(selectedIndex + max);
-                controller
-                    .jumpTo(controller.offset + (max * _getItemHeight()!));
+                controller.jumpTo(controller.offset + (max * _getItemHeight()!));
               } else if (segment == 2) {
                 onUpdateSelectedIndex(selectedIndex - max);
                 controller
@@ -347,6 +347,7 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
             }
             setState(() {
               onScrollEnd();
+              widget.scrollOff(true);
               if (widget.onTimeChange != null) {
                 widget.onTimeChange!(getDateTime());
               }
@@ -354,6 +355,7 @@ class TimePickerSpinnerState extends State<TimePickerSpinner> {
           }
         } else if (scrollNotification is ScrollUpdateNotification) {
           setState(() {
+            widget.scrollOff(false);
             onUpdateSelectedIndex(
                 (controller.offset / _getItemHeight()!).round() + 1);
           });

@@ -8,7 +8,9 @@ import '../helper/time_picker_spinner.dart';
 
 class CustomTimePicker extends StatefulWidget {
   final DateTime? selectTripTime;
-  const CustomTimePicker({super.key, this.selectTripTime}) ;
+  final Function(DateTime) callback;
+  final Function(bool) scrollOff;
+  const CustomTimePicker({super.key, this.selectTripTime, required this.callback, required this.scrollOff}) ;
 
   @override
   State<CustomTimePicker> createState() => _CustomTimePickerState();
@@ -38,11 +40,9 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
         itemWidth: 50,
         alignment: Alignment.topCenter,
         isForce2Digits: true,
-        onTimeChange: (time) {
+        onTimeChange: widget.callback,
+        scrollOff: widget.scrollOff,
 
-          print('=====time : ${time.hour}:${time.minute}:${time.second} // => $time');
-          Get.find<TaxiLocationController>().setTripTime(time);
-        },
       ),
     );
   }

@@ -114,77 +114,82 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               centerTitle: true,
             ),
 
-            body: Column(children: [
-              Expanded(child: SingleChildScrollView(
-                child: Column(spacing: Dimensions.paddingSizeSmall, children: [
+            body: RefreshIndicator(
+              onRefresh: () async {
+                await taxiOrderController.getTripDetails(widget.tripId, willUpdate: false);
+              },
+              child: Column(children: [
+                Expanded(child: SingleChildScrollView(
+                  child: Column(spacing: Dimensions.paddingSizeSmall, children: [
 
-                  TripStatusView(tripDetailsModel: tripDetailsModel),
-                  SizedBox(height: tripCanceled ? 0 : Dimensions.paddingSizeLarge),
+                    TripStatusView(tripDetailsModel: tripDetailsModel),
+                    SizedBox(height: tripCanceled ? 0 : Dimensions.paddingSizeLarge),
 
-                  if(halfCompleted)
-                    TripCalculationView(
-                      tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
-                      subTotal: subTotal, tax: tax, total: total, isCompleted: halfCompleted,
-                      serviceFee: additionalCharge, taxPercent: taxPercent, taxInclude: taxInclude,
-                    ),
-
-                  if(!halfCompleted)
-                    SelectedVehiclesView(tripDetailsList: tripDetailsModel.tripDetails!),
-
-                  if(!halfCompleted)
-                    ProviderView(provider: tripDetailsModel.provider!, tripId: tripDetailsModel.id!),
-
-                  TripDetailsWidget(tripDetailsModel: tripDetailsModel),
-
-                  if(tripDetailsModel.tripNote != null)
-                    AdditionalNote(note: tripDetailsModel.tripNote),
-
-                  if(!halfCompleted && tripDetailsModel.vehicleIdentity != null && tripDetailsModel.vehicleIdentity!.isNotEmpty)
-                    DeliverymanView(vehicleIdentity: tripDetailsModel.vehicleIdentity),
-
-                  if(!halfCompleted)
-                    TripCalculationView(
-                      tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
-                      subTotal: subTotal, tax: tax, total: total, serviceFee: additionalCharge,
-                      taxPercent: taxPercent, taxInclude: taxInclude,
-                    ),
-
-                  tripDetailsModel.tripStatus == TripStatusEnum.pending.name ? Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
-                    child: Column(spacing: Dimensions.paddingSizeSmall, children: [
-                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-
-                        RichText(text: TextSpan(children: <TextSpan>[
-                          TextSpan(text: 'estimated'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color)),
-                          TextSpan(text: taxInclude ? '(inc. VAT/TAX)' : '', style: robotoMedium.copyWith(fontSize: 10, color: Theme.of(context).disabledColor))
-                        ])),
-
-                        Text(PriceConverter.convertPrice(total), style: robotoBold.copyWith(fontSize: 18)),
-                      ]),
-
-                      //Cancel Booking Button
-                      ElevatedButton(
-                        onPressed: () {
-                          showModalBottomSheet(context: context,
-                            builder: (BuildContext context) => BookingCancelBottomSheet(tripId: tripDetailsModel.id!),
-                          );
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.3),
-                          minimumSize: const Size(double.infinity, 45),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-                          elevation: 0,
-                        ),
-                        child: Text('cancel_booking'.tr, style: robotoBold.copyWith(color: Colors.grey.shade700)),
+                    if(halfCompleted)
+                      TripCalculationView(
+                        tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
+                        subTotal: subTotal, tax: tax, total: total, isCompleted: halfCompleted,
+                        serviceFee: additionalCharge, taxPercent: taxPercent, taxInclude: taxInclude,
                       ),
-                    ]),
-                  ) : const SizedBox(),
 
-                ]),
-              )),
+                    if(!halfCompleted)
+                      SelectedVehiclesView(tripDetailsList: tripDetailsModel.tripDetails!),
 
-              bottomView(tripDetailsModel, total, taxInclude),
-            ]),
+                    if(!halfCompleted)
+                      ProviderView(provider: tripDetailsModel.provider!, tripId: tripDetailsModel.id!),
+
+                    TripDetailsWidget(tripDetailsModel: tripDetailsModel),
+
+                    if(tripDetailsModel.tripNote != null)
+                      AdditionalNote(note: tripDetailsModel.tripNote),
+
+                    if(!halfCompleted && tripDetailsModel.vehicleIdentity != null && tripDetailsModel.vehicleIdentity!.isNotEmpty)
+                      DeliverymanView(vehicleIdentity: tripDetailsModel.vehicleIdentity),
+
+                    if(!halfCompleted)
+                      TripCalculationView(
+                        tripCost: tripCost, discount: discount, couponDiscount: couponDiscount,
+                        subTotal: subTotal, tax: tax, total: total, serviceFee: additionalCharge,
+                        taxPercent: taxPercent, taxInclude: taxInclude,
+                      ),
+
+                    tripDetailsModel.tripStatus == TripStatusEnum.pending.name ? Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+                      child: Column(spacing: Dimensions.paddingSizeSmall, children: [
+                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                          RichText(text: TextSpan(children: <TextSpan>[
+                            TextSpan(text: 'estimated'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color)),
+                            TextSpan(text: taxInclude ? '(inc. VAT/TAX)' : '', style: robotoMedium.copyWith(fontSize: 10, color: Theme.of(context).disabledColor))
+                          ])),
+
+                          Text(PriceConverter.convertPrice(total), style: robotoBold.copyWith(fontSize: 18)),
+                        ]),
+
+                        //Cancel Booking Button
+                        ElevatedButton(
+                          onPressed: () {
+                            showModalBottomSheet(context: context,
+                              builder: (BuildContext context) => BookingCancelBottomSheet(tripId: tripDetailsModel.id!),
+                            );
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.3),
+                            minimumSize: const Size(double.infinity, 45),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
+                            elevation: 0,
+                          ),
+                          child: Text('cancel_booking'.tr, style: robotoBold.copyWith(color: Colors.grey.shade700)),
+                        ),
+                      ]),
+                    ) : const SizedBox(),
+
+                  ]),
+                )),
+
+                bottomView(tripDetailsModel, total, taxInclude),
+              ]),
+            ),
 
           ),
         ) : const Center(child: CircularProgressIndicator());
