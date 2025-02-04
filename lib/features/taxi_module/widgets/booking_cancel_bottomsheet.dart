@@ -14,9 +14,12 @@ class BookingCancelBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(children: [
-
-      Column(children: [
+    return Container(
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
+      ),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
 
         Container(width: 33, height: 4.0,
           margin: const EdgeInsets.only(top: 17),
@@ -97,6 +100,6 @@ class BookingCancelBottomSheet extends StatelessWidget {
           ]),
         ),
       ]),
-    ]);
+    );
   }
 }

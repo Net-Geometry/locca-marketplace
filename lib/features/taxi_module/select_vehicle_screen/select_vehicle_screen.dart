@@ -56,125 +56,140 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
         builder: (taxiHomeController) {
           return Column(children: [
 
-            Expanded(
-              child: SingleChildScrollView(
-                controller: _scrollController,
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                child: Column(children: [
+            Expanded(child: CustomScrollView(controller: _scrollController, slivers: [
 
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
-                  //trip info
-                  TripFromToCard(fromAddress: widget.fromAddress!, toAddress: widget.toAddress!, showTitle: true, searchName: searchName),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Text('vehicle_list'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-
-                    taxiHomeController.selectedCarsModel != null ? Row(children: [
-                      Container(
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          border: Border.all(color: Theme.of(context).primaryColor, width: 1),
-                        ),
-                        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                        child: GestureDetector(
-                          onTap: () {
-                            Get.to(()=> const SearchVehicleScreen())?.then((value) async {
-                              if(value != null) {
-                                setState(() {
-                                  searchName = value;
-                                });
-                                await taxiHomeController.getSelectedCars(offset: 1, name: searchName);
-                              }
-                            });
-                          },
-                          child: Icon(Icons.search, size: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),
-                        ),
-                      ),
-                      const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                      Container(
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          border: Border.all(color: Theme.of(context).primaryColor, width: 1),
-                        ),
-                        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                        child: InkWell(
-                          onTap: () {
-                            double? maxPrice = taxiHomeController.selectedCarsModel?.maxPrice??1000;
-                            double? minPrice = taxiHomeController.selectedCarsModel?.minPrice??0;
-                            Get.bottomSheet(
-                              VehicleFilterWidget(searchCarName: searchName, minPrice: minPrice, maxPrice: maxPrice, tripType: taxiHomeController.tripType),
-                              backgroundColor: Colors.transparent, isScrollControlled: true,
-                            );
-                          },
-                          child: Icon(Icons.filter_list_outlined, size: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),
-                        ),
-                      )
-                    ]) : const SizedBox(),
-                  ]),
-                  const SizedBox(height: 12),
-
-                  //search found heading
-                  searchName.isNotEmpty ? Container(
-                    margin: const EdgeInsets.only(bottom: 3),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                      color: Colors.white,
-                      boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 1))],
-                    ),
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-
-                      Expanded(
-                        child: RichText(maxLines: 1, overflow: TextOverflow.ellipsis, text: TextSpan(children: <TextSpan>[
-
-                          TextSpan(text: '${taxiHomeController.selectedCarsModel?.totalSize??0} ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black)),
-
-                          TextSpan(text: 'result_found_for'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey)),
-
-                          TextSpan(text: ' $searchName', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black))
-
-                        ])),
-                      ),
-
-                      InkWell(
-                        onTap: () async {
-                          setState(() {
-                            searchName = '';
-                          });
-                          await taxiHomeController.getSelectedCars(offset: 1, name: null);
-                        },
-                        child: Icon(Icons.close, size: Dimensions.fontSizeExtraLarge, color: Colors.grey),
-                      ),
-                    ]),
-                  ) : const SizedBox(),
-
-                  taxiHomeController.selectedCarsModel != null ? taxiHomeController.selectedCarsModel!.vehicles!.isNotEmpty ? PaginatedListView(
-                    scrollController: _scrollController,
-                    totalSize: taxiHomeController.selectedCarsModel!.totalSize,
-                    offset: taxiHomeController.selectedCarsModel!.offset,
-                    onPaginate: (int? offset) async => await taxiHomeController.getSelectedCars(offset: offset!, name: searchName),
-                    itemView: ListView.builder(
-                      scrollDirection: Axis.vertical,
-                      itemCount: taxiHomeController.selectedCarsModel!.vehicles!.length,
-                      padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return VehicleCard(vehicle: taxiHomeController.selectedCarsModel!.vehicles![index], index: index, fromSelectVehicleScreen: true);
-                      },
-                    ),
-                  ) : NoDataScreen(text: 'no_vehicle_available'.tr) : const Center(child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: 100),
-                    child: CircularProgressIndicator(),
-                  )),
-
-                ]),
+              SliverToBoxAdapter(
+                child: Container(
+                  color: Theme.of(context).cardColor,
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                  child: TripFromToCard(fromAddress: widget.fromAddress!, toAddress: widget.toAddress!, showTitle: true, searchName: searchName),
+                ),
               ),
-            ),
+
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: SliverDelegate(
+                  height: searchName.isNotEmpty ? 90 : 50,
+                  child: Container(
+                    width: 600, height: searchName.isNotEmpty ? 90 : 50,
+                    color: Theme.of(context).colorScheme.surface,
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                    child: Column(
+                      children: [
+
+                        searchName.isNotEmpty ? Container(
+                          margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            color: Colors.white,
+                            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 1))],
+                          ),
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                            Expanded(
+                              child: RichText(maxLines: 1, overflow: TextOverflow.ellipsis, text: TextSpan(children: <TextSpan>[
+
+                                TextSpan(text: '${taxiHomeController.selectedCarsModel?.totalSize??0} ', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black)),
+
+                                TextSpan(text: 'result_found_for'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey)),
+
+                                TextSpan(text: ' $searchName', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black))
+
+                              ])),
+                            ),
+
+                            InkWell(
+                              onTap: () async {
+                                setState(() {
+                                  searchName = '';
+                                });
+                                await taxiHomeController.getSelectedCars(offset: 1, name: null);
+                              },
+                              child: Icon(Icons.close, size: Dimensions.fontSizeExtraLarge, color: Colors.grey),
+                            ),
+                          ]),
+                        ) : const SizedBox(),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        Row(children: [
+                          Expanded(child: Text('vehicle_list'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault))),
+
+                          taxiHomeController.selectedCarsModel != null ? Row(children: [
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                border: Border.all(color: Theme.of(context).primaryColor, width: 1),
+                              ),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                              child: GestureDetector(
+                                onTap: () {
+                                  Get.to(()=> const SearchVehicleScreen())?.then((value) async {
+                                    if(value != null) {
+                                      setState(() {
+                                        searchName = value;
+                                      });
+                                      await taxiHomeController.getSelectedCars(offset: 1, name: searchName);
+                                    }
+                                  });
+                                },
+                                child: Icon(Icons.search, size: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),
+                              ),
+                            ),
+                            const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                border: Border.all(color: Theme.of(context).primaryColor, width: 1),
+                              ),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                              child: InkWell(
+                                onTap: () {
+                                  double? maxPrice = taxiHomeController.selectedCarsModel?.maxPrice??1000;
+                                  double? minPrice = taxiHomeController.selectedCarsModel?.minPrice??0;
+                                  Get.bottomSheet(
+                                    VehicleFilterWidget(searchCarName: searchName, minPrice: minPrice, maxPrice: maxPrice, tripType: taxiHomeController.tripType),
+                                    backgroundColor: Colors.transparent, isScrollControlled: true,
+                                  );
+                                },
+                                child: Icon(Icons.filter_list_outlined, size: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),
+                              ),
+                            )
+                          ]) : const SizedBox(),
+                        ]),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+
+              SliverToBoxAdapter(
+                child: taxiHomeController.selectedCarsModel != null ? taxiHomeController.selectedCarsModel!.vehicles!.isNotEmpty ? PaginatedListView(
+                  scrollController: _scrollController,
+                  totalSize: taxiHomeController.selectedCarsModel!.totalSize,
+                  offset: taxiHomeController.selectedCarsModel!.offset,
+                  onPaginate: (int? offset) async => await taxiHomeController.getSelectedCars(offset: offset!, name: searchName),
+                  itemView: ListView.builder(
+                    scrollDirection: Axis.vertical,
+                    itemCount: taxiHomeController.selectedCarsModel!.vehicles!.length,
+                    padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeLarge, left: Dimensions.paddingSizeLarge),
+                    // padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return VehicleCard(vehicle: taxiHomeController.selectedCarsModel!.vehicles![index], index: index, fromSelectVehicleScreen: true);
+                    },
+                  ),
+                ) : NoDataScreen(text: 'no_vehicle_available'.tr) : const Center(child: Padding(
+                  padding: EdgeInsets.symmetric(vertical: 100),
+                  child: CircularProgressIndicator(),
+                )),
+              ),
+
+            ])),
 
             GetBuilder<TaxiCartController>(
               builder: (taxiCartController) {
@@ -203,5 +218,28 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
         }
       ),
     );
+  }
+}
+
+class SliverDelegate extends SliverPersistentHeaderDelegate {
+  Widget child;
+  double height;
+
+  SliverDelegate({required this.child, this.height = 50});
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
+    return child;
+  }
+
+  @override
+  double get maxExtent => height;
+
+  @override
+  double get minExtent => height;
+
+  @override
+  bool shouldRebuild(SliverDelegate oldDelegate) {
+    return oldDelegate.maxExtent != height || oldDelegate.minExtent != height || child != oldDelegate.child;
   }
 }

@@ -93,7 +93,6 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
                           CustomInkWell(
                             onTap: ()=> Get.back(),
-                            // onTap: ()=> Get.to(()=> const TaxiCartScreen()),
                             radius: Dimensions.radiusSmall,
                             child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
                           ),
@@ -128,8 +127,10 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                             titleText: 'write_name'.tr,
                             inputType: TextInputType.name,
                             controller: guestNameTextEditingController,
+                            focusNode: guestNameNode,
                             nextFocus: guestNumberNode,
                             capitalization: TextCapitalization.words,
+                            required: true,
                           ),
                           const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -141,6 +142,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                             nextFocus: guestEmailNode,
                             inputType: TextInputType.phone,
                             isPhone: true,
+                            required: true,
                             onCountryChanged: (CountryCode countryCode) {
                               countryDialCode = countryCode.dialCode;
                             },
@@ -156,6 +158,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                             inputAction: TextInputAction.done,
                             inputType: TextInputType.emailAddress,
                             prefixIcon: Icons.mail,
+                            required: true,
                           ),
                           const SizedBox(height: Dimensions.paddingSizeLarge),
                         ]),
@@ -363,18 +366,19 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                       numberWithCountryCode = phoneValid.phone;
 
                       if(AuthHelper.isGuestLoggedIn() && guestNameTextEditingController.text.isEmpty) {
+                        guestNameNode.requestFocus();
                         showCustomSnackBar('please_enter_contact_person_name'.tr);
                       } else if(AuthHelper.isGuestLoggedIn() && guestNumberTextEditingController.text.isEmpty) {
+                        guestNumberNode.requestFocus();
                         showCustomSnackBar('please_enter_contact_person_number'.tr);
                       } else if(AuthHelper.isGuestLoggedIn() && !phoneValid.isValid) {
                         showCustomSnackBar('invalid_phone_number'.tr);
                       } else if (AuthHelper.isGuestLoggedIn() && guestEmailController.text.isEmpty) {
+                        guestEmailNode.requestFocus();
                         showCustomSnackBar('please_enter_contact_person_email'.tr);
                       } else {
                         DateTime selectedTime = DateConverter.dateTimeStringToDate(schedule);
                         String scheduleTime = DateConverter.formatDate(selectedTime);
-
-                        print('=====time 1 ::> $scheduleTime // ${DateConverter.isAfterCurrentDateTime(DateConverter.dateTimeStringToDate(schedule))}');
 
                         if(!DateConverter.isAfterCurrentDateTime(selectedTime)) {
                           selectedTime = DateTime.now();

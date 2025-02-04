@@ -16,6 +16,7 @@ import 'package:sixam_mart/features/taxi_module/widgets/booking_cancel_bottomshe
 import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/taxi_payment_bottom_sheet.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/confirm_booking_request_bottom_sheet.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/review_bottom_sheet.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 
@@ -169,9 +170,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                         //Cancel Booking Button
                         ElevatedButton(
                           onPressed: () {
-                            showModalBottomSheet(context: context,
-                              builder: (BuildContext context) => BookingCancelBottomSheet(tripId: tripDetailsModel.id!),
-                            );
+                            Get.bottomSheet(BookingCancelBottomSheet(tripId: tripDetailsModel.id!));
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Theme.of(context).disabledColor.withValues(alpha: 0.3),
@@ -257,9 +256,11 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
   }
 
   bool _canReview(List<VehicleIdentity> vehicleList) {
-    for (int i=0; i<vehicleList.length; i++) {
-      if(vehicleList[i].rating == null) {
-        return true;
+    if(AuthHelper.isLoggedIn()) {
+      for (int i = 0; i < vehicleList.length; i++) {
+        if (vehicleList[i].rating == null) {
+          return true;
+        }
       }
     }
     return false;

@@ -100,6 +100,7 @@ class NotificationHelper {
         }
       }
       else {
+        print('====notiifiifiiii> 6');
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin);
         if(AuthHelper.isLoggedIn()) {
           if(message.data['type'] != 'trip_status') {
@@ -109,8 +110,9 @@ class NotificationHelper {
 
           Get.find<NotificationController>().getNotificationList(true);
 
+          print('======checkkk> ${message.data['type'] == 'trip_status'} && ${message.data['order_id'] != ''} && ${message.data['order_id'] != null}');
           if(message.data['type'] == 'trip_status' && message.data['order_id'] != '' && message.data['order_id'] != null) {
-
+            print('====isSheet open: ${Get.isBottomSheetOpen!}');
             if(Get.isBottomSheetOpen!) {
               Get.back();
             }
@@ -121,6 +123,14 @@ class NotificationHelper {
             Get.find<TaxiOrderController>().getTripList(1, isRunning: false);
           }
 
+        } else if(message.data['type'] == 'trip_status' && message.data['order_id'] != '' && message.data['order_id'] != null) {
+          print('====isSheet open: ${Get.isBottomSheetOpen!}');
+          if(Get.isBottomSheetOpen!) {
+            Get.back();
+          }
+          if(Get.currentRoute.contains('/TaxiOrderDetailsScreen')) {
+            await Get.find<TaxiOrderController>().getTripDetails(int.parse(message.data['order_id']), willUpdate: false);
+          }
         }
       }
 

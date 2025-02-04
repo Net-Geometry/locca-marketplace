@@ -19,7 +19,6 @@ import 'package:sixam_mart/common/widgets/footer_view.dart';
 
 class GuestTrackOrderInputViewWidget extends StatefulWidget {
   final int? selectType;
-  // final Function(int i) callback;
   const GuestTrackOrderInputViewWidget({super.key, this.selectType = 0});
 
   @override
@@ -199,7 +198,7 @@ class _GuestTrackOrderInputViewWidgetState extends State<GuestTrackOrderInputVie
                       } else {
                         taxiOrderController.getTripDetails(int.parse(orderId), phone: numberWithCountryCode).then((success) {
                           if(success) {
-                            Get.to(TaxiOrderDetailsScreen(tripId: int.parse(orderId), phone: numberWithCountryCode));
+                            Get.to(()=> TaxiOrderDetailsScreen(tripId: int.parse(orderId), phone: numberWithCountryCode));
                           }
                         });
                       }

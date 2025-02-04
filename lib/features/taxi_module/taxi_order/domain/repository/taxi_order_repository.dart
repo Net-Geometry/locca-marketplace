@@ -45,7 +45,7 @@ class TaxiOrderRepository implements TaxiOrderRepositoryInterface {
   Future<TripDetailsModel?> getTripDetails({required int id, String? phone}) async {
     TripDetailsModel? tripDetailsModel;
 
-    Response response = await apiClient.getData('${AppConstants.tripDetailsUri}?trip_id=$id${!AuthHelper.isLoggedIn() ? '&guest_id=${AuthHelper.getGuestId()}' : phone != null ? '&contact_number=$phone' : ''}');
+    Response response = await apiClient.getData('${AppConstants.tripDetailsUri}?trip_id=$id${!AuthHelper.isLoggedIn() ? '&guest_id=${AuthHelper.getGuestId()}${phone != null ? '&contact_number=$phone' : ''}' : ''}');
     if (response.statusCode == 200) {
       tripDetailsModel = TripDetailsModel.fromJson(response.body);
     }
