@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
@@ -110,14 +111,16 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                             child: Row( mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
 
                               RichText(text: TextSpan(children: <TextSpan>[
-                                TextSpan(text: PriceConverter.convertPrice(taxiHomeController.minPrice), style: robotoRegular.copyWith(color: Colors.black, fontSize: 14)),
+                                TextSpan(text: taxiHomeController.minPrice > 100000 ? PriceConverter.convertPrice(0, formatedStringPrice: NumberFormat.compact().format(taxiHomeController.minPrice)) : PriceConverter.convertPrice(taxiHomeController.minPrice),
+                                    style: robotoRegular.copyWith(color: Colors.black, fontSize: 14)),
                                 TextSpan(text: '/${widget.tripType == 'hourly' ? 'hr'.tr : 'km'.tr}', style: robotoRegular.copyWith(color: Colors.grey.shade600, fontSize: 14))])
                               ),
 
                               Container(width: 1, height: 23, color: const Color(0xFFCFD6E4)),
 
                               RichText(text: TextSpan(children: <TextSpan>[
-                                TextSpan(text: PriceConverter.convertPrice(taxiHomeController.maxPrice), style: robotoRegular.copyWith(color: Colors.black, fontSize: 14)),
+                                TextSpan(text: taxiHomeController.maxPrice > 100000 ? PriceConverter.convertPrice(0, formatedStringPrice: NumberFormat.compact().format(taxiHomeController.maxPrice)) : PriceConverter.convertPrice(taxiHomeController.maxPrice),
+                                    style: robotoRegular.copyWith(color: Colors.black, fontSize: 14)),
                                 TextSpan(text: '/${widget.tripType == 'hourly' ? 'hr'.tr : 'km'.tr}', style: robotoRegular.copyWith(color: Colors.grey.shade600, fontSize: 14))])
                               )],
                             ),

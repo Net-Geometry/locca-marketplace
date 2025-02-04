@@ -170,6 +170,7 @@ class TaxiHomeController extends GetxController implements GetxService {
       if (!_searchHistoryList.contains(name)) {
         _searchHistoryList.insert(0, name);
       }
+      _searchHistoryList = _searchHistoryList.take(5).toList();
       taxiHomeServiceInterface.saveSearchHistory(_searchHistoryList);
     }
     _tripType = Get.find<TaxiLocationController>().tripType;
@@ -302,7 +303,12 @@ class TaxiHomeController extends GetxController implements GetxService {
 
   Future<void> getPopularSearchList() async {
     _popularCarSuggestionModelList = [];
-    _popularCarSuggestionModelList = await taxiHomeServiceInterface.getPopularSearchList();
+    List<PopularCarSuggestionModel>? list = await taxiHomeServiceInterface.getPopularSearchList();
+    if(list != null) {
+      for (int i=0; i<(list.length>10 ? 10 : list.length); i++) {
+        _popularCarSuggestionModelList!.add(list[i]);
+      }
+    }
     update();
 
   }
