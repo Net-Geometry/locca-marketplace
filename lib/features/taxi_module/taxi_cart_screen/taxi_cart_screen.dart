@@ -56,40 +56,34 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-              child: Column(children: [
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text('trip_details'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
-                  Text('trip_details'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-
-                  InkWell(
-                    onTap: () {
-                      Get.to(()=> TaxiLocationScreen(
-                        fromAddress: AddressModel(
-                          addressType: taxiCartController.carCartModel!.userData!.pickupLocation!.locationType,
-                          address: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName,
-                          latitude: taxiCartController.carCartModel!.userData!.pickupLocation!.lat,
-                          longitude: taxiCartController.carCartModel!.userData!.pickupLocation!.lng,
-                        ),
-                        toAddress: AddressModel(
-                          addressType: taxiCartController.carCartModel!.userData!.destinationLocation!.locationType,
-                          address: taxiCartController.carCartModel!.userData!.destinationLocation!.locationName,
-                          latitude: taxiCartController.carCartModel!.userData!.destinationLocation!.lat,
-                          longitude: taxiCartController.carCartModel!.userData!.destinationLocation!.lng,
-                        ),
-                        userData: taxiCartController.carCartModel!.userData,
-                      ));
-                    },
-                    child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
-                  ),
-                ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 TripFromToCard(
                   fromAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.pickupLocation?.locationName??'', addressType: taxiCartController.carCartModel?.userData?.pickupLocation?.locationType),
                   toAddress: AddressModel(address: taxiCartController.carCartModel?.userData?.destinationLocation?.locationName??'', addressType:  taxiCartController.carCartModel?.userData?.destinationLocation?.locationType),
+                  fromCartOnClick: () {
+                    Get.to(()=> TaxiLocationScreen(
+                      fromAddress: AddressModel(
+                        addressType: taxiCartController.carCartModel!.userData!.pickupLocation!.locationType,
+                        address: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName,
+                        latitude: taxiCartController.carCartModel!.userData!.pickupLocation!.lat,
+                        longitude: taxiCartController.carCartModel!.userData!.pickupLocation!.lng,
+                      ),
+                      toAddress: AddressModel(
+                        addressType: taxiCartController.carCartModel!.userData!.destinationLocation!.locationType,
+                        address: taxiCartController.carCartModel!.userData!.destinationLocation!.locationName,
+                        latitude: taxiCartController.carCartModel!.userData!.destinationLocation!.lat,
+                        longitude: taxiCartController.carCartModel!.userData!.destinationLocation!.lng,
+                      ),
+                      userData: taxiCartController.carCartModel!.userData,
+                    ));
+                  },
                 ),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 

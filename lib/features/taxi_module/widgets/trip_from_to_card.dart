@@ -14,7 +14,8 @@ class TripFromToCard extends StatelessWidget {
   final AddressModel toAddress;
   final bool showTitle;
   final String? searchName;
-  const TripFromToCard({super.key, required this.fromAddress, required this.toAddress, this.showTitle = false, this.searchName});
+  final Function()? fromCartOnClick;
+  const TripFromToCard({super.key, required this.fromAddress, required this.toAddress, this.showTitle = false, this.searchName, this.fromCartOnClick});
 
   @override
   Widget build(BuildContext context) {
@@ -59,15 +60,28 @@ class TripFromToCard extends StatelessWidget {
           ),
 
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child: Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-              if(fromAddress.addressType != null && fromAddress.addressType!.isNotEmpty)
-                Text(fromAddress.addressType?.tr??'other'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                  if(fromAddress.addressType != null && fromAddress.addressType!.isNotEmpty)
+                    Text(fromAddress.addressType?.tr??'other'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
-              Text(
-                fromAddress.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,/* color: Theme.of(context).disabledColor*/),
+                  Text(
+                    fromAddress.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,/* color: Theme.of(context).disabledColor*/),
+                  ),
+                ]),
               ),
+
+              fromCartOnClick != null ? Padding(
+                padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
+                child: InkWell(
+                  onTap: fromCartOnClick,
+                  child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
+                ),
+              ) : const SizedBox(),
+
             ]),
           ),
         ]),
