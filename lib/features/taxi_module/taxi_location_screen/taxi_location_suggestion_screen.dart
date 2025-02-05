@@ -19,7 +19,8 @@ class TaxiLocationSuggestionScreen extends StatefulWidget {
   final AddressModel? toAddress;
   final UserData? userData;
   final VehicleModel? vehicle;
-  const TaxiLocationSuggestionScreen({super.key, this.mapController, this.fromAddress, this.toAddress, this.userData, this.vehicle});
+  final bool? isFromSelected;
+  const TaxiLocationSuggestionScreen({super.key, this.mapController, this.fromAddress, this.toAddress, this.userData, this.vehicle, this.isFromSelected = false});
 
   @override
   State<TaxiLocationSuggestionScreen> createState() => _TaxiLocationSuggestionScreenState();
@@ -41,7 +42,7 @@ class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScr
       Get.find<TaxiLocationController>().initialSetup();
       Get.find<TaxiLocationController>().getInitialLocation(widget.fromAddress ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
     }
-    Get.find<TaxiLocationController>().selectLocationType(isForm: false, willUpdate: false);
+    Get.find<TaxiLocationController>().selectLocationType(isForm: widget.isFromSelected!, willUpdate: false);
 
     Get.find<TaxiLocationController>().getHistoryAddresses();
   }

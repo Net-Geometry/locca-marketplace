@@ -130,7 +130,11 @@ class MapRecentSavedAddress extends StatelessWidget {
                   if(userData != null) {
                     Get.back();
                   } else {
-                    Get.to(()=> TaxiLocationScreen(userData: userData, vehicle: vehicle, fromSuggestionMap: true));
+                    Get.to(()=> TaxiLocationScreen(
+                      userData: userData, vehicle: vehicle, fromSuggestionMap: true, fromSuggestionScreen: true,
+                      fromAddress: taxiLocationController.isFormSelected ? null : taxiLocationController.fromAddress,
+                      toAddress: taxiLocationController.isFormSelected ? taxiLocationController.toAddress : null,
+                    ));
                   }
                 },
                 radius: Dimensions.radiusDefault,
