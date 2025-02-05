@@ -6,6 +6,7 @@ import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
+import 'package:sixam_mart/features/taxi_module/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -49,11 +50,15 @@ class _BannerWidgetState extends State<BannerWidget> {
                   decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
                   child: CustomInkWell(
                     onTap: () async {
-                      String url = taxiHomeController.taxiBannerModel!.banners![index].defaultLink??'';
-                      if (await canLaunchUrlString(url)) {
-                        await launchUrlString(url, mode: LaunchMode.externalApplication);
+                      if(taxiHomeController.taxiBannerModel!.banners![index].type == 'default') {
+                        String url = taxiHomeController.taxiBannerModel!.banners![index].link ?? '';
+                        if (await canLaunchUrlString(url)) {
+                          await launchUrlString(url, mode: LaunchMode.externalApplication);
+                        } else {
+                          showCustomSnackBar('unable_to_found_url'.tr);
+                        }
                       } else {
-                        showCustomSnackBar('unable_to_found_url'.tr);
+                        Get.to(()=> VendorDetailScreen(vendorId: taxiHomeController.taxiBannerModel!.banners![index].providerId));
                       }
                     },
                     radius: Dimensions.radiusLarge,
