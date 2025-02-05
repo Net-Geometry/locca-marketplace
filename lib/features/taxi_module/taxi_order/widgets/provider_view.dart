@@ -7,6 +7,7 @@ import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/screens/vendor_detail_screen.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -53,7 +54,7 @@ class ProviderView extends StatelessWidget {
             ]),
           ),
 
-          provider.chat! ? CustomInkWell(
+          provider.chat! && AuthHelper.isLoggedIn() ? CustomInkWell(
             onTap: () async {
               await Get.toNamed(RouteHelper.getChatRoute(
                 notificationBody: NotificationBodyModel(orderId: tripId, restaurantId: provider.id),
