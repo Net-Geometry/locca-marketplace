@@ -646,6 +646,10 @@ class TaxiLocationController extends GetxController implements GetxService {
       );
 
       bool inZone = false;
+      if(fromAddress) {
+        _inZone = false;
+      }
+
       if(response0.zoneIds.isNotEmpty && fromAddress) {
         inZone = await taxiLocationServiceInterface.checkInZone(address0.latitude.toString(), address0.longitude.toString(), response0.zoneIds[0]);
         _inZone = inZone;

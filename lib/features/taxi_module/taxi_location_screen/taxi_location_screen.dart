@@ -74,7 +74,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
         print('====it call fjkdjfi 4=====> ');
 
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
-        Future.delayed(const Duration(milliseconds: 400) , () async {
+        Future.delayed(const Duration(milliseconds: 200) , () async {
           Get.find<TaxiLocationController>().setFromToMarker(
             _mapController,
             from: LatLng(double.parse(widget.fromAddress!.latitude!), double.parse(widget.fromAddress!.longitude!)),
@@ -86,7 +86,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
         print('====it call fjkdjfi 5=====> ');
 
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
-        Future.delayed(const Duration(milliseconds: 400) , () async {
+        Future.delayed(const Duration(milliseconds: 200) , () async {
           Get.find<TaxiLocationController>().setFromToMarker(
             _mapController,
             from: LatLng(double.parse(widget.fromAddress!.latitude!), double.parse(widget.fromAddress!.longitude!)),
@@ -222,7 +222,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 child: SafeArea(
                   child: CustomButton(
-                    buttonText: !taxiLocationController.inZone ? 'service_not_available_in_this_area'.tr : widget.fromSuggestionMap! && !_isPicked /*&& (taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null)*/ ? 'pick_address'.tr : 'confirm'.tr,
+                    buttonText: !taxiLocationController.inZone ? 'service_not_available_in_this_area'.tr : widget.fromSuggestionMap! && !_isPicked ? 'pick_address'.tr : 'confirm'.tr,
                     isLoading: taxiLocationController.isButtonClick && taxiLocationController.isLoading,
                     onPressed: taxiLocationController.isLoading || !taxiLocationController.inZone ? null : () async {
                       taxiLocationController.buttonClicked(true);
