@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/selected_cars_model.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/taxi_provider_review_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/vendor_vehicle_category_model.dart';
@@ -52,6 +53,9 @@ class TaxiVendorController extends GetxController implements GetxService {
   List<Reviews>? _providerReviewList;
   List<Reviews>? get providerReviewList => _providerReviewList;
 
+  TaxiBannerModel? _vendorBannerModel;
+  TaxiBannerModel? get vendorBannerModel => _vendorBannerModel;
+
   void setCategoryId(int? id, {bool canUpdate = true}) {
     _categoryId = id;
     if(canUpdate) {
@@ -62,6 +66,12 @@ class TaxiVendorController extends GetxController implements GetxService {
   Future<void> getTaxiVendorDetails(int vendorId) async {
     _taxiVendor = null;
     _taxiVendor = await taxiVendorServiceInterface.getTaxiVendorDetails(id: vendorId);
+    update();
+  }
+
+  Future<void> getVendorBannerList(int id) async {
+    _vendorBannerModel = null;
+    _vendorBannerModel = await taxiVendorServiceInterface.getVendorBannerList(id: id);
     update();
   }
 

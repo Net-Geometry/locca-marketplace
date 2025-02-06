@@ -18,6 +18,8 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
+import '../widgets/provider_banner_widget.dart';
+
 class VendorDetailScreen extends StatefulWidget {
   final int? vendorId;
   const VendorDetailScreen({super.key, required this.vendorId});
@@ -36,6 +38,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
 
     Get.find<TaxiVendorController>().setCategoryId(null, canUpdate: false);
     Get.find<TaxiVendorController>().getTaxiVendorDetails(widget.vendorId!);
+    Get.find<TaxiVendorController>().getVendorBannerList(widget.vendorId!);
     Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: '', canUpdate: false);
     Get.find<TaxiVendorController>().getVendorVehicleCategoryList();
     Get.find<TaxiVendorController>().initFilterSetup(maxPrice: 0, willUpdate: false);
@@ -189,6 +192,8 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
 
                       ]),
                     ) : const SizedBox(),
+
+                    ProviderBannerWidget(taxiVendorController: vendorController),
 
                     searchName.isNotEmpty ? Container(
                       margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),

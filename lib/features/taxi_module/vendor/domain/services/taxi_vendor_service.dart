@@ -1,4 +1,5 @@
 import 'package:sixam_mart/features/taxi_module/home/domain/models/selected_cars_model.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/taxi_provider_review_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/vendor_vehicle_category_model.dart';
@@ -14,6 +15,12 @@ class TaxiVendorService implements TaxiVendorServiceInterface {
   @override
   Future<TaxiVendorModel?> getTaxiVendorDetails({required int id}) async{
     return await taxiVendorRepositoryInterface.getTaxiVendorDetails(id: id);
+
+  }
+
+  @override
+  Future<TaxiBannerModel?> getVendorBannerList({required int id}) async{
+    return await taxiVendorRepositoryInterface.getVendorBannerList(id: id);
 
   }
 
