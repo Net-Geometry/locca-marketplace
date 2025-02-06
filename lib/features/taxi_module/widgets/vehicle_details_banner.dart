@@ -56,12 +56,13 @@ class _VehicleDetailsBannerState extends State<VehicleDetailsBanner> {
         ),
 
         DiscountTag(
+          fromTop: 35,
           discount: widget.discount, discountType: widget.discountType,
           freeDelivery: false, isFloating: false,
         ),
 
         Positioned(
-          left: 0, top: 35,
+          left: 0, top: 10,
           child: NewTag(isNew: widget.taxiHomeController.vehicleDetailsModel!.newTag),
         ),
 

@@ -1432,7 +1432,7 @@
   "make_payment" : "Make Payment",
   "select_from_map" : "Select From Map",
   "pickup_address" : "Pickup Address",
-  "newly_arrived" : "Newly Arrived",
+  "new_arrival" : "New Arrival",
   "you_can_not_add_more_then" : "You can not add more then",
   "you_cannot_select_before_current_time" : "You can not select before current time",
   "overall_rating" : "Overall Rating",
@@ -1487,5 +1487,7 @@
   "max_trip" : "Max Trip",
   "max_vehicle" : "Max Vehicle",
   "clear_filter" : "Clear Filter",
-  "route_not_found" : "Route not found"
+  "route_not_found" : "Route not found",
+  "cars_available" : "cars available",
+  "invite" : "Invite"
 }

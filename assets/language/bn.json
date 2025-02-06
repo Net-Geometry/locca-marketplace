@@ -1431,7 +1431,7 @@
   "make_payment": "পেমেন্ট করুন",
   "select_from_map": "ম্যাপ থেকে নির্বাচন করুন",
   "pickup_address": "পিকআপ ঠিকানা",
-  "newly_arrived": "নতুন আগমন",
+  "new_arrival" : "নতুন আগমন",
   "you_can_not_add_more_then": "আপনি এর চেয়ে বেশি যোগ করতে পারবেন না",
   "you_cannot_select_before_current_time": "আপনি বর্তমান সময়ের আগে নির্বাচন করতে পারবেন না",
   "overall_rating": "সামগ্রিক রেটিং",

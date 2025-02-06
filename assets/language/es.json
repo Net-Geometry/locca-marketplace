@@ -1431,7 +1431,7 @@
   "make_payment": "Realizar pago",
   "select_from_map": "Seleccionar desde el mapa",
   "pickup_address": "Dirección de recogida",
-  "newly_arrived": "Recién llegado",
+  "new_arrival" : "Recién llegado",
   "you_can_not_add_more_then": "No puede agregar más de",
   "you_cannot_select_before_current_time": "No puede seleccionar antes de la hora actual",
   "overall_rating": "Calificación general",

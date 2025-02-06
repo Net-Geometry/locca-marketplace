@@ -13,9 +13,10 @@ class DiscountTag extends StatelessWidget {
   final bool inLeft;
   final bool? freeDelivery;
   final bool? isFloating;
+  final bool? fromTaxi;
   const DiscountTag({super.key,
     required this.discount, required this.discountType, this.fromTop = 10, this.fontSize, this.freeDelivery = false,
-    this.inLeft = true, this.isFloating = true,
+    this.inLeft = true, this.isFloating = true, this.fromTaxi = false,
   });
 
   @override
@@ -29,7 +30,8 @@ class DiscountTag extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.error,
-          borderRadius: BorderRadius.horizontal(
+          borderRadius: fromTaxi! ? const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), bottomRight: Radius.circular(Dimensions.radiusDefault))
+              : BorderRadius.horizontal(
             right: Radius.circular(isFloating! ? Dimensions.radiusLarge : inLeft ? Dimensions.radiusSmall : 0),
             left: Radius.circular(isFloating! ? Dimensions.radiusLarge : inLeft ? 0 : Dimensions.radiusSmall),
           ),

@@ -114,17 +114,18 @@ class _VehicleCardState extends State<VehicleCard> {
               child: Stack(children: [
 
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                   child: CustomImage(image: widget.vehicle.thumbnailFullUrl??'', fit: BoxFit.cover, width: double.infinity,),
                 ),
 
                 DiscountTag(
+                  fromTop: 0, fromTaxi: true, fontSize: Dimensions.fontSizeExtraSmall,
                   discount: discount, discountType: discountType,
                   freeDelivery: false, isFloating: false,
                 ),
 
                 Positioned(
-                  left: 0, top: 35,
+                  left: 0, top: 25,
                   child: NewTag(isNew: widget.vehicle.newTag),
                 ),
 
@@ -132,31 +133,50 @@ class _VehicleCardState extends State<VehicleCard> {
                 Positioned(
                   bottom: 10, right: 10,
                   child: Row(children: [
-
                     AnimatedContainer(
-                      width: isInfoExpanded ? 160 : 0,
-                      padding: const EdgeInsets.all(2),
+                      width: isInfoExpanded ? 115 : 25,
+                      padding: const EdgeInsets.all(1),
                       decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
                       duration: const Duration(milliseconds: 600),
-                      child: Text(
-                        '${'same_vehicle'.tr} ${widget.vehicle.vehicleIdentitiesCount??0} ${'quantity_available'.tr}',
-                        maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
-                      ),
-                    ),
-                    const SizedBox(width: 2),
+                      child: Row(
+                        children: [
 
-                    CustomInkWell(
-                      onTap: () {
-                        setState(() {
-                          isInfoExpanded = !isInfoExpanded;
-                        });
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-                        child: const Icon(Icons.info, size: 18, color: Colors.purple),
+                          SizedBox(width: isInfoExpanded ? Dimensions.paddingSizeExtraSmall : 0),
+                          Expanded(
+                            child: Text(
+                              '${widget.vehicle.vehicleIdentitiesCount??0} ${'cars_available'.tr}',
+                              maxLines: 1, overflow: TextOverflow.ellipsis,
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                            ),
+                          ),
+
+                          InkWell(
+                            highlightColor: Colors.transparent,
+                            onTap: () {
+                              setState(() {
+                                isInfoExpanded = !isInfoExpanded;
+                              });
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                              child: const Icon(Icons.info, size: 22, color: Colors.purple),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
+                    // const SizedBox(width: 2),
+                    // CustomInkWell(
+                    //   onTap: () {
+                    //     setState(() {
+                    //       isInfoExpanded = !isInfoExpanded;
+                    //     });
+                    //   },
+                    //   child: Container(
+                    //     decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                    //     child: const Icon(Icons.info, size: 18, color: Colors.purple),
+                    //   ),
+                    // ),
 
                   ]),
                 ),

@@ -130,6 +130,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                         margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
                         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                         decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                           border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
                         ),
@@ -141,10 +142,10 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                             Expanded(child: Text(vehicle.name??'', style: robotoBold, maxLines: 2, overflow: TextOverflow.ellipsis)),
 
                             Container(
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                border: Border.all(color: Theme.of(context).disabledColor, width: 0.3),
+                                //border: Border.all(color: Theme.of(context).disabledColor, width: 0.3),
                                 color: Theme.of(context).disabledColor.withValues(alpha: 0.15),
                               ),
                               child: Row(children: [
@@ -172,7 +173,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                             child: Text(
                               vehicle.description??'',
                               textAlign: TextAlign.start,
-                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5)),
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5)),
                             ),
                           ),
 

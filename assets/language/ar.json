@@ -1431,7 +1431,7 @@
   "make_payment": "قم بالدفع",
   "select_from_map": "اختر من الخريطة",
   "pickup_address": "عنوان الاستلام",
-  "newly_arrived": "وصول جديد",
+  "new_arrival" : "وصول جديد",
   "you_can_not_add_more_then": "لا يمكنك إضافة أكثر من",
   "you_cannot_select_before_current_time": "لا يمكنك الاختيار قبل الوقت الحالي",
   "overall_rating": "التقييم العام",

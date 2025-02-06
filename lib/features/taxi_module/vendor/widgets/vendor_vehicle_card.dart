@@ -100,19 +100,19 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
           Expanded(
             child: Container(
               margin: const EdgeInsets.only(top: 12),
-              child: ClipRRect(borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              child: ClipRRect(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 child: Stack(children: [
 
                   CustomImage(fit: BoxFit.cover, width: double.infinity, image: widget.vehicle.thumbnailFullUrl ?? ''),
 
                   DiscountTag(
-                    inLeft: false,
+                    fromTop: 0, fromTaxi: true, fontSize: Dimensions.fontSizeOverSmall,
                     discount: discount, discountType: discountType,
                     freeDelivery: false, isFloating: false,
                   ),
 
                   Positioned(
-                    left: 0, top: 10,
+                    left: 0, top: 25,
                     child: NewTag(isNew: widget.vehicle.newTag),
                   ),
 

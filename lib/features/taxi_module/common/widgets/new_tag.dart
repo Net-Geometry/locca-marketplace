@@ -12,10 +12,11 @@ class NewTag extends StatelessWidget {
     return isNew == 1 ? Container(
       decoration: const BoxDecoration(
         color: Colors.orange,
-        borderRadius: BorderRadius.horizontal(right: Radius.circular(Dimensions.radiusSmall)),
+        borderRadius: BorderRadius.only(bottomRight: Radius.circular(Dimensions.radiusDefault)),
+        // borderRadius: BorderRadius.horizontal(right: Radius.circular(Dimensions.radiusSmall)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
-      child: Text('newly_arrived'.tr, style: robotoMedium.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeExtraSmall)),
+      child: Text('new'.tr, style: robotoMedium.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeExtraSmall)),
     ) : const SizedBox();
   }
 }
