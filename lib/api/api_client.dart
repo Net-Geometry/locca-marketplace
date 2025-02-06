@@ -119,7 +119,13 @@ class ApiClient extends GetxService {
           ));
         }
       }
-      request.fields.addAll(body);
+      Map<String, String> newBody = {};
+      body.forEach((s, i) {
+        if(i.isNotEmpty) {
+          newBody.addAll({s: i});
+        }
+      });
+      request.fields.addAll(newBody);
       http.Response response = await http.Response.fromStream(await request.send());
       return handleResponse(response, uri, handleError);
     } catch (e) {
