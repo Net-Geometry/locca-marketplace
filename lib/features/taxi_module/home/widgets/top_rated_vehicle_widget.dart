@@ -27,7 +27,7 @@ class TopRatedVehicleWidget extends StatelessWidget {
                     }
                   ),
                 ),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                 SizedBox(
                   height: 210,

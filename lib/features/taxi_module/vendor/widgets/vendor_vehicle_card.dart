@@ -10,6 +10,7 @@ import 'package:sixam_mart/features/taxi_module/widgets/featured_item.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/string_extension.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 
@@ -161,16 +162,16 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(children: [
-                widget.vehicle.avgRating! > 0 ? FeatureItem(icon: Icons.star, text: widget.vehicle.avgRating?.toStringAsFixed(1)??'', iconColor: Colors.amber) : const SizedBox(),
+                widget.vehicle.avgRating! > 0 ? FeatureItem(image: Images.taxiStarIcon, text: widget.vehicle.avgRating?.toStringAsFixed(1)??'', iconColor: Colors.amber) : const SizedBox(),
                 SizedBox(width: widget.vehicle.avgRating! > 0 ? 16 : 0),
 
-                FeatureItem(icon: Icons.ac_unit, text: widget.vehicle.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
+                FeatureItem(image: Images.taxiACIcon, text: widget.vehicle.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                FeatureItem(icon: Icons.time_to_leave, text: widget.vehicle.type!.toTitleCase(), iconColor: Colors.grey),
+                FeatureItem(image: Images.taxiAutomaticIcon, text: widget.vehicle.type!.toTitleCase(), iconColor: Colors.grey),
                 const SizedBox(width: 16),
 
-                FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicle.seatingCapacity ?? ''} ${'seats'.tr}', iconColor: Colors.grey),
+                FeatureItem(image: Images.taxiSeatIcon, text: '${widget.vehicle.seatingCapacity ?? ''} ${'seats'.tr}', iconColor: Colors.grey),
                 const SizedBox(width: 16),
 
                 FeatureItem(icon: Icons.call_split_rounded, text: widget.vehicle.transmissionType?.toTitleCase() ?? '', iconColor: Colors.grey)],

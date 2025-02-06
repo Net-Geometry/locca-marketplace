@@ -11,6 +11,7 @@ import 'package:sixam_mart/features/taxi_module/vendor/screens/vendor_detail_scr
 import 'package:sixam_mart/features/taxi_module/widgets/featured_item.dart';
 import 'package:sixam_mart/helper/string_extension.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class HorizontalVehicleCard extends StatefulWidget {
@@ -57,14 +58,15 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                 ),
               ),
 
-              DiscountTag(
-                discount: discount, discountType: discountType,
-                freeDelivery: false, isFloating: false,
+              Positioned(
+                left: 0, top: 10,
+                child: NewTag(isNew: widget.vehicleModel.newTag),
               ),
 
-              Positioned(
-                left: 0, top: 35,
-                child: NewTag(isNew: widget.vehicleModel.newTag),
+              DiscountTag(
+                fromTop: 35,
+                discount: discount, discountType: discountType,
+                freeDelivery: false, isFloating: false,
               ),
 
               Positioned(
@@ -130,7 +132,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                     width: double.infinity,
                     child: Text(
                       '${widget.vehicleModel.provider?.name}',
-                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: 10,),
+                      style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5), fontSize: Dimensions.fontSizeExtraSmall),
                       textAlign: TextAlign.left, maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
 
@@ -147,16 +149,16 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                 scrollDirection: Axis.horizontal,
                 child: Row(mainAxisAlignment: MainAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
 
-                  widget.vehicleModel.avgRating! > 0 ? FeatureItem(icon: Icons.star, text: '${widget.vehicleModel.avgRating?.toStringAsFixed(1)}', iconColor: Colors.amber) : const SizedBox(),
+                  widget.vehicleModel.avgRating! > 0 ? FeatureItem(image: Images.taxiStarIcon, text: '${widget.vehicleModel.avgRating?.toStringAsFixed(1)}', iconColor: Colors.amber) : const SizedBox(),
                   SizedBox(width: widget.vehicleModel.avgRating! > 0 ? 16 : 0),
 
-                  FeatureItem(icon: Icons.ac_unit, text: widget.vehicleModel.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
+                  FeatureItem(image: Images.taxiACIcon, text: widget.vehicleModel.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
                   const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                  FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicleModel.type?.toTitleCase()}', iconColor: Colors.grey),
+                  FeatureItem(image: Images.taxiAutomaticIcon, text: '${widget.vehicleModel.type?.toTitleCase()}', iconColor: Colors.grey),
                   const SizedBox(width: 16),
 
-                  FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicleModel.seatingCapacity} ${"seats".tr}', iconColor: Colors.grey),
+                  FeatureItem(image: Images.taxiSeatIcon, text: '${widget.vehicleModel.seatingCapacity} ${"seats".tr}', iconColor: Colors.grey),
                 ]),
               ),
             ),

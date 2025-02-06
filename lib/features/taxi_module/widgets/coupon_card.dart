@@ -63,18 +63,21 @@ class CouponCard extends StatelessWidget {
 
                       Text(
                         '${couponModel.discount}${couponModel.discountType == 'percent' ? '%' : Get.find<SplashController>().configModel!.currencySymbol} ${'off'.tr}',
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), overflow: TextOverflow.ellipsis,
-                  ),
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), overflow: TextOverflow.ellipsis,
+                      ),
                     ]),
                   )),
-                  Expanded(flex: 3,child: InkWell(
+                  Expanded(flex: 3,child: Padding(
+                    padding: EdgeInsets.only(left: fromCouponScreen! ? Dimensions.paddingSizeLarge : 0),
+                    child: InkWell(
                       highlightColor: Colors.transparent,
-                    onTap: () {
-                      Clipboard.setData(ClipboardData(text: couponModel.code!));
-                      showCustomSnackBar('coupon_code_copied'.tr, isError: false, getXSnackBar: fromBottomSheet!);
-                    },
-                    child: Image.asset(Images.taxiCopyIcon, height: 20, width: 20)),
-                  ),
+                      onTap: () {
+                        Clipboard.setData(ClipboardData(text: couponModel.code!));
+                        showCustomSnackBar('coupon_code_copied'.tr, isError: false, getXSnackBar: fromBottomSheet!);
+                      },
+                      child: Image.asset(Images.taxiCopyIcon, height: 25, width: 25),
+                    ),
+                  )),
                 ]),
               ),
             ],

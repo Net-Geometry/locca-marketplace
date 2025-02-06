@@ -3,11 +3,12 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class FeatureItem extends StatelessWidget {
-  final IconData icon;
+  final IconData? icon;
+  final String? image;
   final String text;
   final Color iconColor;
 
-  const FeatureItem({super.key, required this.icon, required this.text, required this.iconColor,});
+  const FeatureItem({super.key, this.icon, this.image, required this.text, required this.iconColor,});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +23,8 @@ class FeatureItem extends StatelessWidget {
         child: Padding(padding: const EdgeInsets.all(4),
           child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.center, children: [
 
-            Icon(icon, size: 16, color: iconColor),
+            icon != null ? Icon(icon, size: 16, color: iconColor) : Image.asset(image??'', height: 10, width: 10, color: Theme.of(context).textTheme.bodyLarge!.color!),
+            SizedBox(width: icon != null ? 0 : 2),
 
             Text(' $text', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
 

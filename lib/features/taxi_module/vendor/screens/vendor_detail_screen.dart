@@ -167,7 +167,11 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                           radius: 5,
                           child: Container(
                             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(5), border: Border.all(color: Colors.grey.shade300, width: 1)),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(5),
+                              color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+                              border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.7), width: 1),
+                            ),
                             child: Text('view'.tr, style: robotoMedium.copyWith(fontSize: 14)),
                           ),
                         )

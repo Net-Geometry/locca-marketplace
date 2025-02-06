@@ -172,7 +172,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                             child: Text(
                               vehicle.description??'',
                               textAlign: TextAlign.start,
-                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5)),
                             ),
                           ),
 
