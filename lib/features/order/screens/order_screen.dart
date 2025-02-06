@@ -5,6 +5,7 @@ import 'package:sixam_mart/features/taxi_module/taxi_order/controllers/taxi_orde
 import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/trip_order_view_widget.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/taxi_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -36,13 +37,7 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
 
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
     selectTypeIndex = widget.index!;
-    if(Get.find<SplashController>().moduleList != null) {
-      for (var module in Get.find<SplashController>().moduleList!) {
-        if(module.moduleType == AppConstants.taxi) {
-          haveTaxiModule = true;
-        }
-      }
-    }
+    haveTaxiModule = TaxiHelper.haveTaxiModule();
 
     initCall();
   }
@@ -74,7 +69,7 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
             return Column(
               children: [
 
-                !ResponsiveHelper.isDesktop(context) ? Container(
+                haveTaxiModule && !ResponsiveHelper.isDesktop(context) ? Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
                     boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.1), blurRadius: 5, offset: Offset(0, 10))],
@@ -162,9 +157,9 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
                         alignment: Alignment.centerLeft,
                         child: TabBar(
                           controller: _tabController,
-                          isScrollable: true,
+                          isScrollable: haveTaxiModule ? true : false,
                           padding: EdgeInsets.zero,
-                          tabAlignment: TabAlignment.start,
+                          tabAlignment: haveTaxiModule ? TabAlignment.start : null,
                           indicatorColor: Theme.of(context).primaryColor,
                           indicatorWeight: 3,
                           labelColor: Theme.of(context).primaryColor,

@@ -61,10 +61,7 @@ class _VehicleCardState extends State<VehicleCard> {
     if(widget.carts != null) {
       quantity = widget.carts!.quantity!;
     }
-    // print('====quantity====> $quantity // $tripHourly // ${widget.vehicle.distancePrice}');
     priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
-    // priceWithDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
-    // print('=========price : ${priceWithoutDiscount}');
 
     return Container(
       margin: const EdgeInsets.only(top: 12),
@@ -91,23 +88,26 @@ class _VehicleCardState extends State<VehicleCard> {
             ]),
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(mainAxisAlignment: MainAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
 
-              widget.vehicle.avgRating! > 0 ? FeatureItem(icon: Icons.star, text: '${widget.vehicle.avgRating?.toStringAsFixed(2)}', iconColor: Colors.amber) : const SizedBox(),
-              SizedBox(width:  widget.vehicle.avgRating! > 0 ? 16 : 0),
+                widget.vehicle.avgRating! > 0 ? FeatureItem(icon: Icons.star, text: '${widget.vehicle.avgRating?.toStringAsFixed(1)}', iconColor: Colors.amber) : const SizedBox(),
+                SizedBox(width:  widget.vehicle.avgRating! > 0 ? 16 : 0),
 
-              FeatureItem(icon: Icons.ac_unit, text: widget.vehicle.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
-              const SizedBox(width: 16),
+                FeatureItem(icon: Icons.ac_unit, text: widget.vehicle.airCondition! ? 'ac'.tr : 'non_ac'.tr, iconColor: Colors.grey),
+                const SizedBox(width: 16),
 
-              FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicle.type?.toTitleCase()}', iconColor: Colors.grey),
-              const SizedBox(width: 16),
+                FeatureItem(icon: Icons.time_to_leave, text: '${widget.vehicle.type?.toTitleCase()}', iconColor: Colors.grey),
+                const SizedBox(width: 16),
 
-              FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicle.seatingCapacity??0} ${'seats'.tr}', iconColor: Colors.grey),
-              const SizedBox(width: 16),
+                FeatureItem(icon: Icons.people_alt_outlined, text: '${widget.vehicle.seatingCapacity??0} ${'seats'.tr}', iconColor: Colors.grey),
+                const SizedBox(width: 16),
 
-              FeatureItem(icon: Icons.local_gas_station_sharp, text: '${widget.vehicle.fuelType?.toTitleCase()}', iconColor: Colors.grey),
+                FeatureItem(icon: Icons.local_gas_station_sharp, text: '${widget.vehicle.fuelType?.toTitleCase()}', iconColor: Colors.grey),
 
-            ])),
+              ])),
+            ),
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Expanded(

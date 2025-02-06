@@ -4,6 +4,7 @@ import 'package:sixam_mart/features/taxi_module/common/models/trip_details_model
 import 'package:sixam_mart/features/taxi_module/common/models/trip_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/domain/services/taxi_order_service_interface.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/screens/taxi_payment_screen.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 
 class TaxiOrderController extends GetxController implements GetxService {
   final TaxiOrderServiceInterface taxiOrderServiceInterface;
@@ -125,7 +126,9 @@ class TaxiOrderController extends GetxController implements GetxService {
       Get.back();
       Get.to(()=> TaxiPaymentScreen(paymentUrl: response.body, orderId: id));
     }
-    Get.find<ProfileController>().getUserInfo();
+    if(AuthHelper.isLoggedIn()) {
+      Get.find<ProfileController>().getUserInfo();
+    }
     _isLoading = false;
     update();
     return response.statusCode == 200 && _paymentMethodIndex != 2;

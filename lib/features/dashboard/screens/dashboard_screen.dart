@@ -21,6 +21,7 @@ import 'package:sixam_mart/features/taxi_module/taxi_order/screens/taxi_order_sc
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/helper/taxi_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -187,7 +188,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                         child: GetBuilder<SplashController>(
                           builder: (splashController) {
                             bool isParcel = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isParcel!;
-                            bool isTaxiWithCache = (splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi) || (splashController.cacheModule != null && splashController.cacheModule!.moduleType.toString() == AppConstants.taxi);
+                            bool isTaxiWithCache = ((splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi) || (splashController.cacheModule != null && splashController.cacheModule!.moduleType.toString() == AppConstants.taxi)) && TaxiHelper.haveTaxiModule();
                             bool isTaxi = (splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi);
                             isParcel = isParcel && !isTaxiWithCache;
 
@@ -327,5 +328,7 @@ class DashboardScreenState extends State<DashboardScreen> {
     return Container(height: 3, decoration: BoxDecoration(color: status ? Theme.of(context).primaryColor
         : Theme.of(context).disabledColor.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(Dimensions.radiusDefault)));
   }
+
+
 }
 

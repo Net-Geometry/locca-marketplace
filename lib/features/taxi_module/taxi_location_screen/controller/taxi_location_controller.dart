@@ -210,6 +210,10 @@ class TaxiLocationController extends GetxController implements GetxService {
     _polyLines.clear();
   }
 
+  void fromToEnable() {
+    _showFromToMarker = true;
+  }
+
   void setAddressFromUpdate(AddressModel from, AddressModel to) {
     _showFromToMarker = true;
     _fromAddress = from;
@@ -411,13 +415,24 @@ class TaxiLocationController extends GetxController implements GetxService {
       mapController?.showMarkerInfoWindow(fromMarkerId);
     });
 
-    await generatePolyLines(from: from, to: to);
+    try{
+      await generatePolyLines(from: from, to: to);
+    }catch(e) {
+      await generatePolyLines(from: from, to: to);
+    }
+
 
     _distance = -1;
     _duration = -1;
     if(clickFromButton) {
-      _duration = await _getDistanceInKM(from, to, isDuration: true);
-      _distance = await _getDistanceInKM(from, to);
+      try {
+        _duration = await _getDistanceInKM(from, to, isDuration: true);
+        _distance = await _getDistanceInKM(from, to);
+      } catch(_) {
+        _duration = await _getDistanceInKM(from, to, isDuration: true);
+        _distance = await _getDistanceInKM(from, to);
+      }
+
     }
     if (kDebugMode) {
       print('--------------distance------ : $_distance');
@@ -460,59 +475,6 @@ class TaxiLocationController extends GetxController implements GetxService {
     _isLoading = false;
     update();
   }
-
-  // Adjust the camera to fit both markers horizontally using bearing
-  void _adjustCameraToFitMarkers1({required LatLng from, required LatLng to, GoogleMapController? mapController}) async {
-    // Create a LatLngBounds object to include both markers
-    LatLngBounds bounds = LatLngBounds(
-      southwest: LatLng(
-        min(from.latitude, to.latitude),
-        min(from.longitude, to.longitude),
-      ),
-      northeast: LatLng(
-        max(from.latitude, to.latitude),
-        max(from.longitude, to.longitude),
-      ),
-    );
-
-    // Calculate the bearing between the two markers
-    double bearing = _calculateBearing(to, from);
-
-    // Animate the camera to fit the bounds and apply the bearing
-    mapController?.animateCamera(
-      CameraUpdate.newCameraPosition(
-        CameraPosition(
-          target: LatLng(
-            (from.latitude + to.latitude) / 2,
-            (from.longitude + to.longitude) / 2,
-          ),
-          zoom: 10, // Adjust zoom level as needed
-          bearing: bearing, // Apply the calculated bearing
-        ),
-      ),
-    );
-  }
-
-  // Calculate the bearing between two LatLng points
-  double _calculateBearing(LatLng start, LatLng end) {
-    double startLat = start.latitude * (pi / 180);
-    double startLng = start.longitude * (pi / 180);
-    double endLat = end.latitude * (pi / 180);
-    double endLng = end.longitude * (pi / 180);
-
-    double dLng = endLng - startLng;
-
-    double y = sin(dLng) * cos(endLat);
-    double x = cos(startLat) * sin(endLat) - sin(startLat) * cos(endLat) * cos(dLng);
-
-    double bearing = atan2(y, x);
-    bearing = bearing * (180 / pi);
-    bearing = (bearing + 360) % 360;
-    print('===s=s=bearing: $bearing');
-
-    return bearing;
-  }
-
 
   double _getBearing(LatLng start, LatLng end) {
     double lat1 = start.latitude * pi / 180;

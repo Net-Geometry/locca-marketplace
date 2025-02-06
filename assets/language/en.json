@@ -1367,7 +1367,7 @@
   "confirm_booking": "Confirm Booking",
   "wishlist": "Wishlist",
   "please_select_pickup_time": "Please select pickup time",
-  "another_vendors_car_exist_in_your_cart": "Another vendor's car exist in your cart",
+  "another_vendors_car_exist_in_your_cart": "Selecting a vehicle from another provider will remove all vehicles from the cart and add the new one.",
   "pick_time": "Pick time",
   "need_minimum_purchase_is": "Need minimum purchase is",
   "based_on": "Based on",
@@ -1485,5 +1485,7 @@
   "maximum_pickup_time_can_not_be_empty" : "Maximum pickup time can not be empty",
   "maximum_pickup_time_can_not_be_smaller_then_minimum_pickup_time" : "Maximum pickup time can not be smaller then minimum pickup time",
   "max_trip" : "Max Trip",
-  "max_vehicle" : "Max Vehicle"
+  "max_vehicle" : "Max Vehicle",
+  "clear_filter" : "Clear Filter",
+  "route_not_found" : "Route not found"
 }

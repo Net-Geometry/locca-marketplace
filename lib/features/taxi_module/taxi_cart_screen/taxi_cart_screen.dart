@@ -11,6 +11,7 @@ import 'package:sixam_mart/features/taxi_module/helper/taxi_price_helper.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/taxi_checkout_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_suggestion_screen.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/trip_from_to_card.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/vehicle_card.dart';
@@ -121,15 +122,17 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                   },
                 ) : Center(child: Text('cart_is_empty'.tr)),
 
-                InkWell(
-                  onTap: (){
-                    if(taxiCartController.cartList.isNotEmpty) {
-                      Get.to(() => VendorDetailScreen(vendorId: taxiCartController.cartList[0].vehicle!.providerId));
-                    } else {
-                      Get.back();
-                    }
-                  },
-                  child: Text('add_more_vehicle'.tr, style: robotoBold.copyWith(fontSize: 14, color: Theme.of(context).primaryColor)),
+                Center(
+                  child: InkWell(
+                    onTap: (){
+                      if(taxiCartController.cartList.isNotEmpty) {
+                        Get.to(() => VendorDetailScreen(vendorId: taxiCartController.cartList[0].vehicle!.providerId));
+                      } else {
+                        Get.back();
+                      }
+                    },
+                    child: Text('add_more_vehicle'.tr, style: robotoBold.copyWith(fontSize: 14, color: Theme.of(context).primaryColor)),
+                  ),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
               ]),

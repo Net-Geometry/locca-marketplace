@@ -219,7 +219,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
               });
             },
           ),
-        ) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid' && _canReview(tripDetailsModel.vehicleIdentity??[]) && tripDetailsModel.provider!.reviewSection! ? Padding(
+        ) : tripDetailsModel.tripStatus == TripStatusEnum.completed.name && tripDetailsModel.paymentStatus == 'paid' && _canReview(tripDetailsModel.vehicleIdentity??[]) && tripDetailsModel.provider!.reviewSection! && AuthHelper.isLoggedIn() ? Padding(
           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
           child: Row(children: [
             Expanded(

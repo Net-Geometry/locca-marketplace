@@ -1366,7 +1366,7 @@
   "confirm_booking": "বুকিং নিশ্চিত করুন",
   "wishlist": "ইচ্ছেতালিকা",
   "please_select_pickup_time": "পিকআপ সময় নির্বাচন করুন",
-  "another_vendors_car_exist_in_your_cart": "আপনার কার্টে অন্য বিক্রেতার গাড়ি রয়েছে",
+  "another_vendors_car_exist_in_your_cart": "অন্য প্রদানকারীর থেকে একটি যানবাহন নির্বাচন করলে কার্ট থেকে সমস্ত যানবাহন সরানো হবে এবং নতুন একটি যোগ করা হবে।",
   "pick_time": "সময় নির্বাচন করুন",
   "need_minimum_purchase_is": "সর্বনিম্ন ক্রয় প্রয়োজন",
   "based_on": "ভিত্তিক",

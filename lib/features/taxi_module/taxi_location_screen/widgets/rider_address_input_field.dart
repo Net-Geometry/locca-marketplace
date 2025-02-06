@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/common/widgets/custom_debounce_widget.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/location/domain/models/prediction_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
@@ -41,15 +40,12 @@ class RiderAddressInputField extends StatelessWidget {
                 child: showInMapView! ? InkWell(
                   onTap: () async {
                     taxiLocationController.selectLocationType(isForm: isFormAddress);
-                    print('=====route=====>> ${Get.currentRoute} // ${Get.previousRoute} // $fromSuggestionScreen');
                     if(fromSuggestionScreen!) {
-                      print('=====router 1');
                       await taxiLocationController.clearAddress(isFormAddress);
                       Get.back();
                     } else {
-                      print('=====router 2');
                       await taxiLocationController.clearAddress(isFormAddress);
-                      Get.off(() => TaxiLocationSuggestionScreen(mapController: mapController, userData: userData, vehicle: vehicle));
+                      Get.off(() => TaxiLocationSuggestionScreen(mapController: mapController, userData: userData, vehicle: vehicle, isFromSelected: isFormAddress));
                     }
                   },
                   child: Padding(

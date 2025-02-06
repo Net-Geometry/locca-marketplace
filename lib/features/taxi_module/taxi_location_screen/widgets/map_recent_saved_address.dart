@@ -1,17 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
-import 'package:sixam_mart/features/location/widgets/permission_dialog_widget.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
-import 'package:sixam_mart/features/taxi_module/widgets/recent_address_card.dart';
-import 'package:sixam_mart/features/taxi_module/widgets/saved_address_card.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -135,7 +130,11 @@ class MapRecentSavedAddress extends StatelessWidget {
                   if(userData != null) {
                     Get.back();
                   } else {
-                    Get.to(()=> TaxiLocationScreen(userData: userData, vehicle: vehicle, fromSuggestionMap: true));
+                    Get.to(()=> TaxiLocationScreen(
+                      userData: userData, vehicle: vehicle, fromSuggestionMap: true, fromSuggestionScreen: true,
+                      fromAddress: taxiLocationController.isFormSelected ? null : taxiLocationController.fromAddress,
+                      toAddress: taxiLocationController.isFormSelected ? taxiLocationController.toAddress : null,
+                    ));
                   }
                 },
                 radius: Dimensions.radiusDefault,
@@ -154,20 +153,6 @@ class MapRecentSavedAddress extends StatelessWidget {
         }
       ),
     );
-  }
-
-  void _checkPermission(Function onTap) async {
-    LocationPermission permission = await Geolocator.checkPermission();
-    if(permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-    }
-    if(permission == LocationPermission.denied) {
-      showCustomSnackBar('you_have_to_allow'.tr);
-    }else if(permission == LocationPermission.deniedForever) {
-      Get.dialog(const PermissionDialogWidget());
-    }else {
-      onTap();
-    }
   }
 
 }
