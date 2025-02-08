@@ -5,6 +5,7 @@ import 'package:sixam_mart/features/language/controllers/language_controller.dar
 import 'package:sixam_mart/features/taxi_module/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_vertical_dotted_line.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_result_screen.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_location_screen/widgets/taxi_location_result_bottom_sheet.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -43,7 +44,7 @@ class TripFromToCard extends StatelessWidget {
                       borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusLarge), topRight: Radius.circular(Dimensions.radiusLarge),)
                     ),
                     padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-                    child: TaxiLocationResultScreen(fromBottomSheet: true, searchName: searchName),
+                    child: TaxiLocationResultBottomSheet(searchName: searchName),
                   ),
                   backgroundColor: Colors.transparent, isScrollControlled: true,
                 );
