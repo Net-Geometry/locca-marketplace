@@ -26,10 +26,11 @@ class VehicleCard extends StatefulWidget {
   final VehicleModel vehicle;
   final Carts? carts;
   final int index;
-  final bool? fromFavourite;
+  final bool fromFavourite;
   final bool? isCartHourly;
   final bool? fromSelectVehicleScreen;
-  const VehicleCard({super.key, required this.vehicle, this.carts, required this.index, this.fromFavourite = false, this.isCartHourly, this.fromSelectVehicleScreen = false});
+  final bool isWished;
+  const VehicleCard({super.key, required this.vehicle, this.carts, required this.index, this.fromFavourite = false, this.isCartHourly, this.fromSelectVehicleScreen = false, this.isWished = false});
 
   @override
   State<VehicleCard> createState() => _VehicleCardState();
@@ -64,7 +65,7 @@ class _VehicleCardState extends State<VehicleCard> {
     priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
 
     return Container(
-      margin: const EdgeInsets.only(top: 12),
+      margin: const EdgeInsets.only(bottom: 12),
       height: 320,
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -80,7 +81,8 @@ class _VehicleCardState extends State<VehicleCard> {
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            widget.isWished ? Text(widget.vehicle.name??'', style: robotoMedium.copyWith(fontSize: 14, fontWeight: FontWeight.bold,), textAlign: TextAlign.left)
+                : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(widget.carts != null ? widget.carts?.provider?.name??'' : widget.vehicle.provider?.name??'', style: robotoRegular.copyWith(color: Colors.grey, fontSize: 10,), textAlign: TextAlign.left,),
               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
@@ -131,22 +133,24 @@ class _VehicleCardState extends State<VehicleCard> {
 
                 if(widget.vehicle.vehicleIdentitiesCount != null && widget.vehicle.vehicleIdentitiesCount! > 1)
                 Positioned(
-                  bottom: 10, right: 10,
+                  bottom: 20, right: 5,
                   child: Row(children: [
                     AnimatedContainer(
-                      width: isInfoExpanded ? 115 : 25,
+                      width: isInfoExpanded ? 125 : 25,
                       padding: const EdgeInsets.all(1),
                       decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
                       duration: const Duration(milliseconds: 600),
                       child: Row(
                         children: [
 
-                          SizedBox(width: isInfoExpanded ? Dimensions.paddingSizeExtraSmall : 0),
                           Expanded(
-                            child: Text(
-                              '${widget.vehicle.vehicleIdentitiesCount??0} ${'cars_available'.tr}',
-                              maxLines: 1, overflow: TextOverflow.ellipsis,
-                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 5),
+                              child: Text(
+                                '${widget.vehicle.vehicleIdentitiesCount??0} ${'vehicles_available'.tr}',
+                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                              ),
                             ),
                           ),
 
@@ -203,7 +207,7 @@ class _VehicleCardState extends State<VehicleCard> {
                 ]),
               ]),
 
-             widget.fromFavourite! ? TaxiAddFavouriteView(
+             widget.fromFavourite ? TaxiAddFavouriteView(
                favIconSize: 25,
                vehicle: widget.vehicle,
              ) : GetBuilder<TaxiCartController>(

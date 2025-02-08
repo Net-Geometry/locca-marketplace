@@ -1488,6 +1488,6 @@
   "max_vehicle" : "Max Vehicle",
   "clear_filter" : "Clear Filter",
   "route_not_found" : "Route not found",
-  "cars_available" : "cars available",
+  "vehicles_available" : "vehicles available",
   "invite" : "Invite"
 }

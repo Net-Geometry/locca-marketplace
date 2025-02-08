@@ -116,7 +116,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
                     child: NewTag(isNew: widget.vehicle.newTag),
                   ),
 
-                  Positioned(
+                  /*Positioned(
                     bottom: 5, right: 5,
                     child: widget.vehicle.vehicleIdentitiesCount! > 1 ? Row(children: [
 
@@ -142,6 +142,48 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
                         child: Container(
                           decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
                           child: Icon(Icons.info, size: 18, color: Colors.deepPurpleAccent.shade100),
+                        ),
+                      ),
+
+                    ]) : const SizedBox(),
+                  ),*/
+
+                  Positioned(
+                    bottom: 10, right: 5,
+                    child: widget.vehicle.vehicleIdentitiesCount! > 1 ? Row(children: [
+
+                      AnimatedContainer(
+                        width: isInfoExpanded ? 125 : 25,
+                        padding: const EdgeInsets.all(1),
+                        decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                        duration: const Duration(milliseconds: 600),
+                        child: Row(
+                          children: [
+
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 5),
+                                child: Text(
+                                  '${widget.vehicle.vehicleIdentitiesCount!} ${'vehicles_available'.tr}',
+                                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                                ),
+                              ),
+                            ),
+
+                            InkWell(
+                              highlightColor: Colors.transparent,
+                              onTap: () {
+                                setState(() {
+                                  isInfoExpanded = !isInfoExpanded;
+                                });
+                              },
+                              child: Container(
+                                decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+                                child: const Icon(Icons.info, size: 22, color: Colors.purple),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
 

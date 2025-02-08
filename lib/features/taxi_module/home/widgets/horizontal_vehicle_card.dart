@@ -86,19 +86,21 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                 child: widget.vehicleModel.vehicleIdentitiesCount! > 1 ? Row(children: [
 
                   AnimatedContainer(
-                    width: isInfoExpanded ? 115 : 25,
+                    width: isInfoExpanded ? 125 : 25,
                     padding: const EdgeInsets.all(1),
                     decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
                     duration: const Duration(milliseconds: 600),
                     child: Row(
                       children: [
 
-                        SizedBox(width: isInfoExpanded ? Dimensions.paddingSizeExtraSmall : 0),
                         Expanded(
-                          child: Text(
-                            '${widget.vehicleModel.vehicleIdentitiesCount!} ${'cars_available'.tr}',
-                            maxLines: 1, overflow: TextOverflow.ellipsis,
-                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 5),
+                            child: Text(
+                              '${widget.vehicleModel.vehicleIdentitiesCount!} ${'vehicles_available'.tr}',
+                              maxLines: 1, overflow: TextOverflow.ellipsis,
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                            ),
                           ),
                         ),
 

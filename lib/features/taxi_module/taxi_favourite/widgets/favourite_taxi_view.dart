@@ -47,7 +47,7 @@ class _FavouriteTaxiViewState extends State<FavouriteTaxiView> {
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           mainAxisSpacing: Dimensions.paddingSizeSmall,
-          mainAxisExtent: widget.isProvider ? 280 : 350,
+          mainAxisExtent: widget.isProvider ? 280 : 320,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
@@ -57,7 +57,7 @@ class _FavouriteTaxiViewState extends State<FavouriteTaxiView> {
         itemBuilder: (context, index) {
           return widget.providers != null && widget.isProvider
               ? FavouriteVendorCard(provider: widget.providers![index]!)
-              : VehicleCard(vehicle: widget.vehicles![index]!, index: index, fromFavourite: true);
+              : VehicleCard(vehicle: widget.vehicles![index]!, index: index, fromFavourite: true, isWished: true);
         },
       ) : NoDataScreen(text: widget.noDataText ?? 'no_vehicle_available'.tr,)
           : GridView.builder(

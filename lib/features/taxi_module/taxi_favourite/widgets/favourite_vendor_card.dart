@@ -18,7 +18,7 @@ class FavouriteVendorCard extends StatelessWidget {
   Widget build(BuildContext context) {
 
     return Container(
-        margin: const EdgeInsets.only(top: 10),
+        //margin: const EdgeInsets.only(top: 10),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -63,11 +63,11 @@ class FavouriteVendorCard extends StatelessWidget {
                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                     Padding(padding: const EdgeInsets.only(top:18),
-                      child: Text(provider!.name ?? '', style: robotoBold.copyWith(fontSize: 13, color: Colors.grey.shade700)),
+                      child: Text(provider?.name ?? '', style: robotoBold.copyWith(fontSize: 13, color: Colors.grey.shade700)),
                     ),
 
                     Padding(padding: const EdgeInsets.symmetric(vertical: 7),
-                      child: Text(provider!.name ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey.shade700)),
+                      child: Text(provider?.address ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey.shade700)),
                     )
                   ])
                 ]),
