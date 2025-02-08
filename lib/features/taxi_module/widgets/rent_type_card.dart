@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_icon_layout.dart';
-
-import '../../../util/dimensions.dart';
-import '../../../util/styles.dart';
+import 'package:sixam_mart/util/styles.dart';
 
 class RentTypeCard extends StatelessWidget {
   const RentTypeCard({super.key});
@@ -14,7 +12,7 @@ class RentTypeCard extends StatelessWidget {
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.grey.shade100, width: 1),),
       child: Row(children: [
 
-        CustomIconLayout(height: 32, width: 32, icon: Icons.hourglass_empty_outlined),
+        const CustomIconLayout(height: 32, width: 32, icon: Icons.hourglass_empty_outlined),
         const SizedBox(width: 16),
 
         Expanded(

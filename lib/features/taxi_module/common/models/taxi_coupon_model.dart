@@ -24,31 +24,32 @@ class TaxiCouponModel {
   Store? store;
   List<Translations>? translations;
 
-  TaxiCouponModel(
-      {this.id,
-        this.title,
-        this.code,
-        this.startDate,
-        this.expireDate,
-        this.minPurchase,
-        this.maxDiscount,
-        this.discount,
-        this.discountType,
-        this.couponType,
-        this.limit,
-        this.status,
-        this.createdAt,
-        this.updatedAt,
-        this.data,
-        this.totalUses,
-        this.moduleId,
-        this.createdBy,
-        this.customerId,
-        this.slug,
-        this.storeId,
-        this.zoneId,
-        this.store,
-        this.translations});
+  TaxiCouponModel({
+    this.id,
+    this.title,
+    this.code,
+    this.startDate,
+    this.expireDate,
+    this.minPurchase,
+    this.maxDiscount,
+    this.discount,
+    this.discountType,
+    this.couponType,
+    this.limit,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.data,
+    this.totalUses,
+    this.moduleId,
+    this.createdBy,
+    this.customerId,
+    this.slug,
+    this.storeId,
+    this.zoneId,
+    this.store,
+    this.translations,
+  });
 
   TaxiCouponModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -73,44 +74,44 @@ class TaxiCouponModel {
     slug = json['slug'];
     storeId = json['store_id'];
     zoneId = json['zone_id'];
-    store = json['store'] != null ? new Store.fromJson(json['store']) : null;
+    store = json['store'] != null ? Store.fromJson(json['store']) : null;
     if (json['translations'] != null) {
       translations = <Translations>[];
       json['translations'].forEach((v) {
-        translations!.add(new Translations.fromJson(v));
+        translations!.add(Translations.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['title'] = this.title;
-    data['code'] = this.code;
-    data['start_date'] = this.startDate;
-    data['expire_date'] = this.expireDate;
-    data['min_purchase'] = this.minPurchase;
-    data['max_discount'] = this.maxDiscount;
-    data['discount'] = this.discount;
-    data['discount_type'] = this.discountType;
-    data['coupon_type'] = this.couponType;
-    data['limit'] = this.limit;
-    data['status'] = this.status;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['title'] = title;
+    data['code'] = code;
+    data['start_date'] = startDate;
+    data['expire_date'] = expireDate;
+    data['min_purchase'] = minPurchase;
+    data['max_discount'] = maxDiscount;
+    data['discount'] = discount;
+    data['discount_type'] = discountType;
+    data['coupon_type'] = couponType;
+    data['limit'] = limit;
+    data['status'] = status;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     data['data'] = this.data;
-    data['total_uses'] = this.totalUses;
-    data['module_id'] = this.moduleId;
-    data['created_by'] = this.createdBy;
-    data['customer_id'] = this.customerId;
-    data['slug'] = this.slug;
-    data['store_id'] = this.storeId;
-    data['zone_id'] = this.zoneId;
-    if (this.store != null) {
-      data['store'] = this.store!.toJson();
+    data['total_uses'] = totalUses;
+    data['module_id'] = moduleId;
+    data['created_by'] = createdBy;
+    data['customer_id'] = customerId;
+    data['slug'] = slug;
+    data['store_id'] = storeId;
+    data['zone_id'] = zoneId;
+    if (store != null) {
+      data['store'] = store!.toJson();
     }
-    if (this.translations != null) {
-      data['translations'] = this.translations!.map((v) => v.toJson()).toList();
+    if (translations != null) {
+      data['translations'] = translations!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -121,22 +122,23 @@ class Store {
   String? name;
   bool? gstStatus;
   String? gstCode;
-  Null? logoFullUrl;
-  Null? coverPhotoFullUrl;
-  Null? metaImageFullUrl;
+  String? logoFullUrl;
+  String? coverPhotoFullUrl;
+  String? metaImageFullUrl;
   List<Translations>? translations;
   List<Storage>? storage;
 
-  Store(
-      {this.id,
-        this.name,
-        this.gstStatus,
-        this.gstCode,
-        this.logoFullUrl,
-        this.coverPhotoFullUrl,
-        this.metaImageFullUrl,
-        this.translations,
-        this.storage});
+  Store({
+    this.id,
+    this.name,
+    this.gstStatus,
+    this.gstCode,
+    this.logoFullUrl,
+    this.coverPhotoFullUrl,
+    this.metaImageFullUrl,
+    this.translations,
+    this.storage,
+  });
 
   Store.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -149,31 +151,31 @@ class Store {
     if (json['translations'] != null) {
       translations = <Translations>[];
       json['translations'].forEach((v) {
-        translations!.add(new Translations.fromJson(v));
+        translations!.add(Translations.fromJson(v));
       });
     }
     if (json['storage'] != null) {
       storage = <Storage>[];
       json['storage'].forEach((v) {
-        storage!.add(new Storage.fromJson(v));
+        storage!.add(Storage.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['gst_status'] = this.gstStatus;
-    data['gst_code'] = this.gstCode;
-    data['logo_full_url'] = this.logoFullUrl;
-    data['cover_photo_full_url'] = this.coverPhotoFullUrl;
-    data['meta_image_full_url'] = this.metaImageFullUrl;
-    if (this.translations != null) {
-      data['translations'] = this.translations!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['gst_status'] = gstStatus;
+    data['gst_code'] = gstCode;
+    data['logo_full_url'] = logoFullUrl;
+    data['cover_photo_full_url'] = coverPhotoFullUrl;
+    data['meta_image_full_url'] = metaImageFullUrl;
+    if (translations != null) {
+      data['translations'] = translations!.map((v) => v.toJson()).toList();
     }
-    if (this.storage != null) {
-      data['storage'] = this.storage!.map((v) => v.toJson()).toList();
+    if (storage != null) {
+      data['storage'] = storage!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -186,18 +188,19 @@ class Translations {
   String? locale;
   String? key;
   String? value;
-  Null? createdAt;
-  Null? updatedAt;
+  String? createdAt;
+  String? updatedAt;
 
-  Translations(
-      {this.id,
-        this.translationableType,
-        this.translationableId,
-        this.locale,
-        this.key,
-        this.value,
-        this.createdAt,
-        this.updatedAt});
+  Translations({
+    this.id,
+    this.translationableType,
+    this.translationableId,
+    this.locale,
+    this.key,
+    this.value,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Translations.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -211,15 +214,15 @@ class Translations {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['translationable_type'] = this.translationableType;
-    data['translationable_id'] = this.translationableId;
-    data['locale'] = this.locale;
-    data['key'] = this.key;
-    data['value'] = this.value;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['translationable_type'] = translationableType;
+    data['translationable_id'] = translationableId;
+    data['locale'] = locale;
+    data['key'] = key;
+    data['value'] = value;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }
@@ -233,14 +236,15 @@ class Storage {
   String? createdAt;
   String? updatedAt;
 
-  Storage(
-      {this.id,
-        this.dataType,
-        this.dataId,
-        this.key,
-        this.value,
-        this.createdAt,
-        this.updatedAt});
+  Storage({
+    this.id,
+    this.dataType,
+    this.dataId,
+    this.key,
+    this.value,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Storage.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -253,14 +257,14 @@ class Storage {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['data_type'] = this.dataType;
-    data['data_id'] = this.dataId;
-    data['key'] = this.key;
-    data['value'] = this.value;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['data_type'] = dataType;
+    data['data_id'] = dataId;
+    data['key'] = key;
+    data['value'] = value;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }

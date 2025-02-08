@@ -107,7 +107,6 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
                                 showCustomSnackBar('please_enter_estimate_time'.tr, getXSnackBar: true);
                               } else {
                                 bool isCartExistType = checkTypeInCart(taxiCartController.cartList, taxiLocationController.tripType);
-                                print('=========status: ${isCartExistType}');
                                 CarCart cart = CarCart(
                                   applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
                                   rentalType: taxiLocationController.tripType, estimatedHour: taxiLocationController.tripType == 'hourly' ? estimateTimeController.text : '${widget.userData!.estimatedHours??0}',

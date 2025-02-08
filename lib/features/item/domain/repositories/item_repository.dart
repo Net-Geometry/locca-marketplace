@@ -122,7 +122,6 @@ class ItemRepository implements ItemRepositoryInterface {
     ItemModel? itemModel;
     String cacheId = '${AppConstants.reviewedItemUri}?type=$type${Get.find<SplashController>().module!.id!}';
 
-    print('======source is: $source');
     switch(source) {
 
       case DataSourceEnum.client:
@@ -204,7 +203,6 @@ class ItemRepository implements ItemRepositoryInterface {
     List<Item>? discountedItemList;
     String cacheId = '${AppConstants.discountedItemsUri}?type=$type&offset=1&limit=50${Get.find<SplashController>().module!.id!}';
 
-    print('======source is: $source');
     switch(source) {
 
       case DataSourceEnum.client:

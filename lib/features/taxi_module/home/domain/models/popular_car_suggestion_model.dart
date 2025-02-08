@@ -19,11 +19,11 @@ class PopularCarSuggestionModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['vehicles_sum_total_trip'] = this.vehiclesSumTotalTrip;
-    data['image_full_url'] = this.imageFullUrl;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['vehicles_sum_total_trip'] = vehiclesSumTotalTrip;
+    data['image_full_url'] = imageFullUrl;
     return data;
   }
 }

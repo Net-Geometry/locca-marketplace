@@ -370,7 +370,9 @@ class TaxiLocationController extends GetxController implements GetxService {
       infoWindow: InfoWindow(
         title: 'pickup'.tr,
         onTap: () {
-          print("Tapped on info window of pickup");
+          if (kDebugMode) {
+            print("Tapped on info window of pickup");
+          }
         },
       ),
       icon: fromMarkerIcon,
@@ -382,7 +384,9 @@ class TaxiLocationController extends GetxController implements GetxService {
       infoWindow: InfoWindow(
         title: 'destination'.tr,
         onTap: () {
-          print("Tapped on info window of destination");
+          if (kDebugMode) {
+            print("Tapped on info window of destination");
+          }
         },
       ),
       icon: toMarkerIcon,
@@ -392,20 +396,11 @@ class TaxiLocationController extends GetxController implements GetxService {
 
 
     if(!clickFromButton) {
-      print('=======e=e=e==here 1');
-      // Future.delayed(const Duration(milliseconds: 400) , () async {
-      //   await mapController?.animateCamera(CameraUpdate.newLatLngBounds(_boundsFromLatLngList([from, to]), 150));
-      // });
       await mapController?.animateCamera(CameraUpdate.newLatLngBounds(_boundsFromLatLngList([from, to]), 150));
 
     } else {
       try {
-        print('=======e=e=e==here 2');
-
-        // _adjustCameraToFitMarkers1(from: from, to: to, mapController: mapController);
-
         await _placePositionForScreenshot(from: from, to: to, mapController: mapController);
-
       }catch(e) {
         debugPrint('bound: $e');
       }
@@ -441,7 +436,6 @@ class TaxiLocationController extends GetxController implements GetxService {
     update();
 
     // return;
-    print('=======faka : $userData // can update: $canUpdateProfile // clickFromButton: $clickFromButton');
     /// Normal flow for address select.
     if(!canUpdateProfile && clickFromButton) {
 

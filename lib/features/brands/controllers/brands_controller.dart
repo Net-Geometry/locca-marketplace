@@ -27,12 +27,10 @@ class BrandsController extends GetxController implements GetxService {
     List<BrandModel>? brandList;
     if(dataSource == DataSourceEnum.local) {
       brandList = await brandsServiceInterface.getBrandList(DataSourceEnum.local);
-      print('=====brand controller cache : $brandList');
       _prepareBandList(brandList);
       getBrandList(dataSource: DataSourceEnum.client);
     } else {
       brandList = await brandsServiceInterface.getBrandList(DataSourceEnum.client);
-      print('=====brand controller api : $brandList');
       _prepareBandList(brandList);
     }
 

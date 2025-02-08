@@ -52,17 +52,13 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
   @override
   void initState() {
     super.initState();
-    print('========user data : address> ${widget.fromAddress == null}//t0> ${widget.toAddress == null}, user: ${widget.userData} // map: ${widget.mapController}, vehicle> ${widget.vehicle}, from suggestionscreen> ${widget.fromSuggestionScreen}, from suggestionmap> ${widget.fromSuggestionMap}');
-
     if(widget.mapController != null) {
       _mapController = widget.mapController;
     }
 
     if(!widget.fromSuggestionMap!) {
       Get.find<TaxiLocationController>().initialSetup();
-    }/* else {
-      Get.find<TaxiLocationController>().fromToEnable();
-    }*/
+    }
 
     Future.delayed(const Duration(milliseconds: 400), (){
       Get.find<TaxiLocationController>().getZoneList();
@@ -71,7 +67,6 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
         Get.find<TaxiLocationController>().getInitialLocation(widget.fromAddress ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
 
       } else if(widget.fromSuggestionScreen! && widget.userData == null) {
-        print('====it call fjkdjfi 4=====> ');
 
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
         Future.delayed(const Duration(milliseconds: 200) , () async {
@@ -83,8 +78,6 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
           );
         });
       } else {
-        print('====it call fjkdjfi 5=====> ');
-
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
         Future.delayed(const Duration(milliseconds: 200) , () async {
           Get.find<TaxiLocationController>().setFromToMarker(
@@ -240,7 +233,6 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                       } else if((taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null)) {
                         Get.back();
                       } else {
-                        print('=====route=====>> ${Get.currentRoute} // ${Get.previousRoute} // ${taxiLocationController.fromAddress!.address} // ${taxiLocationController.toAddress!.address}');
                         await taxiLocationController.setFromToMarker(
                           _mapController,
                           from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),

@@ -19,12 +19,12 @@ class VehicleCategoryModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['total_size'] = this.totalSize;
-    data['limit'] = this.limit;
-    data['offset'] = this.offset;
-    if (this.vehicles != null) {
-      data['vehicles'] = this.vehicles!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['total_size'] = totalSize;
+    data['limit'] = limit;
+    data['offset'] = offset;
+    if (vehicles != null) {
+      data['vehicles'] = vehicles!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -46,11 +46,11 @@ class Vehicles {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['image'] = this.image;
-    data['name'] = this.name;
-    data['image_full_url'] = this.imageFullUrl;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['image'] = image;
+    data['name'] = name;
+    data['image_full_url'] = imageFullUrl;
     return data;
   }
 }

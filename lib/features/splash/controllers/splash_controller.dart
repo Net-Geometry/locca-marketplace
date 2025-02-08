@@ -220,7 +220,6 @@ class SplashController extends GetxController implements GetxService {
     }
     if(notify) {
       update();
-      print('========cached module notify : ${_cacheModule?.toJson()}');
     }
   }
 

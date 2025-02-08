@@ -28,9 +28,6 @@ import 'package:sixam_mart/features/auth/screens/store_registration_screen.dart'
 import 'package:sixam_mart/features/category/screens/category_screen.dart';
 import 'package:sixam_mart/features/location/screens/map_screen.dart';
 import 'package:sixam_mart/features/store/screens/campaign_screen.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/taxi_cart_screen.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/taxi_checkout_screen.dart';
-import 'package:sixam_mart/features/taxi_module/home/screens/taxi_home_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';

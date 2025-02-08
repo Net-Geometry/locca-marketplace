@@ -8,7 +8,6 @@ import 'package:sixam_mart/features/flash_sale/domain/models/flash_sale_model.da
 import 'package:sixam_mart/features/flash_sale/domain/models/product_flash_sale.dart';
 import 'package:sixam_mart/features/flash_sale/domain/repositories/flash_sale_repository_interface.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/local/cache_response.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 class FlashSaleRepository implements FlashSaleRepositoryInterface {

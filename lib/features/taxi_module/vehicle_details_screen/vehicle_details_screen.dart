@@ -41,8 +41,6 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
   @override
   void initState() {
     super.initState();
-
-    print('=====from select vehicle screen===> ${!widget.fromSelectVehicleScreen!}');
     if(!widget.fromSelectVehicleScreen!) {
       Get.find<TaxiLocationController>().initialSetup();
     }
@@ -295,8 +293,6 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                   cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
                   // cartQuantity = quantity;
                 }
-
-                print('=====available car : ${vehicle.totalVehicles}');
 
                 return Container(
                   decoration: BoxDecoration(

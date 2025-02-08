@@ -37,9 +37,9 @@ class ProfileButtonWidget extends StatelessWidget {
             scale: 0.7,
             child: CupertinoSwitch(
               value: isButtonActive!,
-              activeColor: Theme.of(context).primaryColor,
+              activeTrackColor: Theme.of(context).primaryColor,
               onChanged: (bool? value) => onTap(),
-              trackColor: Theme.of(context).primaryColor.withValues(alpha: 0.5),
+              inactiveTrackColor: Theme.of(context).primaryColor.withValues(alpha: 0.5),
             ),
           ) : const SizedBox()
         ]),

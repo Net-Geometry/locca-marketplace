@@ -221,7 +221,6 @@ class ItemController extends GetxController implements GetxService {
       List<Item>? items;
       if(dataSource == DataSourceEnum.local) {
         items = await itemServiceInterface.getDiscountedItemList(type, dataSource);
-        print('======cache spatial item: $items');
         if (items != null) {
           _discountedItemList = [];
           _discountedItemList!.addAll(items);

@@ -95,7 +95,6 @@ class TaxiOrderController extends GetxController implements GetxService {
     if(willUpdate) {
       update();
     }
-    print('===s=s=phone number : $phone');
     _tripDetailsModel = await taxiOrderServiceInterface.getTripDetails(id: id, phone: phone);
 
     _isLoading = false;

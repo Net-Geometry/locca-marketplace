@@ -10,7 +10,6 @@ class CheckoutVehicleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('===========>>> ${cart.provider?.toJson()}');
     return Padding(
       padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
       child: Row(children: [

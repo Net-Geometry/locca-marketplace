@@ -22,20 +22,6 @@ class VehicleModelRemove {
   });
 }
 
-class VehicleListModel{
-  final String? gear;
-  final double? prev_price;
-  final double? current_price;
-  final String? carLogo;
-
-  VehicleListModel( {
-    required this.gear,
-    required this.prev_price,
-    required this.current_price,
-    required this.carLogo,
-});
-}
-
 class TripVehicleDialogModel {
   final String? image;
   final String? carName;

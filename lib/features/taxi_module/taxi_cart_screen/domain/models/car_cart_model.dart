@@ -10,22 +10,21 @@ class CarCartModel {
     if (json['carts'] != null) {
       carts = <Carts>[];
       json['carts'].forEach((v) {
-        carts!.add(new Carts.fromJson(v));
+        carts!.add(Carts.fromJson(v));
       });
     }
-    print('======www===> ${json['user_data']}');
     userData = json['user_data'] != null && json['user_data'] != '[]' && json['user_data']?.isNotEmpty
         ? UserData.fromJson(json['user_data'])
         : null;
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.carts != null) {
-      data['carts'] = this.carts!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (carts != null) {
+      data['carts'] = carts!.map((v) => v.toJson()).toList();
     }
-    if (this.userData != null) {
-      data['user_data'] = this.userData!.toJson();
+    if (userData != null) {
+      data['user_data'] = userData!.toJson();
     }
     return data;
   }
@@ -76,21 +75,21 @@ class Carts {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['provider_id'] = this.providerId;
-    data['user_id'] = this.userId;
-    data['vehicle_id'] = this.vehicleId;
-    data['module_id'] = this.moduleId;
-    data['quantity'] = this.quantity;
-    data['is_guest'] = this.isGuest;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
-    if (this.vehicle != null) {
-      data['vehicle'] = this.vehicle!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['provider_id'] = providerId;
+    data['user_id'] = userId;
+    data['vehicle_id'] = vehicleId;
+    data['module_id'] = moduleId;
+    data['quantity'] = quantity;
+    data['is_guest'] = isGuest;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    if (vehicle != null) {
+      data['vehicle'] = vehicle!.toJson();
     }
-    if (this.provider != null) {
-      data['provider'] = this.provider!.toJson();
+    if (provider != null) {
+      data['provider'] = provider!.toJson();
     }
     return data;
   }
@@ -296,35 +295,35 @@ class Provider {
     if (json['translations'] != null) {
       translations = <Translations>[];
       json['translations'].forEach((v) {
-        translations!.add(new Translations.fromJson(v));
+        translations!.add(Translations.fromJson(v));
       });
     }
     if (json['storage'] != null) {
       storage = <Storage>[];
       json['storage'].forEach((v) {
-        storage!.add(new Storage.fromJson(v));
+        storage!.add(Storage.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['name'] = this.name;
-    data['tax'] = this.tax;
-    data['gst_status'] = this.gstStatus;
-    data['gst_code'] = this.gstCode;
-    data['logo_full_url'] = this.logoFullUrl;
-    data['cover_photo_full_url'] = this.coverPhotoFullUrl;
-    data['meta_image_full_url'] = this.metaImageFullUrl;
-    if (this.discount != null) {
-      data['discount'] = this.discount!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['name'] = name;
+    data['tax'] = tax;
+    data['gst_status'] = gstStatus;
+    data['gst_code'] = gstCode;
+    data['logo_full_url'] = logoFullUrl;
+    data['cover_photo_full_url'] = coverPhotoFullUrl;
+    data['meta_image_full_url'] = metaImageFullUrl;
+    if (discount != null) {
+      data['discount'] = discount!.toJson();
     }
-    if (this.translations != null) {
-      data['translations'] = this.translations!.map((v) => v.toJson()).toList();
+    if (translations != null) {
+      data['translations'] = translations!.map((v) => v.toJson()).toList();
     }
-    if (this.storage != null) {
-      data['storage'] = this.storage!.map((v) => v.toJson()).toList();
+    if (storage != null) {
+      data['storage'] = storage!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -375,19 +374,19 @@ class Discount {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['start_date'] = this.startDate;
-    data['end_date'] = this.endDate;
-    data['start_time'] = this.startTime;
-    data['end_time'] = this.endTime;
-    data['min_purchase'] = this.minPurchase;
-    data['max_discount'] = this.maxDiscount;
-    data['discount'] = this.discount;
-    data['discount_type'] = this.discountType;
-    data['store_id'] = this.storeId;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['start_date'] = startDate;
+    data['end_date'] = endDate;
+    data['start_time'] = startTime;
+    data['end_time'] = endTime;
+    data['min_purchase'] = minPurchase;
+    data['max_discount'] = maxDiscount;
+    data['discount'] = discount;
+    data['discount_type'] = discountType;
+    data['store_id'] = storeId;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }
@@ -424,15 +423,15 @@ class Translations {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['translationable_type'] = this.translationableType;
-    data['translationable_id'] = this.translationableId;
-    data['locale'] = this.locale;
-    data['key'] = this.key;
-    data['value'] = this.value;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['translationable_type'] = translationableType;
+    data['translationable_id'] = translationableId;
+    data['locale'] = locale;
+    data['key'] = key;
+    data['value'] = value;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }
@@ -466,14 +465,14 @@ class Storage {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['data_type'] = this.dataType;
-    data['data_id'] = this.dataId;
-    data['key'] = this.key;
-    data['value'] = this.value;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['data_type'] = dataType;
+    data['data_id'] = dataId;
+    data['key'] = key;
+    data['value'] = value;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }
@@ -512,10 +511,10 @@ class UserData {
     id = json['id'];
     userId = json['user_id'];
     pickupLocation = json['pickup_location'] != null
-        ? new PickupLocation.fromJson(json['pickup_location'])
+        ? PickupLocation.fromJson(json['pickup_location'])
         : null;
     destinationLocation = json['destination_location'] != null
-        ? new PickupLocation.fromJson(json['destination_location'])
+        ? PickupLocation.fromJson(json['destination_location'])
         : null;
     pickupTime = json['pickup_time'];
     rentalType = json['rental_type'];
@@ -529,23 +528,23 @@ class UserData {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this.id;
-    data['user_id'] = this.userId;
-    if (this.pickupLocation != null) {
-      data['pickup_location'] = this.pickupLocation!.toJson();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['user_id'] = userId;
+    if (pickupLocation != null) {
+      data['pickup_location'] = pickupLocation!.toJson();
     }
-    if (this.destinationLocation != null) {
-      data['destination_location'] = this.destinationLocation!.toJson();
+    if (destinationLocation != null) {
+      data['destination_location'] = destinationLocation!.toJson();
     }
-    data['pickup_time'] = this.pickupTime;
-    data['rental_type'] = this.rentalType;
-    data['estimated_hours'] = this.estimatedHours;
-    data['distance'] = this.distance;
-    data['destination_time'] = this.destinationTime;
-    data['is_guest'] = this.isGuest;
-    data['created_at'] = this.createdAt;
-    data['updated_at'] = this.updatedAt;
+    data['pickup_time'] = pickupTime;
+    data['rental_type'] = rentalType;
+    data['estimated_hours'] = estimatedHours;
+    data['distance'] = distance;
+    data['destination_time'] = destinationTime;
+    data['is_guest'] = isGuest;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }

@@ -1,11 +1,6 @@
-import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_favourite/controllers/taxi_favourite_controller.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_favourite/widgets/favourite_vendor_card.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_favourite/widgets/favourite_taxi_view.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/common/widgets/footer_view.dart';
-import 'package:sixam_mart/common/widgets/item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

@@ -15,18 +15,18 @@ class TripModel {
     if (json['trips'] != null) {
       trips = <TripDetailsModel>[];
       json['trips'].forEach((v) {
-        trips!.add(new TripDetailsModel.fromJson(v));
+        trips!.add(TripDetailsModel.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['total_size'] = this.totalSize;
-    data['limit'] = this.limit;
-    data['offset'] = this.offset;
-    if (this.trips != null) {
-      data['trips'] = this.trips!.map((v) => v.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['total_size'] = totalSize;
+    data['limit'] = limit;
+    data['offset'] = offset;
+    if (trips != null) {
+      data['trips'] = trips!.map((v) => v.toJson()).toList();
     }
     return data;
   }

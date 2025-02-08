@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
@@ -57,7 +58,9 @@ class PickupTimeCard extends StatelessWidget {
               backgroundColor: Colors.transparent, isScrollControlled: true,
             ).then((date) {
               if(fromCart) {
-                print('======delected date is: $date');
+                if (kDebugMode) {
+                  print('======Deleted date is: $date');
+                }
               }
             });
           },

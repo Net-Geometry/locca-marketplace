@@ -33,12 +33,10 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
 
     selectTripDate = widget.userData != null ? DateConverter.dateTimeStringToDate(widget.userData!.pickupTime!) : Get.find<TaxiLocationController>().selectedTripDate;
     selectTripTime = widget.userData != null ? DateConverter.dateTimeStringToDate(widget.userData!.pickupTime!) :Get.find<TaxiLocationController>().selectedTripTime;
-    print('=====init : date: $selectTripDate , / time: $selectTripTime');
   }
 
   @override
   Widget build(BuildContext context) {
-    print('=====trip date: $selectTripDate // trip time: $selectTripTime');
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
       decoration: BoxDecoration(
@@ -84,8 +82,6 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
             ),
             onSelectionChanged: (DateRangePickerSelectionChangedArgs args) {
               DateTime selectedDate = DateConverter.dateTimeStringToDate(args.value.toString());
-              print('=====selected date: $selectedDate');
-              // Get.find<TaxiLocationController>().setTripDate(selectedDate);
               setState(() {
                 selectTripDate = selectedDate;
               });
@@ -116,12 +112,9 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
             CustomTimePicker(
               selectTripTime: selectTripTime,
               callback: (DateTime time) {
-                  print('=====time : ${time.hour}:${time.minute}:${time.second} // => $time');
-
-                  setState(() {
-                    selectTripTime = time;
-                  });
-                  // Get.find<TaxiLocationController>().setTripTime(time);
+                setState(() {
+                  selectTripTime = time;
+                });
               },
               scrollOff: (status) {
                 setState(() {
@@ -178,7 +171,6 @@ class _DateTimePickerSheetState extends State<DateTimePickerSheet> {
                       Get.find<TaxiLocationController>().setTripDate(selectTripDate);
                       Get.find<TaxiLocationController>().setTripTime(selectTripTime);
                       DateTime date = DateConverter.formattingTripDateTime(Get.find<TaxiLocationController>().selectedTripTime!, Get.find<TaxiLocationController>().selectedTripDate!);
-                      print('====date> $date // ${DateConverter.isAfterCurrentDateTime(date)}');
 
                       if(DateConverter.isAfterCurrentDateTime(date)) {
                         Get.find<TaxiLocationController>().takeCurrentTime(DateConverter.isSameDate(date));

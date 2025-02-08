@@ -17,7 +17,6 @@ import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/taxi_cart_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_favourite/screens/vehicle_favourite_screen.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_order/screens/taxi_order_screen.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';

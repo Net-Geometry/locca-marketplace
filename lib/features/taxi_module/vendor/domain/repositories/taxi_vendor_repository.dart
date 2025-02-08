@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/api/api_client.dart';
-import 'package:sixam_mart/features/taxi_module/home/domain/models/selected_cars_model.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/taxi_banner_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/taxi_provider_review_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/taxi_vendor_model.dart';

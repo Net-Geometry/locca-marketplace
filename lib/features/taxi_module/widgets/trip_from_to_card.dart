@@ -4,7 +4,6 @@ import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_icon_layout.dart';
 import 'package:sixam_mart/features/taxi_module/custom/custom_vertical_dotted_line.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_result_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/widgets/taxi_location_result_bottom_sheet.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';

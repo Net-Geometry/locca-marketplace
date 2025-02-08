@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
-import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
-import 'package:sixam_mart/features/taxi_module/vehicle_details_screen/vehicle_details_screen.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/domain/models/taxi_vendor_model.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/screens/vendor_detail_screen.dart';
 import 'package:sixam_mart/util/dimensions.dart';

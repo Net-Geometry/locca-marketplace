@@ -17,7 +17,7 @@ class PopularDestinationCard extends StatelessWidget {
         onTap: (){},
         child: Row(children: [
 
-          Padding(padding: const EdgeInsets.only(right: 18, left: Dimensions.paddingSizeDefault),
+          const Padding(padding: EdgeInsets.only(right: 18, left: Dimensions.paddingSizeDefault),
             child: CustomIconLayout(height: Dimensions.paddingSizeLarge, width: Dimensions.paddingSizeLarge, icon: Icons.navigation)
           ),
 

@@ -5,8 +5,6 @@ import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/taxi_module/common/models/trip_details_model.dart';
-import 'package:sixam_mart/features/taxi_module/common/models/trip_model.dart';
-import 'package:sixam_mart/features/taxi_module/domain/models/trip_history_model_new.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/taxi_location_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_order/screens/taxi_order_details_screen.dart';
 import 'package:sixam_mart/helper/date_converter.dart';

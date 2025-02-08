@@ -170,7 +170,6 @@ class TripVehicleListDialog extends StatelessWidget {
         ids.add(cart.id!);
       }
     }
-    print('======unavailable : $ids');
     return ids;
   }
 }

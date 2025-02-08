@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
@@ -44,7 +42,6 @@ class TaxiFavouriteController extends GetxController implements GetxService {
     if (responseModel.isSuccess) {
       showCustomSnackBar(responseModel.message, isError: false, getXSnackBar: getXSnackBar);
     } else {
-      print('=====ss===> ${isProvider}// ${_wishVehicleIdList}');
       if(isProvider) {
         for (var providerId in _wishProviderIdList) {
           if (providerId == providerId) {

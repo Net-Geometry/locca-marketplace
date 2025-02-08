@@ -21,7 +21,6 @@ class TaxiAddFavouriteView extends StatelessWidget {
         isWished = taxiFavouriteController.wishVehicleIdList.contains(vehicle!.id);
       }
 
-      print('=====is wished : $isWished');
       return InkWell(
         onTap: () {
           if(AuthHelper.isLoggedIn()) {

@@ -12,7 +12,6 @@ import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/helper/taxi_price_helper.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/taxi_cart_screen.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/checkout_vehicle_card.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_checkout_screen/widgets/taxi_coupon_bottom_sheet.dart';
 import 'package:sixam_mart/features/taxi_module/widgets/bill_details_widget.dart';
@@ -233,7 +232,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                                       ),
                                     ),
                                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                      borderSide: const BorderSide(color: Color(0xff039d5533), width: 1,),
+                                      borderSide: BorderSide(color:  Colors.grey[300]!, width: 1,),
                                     ),
                                     enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                       borderSide: BorderSide(color: Colors.grey[300]!, width: 1,),
@@ -385,8 +384,6 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                           scheduleTime = DateConverter.formatDate(DateTime.now());
                         }
                         bool isScheduled = !DateConverter.isSameDate(selectedTime);
-
-                        print('=====time 2 ::> $scheduleTime // scheduled: $isScheduled');
 
                         taxiCartController.tripBook(
                           tripAmount: total, tripType: rentalType, providerId: providerId, note: noteTextController.text,
