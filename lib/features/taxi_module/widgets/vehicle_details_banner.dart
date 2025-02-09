@@ -40,7 +40,7 @@ class _VehicleDetailsBannerState extends State<VehicleDetailsBanner> {
           ),
           itemCount: widget.taxiHomeController.vehicleDetailsModel!.imagesFullUrl!.length,
           itemBuilder: (context, index, _) {
-            String image = widget.taxiHomeController.vehicleDetailsModel?.imagesFullUrl?[index]??'';
+            String image = (widget.taxiHomeController.vehicleDetailsModel != null && widget.taxiHomeController.vehicleDetailsModel?.imagesFullUrl != null) ? widget.taxiHomeController.vehicleDetailsModel!.imagesFullUrl![index] : '';
             return CustomImage(image: image, fit: BoxFit.cover, width: double.infinity,);
           },
         ),

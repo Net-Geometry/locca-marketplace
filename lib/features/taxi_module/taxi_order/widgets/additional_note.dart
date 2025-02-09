@@ -9,6 +9,7 @@ class AdditionalNote extends StatelessWidget {
   Widget build(BuildContext context) {
     return note != null ? Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+      width: double.infinity,
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withValues(alpha: 0.1), blurRadius: 10)],

@@ -434,7 +434,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
           Get.back();
           Get.find<TaxiCartController>().clearTaxiCart().then((success) async {
             if(success) {
-              Get.to(()=> TaxiLocationSuggestionScreen(vehicle: vehicle));
+              taxiCartController.addToCart(cart);
+              // Get.to(()=> TaxiLocationSuggestionScreen(vehicle: vehicle));
             }
           });
 

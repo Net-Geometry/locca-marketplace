@@ -35,7 +35,7 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
       "coupon_code": couponCode ?? '',
       "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude??0,
       "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude??0,
-      "order_note": note,
+      "additional_note": note,
       "schedule_at": scheduleTime,
       "scheduled": isSchedule ? 1 : 0,
     };
