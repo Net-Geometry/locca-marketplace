@@ -41,7 +41,8 @@ class TaxiReviewWidget extends StatelessWidget {
             width: 140,
             padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+              color: Theme.of(context).cardColor,
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               border: Border.all(color: Colors.grey.shade200, width: 1),
             ),
             child: Row(children: [

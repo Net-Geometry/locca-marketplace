@@ -22,9 +22,8 @@ class _ReviewDetailsScreenState extends State<ReviewDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    // Get.find<taxiVendorController>().getProviderReviewList(widget.providerID);
+
     Get.find<TaxiVendorController>().getTaxiProviderReviewDetails(widget.providerID!);
-    // Get.find<taxiVendorController>().getProviderReviewList(widget.providerID);
   }
   
   @override
@@ -43,7 +42,11 @@ class _ReviewDetailsScreenState extends State<ReviewDetailsScreen> {
             Container(
               padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
               margin: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-              decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusDefault), border: Border.all(color: Colors.grey.shade100, width: 1.5)),
+              decoration: BoxDecoration(
+                color: Theme.of(context).cardColor,
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                border: Border.all(color: Colors.grey.shade100, width: 1.5),
+              ),
               child: TaxiProviderRatingWidget(averageRating: review?.provider!.avgRating ?? 0, ratingCount: review?.provider!.ratingCount ?? 0, ratings: review?.provider!.ratings),
 
             ),

@@ -27,7 +27,7 @@ class TaxiVendorRepository implements TaxiVendorRepositoryInterface {
   Future<TaxiBannerModel?> getVendorBannerList({required int id}) async{
     TaxiBannerModel? taxiBannerModel;
     Response response = await apiClient.getData('${AppConstants.getProviderBannerUri}/$id');
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 && response.body != null && response.body.isNotEmpty) {
       taxiBannerModel = TaxiBannerModel.fromJson(response.body);
     }
     return taxiBannerModel;
