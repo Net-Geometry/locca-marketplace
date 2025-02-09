@@ -37,8 +37,8 @@ class TaxiCartService implements TaxiCartServiceInterface {
   }
 
   @override
-  Future<bool> clearTaxiCart() async {
-    return await taxiCartRepositoryInterface.clearTaxiCart();
+  Future<bool> clearTaxiCart({int? vehicleId, int? quantity, String? pickupTime, String? rentalType}) async {
+    return await taxiCartRepositoryInterface.clearTaxiCart(vehicleId: vehicleId, quantity: quantity, pickupTime: pickupTime, rentalType: rentalType);
   }
 
   @override

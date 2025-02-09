@@ -138,10 +138,10 @@ class TaxiCartController extends GetxController implements GetxService {
 
   }
 
-  Future<bool> clearTaxiCart() async {
+  Future<bool> clearTaxiCart({int? vehicleId, int? quantity, String? pickupTime, String? rentalType}) async {
     _isLoading = true;
     update();
-    bool success = await taxiCartServiceInterface.clearTaxiCart();
+    bool success = await taxiCartServiceInterface.clearTaxiCart(vehicleId: vehicleId, quantity: quantity, pickupTime: pickupTime, rentalType: rentalType);
     if(success) {
       getCarCartList();
     }

@@ -105,6 +105,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                   alignment: Alignment.topLeft,
                   child: Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                 ),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 taxiCartController.cartList.isNotEmpty ? ListView.builder(
                   scrollDirection: Axis.vertical,

@@ -65,8 +65,9 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
   }
 
   @override
-  Future<bool> clearTaxiCart() async {
-    Response response = await apiClient.deleteData('${AppConstants.removeAllCarCartUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}');
+  Future<bool> clearTaxiCart({int? vehicleId, int? quantity, String? pickupTime, String? rentalType}) async {
+    Response response = await apiClient.deleteData('${AppConstants.removeAllCarCartUri}${vehicleId != null ? '?vehicle_id=$vehicleId&quantity=$quantity&pickup_time=$pickupTime&rental_type=$rentalType' : ''}'
+        '${!AuthHelper.isLoggedIn() ? '${vehicleId != null ? '&' : '?'}guest_id=${AuthHelper.getGuestId()}' : ''}');
     return (response.statusCode == 200);
   }
 

@@ -231,10 +231,14 @@ class _VehicleCardState extends State<VehicleCard> {
                           description: 'another_vendors_car_exist_in_your_cart'.tr,
                           onYesPressed: () {
                             Get.back();
-                            Get.find<TaxiCartController>().clearTaxiCart().then((success) async {
+                            Get.find<TaxiCartController>().clearTaxiCart(
+                              vehicleId: widget.vehicle.id,
+                              quantity: 1,
+                              pickupTime: taxiCartController.carCartModel!.userData!.pickupTime,
+                              rentalType: taxiCartController.carCartModel!.userData!.rentalType,
+                            ).then((success) async {
                               if(success) {
                                 await _addToCart(taxiCartController);
-                                // Get.back();
                               }
                             });
 
