@@ -214,12 +214,12 @@ class TaxiLocationController extends GetxController implements GetxService {
     _showFromToMarker = true;
   }
 
-  void setAddressFromUpdate(AddressModel from, AddressModel to) {
-    _showFromToMarker = true;
+  void setAddressFromUpdate(AddressModel? from, AddressModel? to) {
+    _showFromToMarker = (to == null || from == null) ? false : true;
     _fromAddress = from;
     _toAddress = to;
-    _formTextEditingController.text = from.address??'';
-    _toTextEditingController.text = to.address??'';
+    _formTextEditingController.text = from?.address??'';
+    _toTextEditingController.text = to?.address??'';
   }
 
   Future<Position?> getInitialLocation(AddressModel? address, GoogleMapController? mapController) async {
@@ -433,7 +433,7 @@ class TaxiLocationController extends GetxController implements GetxService {
       print('--------------distance------ : $_distance');
     }
 
-    update();
+    // update();
 
     // return;
     /// Normal flow for address select.

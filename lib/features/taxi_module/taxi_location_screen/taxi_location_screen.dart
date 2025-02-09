@@ -57,7 +57,9 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
     }
 
     if(!widget.fromSuggestionMap!) {
-      Get.find<TaxiLocationController>().initialSetup();
+      Future.delayed(const Duration(milliseconds: 200),() {
+        Get.find<TaxiLocationController>().initialSetup();
+      });
     }
 
     Future.delayed(const Duration(milliseconds: 400), (){
@@ -66,7 +68,18 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
       if(widget.toAddress == null && widget.fromAddress == null && !widget.fromSuggestionMap!) {
         Get.find<TaxiLocationController>().getInitialLocation(widget.fromAddress ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
 
-      } else if(widget.fromSuggestionScreen! && widget.userData == null) {
+      }
+      else if(widget.fromSuggestionScreen! && widget.userData == null && widget.fromAddress == null && widget.toAddress != null) {
+
+        Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress, widget.toAddress!);
+
+      }
+      else if(widget.fromSuggestionScreen! && widget.userData == null && widget.toAddress == null && widget.fromAddress != null) {
+
+        Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress);
+
+      }
+      else if(widget.fromSuggestionScreen! && widget.userData == null) {
 
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
         Future.delayed(const Duration(milliseconds: 200) , () async {
@@ -77,7 +90,8 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
             /*userData: widget.userData, canUpdateProfile: widget.userData != null,*/ clickFromButton: false,
           );
         });
-      } else {
+      }
+      else {
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
         Future.delayed(const Duration(milliseconds: 200) , () async {
           Get.find<TaxiLocationController>().setFromToMarker(
