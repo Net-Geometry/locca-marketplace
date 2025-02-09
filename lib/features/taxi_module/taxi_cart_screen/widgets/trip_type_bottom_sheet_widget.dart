@@ -102,33 +102,29 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
                         child: CustomButton(
                           buttonText: 'update'.tr,
                           onPressed: () {
-                            // if(widget.fromCart) {
-                              if(taxiLocationController.tripType == 'hourly' && (estimateTimeController.text.isEmpty || double.parse(estimateTimeController.text) == 0)) {
-                                showCustomSnackBar('please_enter_estimate_time'.tr, getXSnackBar: true);
+                            if(taxiLocationController.tripType == 'hourly' && (estimateTimeController.text.isEmpty || double.parse(estimateTimeController.text) == 0)) {
+                              showCustomSnackBar('please_enter_estimate_time'.tr, getXSnackBar: true);
+                            } else {
+                              bool isCartExistType = checkTypeInCart(taxiCartController.cartList, taxiLocationController.tripType);
+
+                              CarCart cart = CarCart(
+                                applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
+                                rentalType: taxiLocationController.tripType, estimatedHour: taxiLocationController.tripType == 'hourly' ? estimateTimeController.text : '${widget.userData!.estimatedHours??0}',
+                              );
+
+                              if(isCartExistType) {
+                                taxiCartController.updateUserData(cart: cart, userId: widget.userData!.id!).then((success) async {
+                                  if(success) {
+                                    await taxiCartController.getCarCartList();
+                                    Get.back();
+                                  }
+                                });
                               } else {
-                                bool isCartExistType = checkTypeInCart(taxiCartController.cartList, taxiLocationController.tripType);
-                                print('=====s=s====> $isCartExistType');
-                                CarCart cart = CarCart(
-                                  applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
-                                  rentalType: taxiLocationController.tripType, estimatedHour: taxiLocationController.tripType == 'hourly' ? estimateTimeController.text : '${widget.userData!.estimatedHours??0}',
-                                );
-
-                                if(isCartExistType) {
-                                  taxiCartController.updateUserData(cart: cart, userId: widget.userData!.id!).then((success) async {
-                                    if(success) {
-                                      await taxiCartController.getCarCartList();
-                                      Get.back();
-                                    }
-                                  });
-                                } else {
-                                  Get.back();
-                                  Get.dialog(TripVehicleListDialog(rentalType: taxiLocationController.tripType, cart: cart, userId: widget.userData!.id!));
-                                }
-
+                                Get.back();
+                                Get.dialog(TripVehicleListDialog(rentalType: taxiLocationController.tripType, cart: cart, userId: widget.userData!.id!));
                               }
-                            // } else {
-                            //   Get.back();
-                            // }
+
+                            }
                           },
                         ),
                       ),
