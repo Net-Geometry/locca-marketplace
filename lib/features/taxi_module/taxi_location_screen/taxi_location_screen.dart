@@ -170,13 +170,16 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
               top: Dimensions.paddingSizeLarge,
               left: Dimensions.paddingSizeLarge,
               right: Dimensions.paddingSizeLarge,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.2), spreadRadius: 2, blurRadius: 4, offset: const Offset(0, 2))],
+              child: AbsorbPointer(
+                absorbing: taxiLocationController.isButtonClick ? true : false,
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.2), spreadRadius: 2, blurRadius: 4, offset: const Offset(0, 2))],
+                  ),
+                  child: widget.fromSuggestionMap! && !_isPicked ? oneLocationView(taxiLocationController) : doubleLocationView(),
                 ),
-                child: widget.fromSuggestionMap! && !_isPicked ? oneLocationView(taxiLocationController) : doubleLocationView(),
               ),
             ),
 
