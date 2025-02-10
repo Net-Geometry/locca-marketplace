@@ -37,6 +37,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
   List<CategoryModel> _categoryList = [];
   int cartQuantity = 1;
+  int isExistInCartPosition = -1;
 
   @override
   void initState() {
@@ -45,7 +46,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
       Get.find<TaxiLocationController>().initialSetup();
     }
     Get.find<TaxiHomeController>().getVehicleDetails(widget.vehicleId!);
-    int isExistInCartPosition = Get.find<TaxiCartController>().isExistInCart(widget.vehicleId!);
+    isExistInCartPosition = Get.find<TaxiCartController>().isExistInCart(widget.vehicleId!);
     if(isExistInCartPosition != -1) {
       cartQuantity = Get.find<TaxiCartController>().getCartQuantity(isExistInCartPosition);
     }
@@ -208,13 +209,13 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                             vehicle.tripDistance! ? Expanded(child: TripTypeCard(
-                              tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0), discountAmount: PriceConverter.convertPrice(vehicle.distancePrice??0, discount: discount, discountType: discountType), fareType: 'km', indicatorIcon: Icons.radio_button_off,
+                              tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0, forTaxi: true), discountAmount: PriceConverter.convertPrice(vehicle.distancePrice??0, discount: discount, discountType: discountType, forTaxi: true), fareType: 'km', indicatorIcon: Icons.radio_button_off,
                               isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
                             )) : const SizedBox(),
                             SizedBox(width: vehicle.tripDistance! && vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
 
                             vehicle.tripHourly! ? Expanded(child: TripTypeCard(
-                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0),  discountAmount: PriceConverter.convertPrice(vehicle.hourlyPrice??0, discount: discount, discountType: discountType), fareType: 'hr', indicatorIcon: Icons.radio_button_checked,
+                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0, forTaxi: true),  discountAmount: PriceConverter.convertPrice(vehicle.hourlyPrice??0, discount: discount, discountType: discountType, forTaxi: true), fareType: 'hr', indicatorIcon: Icons.radio_button_checked,
                               isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
                             )) : const SizedBox(),
 
@@ -284,14 +285,19 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
             GetBuilder<TaxiCartController>(builder: (taxiCartController) {
               return GetBuilder<TaxiLocationController>(builder: (locationController) {
-                // double durationOrTime = locationController.tripType == 'hourly' ? double.tryParse(locationController.estimateTimeController.text)??0 : locationController.distance??0;
                 int isExistInCartPosition = taxiCartController.isExistInCart(vehicle.id);
                 int quantity = 1;
                 int cartId = 0;
+                double? price = 0;
+                double priceWithoutDiscount = 0;
                 if(isExistInCartPosition != -1) {
                   quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
                   cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
-                  // cartQuantity = quantity;
+
+                  double a = taxiCartController.carCartModel?.userData?.rentalType == 'hourly' ? vehicle.hourlyPrice??0 : vehicle.distancePrice??0;
+                  double b = taxiCartController.carCartModel?.userData?.rentalType == 'hourly' ? taxiCartController.carCartModel!.userData!.estimatedHours! : taxiCartController.carCartModel!.userData!.distance!;
+                  priceWithoutDiscount = (a * b) * cartQuantity;
+                  price = PriceConverter.convertWithDiscount(priceWithoutDiscount, discount, discountType);
                 }
 
                 return Container(
@@ -305,10 +311,20 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                     if(isExistInCartPosition != -1)
                       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                        Text('${'estimated'.tr} (${locationController.tripType == 'hourly' ? 'hr'.tr : 'km'.tr})', style: robotoRegular.copyWith(fontSize: 14),),
-                        // Text('${'estimated'.tr} ${durationOrTime.toStringAsFixed(2)} ${locationController.tripType == 'hourly' ? 'hr'.tr : 'min'.tr}', style: robotoRegular.copyWith(fontSize: 14),),
+                        Text('${'estimated'.tr} (${taxiCartController.carCartModel?.userData?.rentalType == 'hourly'
+                            ? '${taxiCartController.carCartModel?.userData?.estimatedHours}${'hr'.tr}'
+                            : '${taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(2)}${'km'.tr}' })',
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
+                        ),
 
-                        Text(PriceConverter.convertPrice((locationController.tripType == 'hourly' ? vehicle.hourlyPrice??0 : vehicle.distancePrice??0) * (cartQuantity == 0 ? 1 : cartQuantity)), style: robotoBold.copyWith(fontSize: 18))
+                        Row(spacing: Dimensions.paddingSizeExtraSmall, children: [
+                          Text(PriceConverter.convertPrice(priceWithoutDiscount, forTaxi: true),
+                            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough, decorationColor: Theme.of(context).disabledColor),
+                          ),
+
+                          Text(PriceConverter.convertPrice(price, forTaxi: true), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+
+                        ])
                       ]),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
