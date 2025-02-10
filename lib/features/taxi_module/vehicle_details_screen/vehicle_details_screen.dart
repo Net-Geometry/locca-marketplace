@@ -7,6 +7,9 @@ import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/quantity_button.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/rant_cart_widget.dart';
+import 'package:sixam_mart/features/taxi_module/helper/cart_helper.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
+import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
@@ -441,7 +444,17 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
   }
 
   void decideAddToCart(TaxiCartController taxiCartController, CarCart cart, VehicleModel vehicle) {
-    if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != vehicle.providerId) {
+    String vehicleRentalType = '';
+    bool haveBothTripType = vehicle.tripHourly! && vehicle.tripDistance!;
+    UserData? userData = taxiCartController.carCartModel!.userData!;
+
+    if(vehicle.tripHourly!) {
+      vehicleRentalType = 'hourly';
+    } else if(vehicle.tripDistance!) {
+      vehicleRentalType = 'distance_wise';
+    }
+    print('======type ==> haveBothTripType: $haveBothTripType , vehicleRentalType : $vehicleRentalType// : ${taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType == taxiCartController.carCartModel!.userData!.rentalType}');
+    if(taxiCartController.cartList[0].providerId != vehicle.providerId) {
       Get.dialog(ConfirmationDialog(
         icon: Images.warning,
         title: 'are_you_sure_to_reset'.tr,
@@ -451,8 +464,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
           Get.find<TaxiCartController>().clearTaxiCart(
             vehicleId: vehicle.id,
             quantity: 1,
-            pickupTime: taxiCartController.carCartModel!.userData!.pickupTime,
-            rentalType: taxiCartController.carCartModel!.userData!.rentalType,
+            pickupTime: userData.pickupTime,
+            rentalType: userData.rentalType,
           ).then((success) async {
             if(success) {
               taxiCartController.addToCart(cart);
@@ -461,6 +474,32 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
         },
       ), barrierDismissible: false);
+    } else if(!haveBothTripType && taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType.isNotEmpty) {
+      Get.dialog(ConfirmationDialog(
+        icon: Images.warning,
+        title: 'do_you_want_to_change_trip_type'.tr,
+        description: 'Cart_rental_type_is_not_similler_with_vehicle_rental_type'.tr,
+        onYesPressed: () {
+          Get.back();
+          bool isCartExistType = CartHelper.checkTypeInCart(taxiCartController.cartList, vehicleRentalType);
+          CarCart userInfo = CarCart(
+            applyMethod: true, distance: userData.distance, destinationTime: userData.destinationTime,
+            rentalType: vehicleRentalType, estimatedHour: '${userData.estimatedHours??0}',
+          );
+
+          if(isCartExistType) {
+            taxiCartController.updateUserData(cart: userInfo, userId: userData.id!).then((success) async {
+              if(success) {
+                await taxiCartController.getCarCartList();
+                Get.back();
+              }
+            });
+          } else {
+            Get.back();
+            Get.dialog(TripVehicleListDialog(rentalType: vehicleRentalType, cart: userInfo, userId: userData.id!, newVehicle: cart));
+          }
+        },
+      ));
     } else {
       taxiCartController.addToCart(cart);
     }

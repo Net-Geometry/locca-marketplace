@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/features/taxi_module/helper/cart_helper.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
@@ -105,7 +106,7 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
                             if(taxiLocationController.tripType == 'hourly' && (estimateTimeController.text.isEmpty || double.parse(estimateTimeController.text) == 0)) {
                               showCustomSnackBar('please_enter_estimate_time'.tr, getXSnackBar: true);
                             } else {
-                              bool isCartExistType = checkTypeInCart(taxiCartController.cartList, taxiLocationController.tripType);
+                              bool isCartExistType = CartHelper.checkTypeInCart(taxiCartController.cartList, taxiLocationController.tripType);
 
                               CarCart cart = CarCart(
                                 applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
@@ -141,18 +142,4 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
     );
   }
 
-  bool checkTypeInCart(List<Carts> cartList, String rentalType) {
-    bool status = false;
-    for (var cart in cartList) {
-      if(rentalType == 'hourly') {
-       status = cart.vehicle!.tripHourly!;
-      } else {
-        status = cart.vehicle!.tripDistance!;
-      }
-      if(!status) {
-        break;
-      }
-    }
-    return status;
-  }
 }

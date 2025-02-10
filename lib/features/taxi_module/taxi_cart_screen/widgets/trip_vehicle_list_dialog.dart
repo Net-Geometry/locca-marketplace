@@ -13,7 +13,8 @@ class TripVehicleListDialog extends StatelessWidget {
   final String rentalType;
   final CarCart cart;
   final int userId;
-  const TripVehicleListDialog({super.key, required this.rentalType, required this.cart, required this.userId});
+  final CarCart? newVehicle;
+  const TripVehicleListDialog({super.key, required this.rentalType, required this.cart, required this.userId, this.newVehicle});
 
   @override
   Widget build(BuildContext context) {
@@ -139,6 +140,9 @@ class TripVehicleListDialog extends StatelessWidget {
                                // Get.back();
                                taxiCartController.updateUserData(cart: cart, userId: userId).then((success) async {
                                  if(success) {
+                                   if(newVehicle != null) {
+                                     taxiCartController.addToCart(newVehicle!);
+                                   }
                                    await taxiCartController.getCarCartList();
                                    Get.back();
                                  }

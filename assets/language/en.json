@@ -1490,5 +1490,6 @@
   "route_not_found" : "Route not found",
   "vehicles_available" : "vehicles available",
   "invite" : "Invite",
-  "locations_can_not_be_same" : "Locations can't be same"
+  "locations_can_not_be_same" : "Locations can't be same",
+  "do_you_want_to_change_trip_type" : "Do you want to change trip type?"
 }
