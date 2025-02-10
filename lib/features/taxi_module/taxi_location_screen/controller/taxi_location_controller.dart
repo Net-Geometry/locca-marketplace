@@ -439,18 +439,24 @@ class TaxiLocationController extends GetxController implements GetxService {
     /// Normal flow for address select.
     if(!canUpdateProfile && clickFromButton) {
 
-      await Future.delayed(const Duration(milliseconds: 600)).then((value) async{
-        Uint8List? mapImage = await mapController!.takeSnapshot();
-        if(mapImage!= null) {
-          _mapScreenshot = mapImage;
-          await _setAddressesInSharedPref(_fromAddress!);
-          if(Get.previousRoute == '/TaxiLocationSuggestionScreen') {
-            Get.off(()=> TaxiLocationResultScreen(vehicle: vehicle));
-          } else {
-            Get.to(() => TaxiLocationResultScreen(vehicle: vehicle));
+      if(_distance != null && _distance! > 0) {
+        await Future.delayed(const Duration(milliseconds: 600)).then((value) async{
+          Uint8List? mapImage = await mapController!.takeSnapshot();
+          if(mapImage!= null) {
+            _mapScreenshot = mapImage;
+            await _setAddressesInSharedPref(_toAddress!);
+            if(Get.previousRoute == '/TaxiLocationSuggestionScreen') {
+              Get.off(()=> TaxiLocationResultScreen(vehicle: vehicle));
+            } else {
+              Get.to(() => TaxiLocationResultScreen(vehicle: vehicle));
+            }
           }
-        }
-      });
+        });
+      } else {
+        showCustomSnackBar('locations_can_not_be_same'.tr);
+      }
+
+
     } else if(userData != null && clickFromButton) { /// User details update..
       CartLocation pick = CartLocation(lat: _fromAddress!.latitude, lng: _fromAddress!.longitude, locationName: _fromAddress!.address, locationType: _fromAddress!.addressType);
       CartLocation destination = CartLocation(lat: _toAddress!.latitude, lng: _toAddress!.longitude, locationName: _toAddress!.address, locationType: _toAddress!.addressType);

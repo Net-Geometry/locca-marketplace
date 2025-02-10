@@ -44,7 +44,7 @@ class _VehicleCardState extends State<VehicleCard> {
     double discount = widget.vehicle.discountPrice ?? 0;
     String discountType = widget.vehicle.discountType ?? 'percent';
     bool tripHourly = widget.vehicle.tripHourly ?? false;
-    int quantity = 1;
+    // int quantity = 1;
     double priceWithoutDiscount = 0;
 
     if(widget.fromSelectVehicleScreen!) {
@@ -59,10 +59,10 @@ class _VehicleCardState extends State<VehicleCard> {
       discount = widget.carts!.provider!.discount!.discount!/* * widget.carts!.quantity!*/;
       discountType = widget.carts!.provider!.discount!.discountType!;
     }
-    if(widget.carts != null) {
-      quantity = widget.carts!.quantity!;
-    }
-    priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
+    // if(widget.carts != null) {
+    //   quantity = widget.carts!.quantity!;
+    // }
+    // priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -188,100 +188,100 @@ class _VehicleCardState extends State<VehicleCard> {
             ),
             const SizedBox(height: 10),
 
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            GetBuilder<TaxiCartController>(builder: (taxiCartController) {
+              int isExistInCartPosition = taxiCartController.isExistInCart(widget.vehicle.id);
+              int quantity = 1;
+              int cartId = 0;
+              if(isExistInCartPosition != -1) {
+                quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
+                cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
+                tripHourly = taxiCartController.carCartModel?.userData?.rentalType == 'hourly';
+              }
+              priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) /** quantity*/;
+              return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                Text(
-                  PriceConverter.convertPrice(priceWithoutDiscount),
-                  style: robotoRegular.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
-                ),
-                const SizedBox(height: 2),
-
-                Row(children: [
                   Text(
-                    PriceConverter.convertPrice(priceWithoutDiscount, discount: discount, discountType: discountType),
-                    style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
+                    PriceConverter.convertPrice(priceWithoutDiscount),
+                    style: robotoRegular.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
                   ),
+                  const SizedBox(height: 2),
 
-                  Text(tripHourly ? ' /${'hr'.tr}' : ' /${'km'.tr}', style: robotoMedium.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                  Row(children: [
+                    Text(
+                      PriceConverter.convertPrice(priceWithoutDiscount, discount: discount, discountType: discountType),
+                      style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
+                    ),
+
+                    Text(tripHourly ? ' /${'hr'.tr}' : ' /${'km'.tr}', style: robotoMedium.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                  ]),
                 ]),
-              ]),
 
-             widget.fromFavourite ? TaxiAddFavouriteView(
-               favIconSize: 25,
-               vehicle: widget.vehicle,
-             ) : GetBuilder<TaxiCartController>(
-                builder: (taxiCartController) {
-                  int isExistInCartPosition = taxiCartController.isExistInCart(widget.vehicle.id);
-                  int quantity = 1;
-                  int cartId = 0;
-                  if(isExistInCartPosition != -1) {
-                    quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
-                    cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
-                  }
-                  return isExistInCartPosition == -1 ? CustomButton(
-                    buttonText: 'rent_this'.tr,
-                    width: 100, height: 40,
-                    onPressed: (){
-                      if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != widget.vehicle.providerId) {
+               widget.fromFavourite ? TaxiAddFavouriteView(
+                 favIconSize: 25,
+                 vehicle: widget.vehicle,
+               ) : isExistInCartPosition == -1 ? CustomButton(
+                 buttonText: 'rent_this'.tr,
+                 width: 100, height: 40,
+                 onPressed: (){
+                   if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != widget.vehicle.providerId) {
 
-                        Get.dialog(ConfirmationDialog(
-                          icon: Images.warning,
-                          title: 'are_you_sure_to_reset'.tr,
-                          description: 'another_vendors_car_exist_in_your_cart'.tr,
-                          onYesPressed: () {
-                            Get.back();
-                            Get.find<TaxiCartController>().clearTaxiCart(
-                              vehicleId: widget.vehicle.id,
-                              quantity: 1,
-                              pickupTime: taxiCartController.carCartModel!.userData!.pickupTime,
-                              rentalType: taxiCartController.carCartModel!.userData!.rentalType,
-                            ).then((success) async {
-                              if(success) {
-                                await _addToCart(taxiCartController);
-                              }
-                            });
+                     Get.dialog(ConfirmationDialog(
+                       icon: Images.warning,
+                       title: 'are_you_sure_to_reset'.tr,
+                       description: 'another_vendors_car_exist_in_your_cart'.tr,
+                       onYesPressed: () {
+                         Get.back();
+                         Get.find<TaxiCartController>().clearTaxiCart(
+                           vehicleId: widget.vehicle.id,
+                           quantity: 1,
+                           pickupTime: taxiCartController.carCartModel!.userData!.pickupTime,
+                           rentalType: taxiCartController.carCartModel!.userData!.rentalType,
+                         ).then((success) async {
+                           if(success) {
+                             await _addToCart(taxiCartController);
+                           }
+                         });
 
-                          },
-                        ), barrierDismissible: false);
+                       },
+                     ), barrierDismissible: false);
 
-                      } else {
-                        _addToCart(taxiCartController);
-                      }
-                    },
-                  ) : Padding(
-                    padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault+2),
-                    child: Row(children: [
-                      QuantityButton(
-                        onTap: taxiCartController.isLoading ? null : () {
-                          if (quantity > 1) {
-                            taxiCartController.setQuantity(false, isExistInCartPosition, stock: widget.vehicle.vehicleIdentitiesCount);
-                          }else {
-                            taxiCartController.removeFromCart(cartId);
-                          }
-                        },
-                        isIncrement: false,
-                        showRemoveIcon: quantity == 1,
-                      ),
+                   } else {
+                     _addToCart(taxiCartController);
+                   }
+                 },
+               ) : Padding(
+                 padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault+2),
+                 child: Row(children: [
+                   QuantityButton(
+                     onTap: taxiCartController.isLoading ? null : () {
+                       if (quantity > 1) {
+                         taxiCartController.setQuantity(false, isExistInCartPosition, stock: widget.vehicle.vehicleIdentitiesCount);
+                       }else {
+                         taxiCartController.removeFromCart(cartId);
+                       }
+                     },
+                     isIncrement: false,
+                     showRemoveIcon: quantity == 1,
+                   ),
 
-                      Text(
-                        quantity.toString(),
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
-                      ),
+                   Text(
+                     quantity.toString(),
+                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                   ),
 
-                      QuantityButton(
-                        onTap: taxiCartController.isLoading ? null : () {
-                          taxiCartController.setQuantity(true, isExistInCartPosition, stock: widget.vehicle.vehicleIdentitiesCount);
-                        },
-                        isIncrement: true,
-                        color: taxiCartController.isLoading || quantity == widget.vehicle.vehicleIdentitiesCount ? Theme.of(context).disabledColor : null,
-                      ),
-                    ]),
-                  );
-                }
-              ),
+                   QuantityButton(
+                     onTap: taxiCartController.isLoading ? null : () {
+                       taxiCartController.setQuantity(true, isExistInCartPosition, stock: widget.vehicle.vehicleIdentitiesCount);
+                     },
+                     isIncrement: true,
+                     color: taxiCartController.isLoading || quantity == widget.vehicle.vehicleIdentitiesCount ? Theme.of(context).disabledColor : null,
+                   ),
+                 ]),
+               ),
 
-            ]),
+            ]);
+            }),
           ]),
         ),
       ),

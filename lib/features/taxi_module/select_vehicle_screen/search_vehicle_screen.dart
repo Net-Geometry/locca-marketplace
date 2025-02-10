@@ -76,28 +76,6 @@ class _SearchVehicleScreenState extends State<SearchVehicleScreen> {
                 });
               },
             ),
-            /*child: TextField(
-              cursorHeight: Dimensions.paddingSizeLarge,
-              autofocus: false,
-              controller: searchController,
-              decoration: InputDecoration(
-                hintText: "type_here_to_search_vehicle".tr,
-                hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey.shade500),
-                suffixIcon: IconButton(
-                  onPressed: () {
-                    Get.back(result: searchController.text);
-                  },
-                  icon: Icon(Icons.arrow_forward, color: Theme.of(context).primaryColor, size: Dimensions.fontSizeExtraLarge),
-                ),
-                contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: Dimensions.paddingSizeSmall),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), borderSide: const BorderSide(color: Colors.grey, width: 1.5)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), borderSide: const BorderSide(color: Colors.grey, width: 1)),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), borderSide: BorderSide(color: Colors.grey.shade400, width: 1)),
-              ),
-              onChanged: (v) {
-                setState(() {});
-              },
-            ),*/
           ),
 
           _showSuggestion ? searchSuggestionsView() : defaultSuggestionsView(),

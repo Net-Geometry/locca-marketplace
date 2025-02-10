@@ -176,7 +176,6 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                     scrollDirection: Axis.vertical,
                     itemCount: taxiHomeController.selectedCarsModel!.vehicles!.length,
                     padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeLarge, left: Dimensions.paddingSizeLarge),
-                    // padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {

@@ -26,7 +26,6 @@ import '../custom/custom_vertical_dotted_line.dart';
 
 
 class TaxiLocationScreen extends StatefulWidget {
-  final String? riderType;
   final AddressModel? fromAddress;
   final AddressModel? toAddress;
   final UserData? userData;
@@ -34,7 +33,7 @@ class TaxiLocationScreen extends StatefulWidget {
   final GoogleMapController? mapController;
   final bool? fromSuggestionScreen;
   final bool? fromSuggestionMap;
-  const TaxiLocationScreen({super.key, this.riderType, this.fromAddress, this.toAddress, this.userData, this.vehicle, this.mapController, this.fromSuggestionScreen = false, this.fromSuggestionMap = false});
+  const TaxiLocationScreen({super.key, this.fromAddress, this.toAddress, this.userData, this.vehicle, this.mapController, this.fromSuggestionScreen = false, this.fromSuggestionMap = false});
 
   @override
   State<TaxiLocationScreen> createState() => _TaxiLocationScreenState();
@@ -52,6 +51,9 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
   @override
   void initState() {
     super.initState();
+
+    print('=====init=> fromAddress: ${widget.fromAddress} // to: ${widget.toAddress} // ');
+
     if(widget.mapController != null) {
       _mapController = widget.mapController;
     }
@@ -66,21 +68,22 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
       Get.find<TaxiLocationController>().getZoneList();
 
       if(widget.toAddress == null && widget.fromAddress == null && !widget.fromSuggestionMap!) {
+        print('====here 1');
         Get.find<TaxiLocationController>().getInitialLocation(widget.fromAddress ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
 
       }
       else if(widget.fromSuggestionScreen! && widget.userData == null && widget.fromAddress == null && widget.toAddress != null) {
-
+        print('====here 2');
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress, widget.toAddress!);
 
       }
       else if(widget.fromSuggestionScreen! && widget.userData == null && widget.toAddress == null && widget.fromAddress != null) {
-
+        print('====here 3');
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress);
 
       }
       else if(widget.fromSuggestionScreen! && widget.userData == null) {
-
+        print('====here 4');
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
         Future.delayed(const Duration(milliseconds: 200) , () async {
           Get.find<TaxiLocationController>().setFromToMarker(
@@ -92,6 +95,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
         });
       }
       else {
+        print('====here 5');
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
         Future.delayed(const Duration(milliseconds: 200) , () async {
           Get.find<TaxiLocationController>().setFromToMarker(

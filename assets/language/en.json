@@ -1489,5 +1489,6 @@
   "clear_filter" : "Clear Filter",
   "route_not_found" : "Route not found",
   "vehicles_available" : "vehicles available",
-  "invite" : "Invite"
+  "invite" : "Invite",
+  "locations_can_not_be_same" : "Locations can't be same"
 }
