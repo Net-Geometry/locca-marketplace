@@ -223,31 +223,43 @@ class _VehicleCardState extends State<VehicleCard> {
                ) : isExistInCartPosition == -1 ? CustomButton(
                  buttonText: 'rent_this'.tr,
                  width: 100, height: 40,
-                 onPressed: (){
-                   if(taxiCartController.cartList.isNotEmpty && taxiCartController.cartList[0].providerId != widget.vehicle.providerId) {
+                 onPressed: () async {
+                   TaxiLocationController locationController = Get.find<TaxiLocationController>();
+                   CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address, locationType: locationController.fromAddress!.addressType);
+                   CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address, locationType: locationController.toAddress!.addressType);
 
-                     Get.dialog(ConfirmationDialog(
-                       icon: Images.warning,
-                       title: 'are_you_sure_to_reset'.tr,
-                       description: 'another_vendors_car_exist_in_your_cart'.tr,
-                       onYesPressed: () {
-                         Get.back();
-                         Get.find<TaxiCartController>().clearTaxiCart(
-                           vehicleId: widget.vehicle.id,
-                           quantity: 1,
-                           pickupTime: taxiCartController.carCartModel!.userData!.pickupTime,
-                           rentalType: taxiCartController.carCartModel!.userData!.rentalType,
-                         ).then((success) async {
-                           if(success) {
-                             await _addToCart(taxiCartController);
-                           }
-                         });
+                   CarCart cart = CarCart(
+                     vehicleId: widget.vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
+                     pickupTime: DateConverter.formatDate(locationController.finalTripDateTime!),
+                     rentalType: locationController.tripType, estimatedHour: locationController.estimateTimeController.text,
+                     destinationTime: locationController.duration, distance: locationController.distance,
+                   );
+                   if(taxiCartController.cartList.isNotEmpty) {
 
-                       },
-                     ), barrierDismissible: false);
+                     taxiCartController.decideAddToCart(taxiCartController, cart, widget.vehicle);
+                     // Get.dialog(ConfirmationDialog(
+                     //   icon: Images.warning,
+                     //   title: 'are_you_sure_to_reset'.tr,
+                     //   description: 'another_vendors_car_exist_in_your_cart'.tr,
+                     //   onYesPressed: () {
+                     //     Get.back();
+                     //     Get.find<TaxiCartController>().clearTaxiCart(
+                     //       vehicleId: widget.vehicle.id,
+                     //       quantity: 1,
+                     //       pickupTime: taxiCartController.carCartModel!.userData!.pickupTime,
+                     //       rentalType: taxiCartController.carCartModel!.userData!.rentalType,
+                     //     ).then((success) async {
+                     //       if(success) {
+                     //         await _addToCart(taxiCartController);
+                     //       }
+                     //     });
+                     //
+                     //   },
+                     // ), barrierDismissible: false);
 
                    } else {
-                     _addToCart(taxiCartController);
+                     await taxiCartController.addToCart(cart);
+                     // _addToCart(taxiCartController);
                    }
                  },
                ) : Padding(

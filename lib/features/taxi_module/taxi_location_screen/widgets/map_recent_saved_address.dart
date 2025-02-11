@@ -38,14 +38,15 @@ class MapRecentSavedAddress extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   itemBuilder: (context, index) {
                     return CustomInkWell(
-                      onTap: (){
+                      onTap: () async {
                         if(userData != null) {
                           Get.back();
                         }
-                        taxiLocationController.setSuggestionAddress(taxiLocationController.historyAddress![index], mapController);
+                        await taxiLocationController.setSuggestionAddress(taxiLocationController.historyAddress![index], mapController);
 
                         if(taxiLocationController.fromAddress != null && taxiLocationController.toAddress != null) {
                           taxiLocationController.updateCameraMovingStatus(false);
+                          print('====recent====from to : ${taxiLocationController.fromAddress} // ${taxiLocationController.toAddress}');
                           Get.to(()=> TaxiLocationScreen(
                             fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress,
                             fromSuggestionScreen: userData == null, userData: userData, vehicle: vehicle,
@@ -83,14 +84,16 @@ class MapRecentSavedAddress extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       itemBuilder: (context, index) {
                         return CustomInkWell(
-                          onTap: (){
+                          onTap: () async {
                             if(userData != null) {
                               Get.back();
                             }
-                            taxiLocationController.setSuggestionAddress(addressController.addressList![index], mapController);
+                            await taxiLocationController.setSuggestionAddress(addressController.addressList![index], mapController);
 
                             if(taxiLocationController.fromAddress != null && taxiLocationController.toAddress != null) {
                               taxiLocationController.updateCameraMovingStatus(false);
+                              print('====save====from to : ${taxiLocationController.fromAddress} // ${taxiLocationController.toAddress}');
+
                               Get.to(()=> TaxiLocationScreen(
                                 fromAddress: taxiLocationController.fromAddress, toAddress: taxiLocationController.toAddress,
                                 fromSuggestionScreen: userData == null, userData: userData, vehicle: vehicle,

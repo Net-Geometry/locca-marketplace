@@ -52,10 +52,12 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
   void initState() {
     super.initState();
 
-    print('=====init=> fromAddress: ${widget.fromAddress} // to: ${widget.toAddress} // ');
-
     if(widget.mapController != null) {
       _mapController = widget.mapController;
+    }
+
+    if(widget.fromAddress != null && widget.toAddress != null) {
+      Get.find<TaxiLocationController>().fromToEnable();
     }
 
     if(!widget.fromSuggestionMap!) {
@@ -68,22 +70,18 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
       Get.find<TaxiLocationController>().getZoneList();
 
       if(widget.toAddress == null && widget.fromAddress == null && !widget.fromSuggestionMap!) {
-        print('====here 1');
         Get.find<TaxiLocationController>().getInitialLocation(widget.fromAddress ?? AddressHelper.getUserAddressFromSharedPref(), _mapController);
 
       }
       else if(widget.fromSuggestionScreen! && widget.userData == null && widget.fromAddress == null && widget.toAddress != null) {
-        print('====here 2');
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress, widget.toAddress!);
 
       }
       else if(widget.fromSuggestionScreen! && widget.userData == null && widget.toAddress == null && widget.fromAddress != null) {
-        print('====here 3');
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress);
 
       }
       else if(widget.fromSuggestionScreen! && widget.userData == null) {
-        print('====here 4');
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
         Future.delayed(const Duration(milliseconds: 200) , () async {
           Get.find<TaxiLocationController>().setFromToMarker(
@@ -95,7 +93,6 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
         });
       }
       else {
-        print('====here 5');
         Get.find<TaxiLocationController>().setAddressFromUpdate(widget.fromAddress!, widget.toAddress!);
         Future.delayed(const Duration(milliseconds: 200) , () async {
           Get.find<TaxiLocationController>().setFromToMarker(
@@ -136,7 +133,9 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
               initialCameraPosition: CameraPosition(target: Get.find<TaxiLocationController>().initialPosition, zoom: _currentZoomLevel),
               onMapCreated: (controller) {
                 _mapController = controller;
-                taxiLocationController.getInitialLocation(widget.fromAddress, _mapController);
+                if(widget.toAddress == null && widget.fromAddress == null) {
+                  taxiLocationController.getInitialLocation(widget.fromAddress, _mapController);
+                }
               },
               onCameraMove: (CameraPosition cameraPosition) {
                 _cameraPosition = cameraPosition;

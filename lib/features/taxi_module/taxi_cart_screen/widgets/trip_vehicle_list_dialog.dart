@@ -110,7 +110,7 @@ class TripVehicleListDialog extends StatelessWidget {
                 Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
                   child: Wrap(children: [
                     Text(
-                      'One or more of the selected vehicles does not match the chosen rental type. Please ensure that the vehicle(s) you select match with preferred rental type.',
+                      'one_or_more_of_the_selected_vehicles_does_not_match_the_chosen_rental_type'.tr,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                     )
                   ]),
@@ -141,7 +141,7 @@ class TripVehicleListDialog extends StatelessWidget {
                                taxiCartController.updateUserData(cart: cart, userId: userId).then((success) async {
                                  if(success) {
                                    if(newVehicle != null) {
-                                     taxiCartController.addToCart(newVehicle!);
+                                     await taxiCartController.addToCart(newVehicle!);
                                    }
                                    await taxiCartController.getCarCartList();
                                    Get.back();

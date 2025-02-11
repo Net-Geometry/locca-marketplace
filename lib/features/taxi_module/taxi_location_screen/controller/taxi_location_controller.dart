@@ -340,7 +340,7 @@ class TaxiLocationController extends GetxController implements GetxService {
     update();
   }
 
-  void setSuggestionAddress(AddressModel address, GoogleMapController? mapController) {
+  Future<void> setSuggestionAddress(AddressModel address, GoogleMapController? mapController) async{
     if(_isFormSelected) {
       _formTextEditingController.text = address.address!;
       setFromAddress(address, mapController);

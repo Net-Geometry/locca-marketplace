@@ -417,7 +417,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
         destinationTime: taxiCartController.carCartModel!.userData!.destinationTime, distance: taxiCartController.carCartModel!.userData!.distance,
       );
 
-      decideAddToCart(taxiCartController, cart, vehicle);
+      taxiCartController.decideAddToCart(taxiCartController, cart, vehicle);
 
     } else {
 
@@ -443,67 +443,71 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
     }
   }
 
-  void decideAddToCart(TaxiCartController taxiCartController, CarCart cart, VehicleModel vehicle) {
-    String vehicleRentalType = '';
-    bool haveBothTripType = vehicle.tripHourly! && vehicle.tripDistance!;
-    UserData? userData = taxiCartController.carCartModel!.userData!;
-
-    if(vehicle.tripHourly!) {
-      vehicleRentalType = 'hourly';
-    } else if(vehicle.tripDistance!) {
-      vehicleRentalType = 'distance_wise';
-    }
-    print('======type ==> haveBothTripType: $haveBothTripType , vehicleRentalType : $vehicleRentalType// : ${taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType == taxiCartController.carCartModel!.userData!.rentalType}');
-    if(taxiCartController.cartList[0].providerId != vehicle.providerId) {
-      Get.dialog(ConfirmationDialog(
-        icon: Images.warning,
-        title: 'are_you_sure_to_reset'.tr,
-        description: 'another_vendors_car_exist_in_your_cart'.tr,
-        onYesPressed: () {
-          Get.back();
-          Get.find<TaxiCartController>().clearTaxiCart(
-            vehicleId: vehicle.id,
-            quantity: 1,
-            pickupTime: userData.pickupTime,
-            rentalType: userData.rentalType,
-          ).then((success) async {
-            if(success) {
-              taxiCartController.addToCart(cart);
-            }
-          });
-
-        },
-      ), barrierDismissible: false);
-    } else if(!haveBothTripType && taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType.isNotEmpty) {
-      Get.dialog(ConfirmationDialog(
-        icon: Images.warning,
-        title: 'do_you_want_to_change_trip_type'.tr,
-        description: 'Cart_rental_type_is_not_similler_with_vehicle_rental_type'.tr,
-        onYesPressed: () {
-          Get.back();
-          bool isCartExistType = CartHelper.checkTypeInCart(taxiCartController.cartList, vehicleRentalType);
-          CarCart userInfo = CarCart(
-            applyMethod: true, distance: userData.distance, destinationTime: userData.destinationTime,
-            rentalType: vehicleRentalType, estimatedHour: '${userData.estimatedHours??0}',
-          );
-
-          if(isCartExistType) {
-            taxiCartController.updateUserData(cart: userInfo, userId: userData.id!).then((success) async {
-              if(success) {
-                await taxiCartController.getCarCartList();
-                Get.back();
-              }
-            });
-          } else {
-            Get.back();
-            Get.dialog(TripVehicleListDialog(rentalType: vehicleRentalType, cart: userInfo, userId: userData.id!, newVehicle: cart));
-          }
-        },
-      ));
-    } else {
-      taxiCartController.addToCart(cart);
-    }
-  }
+  // void decideAddToCart(TaxiCartController taxiCartController, CarCart cart, VehicleModel vehicle) {
+  //   String vehicleRentalType = '';
+  //   bool haveBothTripType = vehicle.tripHourly! && vehicle.tripDistance!;
+  //   UserData? userData = taxiCartController.carCartModel!.userData!;
+  //
+  //   if(vehicle.tripHourly!) {
+  //     vehicleRentalType = 'hourly';
+  //   } else if(vehicle.tripDistance!) {
+  //     vehicleRentalType = 'distance_wise';
+  //   }
+  //
+  //   print('======type ==> haveBothTripType: $haveBothTripType , vehicleRentalType : $vehicleRentalType// : ${taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType == taxiCartController.carCartModel!.userData!.rentalType}');
+  //   if(taxiCartController.cartList[0].providerId != vehicle.providerId) {
+  //     Get.dialog(ConfirmationDialog(
+  //       icon: Images.warning,
+  //       title: 'are_you_sure_to_reset'.tr,
+  //       description: 'another_vendors_car_exist_in_your_cart'.tr,
+  //       onYesPressed: () {
+  //         Get.back();
+  //         Get.find<TaxiCartController>().clearTaxiCart(
+  //           vehicleId: vehicle.id,
+  //           quantity: 1,
+  //           pickupTime: userData.pickupTime,
+  //           rentalType: userData.rentalType,
+  //         ).then((success) async {
+  //           if(success) {
+  //             taxiCartController.addToCart(cart);
+  //           }
+  //         });
+  //
+  //       },
+  //     ), barrierDismissible: false);
+  //   } else if(!haveBothTripType && taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType.isNotEmpty) {
+  //     cart.rentalType = vehicleRentalType;
+  //
+  //     Get.dialog(ConfirmationDialog(
+  //       icon: Images.warning,
+  //       title: 'do_you_want_to_change_trip_type'.tr,
+  //       description: 'Cart_rental_type_is_not_similler_with_vehicle_rental_type'.tr,
+  //       onYesPressed: () {
+  //         Get.back();
+  //         bool isCartExistType = CartHelper.checkTypeInCart(taxiCartController.cartList, vehicleRentalType);
+  //         CarCart userInfo = CarCart(
+  //           applyMethod: true, distance: userData.distance, destinationTime: userData.destinationTime,
+  //           rentalType: vehicleRentalType, estimatedHour: '${userData.estimatedHours??0}',
+  //         );
+  //
+  //         if(isCartExistType) {
+  //           taxiCartController.updateUserData(cart: userInfo, userId: userData.id!).then((success) async {
+  //             if(success) {
+  //               await taxiCartController.addToCart(cart);
+  //               await taxiCartController.getCarCartList();
+  //               Get.back();
+  //             }
+  //           });
+  //         } else {
+  //           Get.back();
+  //           Get.dialog(TripVehicleListDialog(rentalType: vehicleRentalType, cart: userInfo, userId: userData.id!, newVehicle: cart));
+  //         }
+  //       },
+  //     ));
+  //   } else {
+  //     taxiCartController.addToCart(cart);
+  //   }
+  // }
 }
 
 class CategoryModel {
