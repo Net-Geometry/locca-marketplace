@@ -206,6 +206,10 @@ class SplashController extends GetxController implements GetxService {
       }
     }
 
+    if(_cacheModule != null && _cacheModule!.moduleType.toString() == AppConstants.taxi) {
+      Get.find<TaxiCartController>().getCarCartList();
+    }
+
     if(AuthHelper.isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {
         Get.find<HomeController>().getCashBackOfferList();

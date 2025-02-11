@@ -22,7 +22,8 @@ import '../../../util/dimensions.dart';
 import '../../../util/styles.dart';
 
 class TaxiCartScreen extends StatefulWidget {
-  const TaxiCartScreen({super.key});
+  final bool? fromSelectVehicleScreen;
+  const TaxiCartScreen({super.key, this.fromSelectVehicleScreen = false});
 
   @override
   State<TaxiCartScreen> createState() => _TaxiCartScreenState();
@@ -118,6 +119,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                       vehicle: taxiCartController.cartList[index].vehicle!,
                       index: index, carts: taxiCartController.cartList[index],
                       isCartHourly: taxiCartController.carCartModel?.userData?.rentalType == 'hourly',
+                      fromSelectVehicleScreen: widget.fromSelectVehicleScreen,
                     );
                   },
                 ) : Center(child: Text('cart_is_empty'.tr)),

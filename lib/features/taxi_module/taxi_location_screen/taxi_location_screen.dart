@@ -134,6 +134,7 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
               onMapCreated: (controller) {
                 _mapController = controller;
                 if(widget.toAddress == null && widget.fromAddress == null) {
+                  print('=====map created call====');
                   taxiLocationController.getInitialLocation(widget.fromAddress, _mapController);
                 }
               },
@@ -253,6 +254,8 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                       } else if((taxiLocationController.fromAddress == null || taxiLocationController.toAddress == null)) {
                         Get.back();
                       } else {
+
+                        print('==click===> ${widget.fromAddress?.address}// ${widget.toAddress?.address} <=> ${taxiLocationController.fromAddress!.address}// ${taxiLocationController.toAddress!.address}');
                         await taxiLocationController.setFromToMarker(
                           _mapController,
                           from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),

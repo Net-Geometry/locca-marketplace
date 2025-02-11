@@ -49,7 +49,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
         ),
         title: Text('select_vehicle'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
         centerTitle: true,
-        actions: const [RantCartWidget(), SizedBox(width: Dimensions.paddingSizeSmall)],
+        actions: const [RantCartWidget(fromSelectVehicleScreen: true), SizedBox(width: Dimensions.paddingSizeSmall)],
       ),
 
       body: GetBuilder<TaxiHomeController>(
@@ -205,7 +205,7 @@ class _SelectVehicleScreenState extends State<SelectVehicleScreen> {
                       CustomButton(
                         buttonText: 'view_cart'.tr,
                         width: 100, height: 40,
-                        onPressed: ()=> Get.to(()=> const TaxiCartScreen()),
+                        onPressed: ()=> Get.to(()=> const TaxiCartScreen(fromSelectVehicleScreen: true)),
                       ),
                     ]),
                   ),

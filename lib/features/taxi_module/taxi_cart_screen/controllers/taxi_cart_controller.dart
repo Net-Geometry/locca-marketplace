@@ -37,6 +37,17 @@ class TaxiCartController extends GetxController implements GetxService {
   String _couponCode = '';
   String get couponCode => _couponCode;
 
+  String _tripType = 'distance_wise';
+  String get tripType => _tripType;
+
+
+  void selectTripType(String type, {bool willUpdate = true}) {
+    _tripType = type;
+    if(willUpdate) {
+      update();
+    }
+  }
+
   void removeCoupon({bool willUpdate = true}) {
     _couponDiscount = 0;
     if(willUpdate) {
@@ -221,7 +232,7 @@ class TaxiCartController extends GetxController implements GetxService {
     return success;
   }
 
-  void decideAddToCart(TaxiCartController taxiCartController, CarCart cart, VehicleModel vehicle) {
+  void decideAddToCart(TaxiCartController taxiCartController, CarCart cart, VehicleModel vehicle, {String? selectedLocationRentalType, int? cartIndex, bool? isIncrement}) {
     String vehicleRentalType = '';
     bool haveBothTripType = vehicle.tripHourly! && vehicle.tripDistance!;
     UserData? userData = taxiCartController.carCartModel!.userData!;
@@ -232,6 +243,10 @@ class TaxiCartController extends GetxController implements GetxService {
       vehicleRentalType = 'distance_wise';
     }
 
+    bool isTrueForSameProviderVehicleType = !haveBothTripType && taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType.isNotEmpty && taxiCartController.carCartModel!.userData!.rentalType != vehicleRentalType && selectedLocationRentalType == null;
+    bool isTrueForSameProviderLocationType = taxiCartController.cartList[0].providerId == vehicle.providerId && selectedLocationRentalType != null && taxiCartController.carCartModel!.userData!.rentalType != selectedLocationRentalType;
+
+    print('=====nnn==> $isTrueForSameProviderVehicleType // $isTrueForSameProviderLocationType');
     print('======type ==> haveBothTripType: $haveBothTripType , vehicleRentalType : $vehicleRentalType// : ${taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType == taxiCartController.carCartModel!.userData!.rentalType}');
     if(taxiCartController.cartList[0].providerId != vehicle.providerId) {
       Get.dialog(ConfirmationDialog(
@@ -253,32 +268,48 @@ class TaxiCartController extends GetxController implements GetxService {
 
         },
       ), barrierDismissible: false);
-    } else if(!haveBothTripType && taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType.isNotEmpty) {
-      cart.rentalType = vehicleRentalType;
+    } else if(isTrueForSameProviderVehicleType || isTrueForSameProviderLocationType) {
+
+      if(isTrueForSameProviderVehicleType) {
+        cart.rentalType = vehicleRentalType;
+      } else if (isTrueForSameProviderLocationType) {
+        cart.rentalType = selectedLocationRentalType;
+      }
+      print('=======type : ${cart.rentalType}');
 
       Get.dialog(ConfirmationDialog(
         icon: Images.warning,
         title: 'do_you_want_to_change_trip_type'.tr,
-        description: 'Cart_rental_type_is_not_similler_with_vehicle_rental_type'.tr,
-        onYesPressed: () {
+        description: '${'are_you_sure_you_want_to_switch_from'.tr} [${taxiCartController.carCartModel!.userData!.rentalType?.tr}] ${'to'.tr} [${cart.rentalType?.tr}].',
+        onYesPressed: () async {
           Get.back();
-          bool isCartExistType = CartHelper.checkTypeInCart(taxiCartController.cartList, vehicleRentalType);
+          bool isCartExistType = await CartHelper.checkTypeInCart(taxiCartController.cartList, cart.rentalType!);
           CarCart userInfo = CarCart(
             applyMethod: true, distance: userData.distance, destinationTime: userData.destinationTime,
-            rentalType: vehicleRentalType, estimatedHour: '${userData.estimatedHours??0}',
+            rentalType: cart.rentalType, estimatedHour: '${userData.estimatedHours??0}',
           );
+
+          print('===isCartExistType : $isCartExistType');
 
           if(isCartExistType) {
             taxiCartController.updateUserData(cart: userInfo, userId: userData.id!).then((success) async {
               if(success) {
-                await taxiCartController.addToCart(cart);
-                await taxiCartController.getCarCartList();
-                Get.back();
+                if(cartIndex != null) {
+                  taxiCartController.setQuantity(isIncrement!, cartIndex, stock: vehicle.vehicleIdentitiesCount);
+                } else {
+                  await taxiCartController.addToCart(cart);
+                  await taxiCartController.getCarCartList();
+                }
+                // Get.back();
               }
             });
           } else {
-            Get.back();
-            Get.dialog(TripVehicleListDialog(rentalType: vehicleRentalType, cart: userInfo, userId: userData.id!, newVehicle: cart));
+            // Get.back();
+            Future.delayed(const Duration(milliseconds: 200));
+            Get.dialog(TripVehicleListDialog(
+              rentalType: vehicleRentalType, cart: userInfo, userId: userData.id!, newVehicle: cart,
+              cartIndex: cartIndex, isIncrement: isIncrement,
+            ));
           }
         },
       ));

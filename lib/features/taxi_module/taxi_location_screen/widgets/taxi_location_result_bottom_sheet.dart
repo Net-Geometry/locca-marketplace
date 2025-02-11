@@ -198,7 +198,7 @@ class _TaxiLocationResultBottomSheetState extends State<TaxiLocationResultBottom
                     } else if(taxiLocationController.tripType == 'hourly' && double.parse(taxiLocationController.estimateTimeController.text) <= 0) {
                       showCustomSnackBar('please_enter_valid_estimate_time'.tr);
                     } else {
-                      Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: widget.searchName);
+                      Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: widget.searchName, reload: true);
                       Get.back();
                     }
                   }

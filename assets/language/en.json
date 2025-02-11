@@ -1492,5 +1492,8 @@
   "invite" : "Invite",
   "locations_can_not_be_same" : "Locations can't be same",
   "do_you_want_to_change_trip_type" : "Do you want to change trip type?",
-  "one_or_more_of_the_selected_vehicles_does_not_match_the_chosen_rental_type" : "One or more of the selected vehicles does not match the chosen rental type. Please ensure that the vehicle(s) you select match with preferred rental type."
+  "one_or_more_of_the_selected_vehicles_does_not_match_the_chosen_rental_type" : "One or more of the selected vehicles does not match the chosen rental type. Please ensure that the vehicle(s) you select match with preferred rental type.",
+  "are_you_sure_you_want_to_switch_from" : "Are you sure, you want to switch from",
+  "estimated_hours_is_not_match" : "Estimated hours is not match",
+  "are_you_sure_you_want_to_update_the_cart_estimation_time" : "Are you sure you want to update the cart estimation time"
 }

@@ -33,6 +33,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
   bool showTripTypeHourly = true;
   bool showTripTypeDistance = true;
+  final FocusNode hourNode = FocusNode();
 
   @override
   void initState() {
@@ -156,6 +157,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                       titleText: 'Ex: 5',
                       labelText: '${'estimate_time'.tr}(${'hrs'.tr})',
                       isNumber: true,
+                      focusNode: hourNode,
                       inputType: TextInputType.number,
                     ) : const SizedBox(),
                     SizedBox(height: taxiLocationController.tripType == 'hourly' ? Dimensions.paddingSizeExtraLarge : 0),
@@ -182,6 +184,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                       } else if(taxiLocationController.tripType == 'hourly' && taxiLocationController.estimateTimeController.text.isEmpty) {
                         showCustomSnackBar('please_enter_estimate_time'.tr);
                       } else if(taxiLocationController.tripType == 'hourly' && double.parse(taxiLocationController.estimateTimeController.text) <= 0) {
+                        hourNode.requestFocus();
                         showCustomSnackBar('please_enter_valid_estimate_time'.tr);
                       } else {
                         if(widget.vehicle != null) {
