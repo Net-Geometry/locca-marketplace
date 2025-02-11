@@ -8,7 +8,6 @@ import 'package:sixam_mart/common/widgets/discount_tag.dart';
 import 'package:sixam_mart/common/widgets/quantity_button.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/new_tag.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/taxi_add_favourite_view.dart';
-import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/vehicle_details_screen/vehicle_details_screen.dart';
@@ -290,8 +289,7 @@ class _VehicleCardState extends State<VehicleCard> {
     TaxiCartController cartController = Get.find<TaxiCartController>();
     UserData userData = cartController.carCartModel!.userData!;
 
-    print('===check : ${locationController.tripType} , cart: ${userData.rentalType}');
-    if(locationController.tripType == 'hourly' && locationController.tripType == userData.rentalType && userData.estimatedHours != double.parse(locationController.estimateTimeController.text)) {
+    if(widget.carts == null && locationController.tripType == 'hourly' && locationController.tripType == userData.rentalType && userData.estimatedHours != double.parse(locationController.estimateTimeController.text)) {
 
       Get.dialog(ConfirmationDialog(
         icon: Images.warning,
@@ -312,7 +310,7 @@ class _VehicleCardState extends State<VehicleCard> {
         },
       ));
     }
-    else if(/*locationController.tripType == 'distance_wise' && */locationController.tripType != userData.rentalType) {
+    else if(widget.carts == null && locationController.tripType != userData.rentalType) {
       TaxiLocationController locationController = Get.find<TaxiLocationController>();
       CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address, locationType: locationController.fromAddress!.addressType);
       CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address, locationType: locationController.toAddress!.addressType);
