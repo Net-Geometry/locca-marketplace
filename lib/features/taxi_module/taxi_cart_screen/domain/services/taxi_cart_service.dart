@@ -71,7 +71,7 @@ class TaxiCartService implements TaxiCartServiceInterface {
     int quantity = cartList[cartIndex].quantity!;
     if (isIncrement) {
       if(stock != null && cartList[cartIndex].quantity! >= stock) {
-        showCustomSnackBar('${'you_can_not_add_more_then'.tr} $stock ${'vehicles'.tr}');
+        showCustomSnackBar('${'you_cant_add_more_than'.tr} $stock ${'quantities_of_this_vehicle'.tr}');
       }else {
         quantity = quantity + 1;
       }

@@ -313,7 +313,28 @@ class TaxiCartController extends GetxController implements GetxService {
           }
         },
       ));
-    } else {
+    } else if(selectedLocationRentalType == 'hourly' && selectedLocationRentalType == userData.rentalType && userData.estimatedHours != double.parse(Get.find<TaxiLocationController>().estimateTimeController.text)) {
+
+      Get.dialog(ConfirmationDialog(
+        icon: Images.warning,
+        title: 'do_you_want_to_change_trip_duration'.tr,
+        description: '${'are_you_sure_you_want_to_update_trip_duration_to'.tr} ${Get.find<TaxiLocationController>().estimateTimeController.text} ${'hours'.tr}',
+        onYesPressed: () async {
+          Get.back();
+          CarCart userInfo = CarCart(
+            applyMethod: true, distance: userData.distance, destinationTime: userData.destinationTime,
+            rentalType: selectedLocationRentalType, estimatedHour: Get.find<TaxiLocationController>().estimateTimeController.text,
+          );
+
+          taxiCartController.updateUserData(cart: userInfo, userId: userData.id!).then((success) async {
+            if(success) {
+              taxiCartController.addToCart(cart);
+            }
+          });
+        },
+      ));
+    }
+    else {
       taxiCartController.addToCart(cart);
     }
   }
