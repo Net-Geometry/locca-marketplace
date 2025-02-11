@@ -257,6 +257,7 @@ class Provider {
   int? id;
   String? name;
   double? tax;
+  List<int>? pickupZoneId;
   bool? gstStatus;
   String? gstCode;
   String? logoFullUrl;
@@ -270,6 +271,7 @@ class Provider {
     this.id,
     this.name,
     this.tax,
+    this.pickupZoneId,
     this.gstStatus,
     this.gstCode,
     this.logoFullUrl,
@@ -284,6 +286,13 @@ class Provider {
     id = json['id'];
     name = json['name'];
     tax = json['tax']?.toDouble();
+    print('==========sss===> ${json['pickup_zone_id']}');
+    if(json['pickup_zone_id'] != null){
+      json['pickup_zone_id'].forEach((zone) {
+        pickupZoneId = [];
+        pickupZoneId!.add(int.parse(zone.toString()));
+      });
+    }
     gstStatus = json['gst_status'];
     gstCode = json['gst_code'];
     logoFullUrl = json['logo_full_url'];
