@@ -293,8 +293,8 @@ class _VehicleCardState extends State<VehicleCard> {
 
       Get.dialog(ConfirmationDialog(
         icon: Images.warning,
-        title: 'estimated_hours_is_not_match'.tr,
-        description: 'are_you_sure_you_want_to_update_the_cart_estimation_time'.tr,
+        title: 'do_you_want_to_change_trip_duration'.tr,
+        description: 'are_you_sure_you_want_to_update_trip_duration_to'.tr + locationController.estimateTimeController.text + 'hours'.tr,
         onYesPressed: () async {
           Get.back();
           CarCart userInfo = CarCart(

@@ -280,7 +280,7 @@ class TaxiCartController extends GetxController implements GetxService {
       Get.dialog(ConfirmationDialog(
         icon: Images.warning,
         title: 'do_you_want_to_change_trip_type'.tr,
-        description: '${'are_you_sure_you_want_to_switch_from'.tr} [${taxiCartController.carCartModel!.userData!.rentalType?.tr}] ${'to'.tr} [${cart.rentalType?.tr}].',
+        description: '${'are_you_sure_you_want_to_switch_from'.tr} ${taxiCartController.carCartModel!.userData!.rentalType?.tr} ${'based_to'.tr} ${cart.rentalType?.tr}.',
         onYesPressed: () async {
           Get.back();
           bool isCartExistType = await CartHelper.checkTypeInCart(taxiCartController.cartList, cart.rentalType!);
