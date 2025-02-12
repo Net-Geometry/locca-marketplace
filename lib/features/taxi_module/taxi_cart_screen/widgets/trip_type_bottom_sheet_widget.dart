@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/helper/cart_helper.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
@@ -77,14 +78,14 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                   Expanded(child: TripTypeCard(
-                    tripType: 'distance_wise', distance: widget.userData?.distance??0, amount: '', discountAmount: '',
+                    tripType: 'distance_wise', distanceMinPrice: Get.find<SplashController>().configModel!.vehicleDistanceMinPrice??0, amount: '', discountAmount: '',
                     fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
                     fromCart: widget.userData != null,
                   )),
                   const SizedBox(width: Dimensions.paddingSizeDefault),
 
                   Expanded(child: TripTypeCard(
-                    tripType: 'hourly', hour: widget.userData?.estimatedHours??0, amount: '', discountAmount: '', fareType: 'hr',
+                    tripType: 'hourly', hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0, amount: '', discountAmount: '', fareType: 'hr',
                     indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,
                     fromCart: widget.userData != null,
                   )),

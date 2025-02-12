@@ -81,6 +81,8 @@ class ConfigModel {
   bool? countryPickerStatus;
   bool? firebaseOtpVerification;
   CentralizeLoginSetup? centralizeLoginSetup;
+  double? vehicleDistanceMinPrice;
+  double? vehicleHourlyMinPrice;
 
   ConfigModel({
     this.businessName,
@@ -161,6 +163,8 @@ class ConfigModel {
     this.countryPickerStatus,
     this.firebaseOtpVerification,
     this.centralizeLoginSetup,
+    this.vehicleDistanceMinPrice,
+    this.vehicleHourlyMinPrice,
   });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -268,6 +272,8 @@ class ConfigModel {
     countryPickerStatus = json['country_picker_status'] == 1;
     firebaseOtpVerification = json['firebase_otp_verification'] == 1;
     centralizeLoginSetup = json['centralize_login'] != null ? CentralizeLoginSetup.fromJson(json['centralize_login']) : null;
+    vehicleDistanceMinPrice = json['vehicle_distance_min']?.toDouble();
+    vehicleHourlyMinPrice = json['vehicle_hourly_min']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -371,6 +377,8 @@ class ConfigModel {
     if (centralizeLoginSetup != null) {
       data['centralize_login'] = centralizeLoginSetup!.toJson();
     }
+    data['vehicle_distance_min'] = vehicleDistanceMinPrice;
+    data['vehicle_hourly_min'] = vehicleHourlyMinPrice;
     return data;
   }
 }

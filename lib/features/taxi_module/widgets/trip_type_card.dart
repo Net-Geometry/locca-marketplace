@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import '../../../../../util/styles.dart';
 import '../../../util/dimensions.dart';
 
@@ -16,13 +17,13 @@ class TripTypeCard extends StatelessWidget {
   final bool isClockIcon;
   final bool fromVehicleDetails;
   final bool? haveVehicle;
-  final double? distance;
-  final double? hour;
+  final double? distanceMinPrice;
+  final double? hourMinPrice;
   final bool? fromCart;
 
   const TripTypeCard({
     super.key, required this.tripType, required this.amount, required this.discountAmount, required this.fareType, required this.indicatorIcon,
-    required this.isVehicleDetailScene, required this.isClockIcon, this.fromVehicleDetails = false, this.haveVehicle = false, this.distance, this.hour,
+    required this.isVehicleDetailScene, required this.isClockIcon, this.fromVehicleDetails = false, this.haveVehicle = false, this.distanceMinPrice, this.hourMinPrice,
     this.fromCart = false,
   });
 
@@ -85,9 +86,15 @@ class TripTypeCard extends StatelessWidget {
                       ])),
                     ]) : RichText(text: TextSpan(children: <TextSpan>[
 
-                      TextSpan(text: distance != null ? 'your_trip_distance_is'.tr : 'your_trip_duration_is'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
-                      TextSpan(text: ' ${distance?.toStringAsFixed(3) ?? hour?.toStringAsFixed(3)} ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color)),
-                      TextSpan(text: fareType.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
+                      TextSpan(text: '${'start_from'.tr} \n', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
+                      TextSpan(text: PriceConverter.convertPrice(distanceMinPrice ?? hourMinPrice), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color)),
+                      TextSpan(text: ' /${fareType.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
+
+                      // TextSpan(text: PriceConverter.convertPrice(distanceMinPrice ?? hourMinPrice), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough)),
+
+                      // TextSpan(text: distance != null ? 'your_trip_distance_is'.tr : 'your_trip_duration_is'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
+                      // TextSpan(text: ' ${distance?.toStringAsFixed(3) ?? hour?.toStringAsFixed(3)} ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color)),
+                      // TextSpan(text: fareType.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
 
                     ])),
                   )

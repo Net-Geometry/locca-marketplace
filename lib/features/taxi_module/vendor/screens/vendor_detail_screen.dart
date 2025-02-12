@@ -116,7 +116,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
 
                             Text(vendor.name ?? '', maxLines: 1, style: robotoBold, overflow: TextOverflow.ellipsis),
                             Text(vendor.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                            Text('${'approx_pickup_time'.tr}: ${vendor.deliveryTime??''}', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                            Text('${'approx_pickup_time'.tr}: ${vendor.deliveryTime??''}', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
                           ]),
                         ),
 

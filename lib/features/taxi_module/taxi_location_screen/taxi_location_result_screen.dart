@@ -5,6 +5,7 @@ import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/select_vehicle_screen/select_vehicle_screen.dart';
@@ -140,7 +141,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                       showTripTypeDistance ? Expanded(child: TripTypeCard(
                         tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0, discount: discount, discountType: discountType),
                         fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
-                        haveVehicle: widget.vehicle != null, distance: taxiLocationController.distance,
+                        haveVehicle: widget.vehicle != null, distanceMinPrice: Get.find<SplashController>().configModel!.vehicleDistanceMinPrice??0,
                       )) : const SizedBox(),
 
                       SizedBox(width: showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
@@ -148,7 +149,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                       showTripTypeHourly ? Expanded(child: TripTypeCard(
                         tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0, discountType: discountType, discount: discount),
                         fareType: 'hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
-                        isClockIcon: false, haveVehicle: widget.vehicle != null, hour: taxiLocationController.duration,
+                        isClockIcon: false, haveVehicle: widget.vehicle != null, hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0,
                       )) : const SizedBox(),
                     ]),
                     const SizedBox(height: Dimensions.paddingSizeExtraLarge),
