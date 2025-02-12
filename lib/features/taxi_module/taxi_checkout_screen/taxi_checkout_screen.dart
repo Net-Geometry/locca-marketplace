@@ -413,54 +413,6 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
     );
   }
 
-  // double _calculateTripCost(List<Carts> cartList, UserData userData) {
-  //   double tripCost = 0;
-  //   String rentalType = userData.rentalType!;
-  //   double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : userData.distance??1;
-  //
-  //   for (Carts cart in cartList) {
-  //     double p = 0;
-  //     if(rentalType == 'hourly') {
-  //       p = cart.vehicle!.hourlyPrice! * cart.quantity!;
-  //     } else {
-  //       p = cart.vehicle!.distancePrice! * cart.quantity!;
-  //     }
-  //     tripCost = tripCost + p;
-  //   }
-  //   tripCost = tripCost * distanceOrHour;
-  //   print('=====final : $tripCost');
-  //   return tripCost;
-  // }
-  //
-  // double _calculateDiscountCost(List<Carts> cartList, String rentalType) {
-  //   double tripDiscountCost = 0;
-  //   double discountPrice = 0;
-  //   String discountType = '';
-  //   for (Carts cart in cartList) {
-  //     double p = 0;
-  //     if(cart.provider!.discount != null) {
-  //       discountPrice = cart.provider!.discount!.discount!;
-  //       discountType = cart.provider!.discount!.discountType!;
-  //     } else {
-  //       discountPrice = cart.vehicle!.discountPrice!;
-  //       discountType = cart.vehicle!.discountType!;
-  //     }
-  //     if(rentalType == 'hourly') {
-  //       p = PriceConverter.calculation(cart.vehicle!.hourlyPrice!, discountPrice, discountType, cart.quantity!);
-  //     } else {
-  //       p = PriceConverter.calculation(cart.vehicle!.distancePrice!, discountPrice, discountType, cart.quantity!);
-  //     }
-  //     tripDiscountCost = tripDiscountCost + p;
-  //   }
-  //
-  //   // print('===final=> $tripDiscountCost /// ${cartList[0].provider!.discount!.maxDiscount!}');
-  //
-  //   if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
-  //     tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
-  //   }
-  //   return tripDiscountCost;
-  // }
-
   double _calculateTax({required bool taxIncluded, required double orderAmount, required double? taxPercent}) {
     double tax = 0;
     if(taxIncluded){

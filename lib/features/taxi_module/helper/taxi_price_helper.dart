@@ -45,14 +45,13 @@ class TaxiPriceHelper {
       }
 
       if(rentalType == 'hourly') {
-        p = PriceConverter.calculation(cart.vehicle!.hourlyPrice!, discountPrice, discountType, discountType == 'amount' ? 1 : cart.quantity!);
+        p = PriceConverter.calculation(cart.vehicle!.hourlyPrice! * distanceOrHour, discountPrice, discountType, cart.quantity!);
       } else {
-        p = PriceConverter.calculation(cart.vehicle!.distancePrice!, discountPrice, discountType, discountType == 'amount' ? 1 : cart.quantity!);
+        p = PriceConverter.calculation(cart.vehicle!.distancePrice! * distanceOrHour, discountPrice, discountType, cart.quantity!);
       }
+
       tripDiscountCost = tripDiscountCost + p;
     }
-
-    tripDiscountCost = tripDiscountCost * (discountType == 'amount' ? 1 : distanceOrHour);
 
     if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
       tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;

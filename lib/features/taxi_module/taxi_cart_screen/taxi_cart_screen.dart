@@ -157,7 +157,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                       ' ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'? 'km'.tr : 'hrs'.tr}',
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
                 ),
-                Text(PriceConverter.convertPrice(totalPrice), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+                Text(PriceConverter.convertPrice(totalPrice, forTaxi: true), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 

@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/quantity_button.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/rant_cart_widget.dart';
-import 'package:sixam_mart/features/taxi_module/helper/cart_helper.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/widgets/trip_vehicle_list_dialog.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/controllers/taxi_home_controller.dart';
 import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
@@ -304,8 +300,6 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                   double b = taxiCartController.carCartModel?.userData?.rentalType == 'hourly' ? taxiCartController.carCartModel!.userData!.estimatedHours! : taxiCartController.carCartModel!.userData!.distance!;
                   priceWithoutDiscount = (a * b) * cartQuantity;
 
-                  print('======priceWithoutDiscount==> $priceWithoutDiscount');
-
                   discountPrice = _calculateDiscount(priceWithoutDiscount, discount, discountType, vehicle);
                   price = priceWithoutDiscount - discountPrice;
                 }
@@ -323,7 +317,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
                         Text('${'estimated'.tr} (${taxiCartController.carCartModel?.userData?.rentalType == 'hourly'
                             ? '${taxiCartController.carCartModel?.userData?.estimatedHours}${'hr'.tr}'
-                            : '${taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(2)}${'km'.tr}' })',
+                            : '${taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0}${'km'.tr}' })',
                           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
                         ),
 
@@ -455,22 +449,17 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
     double discountPrice = 0;
     if(discountType == 'amount') {
       discountPrice = PriceConverter.calculation(priceWithoutDiscount, discount, discountType, cartQuantity);
-      print('=====totalDiscount==> $discountPrice');
 
     } else {
       double pPrice = PriceConverter.convertWithDiscount(priceWithoutDiscount, discount, discountType)!;
       discountPrice = priceWithoutDiscount - pPrice;
-      print('====xxxx==> $discountPrice');
     }
 
     if(vehicle.provider != null && vehicle.provider!.discount != null) {
-      print('====here 1 : ${vehicle.provider!.discount!.minPurchase!} >= $priceWithoutDiscount && ${vehicle.provider!.discount!.maxDiscount!} < $discountPrice');
       if(vehicle.provider!.discount!.minPurchase! <= priceWithoutDiscount && (vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < discountPrice)) {
-        print('====here 2');
         discountPrice = vehicle.provider!.discount!.maxDiscount!;
       }
     }
-    print('====xxxx=result=> $discountPrice');
     return discountPrice;
   }
 }

@@ -192,14 +192,14 @@ class _VehicleCardState extends State<VehicleCard> {
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                   Text(
-                    PriceConverter.convertPrice(priceWithoutDiscount),
+                    PriceConverter.convertPrice(priceWithoutDiscount, forTaxi: true),
                     style: robotoRegular.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
                   ),
                   const SizedBox(height: 2),
 
                   Row(children: [
                     Text(
-                      PriceConverter.convertPrice(priceWithoutDiscount, discount: discount, discountType: discountType),
+                      PriceConverter.convertPrice(priceWithoutDiscount, discount: discount, discountType: discountType, forTaxi: true),
                       style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
                     ),
 

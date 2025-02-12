@@ -48,7 +48,7 @@ class TripCalculationView extends StatelessWidget {
 
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Text('total'.tr, style: robotoMedium),
-          Text(PriceConverter.convertPrice(total), style: robotoMedium, textDirection: TextDirection.ltr),
+          Text(PriceConverter.convertPrice(total, forTaxi: true), style: robotoMedium, textDirection: TextDirection.ltr),
         ]),
         const SizedBox(height: Dimensions.paddingSizeSmall),
 

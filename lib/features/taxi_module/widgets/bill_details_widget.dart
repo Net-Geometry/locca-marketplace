@@ -45,25 +45,25 @@ class BillDetailsWidget extends StatelessWidget {
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('trip_cost'.tr, style: robotoRegular),
-            Text(PriceConverter.convertPrice(tripCost), style: robotoRegular, textDirection: TextDirection.ltr),
+            Text(PriceConverter.convertPrice(tripCost, forTaxi: true), style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('trip_discount'.tr, style: robotoRegular),
-            Text('- ${PriceConverter.convertPrice(tripDiscountCost)}', style: robotoRegular, textDirection: TextDirection.ltr),
+            Text('- ${PriceConverter.convertPrice(tripDiscountCost, forTaxi: true)}', style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
           if(couponDiscountCost > 0)
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('coupon_discount'.tr, style: robotoRegular),
-            Text('- ${PriceConverter.convertPrice(couponDiscountCost)}', style: robotoRegular, textDirection: TextDirection.ltr),
+            Text('- ${PriceConverter.convertPrice(couponDiscountCost, forTaxi: true)}', style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
           const Divider(),
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('subtotal'.tr, style: robotoRegular),
-            Text(PriceConverter.convertPrice(subtotal), style: robotoRegular, textDirection: TextDirection.ltr),
+            Text(PriceConverter.convertPrice(subtotal, forTaxi: true), style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -72,23 +72,14 @@ class BillDetailsWidget extends StatelessWidget {
               Text(' (${taxInclude! ? '${'included'.tr} $taxPercent%' : '$taxPercent%'})', style: robotoRegular),
             ]),
 
-            Text(' ${PriceConverter.convertPrice(/*taxInclude! ? 0 :*/ vat)}', style: robotoRegular, textDirection: TextDirection.ltr),
+            Text(' ${PriceConverter.convertPrice(vat, forTaxi: true)}', style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
-
-          // Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          //   Row(mainAxisSize: MainAxisSize.min, spacing: Dimensions.paddingSizeExtraSmall, children: [
-          //     Text('service_fee'.tr, style: robotoRegular),
-          //     const Icon(Icons.info_outline, size: 14),
-          //   ]),
-          //
-          //   Text(PriceConverter.convertPrice(serviceFee), style: robotoRegular, textDirection: TextDirection.ltr),
-          // ]),
 
           if(Get.find<SplashController>().configModel!.additionalChargeStatus!)
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
             Text(
-              '+ ${PriceConverter.convertPrice(serviceFee)}',
+              '+ ${PriceConverter.convertPrice(serviceFee, forTaxi: true)}',
               style: robotoRegular, textDirection: TextDirection.ltr,
             ),
           ]),

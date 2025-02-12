@@ -164,7 +164,7 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                             TextSpan(text: taxInclude ? '(inc. VAT/TAX)' : '', style: robotoMedium.copyWith(fontSize: 10, color: Theme.of(context).disabledColor))
                           ])),
 
-                          Text(PriceConverter.convertPrice(total), style: robotoBold.copyWith(fontSize: 18)),
+                          Text(PriceConverter.convertPrice(total, forTaxi: true), style: robotoBold.copyWith(fontSize: 18)),
                         ]),
 
                         //Cancel Booking Button

@@ -286,7 +286,6 @@ class Provider {
     id = json['id'];
     name = json['name'];
     tax = json['tax']?.toDouble();
-    print('==========sss===> ${json['pickup_zone_id']}');
     if(json['pickup_zone_id'] != null){
       json['pickup_zone_id'].forEach((zone) {
         pickupZoneId = [];
