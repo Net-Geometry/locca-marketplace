@@ -237,18 +237,23 @@ class TaxiCartController extends GetxController implements GetxService {
     bool haveBothTripType = vehicle.tripHourly! && vehicle.tripDistance!;
     UserData? userData = taxiCartController.carCartModel!.userData!;
 
-    if(vehicle.tripHourly!) {
-      vehicleRentalType = 'hourly';
-    } else if(vehicle.tripDistance!) {
-      vehicleRentalType = 'distance_wise';
-    }
+    vehicleRentalType = _configureType(vehicle);
 
     bool isTrueForSameProviderVehicleType = !haveBothTripType && taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType.isNotEmpty && taxiCartController.carCartModel!.userData!.rentalType != vehicleRentalType && selectedLocationRentalType == null;
     bool isTrueForSameProviderLocationType = taxiCartController.cartList[0].providerId == vehicle.providerId && selectedLocationRentalType != null && taxiCartController.carCartModel!.userData!.rentalType != selectedLocationRentalType;
 
-    print('=====nnn==> $isTrueForSameProviderVehicleType // $isTrueForSameProviderLocationType');
-    print('======type ==> haveBothTripType: $haveBothTripType , vehicleRentalType : $vehicleRentalType// : ${taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType == taxiCartController.carCartModel!.userData!.rentalType}');
     if(taxiCartController.cartList[0].providerId != vehicle.providerId) {
+      vehicleRentalType = userData.rentalType!;
+
+      bool containUserRentalType = _checkVehicleRentalType(vehicleRentalType, vehicle);
+      if(!containUserRentalType) {
+        vehicleRentalType = _configureType(vehicle);
+      }
+      if(vehicleRentalType == 'hourly') {
+        cart.estimatedHour = cart.destinationTime.toString();
+      }
+      cart.rentalType = vehicleRentalType;
+
       Get.dialog(ConfirmationDialog(
         icon: Images.warning,
         title: 'are_you_sure_to_reset'.tr,
@@ -259,7 +264,7 @@ class TaxiCartController extends GetxController implements GetxService {
             vehicleId: vehicle.id,
             quantity: 1,
             pickupTime: userData.pickupTime,
-            rentalType: userData.rentalType,
+            rentalType: vehicleRentalType,
           ).then((success) async {
             if(success) {
               taxiCartController.addToCart(cart);
@@ -275,8 +280,6 @@ class TaxiCartController extends GetxController implements GetxService {
       } else if (isTrueForSameProviderLocationType) {
         cart.rentalType = selectedLocationRentalType;
       }
-      print('=======type : ${cart.rentalType}');
-
       Get.dialog(ConfirmationDialog(
         icon: Images.warning,
         title: 'do_you_want_to_change_trip_type'.tr,
@@ -289,8 +292,6 @@ class TaxiCartController extends GetxController implements GetxService {
             rentalType: cart.rentalType, estimatedHour: '${userData.estimatedHours??0}',
           );
 
-          print('===isCartExistType : $isCartExistType');
-
           if(isCartExistType) {
             taxiCartController.updateUserData(cart: userInfo, userId: userData.id!).then((success) async {
               if(success) {
@@ -300,11 +301,9 @@ class TaxiCartController extends GetxController implements GetxService {
                   await taxiCartController.addToCart(cart);
                   await taxiCartController.getCarCartList();
                 }
-                // Get.back();
               }
             });
           } else {
-            // Get.back();
             Future.delayed(const Duration(milliseconds: 200));
             Get.dialog(TripVehicleListDialog(
               rentalType: vehicleRentalType, cart: userInfo, userId: userData.id!, newVehicle: cart,
@@ -339,5 +338,22 @@ class TaxiCartController extends GetxController implements GetxService {
     }
   }
 
+  bool _checkVehicleRentalType(String type, VehicleModel vehicle) {
+    if(type == 'hourly') {
+      return vehicle.tripHourly!;
+    } else {
+      return vehicle.tripDistance!;
+    }
+  }
+
+  String _configureType(VehicleModel vehicle) {
+    String type = '';
+    if(vehicle.tripHourly!) {
+      type = 'hourly';
+    } else if(vehicle.tripDistance!) {
+      type = 'distance_wise';
+    }
+    return type;
+  }
 
 }
