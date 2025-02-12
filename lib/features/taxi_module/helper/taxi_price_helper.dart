@@ -52,7 +52,7 @@ class TaxiPriceHelper {
       tripDiscountCost = tripDiscountCost + p;
     }
 
-    tripDiscountCost = tripDiscountCost * distanceOrHour;
+    tripDiscountCost = tripDiscountCost * (discountType == 'amount' ? 1 : distanceOrHour);
 
     if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
       tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;

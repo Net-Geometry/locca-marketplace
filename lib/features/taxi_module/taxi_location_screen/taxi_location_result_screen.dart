@@ -43,6 +43,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
     if(widget.vehicle != null && !widget.vehicle!.tripDistance!) {
       tripType = 'hourly';
+      Get.find<TaxiLocationController>().estimateTimeController.text = '1';
     }
 
     Get.find<TaxiLocationController>().selectTripType(tripType, willUpdate: false);

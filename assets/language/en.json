@@ -1499,5 +1499,6 @@
   "are_you_sure_you_want_to_update_trip_duration_to" : "Are you sure you want to update trip duration to",
   "your_cart_has_been_cleared_as_the_selected_zone_does_not_support_the_previous_pickup_point" : "Your cart has been cleared as the selected zone does not support the previous pickup point.",
   "you_cant_add_more_than" : "You can't add more than",
-  "quantities_of_this_vehicle" : "quantities of this vehicle"
+  "quantities_of_this_vehicle" : "quantities of this vehicle",
+  "approx_pickup_time" : "Approx. pickup time"
 }

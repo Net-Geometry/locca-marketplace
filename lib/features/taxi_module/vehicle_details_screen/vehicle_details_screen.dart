@@ -106,8 +106,10 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
           generateCategories(vehicle);
           double discount = 0;
           String discountType = 'percent';
+          int totalVehicles = 0;
 
           if(vehicle != null) {
+            totalVehicles = vehicle.totalVehicles != 0 ? vehicle.totalVehicles! : 0;
             discount = vehicle.discountPrice ?? 0;
             discountType = vehicle.discountType ?? 'percent';
 
@@ -162,7 +164,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                                   ),
                                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                                   child: Text(
-                                    '${vehicle.totalVehicles}',
+                                    '$totalVehicles',
                                     style: robotoMedium.copyWith(fontSize: 14),
                                   ),
                                 ),
@@ -291,8 +293,9 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                 int isExistInCartPosition = taxiCartController.isExistInCart(vehicle.id);
                 int quantity = 1;
                 int cartId = 0;
-                double? price = 0;
+                double price = 0;
                 double priceWithoutDiscount = 0;
+                double discountPrice = 0;
                 if(isExistInCartPosition != -1) {
                   quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
                   cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
@@ -300,7 +303,11 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                   double a = taxiCartController.carCartModel?.userData?.rentalType == 'hourly' ? vehicle.hourlyPrice??0 : vehicle.distancePrice??0;
                   double b = taxiCartController.carCartModel?.userData?.rentalType == 'hourly' ? taxiCartController.carCartModel!.userData!.estimatedHours! : taxiCartController.carCartModel!.userData!.distance!;
                   priceWithoutDiscount = (a * b) * cartQuantity;
-                  price = PriceConverter.convertWithDiscount(priceWithoutDiscount, discount, discountType);
+
+                  print('======priceWithoutDiscount==> $priceWithoutDiscount');
+
+                  discountPrice = _calculateDiscount(priceWithoutDiscount, discount, discountType, vehicle);
+                  price = priceWithoutDiscount - discountPrice;
                 }
 
                 return Container(
@@ -359,17 +366,17 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
                         QuantityButton(
                           onTap: taxiCartController.isLoading ? null : () {
-                            if(vehicle.totalVehicles! > cartQuantity) {
+                            if(totalVehicles > cartQuantity) {
                               setState(() {
                                 cartQuantity++;
                               });
                               taxiCartController.setQuantity(true, isExistInCartPosition, count: cartQuantity);
                             } else {
-                              showCustomSnackBar('${'you_cant_add_more_than'.tr} ${vehicle.totalVehicles} ${'quantities_of_this_vehicle'.tr}');
+                              showCustomSnackBar('${'you_cant_add_more_than'.tr} $totalVehicles ${'quantities_of_this_vehicle'.tr}');
                             }
                           },
                           isIncrement: true,
-                          color: taxiCartController.isLoading || cartQuantity == vehicle.totalVehicles ? Theme.of(context).disabledColor : null,
+                          color: taxiCartController.isLoading || cartQuantity == totalVehicles ? Theme.of(context).disabledColor : null,
                         ),
                       ])) : const SizedBox(),
                       SizedBox(width: isExistInCartPosition != -1 ? Dimensions.paddingSizeSmall : 0),
@@ -403,9 +410,9 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
     // print('===s=s====> ${Get.find<TaxiLocationController>().fromAddress} && ${Get.find<TaxiLocationController>().toAddress}');
     // return;
     if((taxiCartController.cartList.isEmpty && Get.find<TaxiLocationController>().toAddress == null)) {
-      // Get.to(()=> TaxiLocationScreen(riderType: 'initial', vehicle: vehicle));
       Get.to(()=> TaxiLocationSuggestionScreen(vehicle: vehicle));
-    }  else if (taxiCartController.cartList.isNotEmpty) {
+    }
+    else if (taxiCartController.cartList.isNotEmpty) {
 
       CartLocation pick = CartLocation(lat: taxiCartController.carCartModel!.userData!.pickupLocation!.lat, lng: taxiCartController.carCartModel!.userData!.pickupLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName);
       CartLocation destination = CartLocation(lat: taxiCartController.carCartModel!.userData!.destinationLocation!.lat, lng: taxiCartController.carCartModel!.userData!.destinationLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.destinationLocation!.locationName);
@@ -419,7 +426,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
       taxiCartController.decideAddToCart(taxiCartController, cart, vehicle);
 
-    } else {
+    }
+    else {
 
       CartLocation pick = CartLocation(
         lat: Get.find<TaxiLocationController>().fromAddress!.latitude,
@@ -443,71 +451,28 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
     }
   }
 
-  // void decideAddToCart(TaxiCartController taxiCartController, CarCart cart, VehicleModel vehicle) {
-  //   String vehicleRentalType = '';
-  //   bool haveBothTripType = vehicle.tripHourly! && vehicle.tripDistance!;
-  //   UserData? userData = taxiCartController.carCartModel!.userData!;
-  //
-  //   if(vehicle.tripHourly!) {
-  //     vehicleRentalType = 'hourly';
-  //   } else if(vehicle.tripDistance!) {
-  //     vehicleRentalType = 'distance_wise';
-  //   }
-  //
-  //   print('======type ==> haveBothTripType: $haveBothTripType , vehicleRentalType : $vehicleRentalType// : ${taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType == taxiCartController.carCartModel!.userData!.rentalType}');
-  //   if(taxiCartController.cartList[0].providerId != vehicle.providerId) {
-  //     Get.dialog(ConfirmationDialog(
-  //       icon: Images.warning,
-  //       title: 'are_you_sure_to_reset'.tr,
-  //       description: 'another_vendors_car_exist_in_your_cart'.tr,
-  //       onYesPressed: () {
-  //         Get.back();
-  //         Get.find<TaxiCartController>().clearTaxiCart(
-  //           vehicleId: vehicle.id,
-  //           quantity: 1,
-  //           pickupTime: userData.pickupTime,
-  //           rentalType: userData.rentalType,
-  //         ).then((success) async {
-  //           if(success) {
-  //             taxiCartController.addToCart(cart);
-  //           }
-  //         });
-  //
-  //       },
-  //     ), barrierDismissible: false);
-  //   } else if(!haveBothTripType && taxiCartController.cartList[0].providerId == vehicle.providerId && vehicleRentalType.isNotEmpty) {
-  //     cart.rentalType = vehicleRentalType;
-  //
-  //     Get.dialog(ConfirmationDialog(
-  //       icon: Images.warning,
-  //       title: 'do_you_want_to_change_trip_type'.tr,
-  //       description: 'Cart_rental_type_is_not_similler_with_vehicle_rental_type'.tr,
-  //       onYesPressed: () {
-  //         Get.back();
-  //         bool isCartExistType = CartHelper.checkTypeInCart(taxiCartController.cartList, vehicleRentalType);
-  //         CarCart userInfo = CarCart(
-  //           applyMethod: true, distance: userData.distance, destinationTime: userData.destinationTime,
-  //           rentalType: vehicleRentalType, estimatedHour: '${userData.estimatedHours??0}',
-  //         );
-  //
-  //         if(isCartExistType) {
-  //           taxiCartController.updateUserData(cart: userInfo, userId: userData.id!).then((success) async {
-  //             if(success) {
-  //               await taxiCartController.addToCart(cart);
-  //               await taxiCartController.getCarCartList();
-  //               Get.back();
-  //             }
-  //           });
-  //         } else {
-  //           Get.back();
-  //           Get.dialog(TripVehicleListDialog(rentalType: vehicleRentalType, cart: userInfo, userId: userData.id!, newVehicle: cart));
-  //         }
-  //       },
-  //     ));
-  //   } else {
-  //     taxiCartController.addToCart(cart);
-  //   }
-  // }
+  double _calculateDiscount(double priceWithoutDiscount, double discount, String discountType, VehicleModel vehicle) {
+    double discountPrice = 0;
+    if(discountType == 'amount') {
+      discountPrice = PriceConverter.calculation(priceWithoutDiscount, discount, discountType, cartQuantity);
+      print('=====totalDiscount==> $discountPrice');
+
+    } else {
+      double pPrice = PriceConverter.convertWithDiscount(priceWithoutDiscount, discount, discountType)!;
+      discountPrice = priceWithoutDiscount - pPrice;
+      print('====xxxx==> $discountPrice');
+    }
+
+    if(vehicle.provider != null && vehicle.provider!.discount != null) {
+      print('====here 1 : ${vehicle.provider!.discount!.minPurchase!} >= $priceWithoutDiscount && ${vehicle.provider!.discount!.maxDiscount!} < $discountPrice');
+      if(vehicle.provider!.discount!.minPurchase! <= priceWithoutDiscount && (vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < discountPrice)) {
+        print('====here 2');
+        discountPrice = vehicle.provider!.discount!.maxDiscount!;
+      }
+    }
+    print('====xxxx=result=> $discountPrice');
+    return discountPrice;
+  }
 }
 
 class CategoryModel {

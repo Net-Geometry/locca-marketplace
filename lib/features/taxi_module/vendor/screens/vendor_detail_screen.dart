@@ -109,13 +109,14 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                             ]),
                           ),
                         ),
-                        const SizedBox(width: 15),
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
 
                         Expanded(
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: Dimensions.paddingSizeExtraSmall, children: [
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 2, children: [
 
-                            Text(vendor.name ?? '', maxLines: 1, style: robotoBold),
+                            Text(vendor.name ?? '', maxLines: 1, style: robotoBold, overflow: TextOverflow.ellipsis),
                             Text(vendor.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                            Text('${'approx_pickup_time'.tr}: ${vendor.deliveryTime??''}', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                           ]),
                         ),
 
@@ -126,7 +127,7 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                           ),
                           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                           child: TaxiAddFavouriteView(
-                            favIconSize: 20,
+                            favIconSize: 25,
                             providerId: vendor.id,
                           ),
                         ),
@@ -194,6 +195,25 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
 
                       ]),
                     ) : const SizedBox(),
+
+                    // /*vendor.discount != null ?*/ Container(
+                    //   width: double.infinity,
+                    //   decoration: BoxDecoration(
+                    //     color: Theme.of(context).primaryColor,
+                    //     borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
+                    //   ),
+                    //   padding: EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                    //   child: Text('${store.discount!.discountType == 'percent' ? '${store.discount!.discount}% ${'off'.tr}'
+                    //       : '${PriceConverter.convertPrice(store.discount!.discount)} ${'off'.tr}'} '
+                    //       '${'on_all_products'.tr}, ${'after_minimum_purchase'.tr} ${PriceConverter.convertPrice(store.discount!.minPurchase)},'
+                    //       ' ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(store.discount!.startTime!)} '
+                    //       '- ${DateConverter.convertTimeToTime(store.discount!.endTime!)}',
+                    //     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
+                    //       color: Colors.black,
+                    //     ),
+                    //     textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+                    //   ),
+                    // )/* : const SizedBox()*/,
 
                     ProviderBannerWidget(taxiVendorController: vendorController),
 
