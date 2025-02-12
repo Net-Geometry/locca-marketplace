@@ -65,6 +65,7 @@ class TaxiVendorModel {
   String? logoFullUrl;
   String? coverPhotoFullUrl;
   // Null? metaImageFullUrl;
+  Discount? discount;
   List<Translations>? translations;
   List<Storage>? storage;
   Module? module;
@@ -137,6 +138,7 @@ class TaxiVendorModel {
         this.logoFullUrl,
         this.coverPhotoFullUrl,
         // this.metaImageFullUrl,
+        this.discount,
         this.translations,
         this.storage,
         this.module,
@@ -211,6 +213,9 @@ class TaxiVendorModel {
     logoFullUrl = json['logo_full_url'];
     coverPhotoFullUrl = json['cover_photo_full_url'];
     // metaImageFullUrl = json['meta_image_full_url'];
+    discount = json['discount'] != null
+        ? Discount.fromJson(json['discount'])
+        : null;
     if (json['translations'] != null) {
       translations = <Translations>[];
       json['translations'].forEach((v) {
@@ -303,6 +308,9 @@ class TaxiVendorModel {
     data['logo_full_url'] = logoFullUrl;
     data['cover_photo_full_url'] = coverPhotoFullUrl;
     // data['meta_image_full_url'] = this.metaImageFullUrl;
+    if (discount != null) {
+      data['discount'] = discount!.toJson();
+    }
     if (translations != null) {
       data['translations'] = translations!.map((v) => v.toJson()).toList();
     }
@@ -315,6 +323,67 @@ class TaxiVendorModel {
     if (schedules != null) {
       data['schedules'] = schedules!.map((v) => v.toJson()).toList();
     }
+    return data;
+  }
+}
+
+class Discount {
+  int? id;
+  String? startDate;
+  String? endDate;
+  String? startTime;
+  String? endTime;
+  double? minPurchase;
+  double? maxDiscount;
+  double? discount;
+  String? discountType;
+  int? storeId;
+  String? createdAt;
+  String? updatedAt;
+
+  Discount(
+      {this.id,
+        this.startDate,
+        this.endDate,
+        this.startTime,
+        this.endTime,
+        this.minPurchase,
+        this.maxDiscount,
+        this.discount,
+        this.discountType,
+        this.storeId,
+        this.createdAt,
+        this.updatedAt});
+
+  Discount.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    startDate = json['start_date'];
+    endDate = json['end_date'];
+    startTime = json['start_time'];
+    endTime = json['end_time'];
+    minPurchase = json['min_purchase']?.toDouble();
+    maxDiscount = json['max_discount']?.toDouble();
+    discount = json['discount']?.toDouble();
+    discountType = json['discount_type'];
+    storeId = json['store_id'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['start_date'] = startDate;
+    data['end_date'] = endDate;
+    data['start_time'] = startTime;
+    data['end_time'] = endTime;
+    data['min_purchase'] = minPurchase;
+    data['max_discount'] = maxDiscount;
+    data['discount'] = discount;
+    data['discount_type'] = discountType;
+    data['store_id'] = storeId;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }

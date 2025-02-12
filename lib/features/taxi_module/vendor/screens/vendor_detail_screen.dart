@@ -12,6 +12,8 @@ import 'package:sixam_mart/features/taxi_module/vendor/screens/review_details_sc
 import 'package:sixam_mart/features/taxi_module/vendor/widgets/search_and_filter_widget.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/widgets/taxi_rating_bar.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/widgets/vendor_vehicle_card.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -196,24 +198,24 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                       ]),
                     ) : const SizedBox(),
 
-                    // /*vendor.discount != null ?*/ Container(
-                    //   width: double.infinity,
-                    //   decoration: BoxDecoration(
-                    //     color: Theme.of(context).primaryColor,
-                    //     borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
-                    //   ),
-                    //   padding: EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                    //   child: Text('${store.discount!.discountType == 'percent' ? '${store.discount!.discount}% ${'off'.tr}'
-                    //       : '${PriceConverter.convertPrice(store.discount!.discount)} ${'off'.tr}'} '
-                    //       '${'on_all_products'.tr}, ${'after_minimum_purchase'.tr} ${PriceConverter.convertPrice(store.discount!.minPurchase)},'
-                    //       ' ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(store.discount!.startTime!)} '
-                    //       '- ${DateConverter.convertTimeToTime(store.discount!.endTime!)}',
-                    //     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
-                    //       color: Colors.black,
-                    //     ),
-                    //     textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
-                    //   ),
-                    // )/* : const SizedBox()*/,
+                    vendor.discount != null ? Container(
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).primaryColor,
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      ),
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                      margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                      child: Text('${vendor.discount!.discountType == 'percent' ? '${vendor.discount!.discount}% ${'off'.tr}'
+                          : '${PriceConverter.convertPrice(vendor.discount!.discount)} ${'off'.tr}'} '
+                          '${'all_vehicles_with_a_minimum_purchase_of'.tr} ${PriceConverter.convertPrice(vendor.discount!.minPurchase)},'
+                          ' ${'and_maximum_discount_is'.tr} ${PriceConverter.convertPrice(vendor.discount!.maxDiscount)}',
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault,
+                          color: Colors.white,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ) : const SizedBox(),
 
                     ProviderBannerWidget(taxiVendorController: vendorController),
 

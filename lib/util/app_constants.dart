@@ -13,10 +13,10 @@ class AppConstants {
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'http://192.168.50.168/mart';
+  // static const String baseUrl = 'http://192.168.50.168/mart';
   // static const String baseUrl = 'http://192.168.50.196/Backend-6amMart';
   // static const String baseUrl = 'https://6ammart-admin.6amtech.com';
-  // static const String baseUrl = 'https://6ammart-demo.6amdev.xyz';
+  static const String baseUrl = 'https://6ammart-demo.6amdev.xyz';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
