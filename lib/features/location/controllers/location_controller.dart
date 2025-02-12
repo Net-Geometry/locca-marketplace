@@ -318,7 +318,7 @@ class LocationController extends GetxController implements GetxService {
       List<int>? providerZones = Get.find<TaxiCartController>().cartList[0].provider!.pickupZoneId??[];
 
       if(!_hasIntersection(providerZones, address.zoneIds!)) {
-        showCustomSnackBar('your_cart_has_been_cleared_as_the_selected_zone_does_not_support_the_previous_pickup_point'.tr, showDuration: 5);
+        showCustomSnackBar('your_cart_has_been_cleared_as_the_selected_zone_does_not_support_the_previous_pickup_point'.tr, showDuration: 10);
         Get.find<TaxiCartController>().clearTaxiCart();
       }
     }
