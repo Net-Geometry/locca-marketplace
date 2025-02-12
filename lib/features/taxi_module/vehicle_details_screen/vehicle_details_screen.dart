@@ -365,7 +365,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                               });
                               taxiCartController.setQuantity(true, isExistInCartPosition, count: cartQuantity);
                             } else {
-                              showCustomSnackBar('${'you_can_not_add_more_then'.tr} ${vehicle.totalVehicles} ${'vehicles'.tr}');
+                              showCustomSnackBar('${'you_cant_add_more_than'.tr} ${vehicle.totalVehicles} ${'quantities_of_this_vehicle'.tr}');
                             }
                           },
                           isIncrement: true,

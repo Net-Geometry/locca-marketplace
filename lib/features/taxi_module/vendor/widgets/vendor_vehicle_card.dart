@@ -116,38 +116,6 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
                     child: NewTag(isNew: widget.vehicle.newTag),
                   ),
 
-                  /*Positioned(
-                    bottom: 5, right: 5,
-                    child: widget.vehicle.vehicleIdentitiesCount! > 1 ? Row(children: [
-
-                      AnimatedContainer(
-                        width: isInfoExpanded ? 160 : 0,
-                        padding: const EdgeInsets.all(2),
-                        decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-                        duration: const Duration(milliseconds: 600),
-                        child: Text(
-                          '${'same_vehicle'.tr} ${widget.vehicle.vehicleIdentitiesCount!} ${'quantity_available'.tr}',
-                          maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
-                        ),
-                      ),
-                      const SizedBox(width: 2),
-
-                      CustomInkWell(
-                        onTap: () {
-                          setState(() {
-                            isInfoExpanded = !isInfoExpanded;
-                          });
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-                          child: Icon(Icons.info, size: 18, color: Colors.deepPurpleAccent.shade100),
-                        ),
-                      ),
-
-                    ]) : const SizedBox(),
-                  ),*/
-
                   Positioned(
                     bottom: 10, right: 5,
                     child: widget.vehicle.vehicleIdentitiesCount! > 1 ? Row(children: [
@@ -180,7 +148,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
                               },
                               child: Container(
                                 decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-                                child: const Icon(Icons.info, size: 22, color: Colors.purple),
+                                child: const Icon(Icons.info, size: 22, color: Color(0xFF8891F5)),
                               ),
                             ),
                           ],

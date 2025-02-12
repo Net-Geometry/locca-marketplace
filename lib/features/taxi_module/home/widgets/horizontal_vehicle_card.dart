@@ -113,7 +113,7 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
                           },
                           child: Container(
                             decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-                            child: const Icon(Icons.info, size: 22, color: Colors.purple),
+                            child: const Icon(Icons.info, size: 22, color: Color(0xFF8891F5)),
                           ),
                         ),
                       ],

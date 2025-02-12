@@ -164,24 +164,12 @@ class _VehicleCardState extends State<VehicleCard> {
                             },
                             child: Container(
                               decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-                              child: const Icon(Icons.info, size: 22, color: Colors.purple),
+                              child: const Icon(Icons.info, size: 22, color: Color(0xFF8891F5)),
                             ),
                           ),
                         ],
                       ),
                     ),
-                    // const SizedBox(width: 2),
-                    // CustomInkWell(
-                    //   onTap: () {
-                    //     setState(() {
-                    //       isInfoExpanded = !isInfoExpanded;
-                    //     });
-                    //   },
-                    //   child: Container(
-                    //     decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-                    //     child: const Icon(Icons.info, size: 18, color: Colors.purple),
-                    //   ),
-                    // ),
 
                   ]),
                 ),
@@ -199,8 +187,6 @@ class _VehicleCardState extends State<VehicleCard> {
                 tripHourly = taxiCartController.carCartModel?.userData?.rentalType == 'hourly';
               }
               priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) /** quantity*/;
-
-              // int cehicleId = Get.find<TaxiHomeController>().selectedCarsModel!.vehicles![widget.index].id! == ;
 
               return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
