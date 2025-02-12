@@ -255,9 +255,8 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
                         Get.back();
                       } else {
 
-                        print('==click===> ${widget.fromAddress?.address}// ${widget.toAddress?.address} <=> ${taxiLocationController.fromAddress!.address}// ${taxiLocationController.toAddress!.address}');
                         await taxiLocationController.setFromToMarker(
-                          _mapController,
+                          _mapController, fromAddress: taxiLocationController.fromAddress!,
                           from: LatLng(double.parse(taxiLocationController.fromAddress!.latitude!), double.parse(taxiLocationController.fromAddress!.longitude!)),
                           to: LatLng(double.parse(taxiLocationController.toAddress!.latitude!), double.parse(taxiLocationController.toAddress!.longitude!)),
                           userData: widget.userData, canUpdateProfile: widget.toAddress != null && widget.userData != null, vehicle: widget.vehicle,

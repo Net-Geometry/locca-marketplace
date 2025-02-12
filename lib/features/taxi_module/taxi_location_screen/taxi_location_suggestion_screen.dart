@@ -49,54 +49,67 @@ class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScr
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: CustomAppBar(title: 'location'.tr),
-      body: Column(children: [
-
-        Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.3), spreadRadius: 2, blurRadius: 4, offset: const Offset(0, 2))],
-          ),
-          margin: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-          child: Row(children: [
-            GetBuilder<TaxiLocationController>(
-              builder: (taxiLocationController) {
-                return Padding(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  child: Column(children: [
-
-                    CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded, color: taxiLocationController.isFormSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.4)),
-
-                    const CustomVerticalDottedLine(dotCount: 6),
-
-                    CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon, color: !taxiLocationController.isFormSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.4)),
-                  ]),
-                );
-              }
-            ),
-
-            Expanded(child: Column(children: [
-              RiderAddressInputField(
-                isFormAddress: true, showInMapView: false, mapController: _mapController,
-                vehicle: widget.vehicle, userData: widget.userData,
-              ),
-
-              const Divider(endIndent: 10),
-              RiderAddressInputField(
-                isFormAddress: false, showInMapView: false, mapController: _mapController,
-                vehicle: widget.vehicle, userData: widget.userData,
-              ),
-            ])),
-
-          ]),
+    return PopScope(
+      canPop: true,
+      onPopInvokedWithResult: (didPop, result) async{
+        Get.find<TaxiLocationController>().initialSetup();
+        return;
+      },
+      child: Scaffold(
+        appBar: CustomAppBar(
+          title: 'location'.tr,
+          onBackPressed: () {
+            Get.find<TaxiLocationController>().initialSetup();
+            Get.back();
+            },
         ),
+        body: Column(children: [
 
-        Expanded(child: MapRecentSavedAddress(mapController: _mapController, userData: widget.userData, vehicle: widget.vehicle,)),
-        
+          Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.3), spreadRadius: 2, blurRadius: 4, offset: const Offset(0, 2))],
+            ),
+            margin: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+            child: Row(children: [
+              GetBuilder<TaxiLocationController>(
+                builder: (taxiLocationController) {
+                  return Padding(
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                    child: Column(children: [
 
-      ]),
+                      CustomIconLayout(height: 20, width: 20, icon: Icons.location_on_rounded, color: taxiLocationController.isFormSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.4)),
+
+                      const CustomVerticalDottedLine(dotCount: 6),
+
+                      CustomIconLayout(height: 15, width: 15, iconImage: Images.navigationArrowIcon, color: !taxiLocationController.isFormSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.4)),
+                    ]),
+                  );
+                }
+              ),
+
+              Expanded(child: Column(children: [
+                RiderAddressInputField(
+                  isFormAddress: true, showInMapView: false, mapController: _mapController,
+                  vehicle: widget.vehicle, userData: widget.userData,
+                ),
+
+                const Divider(endIndent: 10),
+                RiderAddressInputField(
+                  isFormAddress: false, showInMapView: false, mapController: _mapController,
+                  vehicle: widget.vehicle, userData: widget.userData,
+                ),
+              ])),
+
+            ]),
+          ),
+
+          Expanded(child: MapRecentSavedAddress(mapController: _mapController, userData: widget.userData, vehicle: widget.vehicle,)),
+
+
+        ]),
+      ),
     );
   }
 }

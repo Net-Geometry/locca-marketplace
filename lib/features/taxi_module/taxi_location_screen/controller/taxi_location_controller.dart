@@ -303,7 +303,6 @@ class TaxiLocationController extends GetxController implements GetxService {
           address0.zoneData!.addAll(response0.zoneData);
           _formTextEditingController.text = address0.address!;
 
-          _showCartWarning(address0);
           setFromAddress(address0, mapController);
 
         } else if(!isFrom) {
@@ -317,20 +316,6 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
     Get.back();
     update();
-  }
-
-  Future<void> _showCartWarning(AddressModel address) async{
-    if(address.zoneIds != null && Get.find<TaxiCartController>().cartList.isNotEmpty) {
-      List<int>? providerZones = Get.find<TaxiCartController>().cartList[0].provider!.pickupZoneId??[];
-
-      if(!_hasIntersection(providerZones, address.zoneIds!)) {
-        showCustomSnackBar('your_cart_has_been_cleared_as_the_selected_zone_does_not_support_the_previous_pickup_point'.tr, showDuration: 10);
-      }
-    }
-  }
-
-  bool _hasIntersection(List<int> list1, List<int> list2) {
-    return list1.toSet().intersection(list2.toSet()).isNotEmpty;
   }
 
   Future<void> setFromAddress(AddressModel addressModel, GoogleMapController? mapController) async {
@@ -366,7 +351,7 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to, bool canUpdateProfile = false, UserData? userData, clickFromButton = true, VehicleModel? vehicle}) async {
+  Future<void> setFromToMarker(GoogleMapController? mapController, {required LatLng from, required LatLng to, bool canUpdateProfile = false, UserData? userData, clickFromButton = true, VehicleModel? vehicle, AddressModel? fromAddress}) async {
     // _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
     _isLoading = true;
     if(clickFromButton) {
@@ -444,6 +429,10 @@ class TaxiLocationController extends GetxController implements GetxService {
         _distance = await _getDistanceInKM(from, to);
       }
 
+      if(fromAddress != null) {
+        _showCartWarning(fromAddress);
+      }
+
     }
     if (kDebugMode) {
       print('--------------distance------ : $_distance');
@@ -490,6 +479,20 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
     _isLoading = false;
     update();
+  }
+
+  Future<void> _showCartWarning(AddressModel address) async{
+    if(address.zoneIds != null && Get.find<TaxiCartController>().cartList.isNotEmpty) {
+      List<int>? providerZones = Get.find<TaxiCartController>().cartList[0].provider!.pickupZoneId??[];
+
+      if(!_hasIntersection(providerZones, address.zoneIds!)) {
+        showCustomSnackBar('your_cart_has_been_cleared_as_the_selected_zone_does_not_support_the_previous_pickup_point'.tr, showDuration: 10);
+      }
+    }
+  }
+
+  bool _hasIntersection(List<int> list1, List<int> list2) {
+    return list1.toSet().intersection(list2.toSet()).isNotEmpty;
   }
 
   double _getBearing(LatLng start, LatLng end) {
