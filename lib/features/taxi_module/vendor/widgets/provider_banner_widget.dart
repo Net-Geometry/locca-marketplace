@@ -13,7 +13,7 @@ class ProviderBannerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return (taxiVendorController.vendorBannerModel != null && taxiVendorController.vendorBannerModel!.banners!.isNotEmpty) ? Container(
+    return (taxiVendorController.vendorBannerList != null && taxiVendorController.vendorBannerList!.isNotEmpty) ? Container(
       height: context.width * 0.3, width: double.infinity,
       margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
       child: CarouselSlider.builder(
@@ -24,12 +24,12 @@ class ProviderBannerWidget extends StatelessWidget {
           viewportFraction: 1,
           autoPlayInterval: const Duration(seconds: 4),
         ),
-        itemCount: taxiVendorController.vendorBannerModel!.banners!.length,
+        itemCount: taxiVendorController.vendorBannerList!.length,
         itemBuilder: (context, index, _) {
           return InkWell(
             onTap: () async {
-              if(taxiVendorController.vendorBannerModel!.banners![index].type == 'default') {
-                String url = taxiVendorController.vendorBannerModel!.banners![index].link ?? '';
+              if(taxiVendorController.vendorBannerList![index].type == 'default') {
+                String url = taxiVendorController.vendorBannerList![index].link ?? '';
                 if (await canLaunchUrlString(url)) {
                   await launchUrlString(url, mode: LaunchMode.externalApplication);
                 } else {
@@ -40,7 +40,7 @@ class ProviderBannerWidget extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               child: CustomImage(
-                image: '${taxiVendorController.vendorBannerModel!.banners![index].imageFullUrl}',
+                image: '${taxiVendorController.vendorBannerList![index].imageFullUrl}',
               ),
             ),
           );
