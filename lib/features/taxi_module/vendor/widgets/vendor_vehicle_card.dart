@@ -30,10 +30,22 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
   Widget build(BuildContext context) {
     double discount = widget.vehicle.discountPrice ?? 0;
     String discountType = widget.vehicle.discountType ?? 'percent';
+    double hourlyDiscount = 0;
+    double distanceWiseDiscount = 0;
 
     if(widget.vehicle.provider != null && widget.vehicle.provider!.discount != null) {
       discount = widget.vehicle.provider!.discount!.discount??0;
       discountType = widget.vehicle.provider!.discount!.discountType??'percent';
+
+      distanceWiseDiscount = PriceConverter.calculation(widget.vehicle.distancePrice!, discount, discountType, 1);
+      hourlyDiscount = PriceConverter.calculation(widget.vehicle.hourlyPrice!, discount, discountType, 1);
+
+      if(widget.vehicle.provider!.discount!.maxDiscount != 0 && widget.vehicle.provider!.discount!.maxDiscount! < distanceWiseDiscount) {
+        distanceWiseDiscount = widget.vehicle.provider!.discount!.maxDiscount!;
+      }
+      if(widget.vehicle.provider!.discount!.maxDiscount != 0 && widget.vehicle.provider!.discount!.maxDiscount! < hourlyDiscount) {
+        hourlyDiscount = widget.vehicle.provider!.discount!.maxDiscount!;
+      }
     }
     return Container(
       margin: const EdgeInsets.only(top: 12, left: 20, right: 20),
@@ -72,10 +84,10 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
                     (widget.vehicle.distancePrice ?? 0) > (widget.vehicle.hourlyPrice ?? 0)))
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                Text(PriceConverter.convertPrice(widget.vehicle.distancePrice), style: robotoBold.copyWith(decoration: TextDecoration.lineThrough, color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+                Text(PriceConverter.convertPrice(widget.vehicle.distancePrice, forTaxi: true), style: robotoBold.copyWith(decoration: TextDecoration.lineThrough, color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
 
                 RichText(text: TextSpan(children: <TextSpan>[
-                  TextSpan(text: PriceConverter.convertPrice(widget.vehicle.distancePrice, discount: discount, discountType: discountType), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                  TextSpan(text: PriceConverter.convertPrice(widget.vehicle.distancePrice! - distanceWiseDiscount, forTaxi: true), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
                   TextSpan(text: ' /${'km'.tr}', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
                 ])),
 
@@ -86,10 +98,10 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
                     (widget.vehicle.hourlyPrice ?? 0) > (widget.vehicle.distancePrice ?? 0)))
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                Text(PriceConverter.convertPrice(widget.vehicle.hourlyPrice), style: robotoBold.copyWith(decoration: TextDecoration.lineThrough, color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+                Text(PriceConverter.convertPrice(widget.vehicle.hourlyPrice, forTaxi: true), style: robotoBold.copyWith(decoration: TextDecoration.lineThrough, color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
 
                 RichText(text: TextSpan(children: <TextSpan>[
-                  TextSpan(text: PriceConverter.convertPrice(widget.vehicle.hourlyPrice, discount: discount, discountType: discountType), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                  TextSpan(text: PriceConverter.convertPrice(widget.vehicle.hourlyPrice! - hourlyDiscount, forTaxi: true), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
                   TextSpan(text: ' /${'hr'.tr}', style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).primaryColor)),
                 ])),
 
