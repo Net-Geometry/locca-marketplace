@@ -159,7 +159,7 @@ class TaxiCartController extends GetxController implements GetxService {
     update();
     bool success = await taxiCartServiceInterface.clearTaxiCart(vehicleId: vehicleId, quantity: quantity, pickupTime: pickupTime, rentalType: rentalType);
     if(success) {
-      getCarCartList();
+      _cartList = [];
     }
     _isLoading = false;
     update();
@@ -249,7 +249,8 @@ class TaxiCartController extends GetxController implements GetxService {
       if(!containUserRentalType) {
         vehicleRentalType = _configureType(vehicle);
       }
-      if(vehicleRentalType == 'hourly') {
+
+      if(vehicleRentalType == 'hourly' && cart.rentalType != 'hourly') {
         cart.estimatedHour = cart.destinationTime.toString();
       }
       cart.rentalType = vehicleRentalType;
