@@ -24,7 +24,7 @@ class TaxiPriceHelper {
     return tripCost;
   }
 
-  static double calculateDiscountCost(List<Carts> cartList, UserData userData) {
+  static double calculateDiscountCost(List<Carts> cartList, UserData userData, {double? tripCost}) {
     double tripDiscountCost = 0;
     double discountPrice = 0;
     String discountType = '';
@@ -53,9 +53,17 @@ class TaxiPriceHelper {
       tripDiscountCost = tripDiscountCost + p;
     }
 
-    if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
+    if(tripCost != null) {
+      if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.minPurchase! <= tripCost && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
+        tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
+      } else {
+        tripDiscountCost = 0;
+      }
+    }
+    else if(tripCost == null && cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
       tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
     }
+
     if(tripDiscountCost > 0) {
       return tripDiscountCost;
     } else {

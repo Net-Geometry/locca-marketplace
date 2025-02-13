@@ -62,7 +62,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
           bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
           String rentalType = taxiCartController.carCartModel!.userData!.rentalType!;
           double tripCost = TaxiPriceHelper.calculateTripCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
-          double tripDiscount = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
+          double tripDiscount = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, tripCost: tripCost);
           double couponDiscount = taxiCartController.couponDiscount;
           double subtotal = tripCost - tripDiscount - couponDiscount;
           double vat = _calculateTax(taxIncluded: taxIncluded, orderAmount: subtotal, taxPercent: taxiCartController.cartList[0].provider!.tax);

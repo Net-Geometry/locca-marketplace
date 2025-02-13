@@ -103,16 +103,30 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
           double discount = 0;
           String discountType = 'percent';
           int totalVehicles = 0;
+          // double hourlyDiscount = 0;
+          // double distanceWiseDiscount = 0;
+
 
           if(vehicle != null) {
             totalVehicles = vehicle.totalVehicles != 0 ? vehicle.totalVehicles! : 0;
             discount = vehicle.discountPrice ?? 0;
             discountType = vehicle.discountType ?? 'percent';
 
+            // distanceWiseDiscount = vehicle.discountPrice ?? 0;
+            // hourlyDiscount = vehicle.discountPrice ?? 0;
+
             if(vehicle.provider != null && vehicle.provider!.discount != null) {
+              // if(vehicle.provider!.discount!.minPurchase! <= vehicle.distancePrice! && (vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < distanceWiseDiscount)) {
+              //   distanceWiseDiscount = vehicle.provider!.discount!.maxDiscount!;
+              // }
+              // if(vehicle.provider!.discount!.minPurchase! <= vehicle.hourlyPrice! && (vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < hourlyDiscount)) {
+              //   hourlyDiscount = vehicle.provider!.discount!.maxDiscount!;
+              // }
               discount = vehicle.provider!.discount!.discount??0;
               discountType = vehicle.provider!.discount!.discountType??'percent';
             }
+
+           // distanceWiseDiscount = PriceConverter.convertPrice(vehicle.distancePrice??0, discount: discount, discountType: discountType, forTaxi: true);
           }
 
           return vehicle != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -457,10 +471,11 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
     }
 
     if(vehicle.provider != null && vehicle.provider!.discount != null) {
-      if(vehicle.provider!.discount!.minPurchase! <= priceWithoutDiscount && (vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < discountPrice)) {
+      if(/*vehicle.provider!.discount!.minPurchase! <= priceWithoutDiscount && */(vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < discountPrice)) {
         discountPrice = vehicle.provider!.discount!.maxDiscount!;
       }
     }
+    print('========discount : $discountPrice');
     return discountPrice;
   }
 }
