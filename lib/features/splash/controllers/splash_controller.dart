@@ -251,13 +251,12 @@ class SplashController extends GetxController implements GetxService {
     if (moduleList != null) {
       _moduleList = [];
       for (var module in moduleList) {
-        if(module.moduleType != AppConstants.taxi && ResponsiveHelper.isDesktop(Get.context)) {
+        if(module.moduleType != AppConstants.taxi && GetPlatform.isWeb) {
           _moduleList!.add(module);
-        } else if(!ResponsiveHelper.isDesktop(Get.context)) {
+        } else if(!GetPlatform.isWeb) {
           _moduleList!.add(module);
         }
       }
-      // _moduleList!.addAll(moduleList);
     }
     update();
   }
