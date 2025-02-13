@@ -57,6 +57,21 @@ class _VehicleCardState extends State<VehicleCard> {
       tripHourly = widget.isCartHourly!;
     }
 
+    if(widget.carts == null && widget.vehicle.provider != null && widget.vehicle.provider!.discount != null) {
+      discount = widget.vehicle.provider!.discount!.discount!;
+      discountType = widget.vehicle.provider!.discount!.discountType!;
+
+      distanceWiseDiscount = PriceConverter.calculation(widget.vehicle.distancePrice!, discount, discountType, 1);
+      hourlyDiscount = PriceConverter.calculation(widget.vehicle.hourlyPrice!, discount, discountType, 1);
+
+      if(widget.vehicle.provider!.discount!.maxDiscount != 0 && widget.vehicle.provider!.discount!.maxDiscount! < distanceWiseDiscount) {
+        distanceWiseDiscount = widget.vehicle.provider!.discount!.maxDiscount!;
+      }
+      if(widget.vehicle.provider!.discount!.maxDiscount != 0 && widget.vehicle.provider!.discount!.maxDiscount! < hourlyDiscount) {
+        hourlyDiscount = widget.vehicle.provider!.discount!.maxDiscount!;
+      }
+    }
+
     if(widget.carts != null && widget.carts!.provider != null && widget.carts!.provider!.discount != null) {
       discount = widget.carts!.provider!.discount!.discount!/* * widget.carts!.quantity!*/;
       discountType = widget.carts!.provider!.discount!.discountType!;
