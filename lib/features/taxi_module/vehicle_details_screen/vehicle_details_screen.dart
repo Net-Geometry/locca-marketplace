@@ -103,30 +103,32 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
           double discount = 0;
           String discountType = 'percent';
           int totalVehicles = 0;
-          // double hourlyDiscount = 0;
-          // double distanceWiseDiscount = 0;
-
+          double hourlyDiscount = 0;
+          double distanceWiseDiscount = 0;
 
           if(vehicle != null) {
             totalVehicles = vehicle.totalVehicles != 0 ? vehicle.totalVehicles! : 0;
             discount = vehicle.discountPrice ?? 0;
             discountType = vehicle.discountType ?? 'percent';
 
-            // distanceWiseDiscount = vehicle.discountPrice ?? 0;
-            // hourlyDiscount = vehicle.discountPrice ?? 0;
+            distanceWiseDiscount = PriceConverter.calculation(vehicle.distancePrice!, discount, discountType, 1);
+            hourlyDiscount = PriceConverter.calculation(vehicle.hourlyPrice!, discount, discountType, 1);
 
             if(vehicle.provider != null && vehicle.provider!.discount != null) {
-              // if(vehicle.provider!.discount!.minPurchase! <= vehicle.distancePrice! && (vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < distanceWiseDiscount)) {
-              //   distanceWiseDiscount = vehicle.provider!.discount!.maxDiscount!;
-              // }
-              // if(vehicle.provider!.discount!.minPurchase! <= vehicle.hourlyPrice! && (vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < hourlyDiscount)) {
-              //   hourlyDiscount = vehicle.provider!.discount!.maxDiscount!;
-              // }
               discount = vehicle.provider!.discount!.discount??0;
-              discountType = vehicle.provider!.discount!.discountType??'percent';
-            }
+              discountType = vehicle.provider!.discount!.discountType ?? 'percent';
 
-           // distanceWiseDiscount = PriceConverter.convertPrice(vehicle.distancePrice??0, discount: discount, discountType: discountType, forTaxi: true);
+              distanceWiseDiscount = PriceConverter.calculation(vehicle.distancePrice!, discount, discountType, 1);
+              hourlyDiscount = PriceConverter.calculation(vehicle.hourlyPrice!, discount, discountType, 1);
+
+              if(vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < distanceWiseDiscount) {
+                distanceWiseDiscount = vehicle.provider!.discount!.maxDiscount!;
+              }
+              if(vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < hourlyDiscount) {
+                hourlyDiscount = vehicle.provider!.discount!.maxDiscount!;
+              }
+
+            }
           }
 
           return vehicle != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -224,13 +226,13 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                             vehicle.tripDistance! ? Expanded(child: TripTypeCard(
-                              tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0, forTaxi: true), discountAmount: PriceConverter.convertPrice(vehicle.distancePrice??0, discount: discount, discountType: discountType, forTaxi: true), fareType: 'km', indicatorIcon: Icons.radio_button_off,
+                              tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0, forTaxi: true), discountAmount: PriceConverter.convertPrice(vehicle.distancePrice! - distanceWiseDiscount, forTaxi: true), fareType: 'km', indicatorIcon: Icons.radio_button_off,
                               isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
                             )) : const SizedBox(),
                             SizedBox(width: vehicle.tripDistance! && vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
 
                             vehicle.tripHourly! ? Expanded(child: TripTypeCard(
-                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0, forTaxi: true),  discountAmount: PriceConverter.convertPrice(vehicle.hourlyPrice??0, discount: discount, discountType: discountType, forTaxi: true), fareType: 'hr', indicatorIcon: Icons.radio_button_checked,
+                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0, forTaxi: true),  discountAmount: PriceConverter.convertPrice(vehicle.hourlyPrice! - hourlyDiscount, forTaxi: true), fareType: 'hr', indicatorIcon: Icons.radio_button_checked,
                               isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
                             )) : const SizedBox(),
 

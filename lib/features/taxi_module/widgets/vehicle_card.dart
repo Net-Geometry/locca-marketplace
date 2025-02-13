@@ -45,8 +45,9 @@ class _VehicleCardState extends State<VehicleCard> {
     double discount = widget.vehicle.discountPrice ?? 0;
     String discountType = widget.vehicle.discountType ?? 'percent';
     bool tripHourly = widget.vehicle.tripHourly ?? false;
-    // int quantity = 1;
     double priceWithoutDiscount = 0;
+    double hourlyDiscount = 0;
+    double distanceWiseDiscount = 0;
 
     if(widget.fromSelectVehicleScreen!) {
       tripHourly = Get.find<TaxiLocationController>().tripType == 'hourly';
@@ -59,11 +60,17 @@ class _VehicleCardState extends State<VehicleCard> {
     if(widget.carts != null && widget.carts!.provider != null && widget.carts!.provider!.discount != null) {
       discount = widget.carts!.provider!.discount!.discount!/* * widget.carts!.quantity!*/;
       discountType = widget.carts!.provider!.discount!.discountType!;
+
+      distanceWiseDiscount = PriceConverter.calculation(widget.vehicle.distancePrice!, discount, discountType, 1);
+      hourlyDiscount = PriceConverter.calculation(widget.vehicle.hourlyPrice!, discount, discountType, 1);
+
+      if(widget.carts!.provider!.discount!.maxDiscount != 0 && widget.carts!.provider!.discount!.maxDiscount! < distanceWiseDiscount) {
+        distanceWiseDiscount = widget.carts!.provider!.discount!.maxDiscount!;
+      }
+      if(widget.carts!.provider!.discount!.maxDiscount != 0 && widget.carts!.provider!.discount!.maxDiscount! < hourlyDiscount) {
+        hourlyDiscount = widget.carts!.provider!.discount!.maxDiscount!;
+      }
     }
-    // if(widget.carts != null) {
-    //   quantity = widget.carts!.quantity!;
-    // }
-    // priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) * quantity;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -187,6 +194,7 @@ class _VehicleCardState extends State<VehicleCard> {
                 tripHourly = taxiCartController.carCartModel?.userData?.rentalType == 'hourly';
               }
               priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) /** quantity*/;
+              double totalDiscountPrice = tripHourly ? hourlyDiscount : distanceWiseDiscount;
 
               return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -199,7 +207,7 @@ class _VehicleCardState extends State<VehicleCard> {
 
                   Row(children: [
                     Text(
-                      PriceConverter.convertPrice(priceWithoutDiscount, discount: discount, discountType: discountType, forTaxi: true),
+                      PriceConverter.convertPrice(priceWithoutDiscount - totalDiscountPrice, forTaxi: true),
                       style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
                     ),
 
