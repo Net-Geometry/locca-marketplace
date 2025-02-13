@@ -134,7 +134,6 @@ class _TaxiLocationScreenState extends State<TaxiLocationScreen> {
               onMapCreated: (controller) {
                 _mapController = controller;
                 if(widget.toAddress == null && widget.fromAddress == null) {
-                  print('=====map created call====');
                   taxiLocationController.getInitialLocation(widget.fromAddress, _mapController);
                 }
               },

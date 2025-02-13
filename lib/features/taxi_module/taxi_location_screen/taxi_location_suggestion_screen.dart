@@ -52,8 +52,10 @@ class _TaxiLocationSuggestionScreenState extends State<TaxiLocationSuggestionScr
     return PopScope(
       canPop: true,
       onPopInvokedWithResult: (didPop, result) async{
-        Get.find<TaxiLocationController>().initialSetup();
-        return;
+        if(widget.userData == null) {
+          Get.find<TaxiLocationController>().initialSetup();
+          return;
+        }
       },
       child: Scaffold(
         appBar: CustomAppBar(
