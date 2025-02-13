@@ -472,6 +472,7 @@ class TaxiLocationController extends GetxController implements GetxService {
       );
       await Get.find<TaxiCartController>().updateUserData(cart: cart, userId: userData.id!).then((success) {
         if(success) {
+          initialSetup();
           Get.back();
           Get.find<TaxiCartController>().getCarCartList();
         }
