@@ -46,8 +46,8 @@ class _VehicleCardState extends State<VehicleCard> {
     String discountType = widget.vehicle.discountType ?? 'percent';
     bool tripHourly = widget.vehicle.tripHourly ?? false;
     double priceWithoutDiscount = 0;
-    double hourlyDiscount = 0;
-    double distanceWiseDiscount = 0;
+    double hourlyDiscount = PriceConverter.calculation(widget.vehicle.hourlyPrice!, discount, discountType, 1);
+    double distanceWiseDiscount = PriceConverter.calculation(widget.vehicle.distancePrice!, discount, discountType, 1);
 
     if(widget.fromSelectVehicleScreen!) {
       tripHourly = Get.find<TaxiLocationController>().tripType == 'hourly';

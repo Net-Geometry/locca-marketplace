@@ -58,9 +58,10 @@ class TaxiPriceHelper {
       if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.minPurchase! <= tripCost && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
         tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
       } else {
-        tripDiscountCost = 0;
+        tripDiscountCost = tripDiscountCost;
       }
     }
+
     else if(tripCost == null && cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
       tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
     }
@@ -83,16 +84,11 @@ class TaxiPriceHelper {
       discount0 = vehicle.provider!.discount!.discount??0;
       discountType0 = vehicle.provider!.discount!.discountType ?? 'percent';
 
-      print('=======fffo> ${vehicle.distancePrice!}, $discount0, $discountType0');
       distanceWiseDiscount = PriceConverter.calculation(vehicle.distancePrice!, discount, discountType, 1);
-
-      print('======distanceWiseDiscount: $distanceWiseDiscount');
 
       if(vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < distanceWiseDiscount) {
         distanceWiseDiscount = vehicle.provider!.discount!.maxDiscount!;
       }
-
-      print('======discount 2: $distanceWiseDiscount');
     }
     return distanceWiseDiscount;
   }
@@ -102,7 +98,6 @@ class TaxiPriceHelper {
     double hourlyDiscount = 0;
     double discount0 = discount;
     String discountType0 = discountType;
-    print('=======fffo> ${vehicle.hourlyPrice!}, $discount0, $discountType0');
 
     hourlyDiscount = PriceConverter.calculation(vehicle.hourlyPrice!, discount0, discountType0, 1);
 
@@ -112,13 +107,9 @@ class TaxiPriceHelper {
 
       hourlyDiscount = PriceConverter.calculation(vehicle.hourlyPrice!, discount0, discountType0, 1);
 
-      print('======hourlyDiscount: $hourlyDiscount');
-
       if(vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < hourlyDiscount) {
         hourlyDiscount = vehicle.provider!.discount!.maxDiscount!;
       }
-
-      print('======discount 2: $hourlyDiscount');
     }
 
     return hourlyDiscount;
