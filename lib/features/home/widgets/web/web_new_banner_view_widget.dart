@@ -96,7 +96,7 @@ class WebNewBannerViewWidget extends StatelessWidget {
                                 return CustomImage(
                                   isHovered: hovered,
                                   image: '${bannerList[index]}',
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.cover, ratio: 3,
                                 );
                               }),
                             ),

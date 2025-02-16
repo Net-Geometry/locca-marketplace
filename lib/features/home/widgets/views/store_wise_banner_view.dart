@@ -18,7 +18,7 @@ class StoreWiseBannerView extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
-          child: const CustomImage(
+          child: CustomImage(
             image: Images.placeholder,
             fit: BoxFit.cover, height: 135, width: double.infinity,
           ),

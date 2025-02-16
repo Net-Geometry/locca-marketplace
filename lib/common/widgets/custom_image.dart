@@ -1,8 +1,9 @@
+import 'dart:ui_web' as ui;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:sixam_mart/util/images.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:cached_network_image_platform_interface/cached_network_image_platform_interface.dart';
+import 'package:universal_html/html.dart' as html;
 
 class CustomImage extends StatelessWidget {
   final String image;
@@ -12,22 +13,86 @@ class CustomImage extends StatelessWidget {
   final bool isNotification;
   final String placeholder;
   final bool isHovered;
-  const CustomImage({super.key, required this.image, this.height, this.width, this.fit = BoxFit.cover, this.isNotification = false, this.placeholder = '', this.isHovered = false});
+  final double? ratio;
+
+  const CustomImage({
+    super.key,
+    required this.image,
+    this.height,
+    this.width,
+    this.fit = BoxFit.cover,
+    this.isNotification = false,
+    this.placeholder = '',
+    this.isHovered = false,
+    this.ratio,
+  });
 
   @override
   Widget build(BuildContext context) {
+    String viewType = '';
+    if(kIsWeb) {
+      viewType = "html-image-${image.hashCode}";
 
+      // if (ui.platformViewRegistry.getRegisteredFactories().contains(imageUrl)) {
+      //   return; // ✅ Prevent re-registering the same factory
+      // }
+      // Register HTML image with error handling
+      ui.platformViewRegistry.registerViewFactory(
+        viewType,
+            (int _) {
+          final img = html.ImageElement()
+            ..src = image
+            ..style.width = '100%'
+            ..style.height = '100%'
+            ..style.objectFit = 'cover'
+            ..style.cursor = 'pointer';
+
+          // Handle image load failure
+          img.onError.listen((event) {
+            img.src = placeholder.isNotEmpty
+                ? placeholder
+                : (isNotification ? Images.notificationPlaceholder : Images.placeholder);
+          });
+
+          return img;
+        },
+      );
+    }
     return AnimatedScale(
-      scale: isHovered ? 1.1 : 1.0,  // Scale to 1.2 when hovered
-      duration: const Duration(milliseconds: 300), // Animation duration
+      scale: isHovered ? 1.1 : 1.0, // Scale animation
+      duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
-      child: CachedNetworkImage(
-        imageRenderMethodForWeb: (kDebugMode && kIsWeb) ? ImageRenderMethodForWeb.HttpGet : ImageRenderMethodForWeb.HtmlImage,
-        imageUrl: image, height: height, width: width, fit: fit,
-        placeholder: (context, url) => Image.asset(placeholder.isNotEmpty ? placeholder : isNotification ? Images.notificationPlaceholder : Images.placeholder, height: height, width: width, fit: fit),
-        errorWidget: (context, url, error) => Image.asset(placeholder.isNotEmpty ? placeholder : isNotification ? Images.notificationPlaceholder : Images.placeholder, height: height, width: width, fit: fit),
+      child: Stack(
+        children: [
+          kIsWeb
+              ? SizedBox(
+            height: height, width: width,
+            child: AspectRatio(
+              aspectRatio: ratio ?? 1,
+              child: HtmlElementView(viewType: viewType),
+            ),
+          )
+              : CachedNetworkImage(
+            imageUrl: image,
+            height: height,
+            width: width,
+            fit: fit,
+            placeholder: (context, url) => Image.asset(
+              placeholder.isNotEmpty ? placeholder : (isNotification ? Images.notificationPlaceholder : Images.placeholder),
+              height: height, width: width, fit: fit,
+            ),
+            errorWidget: (context, url, error) => Image.asset(
+              placeholder.isNotEmpty ? placeholder : (isNotification ? Images.notificationPlaceholder : Images.placeholder),
+              height: height, width: width, fit: fit,
+            ),
+          ),
+
+          // Ensure click/tap works
+          Positioned.fill(
+            child: Container(color: Colors.transparent),
+          ),
+        ],
       ),
     );
   }
 }
-
