@@ -106,7 +106,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                   ),
                   child: CustomImage(
                     image: '${splashController.landingModel != null ? splashController.landingModel!.fixedHeaderImageFullUrl : ''}',
-                    height: 270, fit: BoxFit.cover, ratio: 3,
+                    height: 270, fit: BoxFit.cover,
                   ),
                 ))),
               ]),

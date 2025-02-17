@@ -9,6 +9,7 @@ import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/features/taxi_module/common/widgets/extra_discount_view_widget.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/helper/taxi_price_helper.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
@@ -62,7 +63,13 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
           bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
           String rentalType = taxiCartController.carCartModel!.userData!.rentalType!;
           double tripCost = TaxiPriceHelper.calculateTripCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
-          double tripDiscount = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, tripCost: tripCost);
+
+          double productDiscountPrice = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, tripCost: tripCost, calculateProviderDiscount: false);
+          double providerDiscountPrice = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, tripCost: tripCost, calculateProviderDiscount: true);
+          double extraDiscount = TaxiPriceHelper.getExtraDiscountPrice(providerDiscountPrice, productDiscountPrice);
+          double tripDiscount = TaxiPriceHelper.getDiscountPrice(providerDiscountPrice, productDiscountPrice);
+
+          // double tripDiscount = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, tripCost: tripCost, calculateProviderDiscount: true);
           double couponDiscount = taxiCartController.couponDiscount;
           double subtotal = tripCost - tripDiscount - couponDiscount;
           double vat = _calculateTax(taxIncluded: taxIncluded, orderAmount: subtotal, taxPercent: taxiCartController.cartList[0].provider!.tax);
@@ -334,6 +341,8 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                 ),
             ),
 
+            ExtraDiscountViewWidget(extraDiscount: extraDiscount),
+
             Container(
               decoration: BoxDecoration(
                 boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.2), blurRadius: 10)],
@@ -390,16 +399,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                           guestName: guestNameTextEditingController.text, guestPhone: numberWithCountryCode,
                           guestEmail: guestEmailController.text, couponCode: taxiCartController.couponCode,
                           scheduleTime: scheduleTime, isSchedule: isScheduled,
-                        ).then((success) {
-                          if(success) {
-
-                            // Get.offAllNamed(RouteHelper.getInitialRoute());
-                            // showModalBottomSheet(
-                            //   context: Get.context!,
-                            //   builder: (BuildContext context) => const ConfirmBookingRequestBottomSheet(isScheduleBooking: false, isBooking: false),
-                            // );
-                          }
-                        });
+                        );
                       }
                     },
                   ),

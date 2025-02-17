@@ -4,6 +4,7 @@ import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
+import 'package:sixam_mart/features/taxi_module/common/widgets/extra_discount_view_widget.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/pickup_rant_type_card.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/taxi_module/common/widgets/pickup_time_card.dart';
@@ -47,9 +48,17 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
 
         double totalPrice = 0;
         double discountPrice = 0;
+        double extraDiscount = 0;
         if(taxiCartController.cartList.isNotEmpty && taxiCartController.carCartModel != null && taxiCartController.carCartModel!.userData != null) {
           totalPrice = TaxiPriceHelper.calculateTripCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
-          discountPrice = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
+          double productDiscountPrice = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, calculateProviderDiscount: false);
+          double providerDiscountPrice = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, calculateProviderDiscount: true);
+
+          extraDiscount = TaxiPriceHelper.getExtraDiscountPrice(providerDiscountPrice, productDiscountPrice);
+          discountPrice = TaxiPriceHelper.getDiscountPrice(providerDiscountPrice, productDiscountPrice);
+
+          print('====view====productDiscountPrice: $productDiscountPrice , providerDiscountPrice: $providerDiscountPrice, extra: $extraDiscount, discount: $discountPrice');
+
         }
         totalPrice = totalPrice - discountPrice;
 
@@ -140,6 +149,8 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
               ]),
             ),
           ),
+
+          ExtraDiscountViewWidget(extraDiscount: extraDiscount),
 
           Container(
             decoration: BoxDecoration(

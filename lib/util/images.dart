@@ -369,6 +369,7 @@ class Images {
   static const String taxiCouponSvg2 = 'assets/image/taxi_coupon_2.svg';
   static const String taxiPay = 'assets/image/taxi_pay.png';
   static const String taxiEmptyCart = 'assets/image/taxi_empty_cart.svg';
+  static const String taxiEnjoyIcon = 'assets/image/enjoy_image.svg';
 
   static const String mapIconExtended = 'assets/json/map-picker-1.json';
   static const String mapIconMinimised = 'assets/json/map-picker-2.json';

@@ -202,18 +202,17 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
                       width: double.infinity,
                       decoration: BoxDecoration(
                         color: Theme.of(context).primaryColor,
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
                       ),
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                      margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                      child: Text('${vendor.discount!.discountType == 'percent' ? '${vendor.discount!.discount}% ${'off'.tr}'
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                      margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeLarge),
+                      child: Text('${vendor.discount!.discountType == 'percent' ? '${vendor.discount!.discount}% '
                           : '${PriceConverter.convertPrice(vendor.discount!.discount)} ${'off'.tr}'} '
-                          '${'all_vehicles_with_a_minimum_purchase_of'.tr} ${PriceConverter.convertPrice(vendor.discount!.minPurchase)},'
-                          ' ${'and_maximum_discount_is'.tr} ${PriceConverter.convertPrice(vendor.discount!.maxDiscount)}',
+                          '${'discount_will_be_applicable_when_booking_amount_is_more_then'.tr} ${PriceConverter.convertPrice(vendor.discount!.minPurchase)},'
+                          ' ${'Max'.tr} ${PriceConverter.convertPrice(vendor.discount!.maxDiscount)} ${'discount_is_applicable'.tr}.',
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault,
                           color: Colors.white,
                         ),
-                        textAlign: TextAlign.center,
                       ),
                     ) : const SizedBox(),
 

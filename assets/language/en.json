@@ -1501,6 +1501,9 @@
   "you_cant_add_more_than" : "You can't add more than",
   "quantities_of_this_vehicle" : "quantities of this vehicle",
   "approx_pickup_time" : "Approx. pickup time",
-  "all_vehicles_with_a_minimum_purchase_of" : "all vehicles with a minimum purchase",
-  "and_maximum_discount_is" : "and maximum discount is"
+  "discount_will_be_applicable_when_booking_amount_is_more_then" : "discount will be applicable when booking amount is more then",
+  "Max" : "Max",
+  "discount_is_applicable" : "discount is applicable",
+  "you_got" : "You got",
+  "additional_discount" : "additional discount"
 }

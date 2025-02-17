@@ -22,10 +22,12 @@ class TaxiPriceHelper {
       tripCost = tripCost + p;
     }
     tripCost = tripCost * distanceOrHour;
+
+    print('===========total cost : $tripCost');
     return tripCost;
   }
 
-  static double calculateDiscountCost(List<Carts> cartList, UserData userData, {double? tripCost}) {
+  static double calculateDiscountCost(List<Carts> cartList, UserData userData, {required bool calculateProviderDiscount, double? tripCost}) {
     double tripDiscountCost = 0;
     double discountPrice = 0;
     String discountType = '';
@@ -37,7 +39,7 @@ class TaxiPriceHelper {
 
     for (Carts cart in cartList) {
       double p = 0;
-      if(cart.provider!.discount != null) {
+      if(cart.provider!.discount != null && calculateProviderDiscount) {
         discountPrice = cart.provider!.discount!.discount!;
         discountType = cart.provider!.discount!.discountType!;
       } else {
@@ -45,6 +47,7 @@ class TaxiPriceHelper {
         discountType = cart.vehicle!.discountType!;
       }
 
+      print('========discountPrice: $discountPrice, discountType: $discountType');
       if(rentalType == 'hourly') {
         p = PriceConverter.calculation(cart.vehicle!.hourlyPrice! * distanceOrHour, discountPrice, discountType, cart.quantity!);
       } else {
@@ -54,18 +57,22 @@ class TaxiPriceHelper {
       tripDiscountCost = tripDiscountCost + p;
     }
 
-    if(tripCost != null) {
-      if(cartList[0].provider!.discount != null && cartList[0].provider!.discount!.minPurchase! <= tripCost && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
+    if(calculateProviderDiscount) {
+      if (tripCost != null) {
+        if (cartList[0].provider!.discount != null && cartList[0].provider!.discount!.minPurchase! <= tripCost &&
+            cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
+          tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
+        } else {
+          tripDiscountCost = tripDiscountCost;
+        }
+      }
+
+      else if (tripCost == null && cartList[0].provider!.discount != null &&
+          cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
         tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
-      } else {
-        tripDiscountCost = tripDiscountCost;
       }
     }
-
-    else if(tripCost == null && cartList[0].provider!.discount != null && cartList[0].provider!.discount!.maxDiscount! < tripDiscountCost) {
-      tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
-    }
-
+    print('===========tripDiscountCost  : $tripDiscountCost');
     if(tripDiscountCost > 0) {
       return tripDiscountCost;
     } else {
@@ -113,6 +120,30 @@ class TaxiPriceHelper {
     }
 
     return hourlyDiscount;
+  }
+
+  static double getDiscountPrice(double providerDiscountPrice, double productDiscountPrice) {
+    double discountPrice = 0;
+    if(providerDiscountPrice > productDiscountPrice) {
+      discountPrice = providerDiscountPrice;
+    } else if(productDiscountPrice > providerDiscountPrice) {
+      discountPrice = productDiscountPrice;
+    } else {
+      discountPrice = productDiscountPrice;
+    }
+    return discountPrice;
+  }
+
+  static double getExtraDiscountPrice(double providerDiscountPrice, double productDiscountPrice) {
+    double extraDiscount = 0;
+    if(providerDiscountPrice > productDiscountPrice) {
+      extraDiscount = providerDiscountPrice - productDiscountPrice;
+    } else if(productDiscountPrice > providerDiscountPrice) {
+      extraDiscount = productDiscountPrice - providerDiscountPrice;
+    } else {
+      extraDiscount = 0;
+    }
+    return extraDiscount;
   }
 
 }

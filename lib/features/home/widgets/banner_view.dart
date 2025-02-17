@@ -99,7 +99,7 @@ class BannerView extends StatelessWidget {
                         child: GetBuilder<SplashController>(builder: (splashController) {
                           return CustomImage(
                             image: '${bannerList[index]}',
-                            fit: BoxFit.cover, ratio: 3,
+                            fit: BoxFit.cover,
                           );
                         }),
                       ),
