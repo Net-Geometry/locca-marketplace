@@ -41,7 +41,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
       return false;
     }
 
-    return false; // Default value if both are inactive or null
+    return false;
   }
 
   @override
@@ -86,7 +86,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
             if (!showHourlyPrice)
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                Text(PriceConverter.convertPrice(widget.vehicle.distancePrice, forTaxi: true), style: robotoBold.copyWith(decoration: TextDecoration.lineThrough, color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+                Text(PriceConverter.convertPrice(widget.vehicle.distancePrice, forTaxi: true), style: robotoBold.copyWith(decoration: TextDecoration.lineThrough, decorationColor: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5), color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
 
                 RichText(text: TextSpan(children: <TextSpan>[
                   TextSpan(text: PriceConverter.convertPrice(widget.vehicle.distancePrice!, discount: discount, discountType: discountType, forTaxi: true), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
@@ -98,7 +98,7 @@ class _VendorVehicleCardState extends State<VendorVehicleCard> {
             if (showHourlyPrice)
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                Text(PriceConverter.convertPrice(widget.vehicle.hourlyPrice, forTaxi: true), style: robotoBold.copyWith(decoration: TextDecoration.lineThrough, color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+                Text(PriceConverter.convertPrice(widget.vehicle.hourlyPrice, forTaxi: true), style: robotoBold.copyWith(decoration: TextDecoration.lineThrough, decorationColor: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5), color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
 
                 RichText(text: TextSpan(children: <TextSpan>[
                   TextSpan(text: PriceConverter.convertPrice(widget.vehicle.hourlyPrice!, discount: discount, discountType: discountType, forTaxi: true), style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),

@@ -38,7 +38,6 @@ class VehicleCard extends StatefulWidget {
 
 class _VehicleCardState extends State<VehicleCard> {
   bool isInfoExpanded = false;
-  // int selectedIndex = -1;
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +102,7 @@ class _VehicleCardState extends State<VehicleCard> {
 
               ])),
             ),
-            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Expanded(
               child: Stack(children: [
@@ -186,7 +185,7 @@ class _VehicleCardState extends State<VehicleCard> {
 
                   Text(
                     PriceConverter.convertPrice(priceWithoutDiscount, forTaxi: true),
-                    style: robotoRegular.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
+                    style: robotoRegular.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough, decorationColor: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5)),
                   ),
                   const SizedBox(height: 2),
 
