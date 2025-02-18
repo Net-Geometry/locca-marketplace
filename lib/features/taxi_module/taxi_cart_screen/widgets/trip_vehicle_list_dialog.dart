@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/features/taxi_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart.dart';
 import 'package:sixam_mart/features/taxi_module/taxi_cart_screen/domain/models/car_cart_model.dart';
@@ -53,12 +54,19 @@ class TripVehicleListDialog extends StatelessWidget {
                   shrinkWrap: true,
                   // physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
+
+                    VehicleModel vehicle = taxiCartController.cartList[index].vehicle!;
                     bool isExist = false;
                     if(rentalType == 'hourly') {
-                      isExist = taxiCartController.cartList[index].vehicle!.tripHourly!;
+                      isExist = vehicle.tripHourly!;
                     } else {
-                      isExist = taxiCartController.cartList[index].vehicle!.tripDistance!;
+                      isExist = vehicle.tripDistance!;
                     }
+                    double discount = vehicle.discountPrice ?? 0;
+                    String discountType = vehicle.discountType ?? 'percent';
+                    double hourlyDiscount = PriceConverter.calculation(vehicle.hourlyPrice!, discount, discountType, 1);
+                    double distanceWiseDiscount = PriceConverter.calculation(vehicle.distancePrice!, discount, discountType, 1);
+
                     return Column(children: [
                       Row(children: [
 
@@ -67,7 +75,7 @@ class TripVehicleListDialog extends StatelessWidget {
                           height: 60, width: 60,
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            child: CustomImage(image: taxiCartController.cartList[index].vehicle?.thumbnailFullUrl??''),
+                            child: CustomImage(image: vehicle.thumbnailFullUrl??''),
                           ),
                         ),
                         const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -75,17 +83,20 @@ class TripVehicleListDialog extends StatelessWidget {
                         Expanded(flex: 10,
                           child: Column(spacing: Dimensions.paddingSizeExtraSmall, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                            Text('${taxiCartController.cartList[index].vehicle?.name}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                            Text('${vehicle.name}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall)),
 
-                            Text('${taxiCartController.cartList[index].vehicle!.tripHourly! ? '${'hourly'.tr},' : ''} ${taxiCartController.cartList[index].vehicle!.tripDistance! ? 'distance_wise'.tr : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey.shade700),),
+                            Text('${vehicle.tripHourly! ? 'hourly'.tr : ''} ${vehicle.tripDistance! ? ', ${'distance_wise'.tr}' : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey.shade700),),
 
                             Row(spacing: Dimensions.paddingSizeExtraSmall, children: [
                               Text(
-                                PriceConverter.convertPrice(taxiCartController.cartList[index].vehicle!.tripHourly! ? taxiCartController.cartList[index].vehicle!.hourlyPrice : taxiCartController.cartList[index].vehicle!.distancePrice!),
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, decoration: TextDecoration.lineThrough, color: Colors.grey),
+                                PriceConverter.convertPrice(vehicle.tripHourly! ? vehicle.hourlyPrice! : vehicle.distancePrice!, forTaxi: true),
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, decoration: TextDecoration.lineThrough, color: Theme.of(context).disabledColor, decorationColor: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5)),
                               ),
 
-                              // Text('\$${tripVehicleDialog[index].currentPrice}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall))
+                              Text(
+                                PriceConverter.convertPrice(vehicle.tripHourly! ? (vehicle.hourlyPrice! - hourlyDiscount) : (vehicle.distancePrice! - distanceWiseDiscount), forTaxi: true),
+                                style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
+                              ),
                             ]),
                           ]),
                         ),
@@ -97,7 +108,7 @@ class TripVehicleListDialog extends StatelessWidget {
                             color: isExist ? Colors.green : Colors.orange,
                             shape: BoxShape.circle,
                           ),
-                          padding: const EdgeInsets.all(2),
+                          padding: const EdgeInsets.only(top: 2, bottom: 4, left: 2, right: 2),
                           child: Icon(isExist ? Icons.check : Icons.warning_amber_rounded, color: Colors.white, size: 16,),
                         )
                       ]),

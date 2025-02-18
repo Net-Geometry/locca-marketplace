@@ -30,12 +30,9 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
 
     estimateTimeController.text = '${widget.userData != null && widget.userData!.estimatedHours != null && widget.userData!.estimatedHours! > 0 ? widget.userData!.estimatedHours! : ''}';
 
-    print('====s=s=s===> ${widget.userData != null}');
     if(widget.userData != null) {
       Get.find<TaxiCartController>().selectTripType(widget.userData?.rentalType??'hourly', willUpdate: false);
-    } /*else {
-      Get.find<TaxiLocationController>().selectTripType('hourly', willUpdate: false);
-    }*/
+    }
   }
 
   @override
