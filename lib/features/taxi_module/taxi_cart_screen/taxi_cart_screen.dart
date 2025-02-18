@@ -57,8 +57,6 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
           extraDiscount = TaxiPriceHelper.getExtraDiscountPrice(providerDiscountPrice, productDiscountPrice);
           discountPrice = TaxiPriceHelper.getDiscountPrice(providerDiscountPrice, productDiscountPrice);
 
-          print('====view====productDiscountPrice: $productDiscountPrice , providerDiscountPrice: $providerDiscountPrice, extra: $extraDiscount, discount: $discountPrice');
-
         }
         totalPrice = totalPrice - discountPrice;
 
@@ -206,20 +204,4 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
     );
   }
 
-  // double _calculateTripCost(List<Carts> cartList, UserData userData) {
-  //   double tripCost = 0;
-  //   String rentalType = userData.rentalType!;
-  //   double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : userData.distance??1;
-  //   for (Carts cart in cartList) {
-  //     double p = 0;
-  //     if(rentalType == 'hourly') {
-  //       p = cart.vehicle!.hourlyPrice! * cart.quantity!;
-  //     } else {
-  //       p = cart.vehicle!.distancePrice! * cart.quantity!;
-  //     }
-  //     tripCost = tripCost + p;
-  //   }
-  //   tripCost = tripCost * distanceOrHour;
-  //   return tripCost;
-  // }
 }

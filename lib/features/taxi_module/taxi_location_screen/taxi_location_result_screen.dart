@@ -69,11 +69,6 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
       distanceWiseDiscount = PriceConverter.calculation(widget.vehicle!.distancePrice!, discount, discountType, 1);
       hourlyDiscount = PriceConverter.calculation(widget.vehicle!.hourlyPrice!, discount, discountType, 1);
-
-      // if(widget.vehicle!.provider != null && widget.vehicle!.provider!.discount != null) {
-      //   discount = widget.vehicle!.provider!.discount!.discount??0;
-      //   discountType = widget.vehicle!.provider!.discount!.discountType??'percent';
-      // }
     }
 
     return Scaffold(

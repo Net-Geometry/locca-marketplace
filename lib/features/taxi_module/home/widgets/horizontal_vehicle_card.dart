@@ -32,11 +32,6 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
     double discount = widget.vehicleModel.discountPrice ?? 0;
     String discountType = widget.vehicleModel.discountType ?? 'percent';
 
-    // if(widget.vehicleModel.provider != null && widget.vehicleModel.provider!.discount != null) {
-    //   discount = widget.vehicleModel.provider!.discount!.discount??0;
-    //   discountType = widget.vehicleModel.provider!.discount!.discountType??'percent';
-    // }
-
     return Container(
         width: 240,
         decoration: BoxDecoration(
@@ -44,7 +39,6 @@ class _HorizontalVehicleCardState extends State<HorizontalVehicleCard> {
             topLeft: Radius.circular(Dimensions.radiusLarge), topRight: Radius.circular(Dimensions.radiusLarge),
             bottomLeft: Radius.circular(Dimensions.radiusDefault), bottomRight: Radius.circular(Dimensions.radiusDefault),
           ),
-          // borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
           border: Border.all(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), width: 0.5),
         ),
         child: CustomInkWell(

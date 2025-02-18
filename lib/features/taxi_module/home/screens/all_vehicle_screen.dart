@@ -26,7 +26,6 @@ class _AllVehicleScreenState extends State<AllVehicleScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: CustomAppBar(title: 'top_rated_vehicles'.tr),
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios),

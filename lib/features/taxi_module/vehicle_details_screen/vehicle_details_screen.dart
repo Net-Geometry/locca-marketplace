@@ -114,21 +114,6 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
             distanceWiseDiscount = PriceConverter.calculation(vehicle.distancePrice!, discount, discountType, 1);
             hourlyDiscount = PriceConverter.calculation(vehicle.hourlyPrice!, discount, discountType, 1);
 
-            // if(vehicle.provider != null && vehicle.provider!.discount != null) {
-            //   discount = vehicle.provider!.discount!.discount??0;
-            //   discountType = vehicle.provider!.discount!.discountType ?? 'percent';
-            //
-            //   distanceWiseDiscount = PriceConverter.calculation(vehicle.distancePrice!, discount, discountType, 1);
-            //   hourlyDiscount = PriceConverter.calculation(vehicle.hourlyPrice!, discount, discountType, 1);
-            //
-            //   if(vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < distanceWiseDiscount) {
-            //     distanceWiseDiscount = vehicle.provider!.discount!.maxDiscount!;
-            //   }
-            //   if(vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < hourlyDiscount) {
-            //     hourlyDiscount = vehicle.provider!.discount!.maxDiscount!;
-            //   }
-            //
-            // }
           }
 
           return vehicle != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -359,7 +344,6 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                                 }
                               });
                               taxiCartController.setQuantity(true, isExistInCartPosition, count: cartQuantity);
-                              // taxiCartController.setQuantity(false, isExistInCartPosition, 5);
                             }else {
                               taxiCartController.removeFromCart(cartId);
                             }
@@ -416,14 +400,12 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
   }
 
   void _addToCart(TaxiCartController taxiCartController, VehicleModel vehicle) {
-    // print('===s=s====> ${Get.find<TaxiLocationController>().fromAddress} && ${Get.find<TaxiLocationController>().toAddress}');
-    // return;
+
     if((taxiCartController.cartList.isEmpty && Get.find<TaxiLocationController>().toAddress == null)) {
       Get.to(()=> TaxiLocationSuggestionScreen(vehicle: vehicle));
     }
     else if (taxiCartController.cartList.isNotEmpty) {
 
-      print('====here======');
       CartLocation pick = CartLocation(lat: taxiCartController.carCartModel!.userData!.pickupLocation!.lat, lng: taxiCartController.carCartModel!.userData!.pickupLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName);
       CartLocation destination = CartLocation(lat: taxiCartController.carCartModel!.userData!.destinationLocation!.lat, lng: taxiCartController.carCartModel!.userData!.destinationLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.destinationLocation!.locationName);
 
@@ -471,12 +453,6 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
       discountPrice = priceWithoutDiscount - pPrice;
     }
 
-    // if(vehicle.provider != null && vehicle.provider!.discount != null) {
-    //   if(/*vehicle.provider!.discount!.minPurchase! <= priceWithoutDiscount && */(vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < discountPrice)) {
-    //     discountPrice = vehicle.provider!.discount!.maxDiscount!;
-    //   }
-    // }
-    print('========discount : $discountPrice');
     return discountPrice;
   }
 }

@@ -69,7 +69,6 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
           double extraDiscount = TaxiPriceHelper.getExtraDiscountPrice(providerDiscountPrice, productDiscountPrice);
           double tripDiscount = TaxiPriceHelper.getDiscountPrice(providerDiscountPrice, productDiscountPrice);
 
-          // double tripDiscount = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, tripCost: tripCost, calculateProviderDiscount: true);
           double couponDiscount = taxiCartController.couponDiscount;
           double subtotal = tripCost - tripDiscount - couponDiscount;
           double vat = _calculateTax(taxIncluded: taxIncluded, orderAmount: subtotal, taxPercent: taxiCartController.cartList[0].provider!.tax);
@@ -172,11 +171,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
                     if(AuthHelper.isLoggedIn())
                       Column(children: [
-                        // Container(
-                        //   height: Dimensions.paddingSizeExtraSmall,
-                        //   margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                        //   color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
-                        // ),
+
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                           child: Column(children: [

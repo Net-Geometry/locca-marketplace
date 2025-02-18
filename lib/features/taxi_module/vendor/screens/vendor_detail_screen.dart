@@ -12,7 +12,6 @@ import 'package:sixam_mart/features/taxi_module/vendor/screens/review_details_sc
 import 'package:sixam_mart/features/taxi_module/vendor/widgets/search_and_filter_widget.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/widgets/taxi_rating_bar.dart';
 import 'package:sixam_mart/features/taxi_module/vendor/widgets/vendor_vehicle_card.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -48,7 +47,6 @@ class _VendorDetailScreenState extends State<VendorDetailScreen> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      // appBar: CustomAppBar(title: 'provider_details'.tr),
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios),
