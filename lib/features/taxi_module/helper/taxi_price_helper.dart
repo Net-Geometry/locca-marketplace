@@ -139,7 +139,7 @@ class TaxiPriceHelper {
     if(providerDiscountPrice > productDiscountPrice) {
       extraDiscount = providerDiscountPrice - productDiscountPrice;
     } else if(productDiscountPrice > providerDiscountPrice) {
-      extraDiscount = productDiscountPrice - providerDiscountPrice;
+      extraDiscount = 0;
     } else {
       extraDiscount = 0;
     }

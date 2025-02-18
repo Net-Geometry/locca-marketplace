@@ -57,6 +57,8 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
   Widget build(BuildContext context) {
     double discount = 0;
     String discountType = 'percent';
+    double hourlyDiscount = 0;
+    double distanceWiseDiscount = 0;
 
     if(widget.vehicle != null) {
       showTripTypeHourly = widget.vehicle!.tripHourly!;
@@ -65,10 +67,13 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
       discount = widget.vehicle!.discountPrice ?? 0;
       discountType = widget.vehicle!.discountType ?? 'percent';
 
-      if(widget.vehicle!.provider != null && widget.vehicle!.provider!.discount != null) {
-        discount = widget.vehicle!.provider!.discount!.discount??0;
-        discountType = widget.vehicle!.provider!.discount!.discountType??'percent';
-      }
+      distanceWiseDiscount = PriceConverter.calculation(widget.vehicle!.distancePrice!, discount, discountType, 1);
+      hourlyDiscount = PriceConverter.calculation(widget.vehicle!.hourlyPrice!, discount, discountType, 1);
+
+      // if(widget.vehicle!.provider != null && widget.vehicle!.provider!.discount != null) {
+      //   discount = widget.vehicle!.provider!.discount!.discount??0;
+      //   discountType = widget.vehicle!.provider!.discount!.discountType??'percent';
+      // }
     }
 
     return Scaffold(
@@ -139,7 +144,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                       showTripTypeDistance ? Expanded(child: TripTypeCard(
-                        tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0, discount: discount, discountType: discountType),
+                        tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), discountAmount: widget.vehicle != null ? PriceConverter.convertPrice(widget.vehicle!.distancePrice! - distanceWiseDiscount) : '',
                         fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
                         haveVehicle: widget.vehicle != null, distanceMinPrice: Get.find<SplashController>().configModel!.vehicleDistanceMinPrice??0,
                       )) : const SizedBox(),
@@ -147,7 +152,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                       SizedBox(width: showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
 
                       showTripTypeHourly ? Expanded(child: TripTypeCard(
-                        tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0, discountType: discountType, discount: discount),
+                        tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), discountAmount: (widget.vehicle != null ? PriceConverter.convertPrice(widget.vehicle!.hourlyPrice! - hourlyDiscount) : ''),
                         fareType: 'hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
                         isClockIcon: false, haveVehicle: widget.vehicle != null, hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0,
                       )) : const SizedBox(),

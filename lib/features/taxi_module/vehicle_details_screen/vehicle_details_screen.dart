@@ -324,7 +324,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                     color: Theme.of(context).cardColor,
                     boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), blurRadius: 10)],
                   ),
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                   child: Column(children: [
 
                     if(isExistInCartPosition != -1)
@@ -471,11 +471,11 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
       discountPrice = priceWithoutDiscount - pPrice;
     }
 
-    if(vehicle.provider != null && vehicle.provider!.discount != null) {
-      if(/*vehicle.provider!.discount!.minPurchase! <= priceWithoutDiscount && */(vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < discountPrice)) {
-        discountPrice = vehicle.provider!.discount!.maxDiscount!;
-      }
-    }
+    // if(vehicle.provider != null && vehicle.provider!.discount != null) {
+    //   if(/*vehicle.provider!.discount!.minPurchase! <= priceWithoutDiscount && */(vehicle.provider!.discount!.maxDiscount != 0 && vehicle.provider!.discount!.maxDiscount! < discountPrice)) {
+    //     discountPrice = vehicle.provider!.discount!.maxDiscount!;
+    //   }
+    // }
     print('========discount : $discountPrice');
     return discountPrice;
   }
