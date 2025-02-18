@@ -193,11 +193,11 @@ class _TaxiLocationResultBottomSheetState extends State<TaxiLocationResultBottom
                   buttonText: widget.vehicle != null ? 'add_to_cart'.tr : 'confirm_and_search_vehicle'.tr,
                   onPressed: () async {
                     if(taxiLocationController.finalTripDateTime == null) {
-                      showCustomSnackBar('please_select_pickup_time'.tr);
+                      showCustomSnackBar('please_select_pickup_time'.tr, getXSnackBar: true);
                     } else if(taxiLocationController.tripType == 'hourly' && taxiLocationController.estimateTimeController.text.isEmpty) {
-                      showCustomSnackBar('please_enter_estimate_time'.tr);
+                      showCustomSnackBar('please_enter_estimate_time'.tr, getXSnackBar: true);
                     } else if(taxiLocationController.tripType == 'hourly' && double.parse(taxiLocationController.estimateTimeController.text) <= 0) {
-                      showCustomSnackBar('please_enter_valid_estimate_time'.tr);
+                      showCustomSnackBar('please_enter_valid_estimate_time'.tr, getXSnackBar: true);
                     } else {
                       Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: widget.searchName, reload: true);
                       Get.back();

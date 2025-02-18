@@ -431,9 +431,9 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                     buttonText: 'apply_filter'.tr, height: 40,
                     onPressed: () {
                       if(fromVendor) {
-                        Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: widget.searchCarName);
+                        Get.find<TaxiVendorController>().getVendorVehicleList(offset: 1, vendorId: widget.vendorId!, searchName: widget.searchCarName, fromFilter: true);
                       } else {
-                        Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: widget.searchCarName, reload: true);
+                        Get.find<TaxiHomeController>().getSelectedCars(offset: 1, name: widget.searchCarName, reload: true, fromFilter: true);
                       }
                       Get.back();
                     },
@@ -441,10 +441,7 @@ class _VehicleFilterWidgetState extends State<VehicleFilterWidget> {
                 ),
               ]),
             ),
-          )
-          // Padding(padding: const EdgeInsets.all(16),
-          //   child: TaxiCommonButton(label: 'Apply Filter', color: Theme.of(context).primaryColor, onPressed: () {Get.toNamed('/vehicle-details');}, minHeight: 40,minWidth: double.infinity,)
-          // ),
+          ),
         ],
       ),
     );

@@ -74,7 +74,7 @@ class TaxiVendorController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getVendorVehicleList({required int offset, required int vendorId, int? categoryId, String? searchName, bool canUpdate = true}) async {
+  Future<void> getVendorVehicleList({required int offset, required int vendorId, int? categoryId, String? searchName, bool canUpdate = true, bool fromFilter = false}) async {
     _taxiVendorVehicleList = null;
     if(canUpdate) {
       update();
@@ -91,6 +91,9 @@ class TaxiVendorController extends GetxController implements GetxService {
         _taxiVendorVehicleList!.totalSize = vendorVehiclesModel.totalSize;
         _taxiVendorVehicleList!.offset = vendorVehiclesModel.offset;
         _taxiVendorVehicleList!.vehicles!.addAll(vendorVehiclesModel.vehicles!);
+      }
+      if(!fromFilter) {
+        _maxPrice = _taxiVendorVehicleList!.maxPrice ?? 0;
       }
     }
     update();

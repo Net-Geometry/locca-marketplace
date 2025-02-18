@@ -159,7 +159,7 @@ class TaxiHomeController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getSelectedCars({String? name, required int offset, bool reload = false}) async {
+  Future<void> getSelectedCars({String? name, required int offset, bool reload = false, bool fromFilter = false}) async {
     if(offset == 1) {
       _selectedCarsModel = null;
     }
@@ -192,6 +192,10 @@ class TaxiHomeController extends GetxController implements GetxService {
         _selectedCarsModel!.totalSize = carsModel.totalSize;
         _selectedCarsModel!.offset = carsModel.offset;
         _selectedCarsModel!.vehicles!.addAll(carsModel.vehicles!);
+      }
+
+      if(!fromFilter) {
+        _maxPrice = _selectedCarsModel!.maxPrice ?? 0;
       }
     }
     update();
