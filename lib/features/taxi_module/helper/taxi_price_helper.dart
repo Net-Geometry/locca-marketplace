@@ -23,7 +23,6 @@ class TaxiPriceHelper {
     }
     tripCost = tripCost * distanceOrHour;
 
-    print('===========total cost : $tripCost');
     return tripCost;
   }
 
@@ -39,7 +38,7 @@ class TaxiPriceHelper {
 
     for (Carts cart in cartList) {
       double p = 0;
-      if(cart.provider!.discount != null && calculateProviderDiscount) {
+      if(cart.provider!.discount != null && calculateProviderDiscount && tripCost != null && cart.provider!.discount!.minPurchase! <= tripCost) {
         discountPrice = cart.provider!.discount!.discount!;
         discountType = cart.provider!.discount!.discountType!;
       } else {
@@ -47,7 +46,6 @@ class TaxiPriceHelper {
         discountType = cart.vehicle!.discountType!;
       }
 
-      print('========discountPrice: $discountPrice, discountType: $discountType');
       if(rentalType == 'hourly') {
         p = PriceConverter.calculation(cart.vehicle!.hourlyPrice! * distanceOrHour, discountPrice, discountType, cart.quantity!);
       } else {
@@ -72,7 +70,7 @@ class TaxiPriceHelper {
         tripDiscountCost = cartList[0].provider!.discount!.maxDiscount!;
       }
     }
-    print('===========tripDiscountCost  : $tripDiscountCost');
+
     if(tripDiscountCost > 0) {
       return tripDiscountCost;
     } else {

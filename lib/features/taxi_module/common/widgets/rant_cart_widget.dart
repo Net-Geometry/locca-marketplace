@@ -7,12 +7,15 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 class RantCartWidget extends StatelessWidget {
   final bool? fromSelectVehicleScreen;
-  const RantCartWidget({super.key, this.fromSelectVehicleScreen = false});
+  final Function(bool)? callback;
+  const RantCartWidget({super.key, this.fromSelectVehicleScreen = false, this.callback});
 
   @override
   Widget build(BuildContext context) {
     return CustomInkWell(
-      onTap: ()=> Get.to(()=> TaxiCartScreen(fromSelectVehicleScreen: fromSelectVehicleScreen)),
+      onTap: ()=> Get.to(()=> TaxiCartScreen(fromSelectVehicleScreen: fromSelectVehicleScreen))!.then((value) {
+        callback!(true);
+      }),
       radius: 50,
       child: GetBuilder<TaxiCartController>(
         builder: (taxiCartController) {

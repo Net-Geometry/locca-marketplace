@@ -94,7 +94,13 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
         ),
         title: Text('vehicle_details'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
         centerTitle: true,
-        actions: const [RantCartWidget(), SizedBox(width: Dimensions.paddingSizeSmall)],
+        actions: [RantCartWidget(callback: (value){
+          if(isExistInCartPosition != -1) {
+            setState(() {
+              cartQuantity = Get.find<TaxiCartController>().getCartQuantity(isExistInCartPosition);
+            });
+          }
+        }), const SizedBox(width: Dimensions.paddingSizeSmall)],
       ),
       body: GetBuilder<TaxiHomeController>(
         builder: (taxiHomeController) {
