@@ -3,9 +3,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/util/images.dart';
-import 'package:universal_html/html.dart' as html;
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'dart:ui' as ui;
 
 class CustomImage extends StatelessWidget {
   final String image;
