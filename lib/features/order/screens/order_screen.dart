@@ -1,7 +1,7 @@
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_order/controllers/taxi_order_controller.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_order/widgets/trip_order_view_widget.dart';
+import 'package:sixam_mart/features/rental_module/rental_order/controllers/taxi_order_controller.dart';
+import 'package:sixam_mart/features/rental_module/rental_order/widgets/trip_order_view_widget.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/taxi_helper.dart';

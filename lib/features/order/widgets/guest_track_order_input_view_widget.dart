@@ -5,8 +5,8 @@ import 'package:sixam_mart/features/language/controllers/language_controller.dar
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_order/controllers/taxi_order_controller.dart';
-import 'package:sixam_mart/features/taxi_module/taxi_order/screens/taxi_order_details_screen.dart';
+import 'package:sixam_mart/features/rental_module/rental_order/controllers/taxi_order_controller.dart';
+import 'package:sixam_mart/features/rental_module/rental_order/screens/taxi_order_details_screen.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
