@@ -252,10 +252,10 @@ class AppConstants {
   /// Delivery Tips
   static List<String> tips = ['0' ,'15', '10', '20', '40', 'custom'];
   static List<String> deliveryInstructionList = [
-    'deliver_to_front_door'.tr,
-    'deliver_the_reception_desk'.tr,
-    'avoid_calling_phone'.tr,
-    'come_with_no_sound'.tr,
+    'deliver_to_front_door',
+    'deliver_the_reception_desk',
+    'avoid_calling_phone',
+    'come_with_no_sound',
   ];
 
   static List<ChooseUsModel> whyChooseUsList = [
