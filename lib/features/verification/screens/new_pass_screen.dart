@@ -155,7 +155,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
   }
 
   void _resetUserPassword(String password, String confirmPassword) {
-    Get.find<VerificationController>().resetPassword(widget.resetToken, '${GetPlatform.isWeb ? '' : '+'}${widget.number!.trim()}', password, confirmPassword).then((value) {
+    Get.find<VerificationController>().resetPassword(widget.resetToken, '${GetPlatform.isWeb ? '+' : '+'}${widget.number!.trim()}', password, confirmPassword).then((value) {
       if (value.isSuccess) {
         if(!ResponsiveHelper.isDesktop(Get.context)) {
           Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.resetPassword));
