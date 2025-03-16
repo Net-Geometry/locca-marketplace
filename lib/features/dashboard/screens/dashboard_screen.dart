@@ -118,7 +118,7 @@ class DashboardScreenState extends State<DashboardScreen> {
           context: Get.context!, isScrollControlled: true, backgroundColor: Colors.transparent,
           builder: (con) => const AddressBottomSheetWidget(),
         ).then((value) {
-          Get.find<LocationController>().hideSuggestedLocation();
+          Get.find<LocationController>().showSuggestedLocation(false);
           setState(() {});
         });
       });

@@ -81,8 +81,8 @@ class LocationController extends GetxController implements GetxService {
   List<PredictionModel> _predictionList = [];
   List<PredictionModel> get predictionList => _predictionList;
 
-  void hideSuggestedLocation(){
-    _showLocationSuggestion = !_showLocationSuggestion;
+  void showSuggestedLocation(bool status){
+    _showLocationSuggestion = status;
   }
 
   void setAddressTypeIndex(int index, {bool isUpdate = true}) {
