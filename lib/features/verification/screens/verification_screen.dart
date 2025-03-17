@@ -4,6 +4,7 @@ import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/features/auth/domain/enum/centralize_login_enum.dart';
 import 'package:sixam_mart/features/auth/screens/new_user_setup_screen.dart';
 import 'package:sixam_mart/features/auth/widgets/sign_in/existing_user_bottom_sheet.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/profile/domain/models/update_user_model.dart';
@@ -56,7 +57,7 @@ class VerificationScreenState extends State<VerificationScreen> {
 
     Get.find<VerificationController>().updateVerificationCode('', canUpdate: false);
     if(widget.number != null) {
-      _number = widget.number!.startsWith('+') ? widget.number : '+${widget.number!.substring(1, widget.number!.length)}';
+      Get.find<LocalizationController>().isLtr ? _number = widget.number!.startsWith('+') ? widget.number : '+${widget.number!.substring(1, widget.number!.length)}' : _number = widget.number!.startsWith('+') ? widget.number : '${widget.number!.substring(1, widget.number!.length)}+';
     }
     _email = widget.email;
     _startTimer();
