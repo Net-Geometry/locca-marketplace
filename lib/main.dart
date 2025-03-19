@@ -26,15 +26,6 @@ import 'package:sixam_mart/features/home/widgets/cookies_view.dart';
 import 'package:url_strategy/url_strategy.dart';
 import 'helper/get_di.dart' as di;
 
-// import 'package:js/js.dart';
-//
-// @JS('removePreloader') // Link to the JavaScript function
-// external void removePreloader();
-//
-// void callPreloaderRemoveScript() {
-//   removePreloader();
-// }
-
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
 
 Future<void> main() async {

@@ -15,13 +15,13 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 
-
 class NewPassScreen extends StatefulWidget {
   final String? resetToken;
   final String? number;
+  final String? email;
   final bool fromPasswordChange;
   final bool fromDialog;
-  const NewPassScreen({super.key, required this.resetToken, required this.number, required this.fromPasswordChange, this.fromDialog = false});
+  const NewPassScreen({super.key, required this.resetToken, this.number, required this.fromPasswordChange, this.fromDialog = false, this.email});
 
   @override
   State<NewPassScreen> createState() => _NewPassScreenState();
@@ -155,7 +155,11 @@ class _NewPassScreenState extends State<NewPassScreen> {
   }
 
   void _resetUserPassword(String password, String confirmPassword) {
-    Get.find<VerificationController>().resetPassword(widget.resetToken, '${GetPlatform.isWeb ? '+' : '+'}${widget.number!.trim()}', password, confirmPassword).then((value) {
+    String? number = '';
+    if(widget.number != null) {
+      number = widget.number!.startsWith('+') ? widget.number : '+${widget.number!.substring(1, widget.number!.length)}';
+    }
+    Get.find<VerificationController>().resetPassword(resetToken: widget.resetToken, phone: number, email: widget.email, password: password, confirmPassword: confirmPassword).then((value) {
       if (value.isSuccess) {
         if(!ResponsiveHelper.isDesktop(Get.context)) {
           Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.resetPassword));

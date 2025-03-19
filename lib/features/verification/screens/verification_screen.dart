@@ -61,7 +61,7 @@ class VerificationScreenState extends State<VerificationScreen> {
 
     Get.find<VerificationController>().updateVerificationCode('', canUpdate: false);
     if(widget.number != null) {
-      Get.find<LocalizationController>().isLtr ? _number = widget.number!.startsWith('+') ? widget.number : '+${widget.number!.substring(1, widget.number!.length)}' : _number = widget.number!.startsWith('+') ? widget.number : '${widget.number!.substring(1, widget.number!.length)}+';
+      _number = widget.number!.startsWith('+') ? widget.number : '+${widget.number!.substring(1, widget.number!.length)}';
     }
     _email = widget.email;
     _startTimer();
@@ -219,12 +219,12 @@ class VerificationScreenState extends State<VerificationScreen> {
                           }
                         });
                       } else {
-                        verificationController.verifyToken(_email ?? _number).then((value) {
+                        verificationController.verifyToken(phone: _number, email: _email).then((value) {
                           if(value.isSuccess) {
                             if(ResponsiveHelper.isDesktop(Get.context!)){
                               Get.dialog(Center(child: NewPassScreen(resetToken: verificationController.verificationCode, number : _number, fromPasswordChange: false, fromDialog: true )));
                             }else{
-                              Get.toNamed(RouteHelper.getResetPasswordRoute(_email ?? _number, verificationController.verificationCode, 'reset-password'));
+                              Get.toNamed(RouteHelper.getResetPasswordRoute(phone: _number, email: _email, token: verificationController.verificationCode, page: 'reset-password'));
                             }
                           }else {
                             errorController.add(ErrorAnimationType.shake);
@@ -297,7 +297,7 @@ class VerificationScreenState extends State<VerificationScreen> {
     } else {
 
       if(widget.fromForgetPassword) {
-        Get.toNamed(RouteHelper.getResetPasswordRoute(_number, Get.find<VerificationController>().verificationCode, 'reset-password'));
+        Get.toNamed(RouteHelper.getResetPasswordRoute(phone: _number, email: _email, token: Get.find<VerificationController>().verificationCode, page: 'reset-password'));
       } else {
         Get.find<LocationController>().navigateToLocationScreen('verification', offNamed: true);
       }
@@ -331,7 +331,7 @@ class VerificationScreenState extends State<VerificationScreen> {
         });
       }
     } else {
-      Get.find<VerificationController>().forgetPassword(_number).then((value) {
+      Get.find<VerificationController>().forgetPassword(phone: _number, email: _email).then((value) {
         if (value.isSuccess) {
           _startTimer();
           showCustomSnackBar('resend_code_successful'.tr, isError: false);
