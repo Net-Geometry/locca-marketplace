@@ -1,4 +1,5 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
@@ -13,7 +14,6 @@ import 'package:sixam_mart/helper/validate_check.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
@@ -34,6 +34,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
   final FocusNode _numberFocusNode = FocusNode();
   String? _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
   GlobalKey<FormState>? _formKeyLogin;
+  bool isEmail = true;
 
   @override
   void initState() {
@@ -58,7 +59,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).cardColor,
-      appBar: ResponsiveHelper.isDesktop(context) ? null : CustomAppBar(title: 'forgot_password'.tr),
+      // appBar: ResponsiveHelper.isDesktop(context) ? null : CustomAppBar(title: 'forgot_password'.tr),
       body: Center(child: SingleChildScrollView(
         controller: _scrollController,
         physics: const BouncingScrollPhysics(),
@@ -86,16 +87,42 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                     padding: widget.fromDialog ? const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge) : context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : const EdgeInsets.all(Dimensions.paddingSizeLarge),
                     child: Column(children: [
 
-                      Image.asset(Images.forgot, height:  widget.fromDialog ? 160 : 220),
+                      // Image.asset(Images.forgot, height:  widget.fromDialog ? 160 : 220),
+                      Image.asset(Images.logo, height: widget.fromDialog ? 100 : 70),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       Padding(
-                        padding: const EdgeInsets.all(30),
-                        child: Text('please_enter_mobile'.tr, style: robotoRegular.copyWith(fontSize: widget.fromDialog ? Dimensions.fontSizeSmall : null), textAlign: TextAlign.center),
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                        child: Text('forgot_your_password'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge), textAlign: TextAlign.center),
                       ),
+
+                      // Padding(
+                      //   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                      //   child: Text('please_enter_mobile'.tr, style: robotoRegular.copyWith(fontSize: widget.fromDialog ? Dimensions.fontSizeSmall : null), textAlign: TextAlign.center),
+                      // ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                        child: Text(
+                          isEmail ? 'please_enter_the_registered_email_where_you_want'.tr : 'please_enter_the_registered_phone_where_you_want'.tr,
+                          style: robotoRegular.copyWith(fontSize: widget.fromDialog ? Dimensions.fontSizeSmall : null, color: Theme.of(context).hintColor), textAlign: TextAlign.center,
+                        ),
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                       Form(
                         key: _formKeyLogin,
-                        child: CustomTextField(
+                        child: isEmail ? CustomTextField(
+                          titleText: 'enter_email'.tr,
+                          labelText: 'email'.tr,
+                          showLabelText: true,
+                          required: true,
+                          controller: _numberController,
+                          focusNode: _numberFocusNode,
+                          inputType: TextInputType.emailAddress,
+                          inputAction: TextInputAction.done,
+                          prefixIcon: CupertinoIcons.mail_solid,
+                          validator: (value) => ValidateCheck.validateEmail(value),
+                        ) : CustomTextField(
                           titleText: 'xxx-xxx-xxxxx'.tr,
                           controller: _numberController,
                           focusNode: _numberFocusNode,
@@ -112,29 +139,32 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                         ),
                       ),
 
-                      const SizedBox(height: Dimensions.paddingSizeLarge),
+                      const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                       GetBuilder<VerificationController>(builder: (verificationController) {
                         return GetBuilder<AuthController>(builder: (authController) {
                           return CustomButton(
                             radius: Dimensions.radiusDefault,
-                            buttonText: widget.fromDialog ? 'verify'.tr : 'next'.tr,
+                            buttonText: widget.fromDialog ? 'verify'.tr : 'request_otp'.tr,
                             isLoading: verificationController.isLoading || authController.isLoading,
                             onPressed: () => _onPressedForgetPass(_countryDialCode!),
                           );
                         });
                       }),
-                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                      Text('or'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor), textAlign: TextAlign.center),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       RichText(text: TextSpan(children: [
                         TextSpan(
-                          text: '${'if_you_have_any_queries_feel_free_to_contact_with_our'.tr} ',
-                          style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
+                          text: '${'back_to'.tr} ',
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color),
                         ),
                         TextSpan(
-                          text: 'help_and_support'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault),
+                          text: 'log_in'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault, decoration: TextDecoration.underline),
                           recognizer: TapGestureRecognizer()
-                            ..onTap = () => Get.toNamed(RouteHelper.getSupportRoute()),
+                            ..onTap = () => Get.back(),
                         ),
                       ]), textAlign: TextAlign.center, maxLines: 3),
 
@@ -151,19 +181,19 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
 
   void _onPressedForgetPass(String countryCode) async {
     String phone = _numberController.text.trim();
-    String email = '';
+    String email = isEmail ? phone : '';
 
     String numberWithCountryCode = countryCode+phone;
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 
     if(_formKeyLogin!.currentState!.validate()) {
-      if (!phoneValid.isValid) {
+      if (!phoneValid.isValid && !isEmail) {
         showCustomSnackBar('invalid_phone_number'.tr);
       } else {
-        Get.find<VerificationController>().forgetPassword(numberWithCountryCode).then((status) async {
+        Get.find<VerificationController>().forgetPassword(isEmail ? email : numberWithCountryCode).then((status) async {
           if (status.isSuccess) {
-            if(Get.find<SplashController>().configModel!.firebaseOtpVerification!) {
+            if(Get.find<SplashController>().configModel!.firebaseOtpVerification! && !isEmail) {
               Get.find<AuthController>().firebaseVerifyPhoneNumber(numberWithCountryCode, status.message, '', fromSignUp: false);
             } else {
               if(ResponsiveHelper.isDesktop(Get.context)) {
