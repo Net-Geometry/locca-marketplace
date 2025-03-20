@@ -138,6 +138,11 @@ class CheckoutController extends GetxController implements GetxService {
   bool _isExpand = false;
   bool get isExpand => _isExpand;
 
+  void initAdditionData(){
+    noteController.clear();
+    _selectedInstruction = -1;
+  }
+
   Future<void> initCheckoutData(int? storeId) async {
     Get.find<CouponController>().removeCouponData(false);
     clearPrevData();
