@@ -37,16 +37,14 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
   String? _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
   GlobalKey<FormState>? _formKeyLogin;
   bool isEmail = false;
-  bool isPhone = true;
+  bool isPhone = false;
 
   @override
   void initState() {
     super.initState();
 
-    isPhone = Get.find<SplashController>().configModel!.centralizeLoginSetup!.phoneVerificationStatus!;
-    //isEmail = Get.find<SplashController>().configModel!.centralizeLoginSetup!.emailVerificationStatus!;
-
-    print('isPhone: $isPhone || isEmail: $isEmail');
+    isPhone = Get.find<SplashController>().configModel!.centralizeLoginSetup!.phoneVerificationStatus! && Get.find<SplashController>().configModel!.isSmsActive!;
+    isEmail = Get.find<SplashController>().configModel!.centralizeLoginSetup!.emailVerificationStatus! && Get.find<SplashController>().configModel!.isMailActive!;
 
     _formKeyLogin = GlobalKey<FormState>();
     if (!kIsWeb) {
@@ -153,7 +151,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                         return GetBuilder<AuthController>(builder: (authController) {
                           return CustomButton(
                             radius: Dimensions.radiusDefault,
-                            buttonText: widget.fromDialog ? 'verify'.tr : 'request_otp'.tr,
+                            buttonText: isPhone ? 'request_otp'.tr : 'request_reset_link'.tr,
                             isLoading: verificationController.isLoading || authController.isLoading,
                             onPressed: () => _onPressedForgetPass(_countryDialCode!),
                           );
@@ -236,8 +234,6 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 
-    print('phone: $phone || email: $email || numberWithCountryCode: $numberWithCountryCode');
-
     if(_formKeyLogin!.currentState!.validate()) {
       if (!phoneValid.isValid && !isEmail) {
         showCustomSnackBar('invalid_phone_number'.tr);
@@ -248,6 +244,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
               Get.find<AuthController>().firebaseVerifyPhoneNumber(numberWithCountryCode, status.message, '', fromSignUp: false);
             } else {
               if(ResponsiveHelper.isDesktop(Get.context)) {
+                Get.back();
                 Get.dialog(VerificationScreen(
                   number: numberWithCountryCode, email: email, token: '', fromSignUp: false,
                   fromForgetPassword: true, loginType: '', password: '',

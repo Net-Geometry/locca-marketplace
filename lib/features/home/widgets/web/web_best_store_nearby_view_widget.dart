@@ -296,7 +296,7 @@ class _WebBestStoreNearbyViewWidgetState extends State<WebBestStoreNearbyViewWid
                   top: 70, left: isPharmacy ? 0 : Get.find<LocalizationController>().isLtr ? 45 : 0,
                   child: ArrowIconButton(
                     isRight: false,
-                    onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                    onTap: () => scrollController.animateTo(scrollController.offset - (Dimensions.webMaxWidth / 3),
                         duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
                   ),
                 ),
@@ -305,7 +305,7 @@ class _WebBestStoreNearbyViewWidgetState extends State<WebBestStoreNearbyViewWid
                 Positioned(
                   top: 70, right: Get.find<LocalizationController>().isLtr ? 0 : 45,
                   child: ArrowIconButton(
-                    onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                    onTap: () => scrollController.animateTo(scrollController.offset + (Dimensions.webMaxWidth / 3),
                         duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
                   ),
                 ),

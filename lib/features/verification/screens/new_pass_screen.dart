@@ -5,7 +5,6 @@ import 'package:sixam_mart/features/verification/controllers/verification_contro
 import 'package:sixam_mart/helper/validate_check.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
@@ -65,11 +64,11 @@ class _NewPassScreenState extends State<NewPassScreen> {
               Padding(
                 padding: widget.fromDialog ? const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge) : context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                 child: Column(children: [
-                  Image.asset(Images.forgetIcon, height: 100),
+                  Image.asset(Images.logo, height: widget.fromDialog ? 100 : 70),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  Text('enter_new_password'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor), textAlign: TextAlign.center),
-                  const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
+                  // Text('enter_new_password'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor), textAlign: TextAlign.center),
+                  // const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                   Column(children: [
 
@@ -107,7 +106,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
                     return GetBuilder<VerificationController>(builder: (verificationController) {
                       return CustomButton(
                         radius: Dimensions.radiusDefault,
-                        buttonText: 'submit'.tr,
+                        buttonText: 'change_password'.tr,
                         isLoading: widget.fromPasswordChange ? profileController.isLoading : verificationController.isLoading,
                         onPressed: () => _onPressedPasswordChange(),
                       );

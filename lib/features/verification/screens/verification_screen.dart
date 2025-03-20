@@ -170,7 +170,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                   beforeTextPaste: (text) => true,
                   errorAnimationController: errorController, // Optional: Custom error animation
                   errorTextSpace: 20, // Space for error text
-                  errorTextMargin: EdgeInsets.only(top: 10),
+                  errorTextMargin: const EdgeInsets.only(top: 10),
                 ),
               ),
               // const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -222,7 +222,8 @@ class VerificationScreenState extends State<VerificationScreen> {
                         verificationController.verifyToken(phone: _number, email: _email).then((value) {
                           if(value.isSuccess) {
                             if(ResponsiveHelper.isDesktop(Get.context!)){
-                              Get.dialog(Center(child: NewPassScreen(resetToken: verificationController.verificationCode, number : _number, fromPasswordChange: false, fromDialog: true )));
+                              Get.back();
+                              Get.dialog(Center(child: NewPassScreen(resetToken: verificationController.verificationCode, number : _number, email: _email, fromPasswordChange: false, fromDialog: true )));
                             }else{
                               Get.toNamed(RouteHelper.getResetPasswordRoute(phone: _number, email: _email, token: verificationController.verificationCode, page: 'reset-password'));
                             }
