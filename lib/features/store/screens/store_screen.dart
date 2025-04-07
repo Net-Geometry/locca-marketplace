@@ -570,13 +570,13 @@ class _StoreScreenState extends State<StoreScreen> {
 
                               PaginatedListView(
                                 scrollController: scrollController,
-                                onPaginate: (int? offset) {
+                                onPaginate: (int? offset) async {
                                   if(storeController.isSearching){
-                                    storeController.getStoreSearchItemList(
+                                    await storeController.getStoreSearchItemList(
                                       storeController.searchText, widget.store!.id.toString(), offset!, storeController.type,
                                     );
                                   } else {
-                                    storeController.getStoreItemList(widget.store!.id ?? storeController.store!.id, offset!, storeController.type, false);
+                                    await storeController.getStoreItemList(widget.store!.id ?? storeController.store!.id, offset!, storeController.type, false);
                                   }
                                 },
                                 totalSize: storeController.isSearching
@@ -756,7 +756,7 @@ class _StoreScreenState extends State<StoreScreen> {
                 ),
                 child: PaginatedListView(
                   scrollController: scrollController,
-                  onPaginate: (int? offset) => storeController.getStoreItemList(widget.store!.id ?? storeController.store!.id, offset!, storeController.type, false),
+                  onPaginate: (int? offset) async => await storeController.getStoreItemList(widget.store!.id ?? storeController.store!.id, offset!, storeController.type, false),
                   totalSize: storeController.storeItemModel?.totalSize,
                   offset: storeController.storeItemModel?.offset,
                   itemView: ItemsView(
