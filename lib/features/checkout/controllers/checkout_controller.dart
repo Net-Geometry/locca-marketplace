@@ -304,9 +304,12 @@ class CheckoutController extends GetxController implements GetxService {
     try {
       if (response.statusCode == 200 && response.body['status'] == 'OK') {
         if(isDuration){
-          _distance = DistanceModel.fromJson(response.body).rows![0].elements![0].duration!.value! / 3600;
+          final String duration = response.body['duration'] as String;
+          double parsedDuration = parseDuration(duration);
+          _distance = parsedDuration / 3600;
         }else{
-          _distance = DistanceModel.fromJson(response.body).rows![0].elements![0].distance!.value! / 1000;
+          final double distanceMater = response.body['distanceMeters'] as double;
+          _distance = distanceMater / 1000;
         }
       } else {
         if(!isDuration) {
@@ -326,6 +329,10 @@ class CheckoutController extends GetxController implements GetxService {
     }
     update();
     return _distance;
+  }
+
+  double parseDuration(String duration) {
+    return double.tryParse(duration.replaceAll('s', '')) ?? 0.0;
   }
 
   Future<double?> _getExtraCharge(double? distance) async {
