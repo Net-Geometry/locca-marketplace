@@ -1497,5 +1497,16 @@
   "are_you_sure_you_want_to_update_trip_duration_to": "¿Estás seguro de que quieres actualizar la duración del viaje a",
   "your_cart_has_been_cleared_as_the_selected_zone_does_not_support_the_previous_pickup_point": "Tu carrito ha sido vaciado porque la zona seleccionada no admite el punto de recogida anterior.",
   "you_cant_add_more_than": "No puedes añadir más de",
-  "quantities_of_this_vehicle": "Cantidades de este vehículo"
+  "quantities_of_this_vehicle": "Cantidades de este vehículo",
+
+  "additional_discount": "descuento adicional",
+  "forgot_your_password": "¿Olvidaste tu contraseña?",
+  "please_enter_the_registered_phone_where_you_want": "Por favor, introduce el número de teléfono registrado donde deseas recibir el OTP para recuperar tu contraseña.",
+  "please_enter_the_registered_email_where_you_want": "Por favor, introduce el correo electrónico registrado donde deseas recibir el OTP para recuperar tu contraseña.",
+  "request_otp": "Solicitar OTP",
+  "back_to": "Volver a",
+  "login_in": "Iniciar sesión",
+  "sorry_something_went_wrong": "Lo sentimos, algo salió mal",
+  "please_try_again_after_some_time_or_contact_with_our_support_team": "Por favor, intenta nuevamente más tarde o contacta con nuestro equipo de soporte.",
+  "request_reset_link": "Solicitar enlace de restablecimiento"
 }

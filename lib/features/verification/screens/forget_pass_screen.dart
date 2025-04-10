@@ -151,7 +151,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                         return GetBuilder<AuthController>(builder: (authController) {
                           return CustomButton(
                             radius: Dimensions.radiusDefault,
-                            buttonText: isPhone ? 'request_otp'.tr : 'request_reset_link'.tr,
+                            buttonText: 'request_otp'.tr,
                             isLoading: verificationController.isLoading || authController.isLoading,
                             onPressed: () => _onPressedForgetPass(_countryDialCode!),
                           );

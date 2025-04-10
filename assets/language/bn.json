@@ -1497,5 +1497,16 @@
   "are_you_sure_you_want_to_update_trip_duration_to": "আপনি কি নিশ্চিত যে আপনি ভ্রমণের সময়কাল আপডেট করতে চান?",
   "your_cart_has_been_cleared_as_the_selected_zone_does_not_support_the_previous_pickup_point": "আপনার কার্ট খালি করা হয়েছে কারণ নির্বাচিত অঞ্চল পূর্বের পিকআপ পয়েন্ট সমর্থন করে না।",
   "you_cant_add_more_than": "আপনি এর চেয়ে বেশি যোগ করতে পারবেন না",
-  "quantities_of_this_vehicle": "এই যানবাহনের পরিমাণ"
+  "quantities_of_this_vehicle": "এই যানবাহনের পরিমাণ",
+
+  "additional_discount": "অতিরিক্ত ছাড়",
+  "forgot_your_password": "আপনি কি পাসওয়ার্ড ভুলে গেছেন?",
+  "please_enter_the_registered_phone_where_you_want": "অনুগ্রহ করে সেই নিবন্ধিত ফোন নম্বরটি প্রবেশ করুন যেখানে আপনি পাসওয়ার্ড পুনরুদ্ধারের ওটিপি পেতে চান।",
+  "please_enter_the_registered_email_where_you_want": "অনুগ্রহ করে সেই নিবন্ধিত ইমেইলটি প্রবেশ করুন যেখানে আপনি পাসওয়ার্ড পুনরুদ্ধারের ওটিপি পেতে চান।",
+  "request_otp": "ওটিপি অনুরোধ করুন",
+  "back_to": "ফিরে যান",
+  "login_in": "লগইন করুন",
+  "sorry_something_went_wrong": "দুঃখিত, কিছু ভুল হয়েছে",
+  "please_try_again_after_some_time_or_contact_with_our_support_team": "অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন অথবা আমাদের সাপোর্ট টিমের সাথে যোগাযোগ করুন।",
+  "request_reset_link": "রিসেট লিংক অনুরোধ করুন"
 }

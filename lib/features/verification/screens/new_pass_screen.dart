@@ -155,7 +155,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
 
   void _resetUserPassword(String password, String confirmPassword) {
     String? number = '';
-    if(widget.number != null) {
+    if(widget.number != null && widget.number != 'null' && widget.number!.isNotEmpty) {
       number = widget.number!.startsWith('+') ? widget.number : '+${widget.number!.substring(1, widget.number!.length)}';
     }
     Get.find<VerificationController>().resetPassword(resetToken: widget.resetToken, phone: number, email: widget.email, password: password, confirmPassword: confirmPassword).then((value) {
