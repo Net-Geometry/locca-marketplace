@@ -1508,5 +1508,10 @@
   "login_in": "تسجيل الدخول",
   "sorry_something_went_wrong": "عذرًا، حدث خطأ ما",
   "please_try_again_after_some_time_or_contact_with_our_support_team": "يرجى المحاولة مرة أخرى بعد قليل أو التواصل مع فريق الدعم لدينا.",
-  "request_reset_link": "طلب رابط إعادة التعيين"
+  "request_reset_link": "طلب رابط إعادة التعيين",
+  "sort_by_a_to_z": "الترتيب: من A إلى Z",
+  "sort_by_z_to_a": "الترتيب: من Z إلى A",
+  "only_halal": "حلال فقط",
+  "only_veg": "نباتي فقط",
+  "only_non_veg": "غير نباتي فقط"
 }

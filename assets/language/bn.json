@@ -1508,5 +1508,10 @@
   "login_in": "লগইন করুন",
   "sorry_something_went_wrong": "দুঃখিত, কিছু ভুল হয়েছে",
   "please_try_again_after_some_time_or_contact_with_our_support_team": "অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন অথবা আমাদের সাপোর্ট টিমের সাথে যোগাযোগ করুন।",
-  "request_reset_link": "রিসেট লিংক অনুরোধ করুন"
+  "request_reset_link": "রিসেট লিংক অনুরোধ করুন",
+  "sort_by_a_to_z": "ক্রম অনুযায়ী: A থেকে Z",
+  "sort_by_z_to_a": "ক্রম অনুযায়ী: Z থেকে A",
+  "only_halal": "শুধুমাত্র হালাল",
+  "only_veg": "শুধুমাত্র নিরামিষ",
+  "only_non_veg": "শুধুমাত্র আমিষ"
 }

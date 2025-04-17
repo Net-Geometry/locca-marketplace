@@ -1508,5 +1508,10 @@
   "login_in": "Iniciar sesión",
   "sorry_something_went_wrong": "Lo sentimos, algo salió mal",
   "please_try_again_after_some_time_or_contact_with_our_support_team": "Por favor, intenta nuevamente más tarde o contacta con nuestro equipo de soporte.",
-  "request_reset_link": "Solicitar enlace de restablecimiento"
+  "request_reset_link": "Solicitar enlace de restablecimiento",
+  "sort_by_a_to_z": "Ordenar por: A a Z",
+  "sort_by_z_to_a": "Ordenar por: Z a A",
+  "only_halal": "Solo Halal",
+  "only_veg": "Solo Vegetariano",
+  "only_non_veg": "Solo No Vegetariano"
 }
