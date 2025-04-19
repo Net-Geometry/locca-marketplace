@@ -170,7 +170,7 @@ class DashboardScreenState extends State<DashboardScreen> {
               List<OrderModel> reversOrder =  List.from(runningOrder.reversed);
 
               return SafeArea(
-                top: false,
+                top: false, bottom: GetPlatform.isAndroid,
                 child: Scaffold(
                   key: _scaffoldKey,
                   body: ExpandableBottomSheet(
