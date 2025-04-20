@@ -1,8 +1,10 @@
+import 'package:sixam_mart/features/rental_module/home/domain/models/vehicle_details_model.dart';
 
 class CarCartModel {
   List<Carts>? carts;
+  UserData? userData;
 
-  CarCartModel({this.carts});
+  CarCartModel({this.carts, this.userData});
 
   CarCartModel.fromJson(Map<String, dynamic> json) {
     if (json['carts'] != null) {
@@ -11,12 +13,18 @@ class CarCartModel {
         carts!.add(Carts.fromJson(v));
       });
     }
+    userData = json['user_data'] != null && json['user_data'] != '[]' && json['user_data']?.isNotEmpty
+        ? UserData.fromJson(json['user_data'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     if (carts != null) {
       data['carts'] = carts!.map((v) => v.toJson()).toList();
+    }
+    if (userData != null) {
+      data['user_data'] = userData!.toJson();
     }
     return data;
   }
@@ -32,6 +40,7 @@ class Carts {
   int? isGuest;
   String? createdAt;
   String? updatedAt;
+  VehicleModel? vehicle;
   Provider? provider;
 
   Carts(
@@ -44,6 +53,7 @@ class Carts {
         this.isGuest,
         this.createdAt,
         this.updatedAt,
+        this.vehicle,
         this.provider});
 
   Carts.fromJson(Map<String, dynamic> json) {
@@ -56,6 +66,9 @@ class Carts {
     isGuest = json['is_guest'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    vehicle = json['vehicle'] != null
+        ? VehicleModel.fromJson(json['vehicle'])
+        : null;
     provider = json['provider'] != null
         ? Provider.fromJson(json['provider'])
         : null;
@@ -72,6 +85,9 @@ class Carts {
     data['is_guest'] = isGuest;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    if (vehicle != null) {
+      data['vehicle'] = vehicle!.toJson();
+    }
     if (provider != null) {
       data['provider'] = provider!.toJson();
     }
@@ -465,6 +481,103 @@ class Storage {
     data['value'] = value;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
+    return data;
+  }
+}
+
+class UserData {
+  int? id;
+  int? userId;
+  PickupLocation? pickupLocation;
+  PickupLocation? destinationLocation;
+  String? pickupTime;
+  String? rentalType;
+  double? estimatedHours;
+  double? distance;
+  double? totalCartPrice;
+  double? destinationTime;
+  int? isGuest;
+  String? createdAt;
+  String? updatedAt;
+
+  UserData(
+      {this.id,
+        this.userId,
+        this.pickupLocation,
+        this.destinationLocation,
+        this.pickupTime,
+        this.rentalType,
+        this.estimatedHours,
+        this.distance,
+        this.totalCartPrice,
+        this.destinationTime,
+        this.isGuest,
+        this.createdAt,
+        this.updatedAt});
+
+  UserData.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    userId = json['user_id'];
+    pickupLocation = json['pickup_location'] != null
+        ? PickupLocation.fromJson(json['pickup_location'])
+        : null;
+    destinationLocation = json['destination_location'] != null
+        ? PickupLocation.fromJson(json['destination_location'])
+        : null;
+    pickupTime = json['pickup_time'];
+    rentalType = json['rental_type'];
+    estimatedHours = json['estimated_hours']?.toDouble();
+    distance = json['distance']?.toDouble();
+    totalCartPrice = json['total_cart_price']?.toDouble();
+    destinationTime = json['destination_time']?.toDouble();
+    isGuest = json['is_guest'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['user_id'] = userId;
+    if (pickupLocation != null) {
+      data['pickup_location'] = pickupLocation!.toJson();
+    }
+    if (destinationLocation != null) {
+      data['destination_location'] = destinationLocation!.toJson();
+    }
+    data['pickup_time'] = pickupTime;
+    data['rental_type'] = rentalType;
+    data['estimated_hours'] = estimatedHours;
+    data['distance'] = distance;
+    data['destination_time'] = destinationTime;
+    data['is_guest'] = isGuest;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
+    return data;
+  }
+}
+
+class PickupLocation {
+  String? lat;
+  String? lng;
+  String? locationName;
+  String? locationType;
+
+  PickupLocation({this.lat, this.lng, this.locationName, this.locationType});
+
+  PickupLocation.fromJson(Map<String, dynamic> json) {
+    lat = json['lat']?.toString();
+    lng = json['lng']?.toString();
+    locationName = json['location_name'];
+    locationType = json['location_type'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['lat'] = lat;
+    data['lng'] = lng;
+    data['location_name'] = locationName;
+    data['location_type'] = locationType;
     return data;
   }
 }
