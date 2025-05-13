@@ -10,8 +10,18 @@ class TaxiLocationService implements TaxiLocationServiceInterface{
   TaxiLocationService({required this.taxiRepositoryInterface});
 
   @override
-  Future<Response> getPlaceDetails(String? placeID) async {
-    return await taxiRepositoryInterface.getPlaceDetails(placeID);
+  Future<LatLng> getPlaceDetails(String? placeID) async {
+    LatLng latLng = const LatLng(0, 0);
+    Response? response = await taxiRepositoryInterface.getPlaceDetails(placeID);
+    if(response.statusCode == 200) {
+
+      final data = response.body;
+      final location = data['location'];
+      final double lat = location['latitude'];
+      final double lng = location['longitude'];
+      latLng = LatLng(lat, lng);
+    }
+    return latLng;
   }
 
   @override
