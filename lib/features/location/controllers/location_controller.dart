@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -520,7 +522,7 @@ class LocationController extends GetxController implements GetxService {
     }
     final List<ConnectivityResult> connectivityResult = await (Connectivity().checkConnectivity());
     bool isConnected = connectivityResult.contains(ConnectivityResult.wifi) || connectivityResult.contains(ConnectivityResult.mobile);
-    if(!isConnected) {
+    if(!isConnected && !Platform.isIOS) {
       Get.offAll(()=> const NoInternetScreen());
       return false;
     }
