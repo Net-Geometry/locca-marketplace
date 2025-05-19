@@ -5,7 +5,7 @@ ThemeData light({Color color = const Color(0xFF039D55)}) => ThemeData(
   fontFamily: AppConstants.fontFamily,
   primaryColor: color,
   secondaryHeaderColor: const Color(0xFF1ED7AA),
-  disabledColor: const Color(0xFFBABFC4),
+  disabledColor: const Color(0xFF9F9F9F),
   brightness: Brightness.light,
   hintColor: const Color(0xFF9F9F9F),
   cardColor: Colors.white,

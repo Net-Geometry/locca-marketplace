@@ -6,6 +6,7 @@ import 'package:sixam_mart/features/language/controllers/language_controller.dar
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
+import 'package:sixam_mart/helper/module_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -22,7 +23,8 @@ class CartItemWidget extends StatelessWidget {
   final int cartIndex;
   final List<AddOns> addOns;
   final bool isAvailable;
-  const CartItemWidget({super.key, required this.cart, required this.cartIndex, required this.isAvailable, required this.addOns});
+  final bool showDivider;
+  const CartItemWidget({super.key, required this.cart, required this.cartIndex, required this.isAvailable, required this.addOns, required this.showDivider});
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +33,7 @@ class CartItemWidget extends StatelessWidget {
     double? endingPrice = _calculatePriceWithVariation(item: cart.item, isStartingPrice: false);
     String? variationText = _setupVariationText(cart: cart);
     String addOnText = _setupAddonsText(cart: cart) ?? '';
+    double addonPrice = _calculateAddonPrice(cart);
 
     double? discount = cart.item!.storeDiscount == 0 ? cart.item!.discount : cart.item!.storeDiscount;
     String? discountType = cart.item!.storeDiscount == 0 ? cart.item!.discountType : 'percent';
@@ -43,7 +46,7 @@ class CartItemWidget extends StatelessWidget {
     }
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
+      padding: const EdgeInsets.only(bottom: 0),
       child: Slidable(
         key: UniqueKey(),
         endActionPane: ActionPane(
@@ -64,10 +67,10 @@ class CartItemWidget extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            boxShadow: !ResponsiveHelper.isMobile(context) ? [const BoxShadow()] : [const BoxShadow(
-              color: Colors.black12, blurRadius: 5, spreadRadius: 1,
-            )],
+            // borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            // boxShadow: !ResponsiveHelper.isMobile(context) ? [const BoxShadow()] : [const BoxShadow(
+            //   color: Colors.black12, blurRadius: 5, spreadRadius: 1,
+            // )],
           ),
           child: CustomInkWell(
             onTap: () {
@@ -218,31 +221,54 @@ class CartItemWidget extends StatelessWidget {
                     builder: (cartController) {
                       return Padding(
                         padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault+2),
-                        child: Row(children: [
-                          QuantityButton(
-                            onTap: cartController.isLoading ? null : () {
-                              if (cart.quantity! > 1) {
-                                Get.find<CartController>().setQuantity(false, cartIndex, cart.stock, cart.quantityLimit);
-                              }else {
-                                Get.find<CartController>().removeFromCart(cartIndex, item: cart.item);
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                          Row(children: [
+                            QuantityButton(
+                              onTap: cartController.isLoading ? null : () {
+                                if (cart.quantity! > 1) {
+                                  Get.find<CartController>().setQuantity(false, cartIndex, cart.stock, cart.quantityLimit);
+                                }else {
+                                  Get.find<CartController>().removeFromCart(cartIndex, item: cart.item);
+                                }
+                              },
+                              isIncrement: false,
+                              showRemoveIcon: cart.quantity! == 1,
+                            ),
+
+                            Text(
+                              cart.quantity.toString(),
+                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                            ),
+
+                            QuantityButton(
+                              onTap: cartController.isLoading ? null : () {
+                                Get.find<CartController>().forcefullySetModule(Get.find<CartController>().cartList[0].item!.moduleId!);
+                                Get.find<CartController>().setQuantity(true, cartIndex, cart.stock, cart.quantityLimit);
+                              },
+                              isIncrement: true,
+                              color: cartController.isLoading ? Theme.of(context).disabledColor : null,
+                            ),
+                          ]),
+
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Padding(
+                            padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                            child: Builder(
+                              builder: (context) {
+                                // print('======calculation (startingPrice: $startingPrice, discount: $discount, discount type: $discountType, addon price: $addonPrice) = ${PriceConverter.calculation(startingPrice!, discount, discountType!, cart.quantity!)}');
+                                bool isFoodVariation = ModuleHelper.getModuleConfig(cart.item!.moduleType).newVariation!;
+                                double discountPrice = PriceConverter.calculation(startingPrice!, discount, discountType!, 1);
+                                double price = startingPrice - discountPrice;
+                                // return PriceConverter.convertAnimationPrice((price * cart.quantity!) + addonPrice);
+                                return Text(
+                                  '${isFoodVariation ? ((price * cart.quantity!) + addonPrice) : 0}'
+                                      '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount, discountType: discountType)}' : ''}',
+                                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
+                                );
                               }
-                            },
-                            isIncrement: false,
-                            showRemoveIcon: cart.quantity! == 1,
-                          ),
-
-                          Text(
-                            cart.quantity.toString(),
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
-                          ),
-
-                          QuantityButton(
-                            onTap: cartController.isLoading ? null : () {
-                              Get.find<CartController>().forcefullySetModule(Get.find<CartController>().cartList[0].item!.moduleId!);
-                              Get.find<CartController>().setQuantity(true, cartIndex, cart.stock, cart.quantityLimit);
-                            },
-                            isIncrement: true,
-                            color: cartController.isLoading ? Theme.of(context).disabledColor : null,
+                            ),
+                            // child: PriceConverter.convertAnimationPrice(0),
                           ),
                         ]),
                       );
@@ -250,6 +276,8 @@ class CartItemWidget extends StatelessWidget {
                   ),
                 ]),
 
+                if(showDivider)
+                  const Divider(),
               ],
             ),
           ),
@@ -333,5 +361,23 @@ class CartItemWidget extends StatelessWidget {
       }
     }
     return addOnText;
+  }
+
+  double _calculateAddonPrice(CartModel cartModel) {
+    List<AddOns> addOnList = [];
+    double addonPrice = 0;
+    for (var addOnId in cartModel.addOnIds!) {
+      for(AddOns addOns in cartModel.item!.addOns!) {
+        if(addOns.id == addOnId.id) {
+          addOnList.add(addOns);
+          break;
+        }
+      }
+    }
+
+    for(int index=0; index<addOnList.length; index++) {
+      addonPrice = addonPrice + (addOnList[index].price! * cartModel.addOnIds![index].quantity!);
+    }
+    return addonPrice;
   }
 }

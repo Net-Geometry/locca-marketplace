@@ -37,6 +37,8 @@ changes.tar
 changes.zip
 get_changed_files.sh
 changed_files.zip
+script.dart
+/script.dart
 
 # Web related
 

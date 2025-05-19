@@ -38,7 +38,7 @@ class WebCardItemsWidget extends StatelessWidget {
                     itemCount: cartList.length,
                     padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                     itemBuilder: (context, index) {
-                      return CartItemWidget(cart: cartList[index], cartIndex: index, addOns: cartController.addOnsList[index], isAvailable: cartController.availableList[index]);
+                      return CartItemWidget(cart: cartList[index], cartIndex: index, addOns: cartController.addOnsList[index], isAvailable: cartController.availableList[index], showDivider: index != cartList.length -1);
                     },
                     separatorBuilder: (BuildContext context, int index) => const Divider(),
                   ),

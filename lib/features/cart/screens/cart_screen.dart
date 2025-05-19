@@ -171,20 +171,27 @@ class _CartScreenState extends State<CartScreen> {
                                     WebConstrainedBox(
                                       dataLength: cartController.cartList.length, minLength: 5, minHeight: 0.6,
                                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                        ListView.builder(
-                                          physics: const NeverScrollableScrollPhysics(),
-                                          shrinkWrap: true,
-                                          itemCount: cartController.cartList.length,
-                                          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                                          itemBuilder: (context, index) {
-                                            return CartItemWidget(cart: cartController.cartList[index], cartIndex: index, addOns: cartController.addOnsList[index], isAvailable: cartController.availableList[index]);
-                                          },
+                                        Container(
+                                          decoration: BoxDecoration(
+                                            color: Theme.of(context).cardColor,
+                                            boxShadow: !ResponsiveHelper.isMobile(context) ? [const BoxShadow()] : [const BoxShadow(
+                                              color: Colors.black12, blurRadius: 5, spreadRadius: 1,
+                                            )],
+                                          ),
+                                          child: ListView.builder(
+                                            physics: const NeverScrollableScrollPhysics(),
+                                            shrinkWrap: true,
+                                            itemCount: cartController.cartList.length,
+                                            padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                                            itemBuilder: (context, index) {
+                                              return CartItemWidget(cart: cartController.cartList[index], cartIndex: index, addOns: cartController.addOnsList[index], isAvailable: cartController.availableList[index], showDivider: index != cartController.cartList.length - 1);
+                                            },
+                                          ),
                                         ),
 
-                                        const Divider(thickness: 0.5, height: 5),
+                                        const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                        Padding(
-                                          padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
+                                        Center(
                                           child: TextButton.icon(
                                             onPressed: (){
                                               cartController.forcefullySetModule(cartController.cartList[0].item!.moduleId!);
