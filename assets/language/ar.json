@@ -1497,5 +1497,21 @@
   "are_you_sure_you_want_to_update_trip_duration_to": "هل أنت متأكد أنك تريد تحديث مدة الرحلة إلى",
   "your_cart_has_been_cleared_as_the_selected_zone_does_not_support_the_previous_pickup_point": "تم مسح سلة التسوق الخاصة بك لأن المنطقة المحددة لا تدعم نقطة الاستلام السابقة.",
   "you_cant_add_more_than": "لا يمكنك إضافة أكثر من",
-  "quantities_of_this_vehicle": "كميات هذه المركبة"
+  "quantities_of_this_vehicle": "كميات هذه المركبة",
+
+  "additional_discount": "خصم إضافي",
+  "forgot_your_password": "هل نسيت كلمة المرور؟",
+  "please_enter_the_registered_phone_where_you_want": "يرجى إدخال رقم الهاتف المسجل الذي ترغب في إرسال رمز استعادة كلمة المرور إليه.",
+  "please_enter_the_registered_email_where_you_want": "يرجى إدخال البريد الإلكتروني المسجل الذي ترغب في إرسال رمز استعادة كلمة المرور إليه.",
+  "request_otp": "طلب رمز التحقق",
+  "back_to": "العودة إلى",
+  "login_in": "تسجيل الدخول",
+  "sorry_something_went_wrong": "عذرًا، حدث خطأ ما",
+  "please_try_again_after_some_time_or_contact_with_our_support_team": "يرجى المحاولة مرة أخرى بعد قليل أو التواصل مع فريق الدعم لدينا.",
+  "request_reset_link": "طلب رابط إعادة التعيين",
+  "sort_by_a_to_z": "الترتيب: من A إلى Z",
+  "sort_by_z_to_a": "الترتيب: من Z إلى A",
+  "only_halal": "حلال فقط",
+  "only_veg": "نباتي فقط",
+  "only_non_veg": "غير نباتي فقط"
 }

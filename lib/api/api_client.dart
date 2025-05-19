@@ -93,11 +93,13 @@ class ApiClient extends GetxService {
       }
 
       Map<dynamic, dynamic> newBody = {};
-      body.forEach((key, value) {
-        if(value != null && value.toString().isNotEmpty) {
-          newBody.addAll({key: value});
-        }
-      });
+      if(body != null) {
+        body.forEach((key, value) {
+          if (value != null && value.toString().isNotEmpty) {
+            newBody.addAll({key: value});
+          }
+        });
+      }
 
       http.Response response = await http.post(
         Uri.parse(appBaseUrl+uri),

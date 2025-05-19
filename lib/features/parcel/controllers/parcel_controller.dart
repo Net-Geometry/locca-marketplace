@@ -11,7 +11,6 @@ import 'package:sixam_mart/features/location/domain/models/zone_response_model.d
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
-import 'package:sixam_mart/features/parcel/domain/models/place_details_model.dart';
 import 'package:sixam_mart/features/parcel/domain/models/video_content_model.dart';
 import 'package:sixam_mart/features/parcel/domain/models/why_choose_model.dart';
 import 'package:sixam_mart/features/parcel/domain/services/parcel_service_interface.dart';
@@ -199,48 +198,44 @@ class ParcelController extends GetxController implements GetxService {
   }
 
   void setLocationFromPlace(String? placeID, String? address, bool? isPickedUp) async {
-    Response response = await parcelServiceInterface.getPlaceDetails(placeID);
-    if(response.statusCode == 200) {
-      PlaceDetailsModel placeDetails = PlaceDetailsModel.fromJson(response.body);
-      await _processAddressAndAction(placeDetails, address);
-    }
+    LatLng latLng = await parcelServiceInterface.getPlaceDetails(placeID);
+    await _processAddressAndAction(latLng, address);
   }
 
-  Future<void> _processAddressAndAction(PlaceDetailsModel placeDetails, String? address) async {
-    if(placeDetails.status == 'OK') {
-      AddressModel address0 = AddressModel(
-        address: address, addressType: 'others', latitude: placeDetails.result!.geometry!.location!.lat.toString(),
-        longitude: placeDetails.result!.geometry!.location!.lng.toString(),
-        contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
-        contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
-      );
-      ZoneResponseModel response0 = await Get.find<LocationController>().getZone(address0.latitude, address0.longitude, false);
-      if (response0.isSuccess) {
-        bool inZone = false;
-        for(int zoneId in AddressHelper.getUserAddressFromSharedPref()!.zoneIds!) {
-          if(response0.zoneIds.contains(zoneId)) {
-            inZone = true;
-            break;
-          }
+  Future<void> _processAddressAndAction(LatLng latLng, String? address) async {
+    AddressModel address0 = AddressModel(
+      address: address, addressType: 'others', latitude: latLng.latitude.toString(),
+      longitude: latLng.longitude.toString(),
+      contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
+      contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
+    );
+    ZoneResponseModel response0 = await Get.find<LocationController>().getZone(address0.latitude, address0.longitude, false);
+    if (response0.isSuccess) {
+      bool inZone = false;
+      for(int zoneId in AddressHelper.getUserAddressFromSharedPref()!.zoneIds!) {
+        if(response0.zoneIds.contains(zoneId)) {
+          inZone = true;
+          break;
         }
-        if(inZone) {
-          address0.zoneId =  response0.zoneIds[0];
-          address0.zoneIds = [];
-          address0.zoneIds!.addAll(response0.zoneIds);
-          address0.zoneData = [];
-          address0.zoneData!.addAll(response0.zoneData);
-          if(isPickedUp!) {
-            setPickupAddress(address0, true);
-          }else {
-            setDestinationAddress(address0);
-          }
-        }else {
-          showCustomSnackBar('your_selected_location_is_from_different_zone_store'.tr);
-        }
-      } else {
-        showCustomSnackBar(response0.message);
       }
+      if(inZone) {
+        address0.zoneId =  response0.zoneIds[0];
+        address0.zoneIds = [];
+        address0.zoneIds!.addAll(response0.zoneIds);
+        address0.zoneData = [];
+        address0.zoneData!.addAll(response0.zoneData);
+        if(isPickedUp!) {
+          setPickupAddress(address0, true);
+        }else {
+          setDestinationAddress(address0);
+        }
+      }else {
+        showCustomSnackBar('your_selected_location_is_from_different_zone_store'.tr);
+      }
+    } else {
+      showCustomSnackBar(response0.message);
     }
+
   }
 
   Future<void> getWhyChooseDetails({DataSourceEnum source = DataSourceEnum.local}) async {

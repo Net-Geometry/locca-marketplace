@@ -1515,5 +1515,10 @@
   "login_in" : "Log In",
   "sorry_something_went_wrong" : "Sorry, something went wrong",
   "please_try_again_after_some_time_or_contact_with_our_support_team" : "Please try again after some time or Contact with our support team.",
-  "request_reset_link" : "Request Reset Link"
+  "request_reset_link" : "Request Reset Link",
+  "sort_by_a_to_z" : "Sort by: A to Z",
+  "sort_by_z_to_a" : "Sort by: Z to A",
+  "only_halal" : "Only Halal",
+  "only_veg" : "Only Veg",
+  "only_non_veg" : "Only Non-veg"
 }
