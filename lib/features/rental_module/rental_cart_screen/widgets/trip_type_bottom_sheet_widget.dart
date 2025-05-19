@@ -11,6 +11,7 @@ import 'package:sixam_mart/features/rental_module/rental_cart_screen/domain/mode
 import 'package:sixam_mart/features/rental_module/rental_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/rental_module/widgets/trip_type_card.dart';
 import 'package:sixam_mart/features/rental_module/rental_cart_screen/widgets/trip_vehicle_list_dialog.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 class TripTypeBottomSheetWidget extends StatefulWidget {
@@ -72,22 +73,36 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
 
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                SizedBox(
+                  height: 130,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                  Expanded(child: TripTypeCard(
-                    tripType: 'distance_wise', distanceMinPrice: Get.find<SplashController>().configModel!.vehicleDistanceMinPrice??0, amount: '', discountAmount: '',
-                    fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
-                    fromCart: widget.userData != null,
-                  )),
-                  const SizedBox(width: Dimensions.paddingSizeDefault),
+                      TripTypeCard(
+                        tripType: 'distance_wise', distanceMinPrice: Get.find<SplashController>().configModel!.vehicleDistanceMinPrice??0, amount: '', discountAmount: '',
+                        fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
+                        fromCart: widget.userData != null,
+                      ),
+                      const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                  Expanded(child: TripTypeCard(
-                    tripType: 'hourly', hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0, amount: '', discountAmount: '', fareType: 'hr',
-                    indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,
-                    fromCart: widget.userData != null,
-                  )),
+                      TripTypeCard(
+                        tripType: 'hourly', hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0, amount: '', discountAmount: '', fareType: 'hr',
+                        indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,
+                        fromCart: widget.userData != null,
+                      ),
+                      const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                ]),
+                      TripTypeCard(
+                        tripType: 'per_day', hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0, amount: '', discountAmount: '',
+                        fareType: 'day', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,
+                        fromCart: widget.userData != null,
+                      )
+
+                    ]),
+                  ),
+                ),
                 const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                 (widget.userData != null ? taxiCartController.tripType == 'hourly' : taxiLocationController.tripType == 'hourly') ? CustomTextField(

@@ -35,6 +35,7 @@ class TripTypeCard extends StatelessWidget {
           builder: (taxiController) {
             bool isSelected = fromCart! ? taxiCartController.tripType == tripType : taxiController.tripType == tripType;
             return Container(
+              width: 180,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 color: Theme.of(context).cardColor,

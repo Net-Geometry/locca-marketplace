@@ -213,20 +213,35 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                             child: Text("trip_type".tr, style: robotoBold.copyWith(fontSize: 14)),
                           ),
 
-                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                          SizedBox(
+                            height: 130,
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                            vehicle.tripDistance! ? Expanded(child: TripTypeCard(
-                              tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0, forTaxi: true), discountAmount: PriceConverter.convertPrice(vehicle.distancePrice! - distanceWiseDiscount, forTaxi: true), fareType: 'km', indicatorIcon: Icons.radio_button_off,
-                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
-                            )) : const SizedBox(),
-                            SizedBox(width: vehicle.tripDistance! && vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
+                                vehicle.tripDistance! ? TripTypeCard(
+                                  tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0, forTaxi: true), discountAmount: PriceConverter.convertPrice(vehicle.distancePrice! - distanceWiseDiscount, forTaxi: true), fareType: 'km', indicatorIcon: Icons.radio_button_off,
+                                  isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
+                                ) : const SizedBox(),
+                                SizedBox(width: vehicle.tripDistance! && vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
 
-                            vehicle.tripHourly! ? Expanded(child: TripTypeCard(
-                              tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0, forTaxi: true),  discountAmount: PriceConverter.convertPrice(vehicle.hourlyPrice! - hourlyDiscount, forTaxi: true), fareType: 'hr', indicatorIcon: Icons.radio_button_checked,
-                              isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
-                            )) : const SizedBox(),
+                                vehicle.tripHourly! ? TripTypeCard(
+                                  tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0, forTaxi: true),  discountAmount: PriceConverter.convertPrice(vehicle.hourlyPrice! - hourlyDiscount, forTaxi: true),
+                                  fareType: 'hr', indicatorIcon: Icons.radio_button_checked,
+                                  isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
+                                ) : const SizedBox(),
+                                SizedBox(width: vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
 
-                          ]),
+                                true ? TripTypeCard(
+                                  tripType: 'per_day', amount: PriceConverter.convertPrice(0), discountAmount: PriceConverter.convertPrice(vehicle.hourlyPrice! - hourlyDiscount, forTaxi: true),
+                                  fareType: 'day', indicatorIcon: Icons.radio_button_checked,
+                                  isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
+                                ) : const SizedBox(),
+
+                              ]),
+                            ),
+                          ),
                         ],
                       ) : const SizedBox(),
 
