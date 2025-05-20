@@ -1521,5 +1521,8 @@
   "only_halal" : "Only Halal",
   "only_veg" : "Only Veg",
   "only_non_veg" : "Only Non-veg",
-  "per_day" : "Per Day"
+  "day_wise" : "Per Day",
+  "estimate_days" : "Estimate Days",
+  "please_enter_estimate_days" : "Please enter estimate days",
+  "please_enter_valid_estimate_days" : "Please enter valid estimate days"
 }

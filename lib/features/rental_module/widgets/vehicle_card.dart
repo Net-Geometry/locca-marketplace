@@ -8,6 +8,7 @@ import 'package:sixam_mart/common/widgets/discount_tag.dart';
 import 'package:sixam_mart/common/widgets/quantity_button.dart';
 import 'package:sixam_mart/features/rental_module/common/widgets/new_tag.dart';
 import 'package:sixam_mart/features/rental_module/common/widgets/taxi_add_favourite_view.dart';
+import 'package:sixam_mart/features/rental_module/helper/cart_helper.dart';
 import 'package:sixam_mart/features/rental_module/rental_location_screen/controller/taxi_location_controller.dart';
 import 'package:sixam_mart/features/rental_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/rental_module/vehicle_details_screen/vehicle_details_screen.dart';
@@ -215,7 +216,7 @@ class _VehicleCardState extends State<VehicleCard> {
                    CarCart cart = CarCart(
                      vehicleId: widget.vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
                      pickupTime: DateConverter.formatDate(locationController.finalTripDateTime!),
-                     rentalType: locationController.tripType, estimatedHour: locationController.estimateTimeController.text,
+                     rentalType: locationController.tripType, estimatedHour: CartHelper.calculateHour(tripType: locationController.tripType, time: locationController.estimateTimeController.text, day: locationController.estimateDayController.text) ,
                      destinationTime: locationController.duration, distance: locationController.distance,
                    );
                    if(taxiCartController.cartList.isNotEmpty) {
@@ -272,12 +273,12 @@ class _VehicleCardState extends State<VehicleCard> {
       Get.dialog(ConfirmationDialog(
         icon: Images.warning,
         title: 'do_you_want_to_change_trip_duration'.tr,
-        description: '${'are_you_sure_you_want_to_update_trip_duration_to'.tr} ${locationController.estimateTimeController.text} ${'hours'.tr}',
+        description: '${'are_you_sure_you_want_to_update_trip_duration_to'.tr} ${CartHelper.calculateHour(tripType: locationController.tripType, time: locationController.estimateTimeController.text, day: locationController.estimateDayController.text)} ${'hours'.tr}',
         onYesPressed: () async {
           Get.back();
           CarCart userInfo = CarCart(
             applyMethod: true, distance: userData.distance, destinationTime: userData.destinationTime,
-            rentalType: locationController.tripType, estimatedHour: locationController.estimateTimeController.text,
+            rentalType: locationController.tripType, estimatedHour: CartHelper.calculateHour(tripType: locationController.tripType, time: locationController.estimateTimeController.text, day: locationController.estimateDayController.text),
           );
 
           cartController.updateUserData(cart: userInfo, userId: userData.id!).then((success) async {
@@ -296,7 +297,7 @@ class _VehicleCardState extends State<VehicleCard> {
       CarCart cart = CarCart(
         vehicleId: widget.vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
         pickupTime: DateConverter.formatDate(locationController.finalTripDateTime!),
-        rentalType: locationController.tripType, estimatedHour: locationController.estimateTimeController.text,
+        rentalType: locationController.tripType, estimatedHour: CartHelper.calculateHour(tripType: locationController.tripType, time: locationController.estimateTimeController.text, day: locationController.estimateDayController.text),
         destinationTime: locationController.duration, distance: locationController.distance,
       );
 

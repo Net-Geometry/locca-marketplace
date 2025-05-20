@@ -19,12 +19,13 @@ class TripTypeCard extends StatelessWidget {
   final bool? haveVehicle;
   final double? distanceMinPrice;
   final double? hourMinPrice;
+  final double? dailyMinPrice;
   final bool? fromCart;
 
   const TripTypeCard({
     super.key, required this.tripType, required this.amount, required this.discountAmount, required this.fareType, required this.indicatorIcon,
     required this.isVehicleDetailScene, required this.isClockIcon, this.fromVehicleDetails = false, this.haveVehicle = false, this.distanceMinPrice, this.hourMinPrice,
-    this.fromCart = false,
+    this.fromCart = false, this.dailyMinPrice,
   });
 
   @override
@@ -88,7 +89,7 @@ class TripTypeCard extends StatelessWidget {
                     ]) : RichText(text: TextSpan(children: <TextSpan>[
 
                       TextSpan(text: '${'start_from'.tr} \n', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
-                      TextSpan(text: PriceConverter.convertPrice(distanceMinPrice ?? hourMinPrice), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color)),
+                      TextSpan(text: PriceConverter.convertPrice(dailyMinPrice ?? distanceMinPrice ?? hourMinPrice), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color)),
                       TextSpan(text: ' /${fareType.tr}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color)),
 
                       // TextSpan(text: PriceConverter.convertPrice(distanceMinPrice ?? hourMinPrice), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough)),

@@ -18,6 +18,7 @@ class VehicleModel {
   int? multipleVehicles;
   bool? tripHourly;
   bool? tripDistance;
+  bool? tripDayWise;
   double? hourlyPrice;
   double? distancePrice;
   String? discountType;
@@ -60,6 +61,7 @@ class VehicleModel {
         this.multipleVehicles,
         this.tripHourly,
         this.tripDistance,
+        this.tripDayWise,
         this.hourlyPrice,
         this.distancePrice,
         this.discountType,
@@ -103,6 +105,7 @@ class VehicleModel {
     multipleVehicles = json['multiple_vehicles'];
     tripHourly = json['trip_hourly'].toString() == '1';
     tripDistance = json['trip_distance'].toString() == '1';
+    tripDayWise = json['trip_day_wise'].toString() == '1';
     hourlyPrice = json['hourly_price']?.toDouble();
     distancePrice = json['distance_price']?.toDouble();
     discountType = json['discount_type'];
@@ -157,6 +160,7 @@ class VehicleModel {
     data['multiple_vehicles'] = multipleVehicles;
     data['trip_hourly'] = tripHourly;
     data['trip_distance'] = tripDistance;
+    data['trip_day_wise'] = tripDayWise;
     data['hourly_price'] = hourlyPrice;
     data['distance_price'] = distancePrice;
     data['discount_type'] = discountType;

@@ -71,6 +71,7 @@ class TaxiLocationController extends GetxController implements GetxService {
   TextEditingController get toTextEditingController => _toTextEditingController;
 
   TextEditingController estimateTimeController = TextEditingController();
+  TextEditingController estimateDayController = TextEditingController();
 
   double? _distance = -1;
   double? get distance => _distance;
@@ -203,6 +204,7 @@ class TaxiLocationController extends GetxController implements GetxService {
     _formTextEditingController.text = '';
     _toTextEditingController.text = '';
     estimateTimeController.text = '';
+    estimateDayController.text = '';
     _finalTripDateTime = DateTime.now();
     _showFromToMarker = false;
     _markers.clear();

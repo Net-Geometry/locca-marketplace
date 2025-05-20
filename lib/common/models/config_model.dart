@@ -81,6 +81,7 @@ class ConfigModel {
   CentralizeLoginSetup? centralizeLoginSetup;
   double? vehicleDistanceMinPrice;
   double? vehicleHourlyMinPrice;
+  double? vehicleDayWiseMinPrice;
   AdminFreeDelivery? adminFreeDelivery;
   bool? isSmsActive;
   bool? isMailActive;
@@ -165,6 +166,7 @@ class ConfigModel {
     this.centralizeLoginSetup,
     this.vehicleDistanceMinPrice,
     this.vehicleHourlyMinPrice,
+    this.vehicleDayWiseMinPrice,
     this.adminFreeDelivery,
     this.isSmsActive,
     this.isMailActive,
@@ -276,6 +278,7 @@ class ConfigModel {
     centralizeLoginSetup = json['centralize_login'] != null ? CentralizeLoginSetup.fromJson(json['centralize_login']) : null;
     vehicleDistanceMinPrice = json['vehicle_distance_min']?.toDouble();
     vehicleHourlyMinPrice = json['vehicle_hourly_min']?.toDouble();
+    vehicleDayWiseMinPrice = json['vehicle_day_wise_min']?.toDouble();
     adminFreeDelivery = json['admin_free_delivery'] != null ? AdminFreeDelivery.fromJson(json['admin_free_delivery']) : null;
     isSmsActive = json['is_sms_active'];
     isMailActive = json['is_mail_active'];
@@ -383,6 +386,7 @@ class ConfigModel {
     }
     data['vehicle_distance_min'] = vehicleDistanceMinPrice;
     data['vehicle_hourly_min'] = vehicleHourlyMinPrice;
+    data['vehicle_day_wise_min'] = vehicleDayWiseMinPrice;
     if (adminFreeDelivery != null) {
       data['admin_free_delivery'] = adminFreeDelivery!.toJson();
     }

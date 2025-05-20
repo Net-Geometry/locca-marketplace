@@ -15,4 +15,19 @@ class CartHelper{
     }
     return status;
   }
+
+  static String calculateHour({required String tripType, required String time, required String day}) {
+    if(time.isEmpty) {
+      time = '0';
+    }
+    if(day.isEmpty) {
+      day = '0';
+    }
+    if(tripType == 'hourly') {
+      return time;
+    } else {
+      int d = int.parse(day) * 24;
+      return d.toString();
+    }
+  }
 }

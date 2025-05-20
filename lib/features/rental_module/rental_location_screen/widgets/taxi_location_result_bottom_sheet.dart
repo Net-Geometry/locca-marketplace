@@ -30,6 +30,7 @@ class _TaxiLocationResultBottomSheetState extends State<TaxiLocationResultBottom
 
   bool showTripTypeHourly = true;
   bool showTripTypeDistance = true;
+  bool showTripTypeDay = true;
 
   @override
   void initState() {
@@ -47,6 +48,7 @@ class _TaxiLocationResultBottomSheetState extends State<TaxiLocationResultBottom
     if(widget.vehicle != null) {
       showTripTypeHourly = widget.vehicle!.tripHourly!;
       showTripTypeDistance = widget.vehicle!.tripDistance!;
+      showTripTypeDay = widget.vehicle!.tripDayWise!;
 
       discount = widget.vehicle!.discountPrice ?? 0;
       discountType = widget.vehicle!.discountType ?? 'percent';
@@ -148,22 +150,37 @@ class _TaxiLocationResultBottomSheetState extends State<TaxiLocationResultBottom
                     ),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    SizedBox(
+                      height: 130,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                        child: Row(children: [
 
-                      showTripTypeDistance ? Expanded(child: TripTypeCard(
-                        tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0, discount: discount, discountType: discountType),
-                        fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
-                        haveVehicle: widget.vehicle != null, distanceMinPrice: Get.find<SplashController>().configModel!.vehicleDistanceMinPrice??0,
-                      )) : const SizedBox(),
+                          showTripTypeDistance ? TripTypeCard(
+                            tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0, discount: discount, discountType: discountType),
+                            fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
+                            haveVehicle: widget.vehicle != null, distanceMinPrice: Get.find<SplashController>().configModel!.vehicleDistanceMinPrice??0,
+                          ) : const SizedBox(),
 
-                      SizedBox(width: showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
+                          SizedBox(width: showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
 
-                      showTripTypeHourly ? Expanded(child: TripTypeCard(
-                        tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0, discountType: discountType, discount: discount),
-                        fareType: 'hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
-                        isClockIcon: false, haveVehicle: widget.vehicle != null, hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0,
-                      )) : const SizedBox(),
-                    ]),
+                          showTripTypeHourly ? TripTypeCard(
+                            tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0, discountType: discountType, discount: discount),
+                            fareType: 'hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
+                            isClockIcon: false, haveVehicle: widget.vehicle != null, hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0,
+                          ) : const SizedBox(),
+
+                          SizedBox(width: showTripTypeDistance || showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
+
+                          showTripTypeDay ? TripTypeCard(
+                            tripType: 'day_wise', amount: PriceConverter.convertPrice(0), discountAmount: (widget.vehicle != null ? PriceConverter.convertPrice(widget.vehicle!.hourlyPrice! - 0) : ''),
+                            fareType: 'day', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
+                            isClockIcon: false, haveVehicle: widget.vehicle != null, dailyMinPrice: Get.find<SplashController>().configModel!.vehicleDayWiseMinPrice??0,
+                          ) : const SizedBox(),
+                        ]),
+                      ),
+                    ),
                     const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                     taxiLocationController.tripType == 'hourly' ? CustomTextField(
@@ -175,6 +192,15 @@ class _TaxiLocationResultBottomSheetState extends State<TaxiLocationResultBottom
                     ) : const SizedBox(),
 
                     SizedBox(height: taxiLocationController.tripType == 'hourly' ? Dimensions.paddingSizeExtraLarge : 0),
+
+                    taxiLocationController.tripType == 'day_wise' ? CustomTextField(
+                      controller: taxiLocationController.estimateDayController,
+                      titleText: 'Ex: 2 days',
+                      labelText: 'estimate_days'.tr,
+                      isNumber: true,
+                      inputType: TextInputType.number,
+                    ) : const SizedBox(),
+                    SizedBox(height: taxiLocationController.tripType == 'day_wise' ? Dimensions.paddingSizeExtraLarge : 0),
                   ]),
                 ),
               ]),

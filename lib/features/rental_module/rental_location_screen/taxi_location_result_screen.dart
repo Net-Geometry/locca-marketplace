@@ -64,6 +64,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
     if(widget.vehicle != null) {
       showTripTypeHourly = widget.vehicle!.tripHourly!;
       showTripTypeDistance = widget.vehicle!.tripDistance!;
+      showTripTypeDay = widget.vehicle!.tripDayWise!;
 
       discount = widget.vehicle!.discountPrice ?? 0;
       discountType = widget.vehicle!.discountType ?? 'percent';
@@ -156,12 +157,12 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                             fareType: 'hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
                             isClockIcon: false, haveVehicle: widget.vehicle != null, hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0,
                           ) : const SizedBox(),
-                          SizedBox(width: showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
+                          SizedBox(width: showTripTypeDistance || showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
 
                           showTripTypeDay ? TripTypeCard(
-                            tripType: 'per_day', amount: PriceConverter.convertPrice(0), discountAmount: (widget.vehicle != null ? PriceConverter.convertPrice(widget.vehicle!.hourlyPrice! - 0) : ''),
+                            tripType: 'day_wise', amount: PriceConverter.convertPrice(0), discountAmount: (widget.vehicle != null ? PriceConverter.convertPrice(widget.vehicle!.hourlyPrice! - 0) : ''),
                             fareType: 'day', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
-                            isClockIcon: false, haveVehicle: widget.vehicle != null, hourMinPrice: 0,
+                            isClockIcon: false, haveVehicle: widget.vehicle != null, dailyMinPrice: Get.find<SplashController>().configModel!.vehicleDayWiseMinPrice??0,
                           ) : const SizedBox(),
                         ]),
                       ),
@@ -194,6 +195,16 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                       inputType: TextInputType.number,
                     ) : const SizedBox(),
                     SizedBox(height: taxiLocationController.tripType == 'hourly' ? Dimensions.paddingSizeExtraLarge : 0),
+
+                    taxiLocationController.tripType == 'day_wise' ? CustomTextField(
+                      controller: taxiLocationController.estimateDayController,
+                      titleText: 'Ex: 2 days',
+                      labelText: 'estimate_days'.tr,
+                      isNumber: true,
+                      focusNode: hourNode,
+                      inputType: TextInputType.number,
+                    ) : const SizedBox(),
+                    SizedBox(height: taxiLocationController.tripType == 'day_wise' ? Dimensions.paddingSizeExtraLarge : 0),
                   ]),
                 ),
               ]),
@@ -219,6 +230,11 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                       } else if(taxiLocationController.tripType == 'hourly' && double.parse(taxiLocationController.estimateTimeController.text) <= 0) {
                         hourNode.requestFocus();
                         showCustomSnackBar('please_enter_valid_estimate_time'.tr);
+                      } else if(taxiLocationController.tripType == 'day_wise' && taxiLocationController.estimateDayController.text.isEmpty) {
+                        showCustomSnackBar('please_enter_estimate_days'.tr);
+                      } else if(taxiLocationController.tripType == 'day_wise' && double.parse(taxiLocationController.estimateDayController.text) <= 0) {
+                        hourNode.requestFocus();
+                        showCustomSnackBar('please_enter_valid_estimate_days'.tr);
                       } else {
                         if(widget.vehicle != null) {
                           _addToCart(taxiLocationController, taxiCartController, widget.vehicle!);
