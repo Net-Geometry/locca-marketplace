@@ -37,8 +37,8 @@ class _CartItemWidgetState extends State<CartItemWidget> {
   @override
   Widget build(BuildContext context) {
 
-    double? startingPrice = _calculatePriceWithVariation(item: widget.cart.item);
-    double? endingPrice = _calculatePriceWithVariation(item: widget.cart.item, isStartingPrice: false);
+    double? startingPrice = _calculatePrice(item: widget.cart.item);
+    double? endingPrice = _calculatePrice(item: widget.cart.item, isStartingPrice: false);
     String? variationText = _setupVariationText(cart: widget.cart).$1;
     String addOnText = _setupAddonsText(cart: widget.cart) ?? '';
     double addonPrice = _calculateAddonPrice(widget.cart);
@@ -55,6 +55,8 @@ class _CartItemWidgetState extends State<CartItemWidget> {
         genericName += name;
       }
     }
+
+    double totalPrice = _calculatePriceWithVariation(cartModel: widget.cart, discount: discount, discountType: discountType);
 
     print('====count: ${widget.cart.addOnIds?.length}');
 
@@ -127,7 +129,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
 
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Row(children: [
+                      Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                         Flexible(
                           child: Text(
                             widget.cart.item!.name!,
@@ -206,7 +208,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                         ),
                       ) : const SizedBox(),
 
-                      InkWell(
+                      addOnText.isNotEmpty || variationText!.isNotEmpty ? InkWell(
                         onTap: () {
                           setState(() {
                             showAddonsVariations = !showAddonsVariations;
@@ -234,7 +236,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
                             ),
                           ),
                         ]),
-                      ),
+                      ) : const SizedBox(),
 
                     ]),
                   ),
@@ -274,21 +276,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
 
                         Padding(
                           padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                          child: Builder(
-                            builder: (context) {
-                              // print('======calculation (startingPrice: $startingPrice, discount: $discount, discount type: $discountType, addon price: $addonPrice) = ${PriceConverter.calculation(startingPrice!, discount, discountType!, cart.quantity!)}');
-                              bool isFoodVariation = ModuleHelper.getModuleConfig(widget.cart.item!.moduleType).newVariation!;
-                              double discountPrice = PriceConverter.calculation(startingPrice!, discount, discountType!, 1);
-                              double price = startingPrice - discountPrice;
-                              return PriceConverter.convertAnimationPrice((price * widget.cart.quantity!) + addonPrice);
-                              // return Text(
-                              //   '${isFoodVariation ? ((price * widget.cart.quantity!) + addonPrice) : 0}'
-                              //       '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount, discountType: discountType)}' : ''}',
-                              //   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
-                              // );
-                            }
-                          ),
-                          // child: PriceConverter.convertAnimationPrice(0),
+                          child: PriceConverter.convertAnimationPrice(totalPrice),
                         ),
                       ]);
                     }
@@ -335,7 +323,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
     );
   }
 
-  double? _calculatePriceWithVariation({required Item? item, bool isStartingPrice = true}) {
+  double? _calculatePrice({required Item? item, bool isStartingPrice = true}) {
     double? startingPrice;
     double? endingPrice;
     bool newVariation = Get.find<SplashController>().getModuleConfig(item!.moduleType).newVariation ?? false;
@@ -358,6 +346,44 @@ class _CartItemWidgetState extends State<CartItemWidget> {
     } else {
       return endingPrice;
     }
+  }
+
+  double _calculatePriceWithVariation({required CartModel cartModel, required double? discount, required String? discountType}) {
+    bool newVariation = Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation ?? false;
+    double price = 0;
+    if(newVariation) {
+      for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
+        for(int i=0; i<cartModel.item!.foodVariations![index].variationValues!.length; i++) {
+          if(cartModel.foodVariations![index][i]!) {
+            price += (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType, isFoodVariation: true)! * cartModel.quantity!);
+          }
+        }
+      }
+      print('==food==price ==> ${cartModel.item?.name}: $price + ${_calculateAddonPrice(cartModel)} + ${PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType, isFoodVariation: true)! * cartModel.quantity!}');
+      price = price + _calculateAddonPrice(cartModel) + (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType, isFoodVariation: true)! * cartModel.quantity!);
+      print('==food==price: $price');
+
+
+
+    } else {
+
+      String variationType = '';
+      for(int i=0; i<cartModel.variation!.length; i++) {
+        variationType = cartModel.variation![i].type!;
+      }
+
+      if(variationType.isNotEmpty) {
+        for (Variation variation in cartModel.item!.variations!) {
+          if (variation.type == variationType) {
+            price = (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cartModel.quantity!);
+            break;
+          }
+        }
+      } else {
+        price = (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!);
+      }
+    }
+    return price;
   }
 
   (String?, int) _setupVariationText({required CartModel cart}) {
