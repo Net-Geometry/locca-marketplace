@@ -1524,5 +1524,7 @@
   "day_wise" : "Per Day",
   "estimate_days" : "Estimate Days",
   "please_enter_estimate_days" : "Please enter estimate days",
-  "please_enter_valid_estimate_days" : "Please enter valid estimate days"
+  "please_enter_valid_estimate_days" : "Please enter valid estimate days",
+  "additional" : "Additional",
+  "change_will_be_added_for_extra_packaging" : "change will be added for extra packaging"
 }

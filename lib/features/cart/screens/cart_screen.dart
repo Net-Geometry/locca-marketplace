@@ -109,6 +109,7 @@ class _CartScreenState extends State<CartScreen> {
     bool isDesktop = ResponsiveHelper.isDesktop(context);
 
     return Scaffold(
+      backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: CustomAppBar(title: 'my_cart'.tr, backButton: (ResponsiveHelper.isDesktop(context) || !widget.fromNav)),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<StoreController>(builder: (storeController) {
@@ -138,7 +139,7 @@ class _CartScreenState extends State<CartScreen> {
                     child: Container(
                       constraints: const BoxConstraints.expand(height: 30),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).disabledColor.withValues(alpha: 0.5),
+                        color: Theme.of(context).disabledColor.withValues(alpha: 0.3),
                         borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
                       ),
                       child: Icon(Icons.drag_handle, color: Theme.of(context).hintColor, size: 25),
@@ -347,8 +348,13 @@ class _CartScreenState extends State<CartScreen> {
             ) : const SizedBox(),
 
             !ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation!
-            && (storeController.store != null && storeController.store!.cutlery!) ? Padding(
+            && (storeController.store != null && storeController.store!.cutlery!) ? Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).cardColor,
+                boxShadow: [BoxShadow(color: Colors.grey.shade50, blurRadius: 2, spreadRadius: 1)],
+              ),
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+              margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
               child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
                 Image.asset(Images.cutlery, height: 18, width: 18),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
@@ -372,7 +378,7 @@ class _CartScreenState extends State<CartScreen> {
                     },
                     inactiveTrackColor: Theme.of(context).primaryColor.withValues(alpha: 0.5),
                   ),
-                )
+                ),
 
               ]),
             ) : const SizedBox(),
@@ -380,7 +386,8 @@ class _CartScreenState extends State<CartScreen> {
             ResponsiveHelper.isDesktop(context) ? const SizedBox() : Container(
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
-                border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
+                boxShadow: [BoxShadow(color: Colors.grey.shade50, blurRadius: 2, spreadRadius: 1)],
+                // border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
               ),
               padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
               margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall) : EdgeInsets.zero,
@@ -633,9 +640,10 @@ class CheckoutButton extends StatelessWidget {
               Container(
                 width: Dimensions.webMaxWidth,
                 decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    color: Theme.of(context).cardColor,
-                    border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  color: Theme.of(context).cardColor,
+                  border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
+                ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                 //margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall) : EdgeInsets.zero,
                 child: Column(

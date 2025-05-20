@@ -15,13 +15,25 @@ class ExtraPackagingWidget extends StatelessWidget {
     return GetBuilder<StoreController>(
       builder: (storeController) {
         return storeController.store?.extraPackagingStatus ?? false ? Container(
-          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
           decoration: BoxDecoration(
-            color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            color: Theme.of(context).cardColor,
+            boxShadow: [BoxShadow(color: Colors.grey.shade50, blurRadius: 2, spreadRadius: 1)],
           ),
           child: Row(children: [
+
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('need_extra_packaging'.tr, style: robotoMedium),
+                Text(
+                  '${'additional'.tr} ${PriceConverter.convertPrice(storeController.store?.extraPackagingAmount)} '
+                      '${'change_will_be_added_for_extra_packaging'.tr}',
+                  maxLines: 2, overflow: TextOverflow.ellipsis,
+                  style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                ),
+              ]),
+            ),
+            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
             Checkbox(
               activeColor: Theme.of(context).primaryColor,
@@ -31,12 +43,6 @@ class ExtraPackagingWidget extends StatelessWidget {
                 cartController.toggleExtraPackage();
               },
             ),
-            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-            Text('need_extra_packaging'.tr, style: robotoMedium),
-            const Spacer(),
-
-            Text(PriceConverter.convertPrice(storeController.store?.extraPackagingAmount), style: robotoMedium),
 
           ]),
         ) : const SizedBox();
