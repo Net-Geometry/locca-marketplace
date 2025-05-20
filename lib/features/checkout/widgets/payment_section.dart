@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/string_extension.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -93,10 +94,10 @@ class PaymentSection extends StatelessWidget {
               child: Row(children: [
                 Text(
                   checkoutController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
-                      : checkoutController.paymentMethodIndex == 1 ? 'wallet_payment'.tr
-                      : checkoutController.paymentMethodIndex == 2 ? 'digital_payment'.tr
+                      : checkoutController.paymentMethodIndex == 1 && !checkoutController.isPartialPay ? 'wallet_payment'.tr
+                      : checkoutController.paymentMethodIndex == 2 ? '${'digital_payment'.tr} (${checkoutController.digitalPaymentName?.replaceAll('_', ' ').toTitleCase() ?? ''})'
                       : checkoutController.paymentMethodIndex == 3 ? '${'offline_payment'.tr}(${checkoutController.offlineMethodList![checkoutController.selectedOfflineBankIndex].methodName})'
-                      : !ResponsiveHelper.isDesktop(context) ? 'select_payment_method'.tr : 'add_payment_method'.tr,
+                      : '${!ResponsiveHelper.isDesktop(context) ? 'select_payment_method'.tr : 'add_payment_method'.tr} ${checkoutController.paymentMethodIndex != 2 ? '(${'due'.tr})' : ''}',
                   style: robotoMedium.copyWith(
                     fontSize: Dimensions.fontSizeSmall,
                     color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor

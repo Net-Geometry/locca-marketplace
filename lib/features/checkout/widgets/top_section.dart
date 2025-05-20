@@ -303,7 +303,7 @@ class TopSection extends StatelessWidget {
             ),
             SizedBox(height: isGuestLoggedIn ? 0 : Dimensions.paddingSizeLarge),
 
-            !isDesktop && !isGuestLoggedIn ? PartialPayView(totalPrice: total, isPrescription: storeId != null) : const SizedBox(),
+            // !isDesktop && !isGuestLoggedIn ? PartialPayView(totalPrice: total, isPrescription: storeId != null) : const SizedBox(),
 
           ]),
         ),

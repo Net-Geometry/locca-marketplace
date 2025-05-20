@@ -12,8 +12,8 @@ class CustomImage extends StatelessWidget {
   final bool isNotification;
   final String placeholder;
   final bool isHovered;
-
-  const CustomImage({super.key, required this.image, this.height, this.width, this.fit = BoxFit.cover, this.isNotification = false, this.placeholder = '', this.isHovered = false});
+  final Color? color;
+  const CustomImage({super.key, required this.image, this.height, this.width, this.fit = BoxFit.cover, this.isNotification = false, this.placeholder = '', this.isHovered = false, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +31,7 @@ class CustomImage extends StatelessWidget {
             );
           })
           : CachedNetworkImage(
+        color: color,
         imageUrl: image, height: height, width: width, fit: fit,
         placeholder: (context, url) => Image.asset(
           placeholder.isNotEmpty ? placeholder : (isNotification ? Images.notificationPlaceholder : Images.placeholder),

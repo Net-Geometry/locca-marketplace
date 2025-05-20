@@ -1526,5 +1526,11 @@
   "please_enter_estimate_days" : "Please enter estimate days",
   "please_enter_valid_estimate_days" : "Please enter valid estimate days",
   "additional" : "Additional",
-  "change_will_be_added_for_extra_packaging" : "change will be added for extra packaging"
+  "change_will_be_added_for_extra_packaging" : "change will be added for extra packaging",
+  "total_bill" : "Total Bill",
+  "please_select_a_option_to_pay_remain_billing_amount" : "Please select a option to pay remain billing amount",
+  "see_more" : "See More",
+  "see_less" : "See Less",
+  "change_amount" : "Change Amount",
+  "specify_the_amount_of_change_the_deliveryman_needs_to_bring_when_delivering_the_order" : "Specify the amount of change the deliveryman needs to bring when delivering the order."
 }

@@ -13,12 +13,13 @@ class OfflinePaymentButton extends StatelessWidget {
   final bool isSelected;
   final List<OfflineMethodModel>? offlineMethodList;
   final bool isOfflinePaymentActive;
-  final Function onTap;
+  final Function? onTap;
   final CheckoutController checkoutController;
   final ParcelController? parcelController;
   final bool forParcel;
   final JustTheController tooltipController;
-  const OfflinePaymentButton({super.key, required this.isSelected, required this.offlineMethodList, required this.isOfflinePaymentActive, required this.onTap, required this.checkoutController, this.parcelController, this.forParcel = false, required this.tooltipController});
+  final bool? disablePayment;
+  const OfflinePaymentButton({super.key, required this.isSelected, required this.offlineMethodList, required this.isOfflinePaymentActive, required this.onTap, required this.checkoutController, this.parcelController, this.forParcel = false, required this.tooltipController, this.disablePayment});
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +49,7 @@ class OfflinePaymentButton extends StatelessWidget {
             Expanded(
               child: Text(
                 'pay_offline'.tr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: disablePayment! ? Theme.of(context).disabledColor : Theme.of(context).textTheme.bodyLarge!.color),
                 overflow: TextOverflow.ellipsis, maxLines: 1,
               ),
             ),

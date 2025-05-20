@@ -137,6 +137,13 @@ class CheckoutController extends GetxController implements GetxService {
   bool _isExpand = false;
   bool get isExpand => _isExpand;
 
+  double _exchangeAmount = 0;
+  double get exchangeAmount => _exchangeAmount;
+
+  void setExchangeAmount(double value) {
+    _exchangeAmount = value;
+  }
+
   void initAdditionData(){
     noteController.clear();
     _selectedInstruction = -1;
