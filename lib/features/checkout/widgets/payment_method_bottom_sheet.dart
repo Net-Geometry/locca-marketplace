@@ -118,38 +118,21 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
 
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            Text('choose_payment_method'.tr, style: robotoBold),
+            Text('choose_payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
             // const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Flexible(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                 child: Column(
-                  // crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // const SizedBox(height: Dimensions.paddingSizeDefault),
-                    //
-                    // Align(alignment: Alignment.center, child: Text('payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge))),
-                    // const SizedBox(height: Dimensions.paddingSizeLarge),
-                    //
-                    // notHideCod && (widget.isCashOnDeliveryActive && notHideCod) || (widget.storeId == null && widget.isWalletActive && notHideWallet && isLoggedIn)
-                    // ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    //   Text('choose_payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                    //   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                    //
-                    //   Text(
-                    //     'click_one_of_the_option_below'.tr,
-                    //     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
-                    //   ),
-                    //   const SizedBox(height: Dimensions.paddingSizeLarge),
-                    // ]) : const SizedBox(),
 
                     Padding(
                       padding: const EdgeInsets.only(bottom: 4, top: 13),
                       child: Text('total_bill'.tr, style: robotoMedium.copyWith(fontSize: 14, color: Colors.grey.shade700)),
                     ),
 
-                    Text(PriceConverter.convertPrice(widget.totalPrice), style: robotoMedium.copyWith(fontSize: 20, color: Theme.of(context).primaryColor)),
+                    Text(PriceConverter.convertPrice(widget.totalPrice), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor)),
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
                     walletView(checkoutController),
@@ -163,7 +146,8 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                       },
                     ) : const SizedBox(),
 
-                    changeAmountView(checkoutController),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+                    // changeAmountView(checkoutController),
 
 
                     widget.isDigitalPaymentActive && notHideDigital ? Container(
@@ -408,10 +392,10 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
         && Get.find<ProfileController>().userInfoModel!.walletBalance! > 0 ? Column(children: [
       Container(
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-        margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+        margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
+          border: Border.all(color: Theme.of(context).disabledColor, width: 0.3),
         ),
         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -527,7 +511,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
           child: Row(children: [
 
             image != null ? CustomImage(
-              height: 15, fit: BoxFit.contain,
+              height: 20, fit: BoxFit.contain,
               image: image, color: disablePayments ? Theme.of(context).disabledColor : null,
             ) : const SizedBox(),
             const SizedBox(width: Dimensions.paddingSizeSmall),

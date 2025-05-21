@@ -33,6 +33,14 @@ class GuestCreateAccount extends StatelessWidget {
 
           Row(children: [
 
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('create_account_with_existing_info'.tr, style: robotoMedium),
+                Text('your_provided_phone_number_use_as_a_login_credential'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+              ]),
+            ),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
+
             SizedBox(
               height: 24, width: 24,
               child: Checkbox(
@@ -41,9 +49,6 @@ class GuestCreateAccount extends StatelessWidget {
                 activeColor: Theme.of(context).primaryColor,
               ),
             ),
-            const SizedBox(width: Dimensions.paddingSizeSmall),
-
-            Text('create_account_with_existing_info'.tr, style: robotoMedium),
 
           ]),
           SizedBox(height:  checkoutController.isCreateAccount ? Dimensions.paddingSizeLarge : 0),

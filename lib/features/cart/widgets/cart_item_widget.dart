@@ -81,8 +81,8 @@ class _CartItemWidgetState extends State<CartItemWidget> {
         ),
         child: Container(
           decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            // borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            color: showAddonsVariations ? Theme.of(context).disabledColor.withValues(alpha: 0.05) : Theme.of(context).cardColor,
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             // boxShadow: !ResponsiveHelper.isMobile(context) ? [const BoxShadow()] : [const BoxShadow(
             //   color: Colors.black12, blurRadius: 5, spreadRadius: 1,
             // )],

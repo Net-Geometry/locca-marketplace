@@ -239,6 +239,7 @@ class Images {
   static const String landingSellerBg = 'assets/image/landing_seller_bg.svg';
   static const String landingStoreOpen = 'assets/image/landing_store_open.svg';
   static const String landingChooseLocation = 'assets/image/landing_choose_location.svg';
+  static const String guestLocationIcon = 'assets/image/guest_location.png';
 
   ///Rental module
   static const String searchIconNewHome = 'assets/image/search.png';

@@ -176,7 +176,7 @@ class _CartScreenState extends State<CartScreen> {
                                           decoration: BoxDecoration(
                                             color: Theme.of(context).cardColor,
                                             boxShadow: !ResponsiveHelper.isMobile(context) ? [const BoxShadow()] : [const BoxShadow(
-                                              color: Colors.black12, blurRadius: 5, spreadRadius: 1,
+                                              color: Colors.black12, blurRadius: 10, spreadRadius: 0,
                                             )],
                                           ),
                                           child: ListView.builder(

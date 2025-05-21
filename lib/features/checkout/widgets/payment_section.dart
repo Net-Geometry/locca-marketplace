@@ -92,18 +92,23 @@ class PaymentSection extends StatelessWidget {
 
             Expanded(
               child: Row(children: [
-                Text(
-                  checkoutController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
-                      : checkoutController.paymentMethodIndex == 1 && !checkoutController.isPartialPay ? 'wallet_payment'.tr
-                      : checkoutController.paymentMethodIndex == 2 ? '${'digital_payment'.tr} (${checkoutController.digitalPaymentName?.replaceAll('_', ' ').toTitleCase() ?? ''})'
-                      : checkoutController.paymentMethodIndex == 3 ? '${'offline_payment'.tr}(${checkoutController.offlineMethodList![checkoutController.selectedOfflineBankIndex].methodName})'
-                      : '${!ResponsiveHelper.isDesktop(context) ? 'select_payment_method'.tr : 'add_payment_method'.tr} ${checkoutController.paymentMethodIndex != 2 ? '(${'due'.tr})' : ''}',
-                  style: robotoMedium.copyWith(
-                    fontSize: Dimensions.fontSizeSmall,
-                    color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor
-                        : checkoutController.paymentMethodIndex == -1 ? Theme.of(context).primaryColor
-                        : Theme.of(context).disabledColor,
-                  ),
+                Builder(
+                  builder: (context) {
+                    print('=======pay: ${checkoutController.paymentMethodIndex}==== ${checkoutController.isPartialPay}');
+                    return Text(
+                      checkoutController.paymentMethodIndex == 0 ? '${'cash_on_delivery'.tr} ${checkoutController.isPartialPay ? '(${'partial'.tr})' : ''}'
+                          : checkoutController.paymentMethodIndex == 1 && !checkoutController.isPartialPay ? 'wallet_payment'.tr
+                          : checkoutController.paymentMethodIndex == 2 ? '${'digital_payment'.tr} (${checkoutController.digitalPaymentName?.replaceAll('_', ' ').toTitleCase() ?? ''} - ${checkoutController.isPartialPay ? 'partial'.tr : ''})'
+                          : checkoutController.paymentMethodIndex == 3 ? '${'offline_payment'.tr}(${checkoutController.offlineMethodList![checkoutController.selectedOfflineBankIndex].methodName} - ${checkoutController.isPartialPay ? 'partial'.tr : ''})'
+                          : !ResponsiveHelper.isDesktop(context) ? 'select_payment_method'.tr : 'add_payment_method'.tr,
+                      style: robotoMedium.copyWith(
+                        fontSize: Dimensions.fontSizeSmall,
+                        color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor
+                            : checkoutController.paymentMethodIndex == -1 ? Theme.of(context).primaryColor
+                            : Theme.of(context).disabledColor,
+                      ),
+                    );
+                  }
                 ),
 
                 checkoutController.paymentMethodIndex == -1 && !ResponsiveHelper.isDesktop(context) ? Padding(
