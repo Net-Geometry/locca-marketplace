@@ -1,4 +1,6 @@
 import 'package:sixam_mart/common/widgets/card_design/store_card_with_distance.dart';
+import 'package:sixam_mart/common/widgets/web_item_view.dart';
+import 'package:sixam_mart/common/widgets/web_item_widget.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
@@ -61,8 +63,8 @@ class _ItemsViewState extends State<ItemsView> {
           //     : 3.3,
           mainAxisExtent: ResponsiveHelper.isDesktop(context) && widget.isStore ? 220
               : ResponsiveHelper.isMobile(context) ? widget.stores != null && widget.isStore ? 200 : 122
-              : 122,
-          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.stores != null  ? 3 : 3,
+              : ResponsiveHelper.isDesktop(context) ? 300 : 122,
+          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.stores != null  ? 3 : ResponsiveHelper.isDesktop(context) ? 4 : 3,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
         shrinkWrap: widget.isScrollable ? false : true,
@@ -72,7 +74,11 @@ class _ItemsViewState extends State<ItemsView> {
           return widget.stores != null && widget.isStore ?  widget.isFoodOrGrocery! && widget.isStore
               ? StoreCardWidget(store: widget.stores![index])
               : StoreCardWithDistance(store: widget.stores![index]!, fromAllStore: true)
-              : ItemWidget(
+              : !ResponsiveHelper.isDesktop(context) ? ItemWidget(
+            isStore: widget.isStore, item: widget.isStore ? null : widget.items![index], isFeatured: widget.isFeatured,
+            store: widget.isStore ? widget.stores![index] : null, index: index, length: length, isCampaign: widget.isCampaign,
+            inStore: widget.inStorePage,
+          ) : WebItemWidget(
             isStore: widget.isStore, item: widget.isStore ? null : widget.items![index], isFeatured: widget.isFeatured,
             store: widget.isStore ? widget.stores![index] : null, index: index, length: length, isCampaign: widget.isCampaign,
             inStore: widget.inStorePage,
