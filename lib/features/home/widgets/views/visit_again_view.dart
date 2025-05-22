@@ -41,7 +41,7 @@ class _VisitAgainViewState extends State<VisitAgainView> {
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Text(
-                  'get_your_recent_purchase_from_the_shop_you_recently_visited'.tr,
+                  'get_your_recent_purchase_from_the_shop_you_recently_ordered'.tr,
                   style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
