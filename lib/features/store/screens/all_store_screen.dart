@@ -150,8 +150,8 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
 
                       ]),
                     ) : WebScreenTitleWidget(title: widget.isFeatured ? 'featured_stores'.tr :
-                     widget.isPopular ? Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'popular_restaurants'.tr :
-                     'popular_stores'.tr : widget.isTopOfferStore ? 'top_offers_near_me'.tr : '${'new_on'.tr} ${AppConstants.appName}',
+                     widget.isPopular ? widget.isNearbyStore ? 'best_store_nearby'.tr : Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'popular_restaurants'.tr :
+                     'popular_stores'.tr : widget.isTopOfferStore ? 'top_offers_near_me'.tr : widget.isNearbyStore ? 'best_store_nearby'.tr : '${'new_on'.tr} ${AppConstants.appName}',
                     ),
 
                     SizedBox(
