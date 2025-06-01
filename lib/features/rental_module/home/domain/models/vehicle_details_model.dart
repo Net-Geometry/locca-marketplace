@@ -21,6 +21,7 @@ class VehicleModel {
   bool? tripDayWise;
   double? hourlyPrice;
   double? distancePrice;
+  double? dayWisePrice;
   String? discountType;
   double? discountPrice;
   String? tag;
@@ -64,6 +65,7 @@ class VehicleModel {
         this.tripDayWise,
         this.hourlyPrice,
         this.distancePrice,
+        this.dayWisePrice,
         this.discountType,
         this.discountPrice,
         this.tag,
@@ -108,6 +110,7 @@ class VehicleModel {
     tripDayWise = json['trip_day_wise'].toString() == '1';
     hourlyPrice = json['hourly_price']?.toDouble();
     distancePrice = json['distance_price']?.toDouble();
+    dayWisePrice = json['day_wise_price']?.toDouble();
     discountType = json['discount_type'];
     discountPrice = json['discount_price']?.toDouble();
     tag = json['tag'];
@@ -163,6 +166,7 @@ class VehicleModel {
     data['trip_day_wise'] = tripDayWise;
     data['hourly_price'] = hourlyPrice;
     data['distance_price'] = distancePrice;
+    data['day_wise_price'] = dayWisePrice;
     data['discount_type'] = discountType;
     data['discount_price'] = discountPrice;
     data['tag'] = tag;

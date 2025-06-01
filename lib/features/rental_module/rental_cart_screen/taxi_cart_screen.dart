@@ -162,8 +162,10 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                 Text(
                   '${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'
                       ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0
+                      : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise'
+                      ? '${taxiCartController.carCartModel?.userData?.estimatedHours ?? 0 / 24}'
                       : taxiCartController.carCartModel?.userData?.estimatedHours??0}'
-                      ' ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'? 'km'.tr : 'hrs'.tr}',
+                      ' ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'? 'km'.tr : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise' ? 'day' : 'hrs'.tr}',
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
                 ),
                 Text(PriceConverter.convertPrice(totalPrice, forTaxi: true), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),

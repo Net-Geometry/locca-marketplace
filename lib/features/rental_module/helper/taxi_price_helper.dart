@@ -7,7 +7,7 @@ class TaxiPriceHelper {
   static double calculateTripCost(List<Carts> cartList, UserData userData) {
     double tripCost = 0;
     String rentalType = userData.rentalType!;
-    double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : userData.distance??1;
+    double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : rentalType == 'day_wise' ? userData.estimatedHours ?? 0 / 24 : userData.distance??1;
     if(cartList.isEmpty) {
       return tripCost;
     }
@@ -16,7 +16,9 @@ class TaxiPriceHelper {
       double p = 0;
       if(rentalType == 'hourly') {
         p = cart.vehicle!.hourlyPrice! * cart.quantity!;
-      } else {
+      } else if(rentalType == 'day_wise') {
+        p = cart.vehicle!.dayWisePrice! * cart.quantity!;
+      }else {
         p = cart.vehicle!.distancePrice! * cart.quantity!;
       }
       tripCost = tripCost + p;
@@ -31,7 +33,7 @@ class TaxiPriceHelper {
     double discountPrice = 0;
     String discountType = '';
     String rentalType = userData.rentalType!;
-    double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : userData.distance??1;
+    double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : rentalType == 'day_wise' ? userData.estimatedHours ?? 0 / 24 : userData.distance??1;
     if(cartList.isEmpty) {
       return tripDiscountCost;
     }
@@ -48,6 +50,8 @@ class TaxiPriceHelper {
 
       if(rentalType == 'hourly') {
         p = PriceConverter.calculation(cart.vehicle!.hourlyPrice! * distanceOrHour, discountPrice, discountType, cart.quantity!);
+      } else if(rentalType == 'day_wise') {
+        p = PriceConverter.calculation(cart.vehicle!.dayWisePrice! * distanceOrHour, discountPrice, discountType, cart.quantity!);
       } else {
         p = PriceConverter.calculation(cart.vehicle!.distancePrice! * distanceOrHour, discountPrice, discountType, cart.quantity!);
       }

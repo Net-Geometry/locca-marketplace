@@ -151,7 +151,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                             onCountryChanged: (CountryCode countryCode) {
                               countryDialCode = countryCode.dialCode;
                             },
-                            countryDialCode: countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
+                            countryDialCode: CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code ?? Get.find<LocalizationController>().locale.countryCode,
                           ),
                           const SizedBox(height: Dimensions.paddingSizeLarge),
 

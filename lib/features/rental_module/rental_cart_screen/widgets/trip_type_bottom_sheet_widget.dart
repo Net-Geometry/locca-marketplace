@@ -24,12 +24,14 @@ class TripTypeBottomSheetWidget extends StatefulWidget {
 
 class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
   TextEditingController estimateTimeController = TextEditingController();
+  TextEditingController estimateDayController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
 
     estimateTimeController.text = '${widget.userData != null && widget.userData!.estimatedHours != null && widget.userData!.estimatedHours! > 0 ? widget.userData!.estimatedHours! : ''}';
+    estimateDayController.text = '${widget.userData != null && widget.userData!.estimatedHours != null && widget.userData!.estimatedHours! > 0 ? widget.userData!.estimatedHours! /24 : ''}';
 
     if(widget.userData != null) {
       Get.find<TaxiCartController>().selectTripType(widget.userData?.rentalType??'hourly', willUpdate: false);
@@ -88,17 +90,17 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
                       const SizedBox(width: Dimensions.paddingSizeDefault),
 
                       TripTypeCard(
-                        tripType: 'hourly', hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0, amount: '', discountAmount: '', fareType: 'hr',
+                        tripType: 'hourly', hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice ?? 0, amount: '', discountAmount: '', fareType: 'hr',
                         indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,
                         fromCart: widget.userData != null,
                       ),
                       const SizedBox(width: Dimensions.paddingSizeDefault),
 
                       TripTypeCard(
-                        tripType: 'per_day', hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0, amount: '', discountAmount: '',
+                        tripType: 'day_wise', dailyMinPrice: Get.find<SplashController>().configModel!.vehicleDayWiseMinPrice ?? 0, amount: '', discountAmount: '',
                         fareType: 'day', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,
                         fromCart: widget.userData != null,
-                      )
+                      ),
 
                     ]),
                   ),
@@ -107,6 +109,12 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
 
                 (widget.userData != null ? taxiCartController.tripType == 'hourly' : taxiLocationController.tripType == 'hourly') ? CustomTextField(
                   controller: estimateTimeController,
+                  titleText: 'Ex: 5',
+                  inputType: TextInputType.number,
+                  labelText: 'estimate_time'.tr,
+                  isNumber: true,
+                ) : (widget.userData != null ? taxiCartController.tripType == 'day_wise' : taxiLocationController.tripType == 'day_wise') ? CustomTextField(
+                  controller: estimateDayController,
                   titleText: 'Ex: 5',
                   inputType: TextInputType.number,
                   labelText: 'estimate_time'.tr,
@@ -137,12 +145,16 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
 
                                 if(tripType == 'hourly' && (estimateTimeController.text.isEmpty || double.parse(estimateTimeController.text) == 0)) {
                                   showCustomSnackBar('please_enter_estimate_time'.tr, getXSnackBar: true);
+                                } else if(tripType == 'day_wise' && (estimateDayController.text.isEmpty || double.parse(estimateDayController.text) == 0)){
+                                  showCustomSnackBar('please_enter_estimate_days'.tr, getXSnackBar: true);
                                 } else {
                                   bool isCartExistType = await CartHelper.checkTypeInCart(taxiCartController.cartList, tripType);
+                                  double? estimatedDay = double.tryParse(estimateDayController.text * 24);
 
                                   CarCart cart = CarCart(
                                     applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
-                                    rentalType: tripType, estimatedHour: tripType == 'hourly' ? estimateTimeController.text : '${widget.userData!.estimatedHours??0}',
+                                    rentalType: tripType,
+                                    estimatedHour: tripType == 'hourly' ? estimateTimeController.text : tripType == 'day_wise' ? estimatedDay.toString() : '${widget.userData!.estimatedHours??0}',
                                   );
 
                                   if(isCartExistType) {

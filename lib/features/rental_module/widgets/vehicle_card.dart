@@ -45,16 +45,20 @@ class _VehicleCardState extends State<VehicleCard> {
     double discount = widget.vehicle.discountPrice ?? 0;
     String discountType = widget.vehicle.discountType ?? 'percent';
     bool tripHourly = widget.vehicle.tripHourly ?? false;
+    bool tripDayWise = widget.vehicle.tripDayWise ?? false;
     double priceWithoutDiscount = 0;
     double hourlyDiscount = PriceConverter.calculation(widget.vehicle.hourlyPrice!, discount, discountType, 1);
     double distanceWiseDiscount = PriceConverter.calculation(widget.vehicle.distancePrice!, discount, discountType, 1);
+    double dayWiseDiscount = PriceConverter.calculation(widget.vehicle.dayWisePrice!, discount, discountType, 1);
 
     if(widget.fromSelectVehicleScreen!) {
       tripHourly = Get.find<TaxiLocationController>().tripType == 'hourly';
+      tripDayWise = Get.find<TaxiLocationController>().tripType == 'day_wise';
     }
 
     if(widget.isCartHourly != null) {
       tripHourly = widget.isCartHourly!;
+      tripDayWise = widget.isCartHourly!;
     }
 
     return Container(
@@ -177,9 +181,10 @@ class _VehicleCardState extends State<VehicleCard> {
                 quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
                 cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
                 tripHourly = taxiCartController.carCartModel?.userData?.rentalType == 'hourly';
+                tripDayWise = taxiCartController.carCartModel?.userData?.rentalType == 'day_wise';
               }
-              priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : widget.vehicle.distancePrice??0) /** quantity*/;
-              double totalDiscountPrice = tripHourly ? hourlyDiscount : distanceWiseDiscount;
+              priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : tripDayWise ? widget.vehicle.dayWisePrice ?? 0 : widget.vehicle.distancePrice??0);
+              double totalDiscountPrice = tripHourly ? hourlyDiscount : tripDayWise ? dayWiseDiscount : distanceWiseDiscount;
 
               return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -196,7 +201,7 @@ class _VehicleCardState extends State<VehicleCard> {
                       style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
                     ),
 
-                    Text(tripHourly ? ' /${'hr'.tr}' : ' /${'km'.tr}', style: robotoMedium.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                    Text(tripHourly ? ' /${'hr'.tr}' : tripDayWise ? ' /${'day'.tr}' : ' /${'km'.tr}', style: robotoMedium.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
                   ]),
                 ]),
 

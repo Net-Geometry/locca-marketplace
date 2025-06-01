@@ -36,6 +36,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
   bool showTripTypeDistance = true;
   bool showTripTypeDay = true;
   final FocusNode hourNode = FocusNode();
+  final FocusNode dayNode = FocusNode();
 
   @override
   void initState() {
@@ -60,6 +61,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
     String discountType = 'percent';
     double hourlyDiscount = 0;
     double distanceWiseDiscount = 0;
+    double dayWiseDiscount = 0;
 
     if(widget.vehicle != null) {
       showTripTypeHourly = widget.vehicle!.tripHourly!;
@@ -71,6 +73,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
 
       distanceWiseDiscount = PriceConverter.calculation(widget.vehicle!.distancePrice!, discount, discountType, 1);
       hourlyDiscount = PriceConverter.calculation(widget.vehicle!.hourlyPrice!, discount, discountType, 1);
+      dayWiseDiscount = PriceConverter.calculation(widget.vehicle!.dayWisePrice!, discount, discountType, 1);
     }
 
     return Scaffold(
@@ -153,16 +156,16 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                           SizedBox(width: showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
 
                           showTripTypeHourly ? TripTypeCard(
-                            tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), discountAmount: (widget.vehicle != null ? PriceConverter.convertPrice(widget.vehicle!.hourlyPrice! - hourlyDiscount) : ''),
+                            tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice ?? 0), discountAmount: (widget.vehicle != null ? PriceConverter.convertPrice(widget.vehicle!.hourlyPrice! - hourlyDiscount) : ''),
                             fareType: 'hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
                             isClockIcon: false, haveVehicle: widget.vehicle != null, hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0,
                           ) : const SizedBox(),
                           SizedBox(width: showTripTypeDistance || showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
 
                           showTripTypeDay ? TripTypeCard(
-                            tripType: 'day_wise', amount: PriceConverter.convertPrice(0), discountAmount: (widget.vehicle != null ? PriceConverter.convertPrice(widget.vehicle!.hourlyPrice! - 0) : ''),
+                            tripType: 'day_wise', amount: PriceConverter.convertPrice(widget.vehicle?.dayWisePrice ?? 0), discountAmount: (widget.vehicle != null ? PriceConverter.convertPrice(widget.vehicle!.dayWisePrice! - dayWiseDiscount) : ''),
                             fareType: 'day', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
-                            isClockIcon: false, haveVehicle: widget.vehicle != null, dailyMinPrice: Get.find<SplashController>().configModel!.vehicleDayWiseMinPrice??0,
+                            isClockIcon: false, haveVehicle: widget.vehicle != null, dailyMinPrice: Get.find<SplashController>().configModel!.vehicleDayWiseMinPrice ?? 0,
                           ) : const SizedBox(),
                         ]),
                       ),
@@ -233,7 +236,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                       } else if(taxiLocationController.tripType == 'day_wise' && taxiLocationController.estimateDayController.text.isEmpty) {
                         showCustomSnackBar('please_enter_estimate_days'.tr);
                       } else if(taxiLocationController.tripType == 'day_wise' && double.parse(taxiLocationController.estimateDayController.text) <= 0) {
-                        hourNode.requestFocus();
+                        dayNode.requestFocus();
                         showCustomSnackBar('please_enter_valid_estimate_days'.tr);
                       } else {
                         if(widget.vehicle != null) {
@@ -256,11 +259,12 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
   Future<void> _addToCart(TaxiLocationController locationController, TaxiCartController taxiCartController, VehicleModel vehicle) async {
     CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
     CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
+    double? estimatedDay = double.tryParse(locationController.estimateDayController.text) ?? 0 * 24;
 
     CarCart cart = CarCart(
       vehicleId: vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
       pickupTime: DateConverter.formatDate(locationController.finalTripDateTime!),
-      rentalType: locationController.tripType, estimatedHour: locationController.estimateTimeController.text,
+      rentalType: locationController.tripType, estimatedHour: locationController.tripType == 'day_wise' ? estimatedDay.toStringAsFixed(2) : locationController.estimateTimeController.text,
       destinationTime: locationController.duration, distance: locationController.distance,
     );
 

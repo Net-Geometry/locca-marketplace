@@ -111,6 +111,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
           int totalVehicles = 0;
           double hourlyDiscount = 0;
           double distanceWiseDiscount = 0;
+          double dayWiseDiscount = 0;
 
           if(vehicle != null) {
             totalVehicles = vehicle.totalVehicles != 0 ? vehicle.totalVehicles! : 0;
@@ -119,6 +120,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
             distanceWiseDiscount = PriceConverter.calculation(vehicle.distancePrice!, discount, discountType, 1);
             hourlyDiscount = PriceConverter.calculation(vehicle.hourlyPrice!, discount, discountType, 1);
+            dayWiseDiscount = PriceConverter.calculation(vehicle.dayWisePrice!, discount, discountType, 1);
 
           }
 
@@ -221,20 +223,20 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                                 vehicle.tripDistance! ? TripTypeCard(
-                                  tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice??0, forTaxi: true), discountAmount: PriceConverter.convertPrice(vehicle.distancePrice! - distanceWiseDiscount, forTaxi: true), fareType: 'km', indicatorIcon: Icons.radio_button_off,
+                                  tripType: 'distance_wise', amount: PriceConverter.convertPrice(vehicle.distancePrice ?? 0, forTaxi: true), discountAmount: PriceConverter.convertPrice(vehicle.distancePrice! - distanceWiseDiscount, forTaxi: true), fareType: 'km', indicatorIcon: Icons.radio_button_off,
                                   isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
                                 ) : const SizedBox(),
                                 SizedBox(width: vehicle.tripDistance! && vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
 
                                 vehicle.tripHourly! ? TripTypeCard(
-                                  tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice??0, forTaxi: true),  discountAmount: PriceConverter.convertPrice(vehicle.hourlyPrice! - hourlyDiscount, forTaxi: true),
+                                  tripType: 'hourly', amount: PriceConverter.convertPrice(vehicle.hourlyPrice ?? 0, forTaxi: true),  discountAmount: PriceConverter.convertPrice(vehicle.hourlyPrice! - hourlyDiscount, forTaxi: true),
                                   fareType: 'hr', indicatorIcon: Icons.radio_button_checked,
                                   isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
                                 ) : const SizedBox(),
                                 SizedBox(width: vehicle.tripHourly! ? Dimensions.paddingSizeDefault : 0),
 
-                                true ? TripTypeCard(
-                                  tripType: 'per_day', amount: PriceConverter.convertPrice(0), discountAmount: PriceConverter.convertPrice(vehicle.hourlyPrice! - hourlyDiscount, forTaxi: true),
+                                vehicle.tripDayWise! ? TripTypeCard(
+                                  tripType: 'day_wise', amount: PriceConverter.convertPrice(vehicle.dayWisePrice ?? 0), discountAmount: PriceConverter.convertPrice(vehicle.dayWisePrice! - dayWiseDiscount, forTaxi: true),
                                   fareType: 'day', indicatorIcon: Icons.radio_button_checked,
                                   isVehicleDetailScene: false, isClockIcon: false, fromVehicleDetails: true, haveVehicle: true,
                                 ) : const SizedBox(),
@@ -313,6 +315,10 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                 double price = 0;
                 double priceWithoutDiscount = 0;
                 double discountPrice = 0;
+
+                double estimatedDay = 0;
+                estimatedDay = taxiCartController.carCartModel?.userData?.estimatedHours ?? 0 / 24;
+
                 if(isExistInCartPosition != -1) {
                   quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
                   cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
@@ -337,7 +343,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                         Text('${'estimated'.tr} (${taxiCartController.carCartModel?.userData?.rentalType == 'hourly'
-                            ? '${taxiCartController.carCartModel?.userData?.estimatedHours}${'hr'.tr}'
+                            ? '${taxiCartController.carCartModel?.userData?.estimatedHours}${'hr'.tr}' :
+                            taxiCartController.carCartModel?.userData?.rentalType == 'day_wise' ? '$estimatedDay ${'day'.tr}'
                             : '${taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0}${'km'.tr}' })',
                           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
                         ),
