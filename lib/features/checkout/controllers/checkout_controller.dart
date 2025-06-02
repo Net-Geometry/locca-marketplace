@@ -308,26 +308,23 @@ class CheckoutController extends GetxController implements GetxService {
     _distance = -1;
     Response response = await checkoutServiceInterface.getDistanceInMeter(originLatLng, destinationLatLng);
     try {
-      if (response.statusCode == 200 && response.body['status'] == 'OK') {
+      if (response.statusCode == 200 && response.statusText == 'OK') {
         if(isDuration){
           final String duration = response.body['duration'] as String;
           double parsedDuration = parseDuration(duration);
           _distance = parsedDuration / 3600;
         }else{
-          final double distanceMater = response.body['distanceMeters'] as double;
+          final double distanceMater = response.body['distanceMeters']?.toDouble();
           _distance = distanceMater / 1000;
         }
       } else {
         if(!isDuration) {
-          _distance = Geolocator.distanceBetween(
-            originLatLng.latitude, originLatLng.longitude, destinationLatLng.latitude, destinationLatLng.longitude,
-          ) / 1000;
+          _distance = Geolocator.distanceBetween(originLatLng.latitude, originLatLng.longitude, destinationLatLng.latitude, destinationLatLng.longitude) / 1000;
         }
       }
     } catch (e) {
       if(!isDuration) {
-        _distance = Geolocator.distanceBetween(originLatLng.latitude, originLatLng.longitude,
-            destinationLatLng.latitude, destinationLatLng.longitude) / 1000;
+        _distance = Geolocator.distanceBetween(originLatLng.latitude, originLatLng.longitude, destinationLatLng.latitude, destinationLatLng.longitude) / 1000;
       }
     }
     if(!fromDashboard) {

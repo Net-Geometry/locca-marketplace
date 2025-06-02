@@ -17,7 +17,6 @@ import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/rental_module/home/domain/models/vehicle_details_model.dart';
 import 'package:sixam_mart/features/rental_module/rental_cart_screen/controllers/taxi_cart_controller.dart';
 import 'package:sixam_mart/features/rental_module/rental_cart_screen/domain/models/car_cart_model.dart';
-import 'package:sixam_mart/features/rental_module/rental_location_screen/domain/models/distance_model.dart';
 import 'package:sixam_mart/features/rental_module/rental_location_screen/domain/services/taxi_location_service_interface.dart';
 import 'package:sixam_mart/features/rental_module/rental_location_screen/taxi_location_result_screen.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
@@ -791,17 +790,18 @@ class TaxiLocationController extends GetxController implements GetxService {
     _distance = -1;
     Response response = await taxiLocationServiceInterface.getDistanceInMeter(originLatLng, destinationLatLng);
     try {
-      if (response.statusCode == 200 && response.body['status'] == 'OK') {
+      if (response.statusCode == 200 && response.statusText == 'OK') {
         if(isDuration){
-          _distance = DistanceModel.fromJson(response.body).rows![0].elements![0].duration!.value! / 3600;
+          final String duration = response.body['duration'] as String;
+          double parsedDuration = parseDuration(duration);
+          _distance = parsedDuration / 3600;
         }else{
-          _distance = DistanceModel.fromJson(response.body).rows![0].elements![0].distance!.value! / 1000;
+          final double distanceMater = response.body['distanceMeters']?.toDouble();
+          _distance = distanceMater / 1000;
         }
       } else {
         if(!isDuration) {
-          _distance = Geolocator.distanceBetween(
-            originLatLng.latitude, originLatLng.longitude, destinationLatLng.latitude, destinationLatLng.longitude,
-          ) / 1000;
+          _distance = Geolocator.distanceBetween(originLatLng.latitude, originLatLng.longitude, destinationLatLng.latitude, destinationLatLng.longitude) / 1000;
         }
       }
     } catch (e) {
@@ -812,6 +812,10 @@ class TaxiLocationController extends GetxController implements GetxService {
     }
     update();
     return _distance;
+  }
+
+  double parseDuration(String duration) {
+    return double.tryParse(duration.replaceAll('s', '')) ?? 0.0;
   }
 
 }
