@@ -806,8 +806,7 @@ class TaxiLocationController extends GetxController implements GetxService {
       }
     } catch (e) {
       if(!isDuration) {
-        _distance = Geolocator.distanceBetween(originLatLng.latitude, originLatLng.longitude,
-            destinationLatLng.latitude, destinationLatLng.longitude) / 1000;
+        _distance = Geolocator.distanceBetween(originLatLng.latitude, originLatLng.longitude, destinationLatLng.latitude, destinationLatLng.longitude) / 1000;
       }
     }
     update();
