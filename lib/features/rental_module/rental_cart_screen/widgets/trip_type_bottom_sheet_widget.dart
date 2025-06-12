@@ -11,7 +11,6 @@ import 'package:sixam_mart/features/rental_module/rental_cart_screen/domain/mode
 import 'package:sixam_mart/features/rental_module/rental_cart_screen/domain/models/car_cart_model.dart';
 import 'package:sixam_mart/features/rental_module/widgets/trip_type_card.dart';
 import 'package:sixam_mart/features/rental_module/rental_cart_screen/widgets/trip_vehicle_list_dialog.dart';
-import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 class TripTypeBottomSheetWidget extends StatefulWidget {
@@ -31,7 +30,7 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
     super.initState();
 
     estimateTimeController.text = '${widget.userData != null && widget.userData!.estimatedHours != null && widget.userData!.estimatedHours! > 0 ? widget.userData!.estimatedHours! : ''}';
-    estimateDayController.text = '${widget.userData != null && widget.userData!.estimatedHours != null && widget.userData!.estimatedHours! > 0 ? widget.userData!.estimatedHours! /24 : ''}';
+    estimateDayController.text = widget.userData != null && widget.userData!.estimatedHours != null && widget.userData!.estimatedHours! > 0 ? (widget.userData!.estimatedHours! /24).toStringAsFixed(1) : '';
 
     if(widget.userData != null) {
       Get.find<TaxiCartController>().selectTripType(widget.userData?.rentalType??'hourly', willUpdate: false);
@@ -40,152 +39,147 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<TaxiLocationController>(
-        builder: (taxiLocationController) {
-        return GetBuilder<TaxiCartController>(
-            builder: (taxiCartController) {
-            return Container(
-              constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.7),
+    return GetBuilder<TaxiLocationController>(builder: (taxiLocationController) {
+      return GetBuilder<TaxiCartController>(builder: (taxiCartController) {
+        return Container(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.7),
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusLarge), topRight: Radius.circular(Dimensions.radiusLarge)),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Container(
+              margin: const EdgeInsets.only(top: 10),
+              width: 33, height: 4.0,
               decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusLarge), topRight: Radius.circular(Dimensions.radiusLarge)),
+                color: Theme.of(context).disabledColor, borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               ),
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Container(
-                  margin: const EdgeInsets.only(top: 10),
-                  width: 33, height: 4.0,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).disabledColor, borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            ),
+
+            //cross icon
+            Container(
+                padding: const EdgeInsets.only(right: 10),
+                alignment: Alignment.centerRight,
+                child: GestureDetector(
+                  onTap: () => Get.back(),
+                  child: Icon(Icons.close, size: 24, color: Colors.grey[300],),
+                )
+            ),
+
+            Text('edit_trip_type'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
+
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+            SizedBox(
+              height: 130,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                  TripTypeCard(
+                    tripType: 'distance_wise', distanceMinPrice: Get.find<SplashController>().configModel!.vehicleDistanceMinPrice??0, amount: '', discountAmount: '',
+                    fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
+                    fromCart: widget.userData != null,
                   ),
-                ),
+                  const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                //cross icon
-                Container(
-                    padding: const EdgeInsets.only(right: 10),
-                    alignment: Alignment.centerRight,
-                    child: GestureDetector(
-                      onTap: () => Get.back(),
-                      child: Icon(Icons.close, size: 24, color: Colors.grey[300],),
-                    )
-                ),
-
-                Text('edit_trip_type'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),),
-                const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                SizedBox(
-                  height: 130,
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-
-                      TripTypeCard(
-                        tripType: 'distance_wise', distanceMinPrice: Get.find<SplashController>().configModel!.vehicleDistanceMinPrice??0, amount: '', discountAmount: '',
-                        fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
-                        fromCart: widget.userData != null,
-                      ),
-                      const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                      TripTypeCard(
-                        tripType: 'hourly', hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice ?? 0, amount: '', discountAmount: '', fareType: 'hr',
-                        indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,
-                        fromCart: widget.userData != null,
-                      ),
-                      const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                      TripTypeCard(
-                        tripType: 'day_wise', dailyMinPrice: Get.find<SplashController>().configModel!.vehicleDayWiseMinPrice ?? 0, amount: '', discountAmount: '',
-                        fareType: 'day', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,
-                        fromCart: widget.userData != null,
-                      ),
-
-                    ]),
+                  TripTypeCard(
+                    tripType: 'hourly', hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice ?? 0, amount: '', discountAmount: '', fareType: 'hr',
+                    indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,
+                    fromCart: widget.userData != null,
                   ),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+                  const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                (widget.userData != null ? taxiCartController.tripType == 'hourly' : taxiLocationController.tripType == 'hourly') ? CustomTextField(
-                  controller: estimateTimeController,
-                  titleText: 'Ex: 5',
-                  inputType: TextInputType.number,
-                  labelText: 'estimate_time'.tr,
-                  isNumber: true,
-                ) : (widget.userData != null ? taxiCartController.tripType == 'day_wise' : taxiLocationController.tripType == 'day_wise') ? CustomTextField(
-                  controller: estimateDayController,
-                  titleText: 'Ex: 5',
-                  inputType: TextInputType.number,
-                  labelText: 'estimate_time'.tr,
-                  isNumber: true,
-                ) : const SizedBox(),
+                  TripTypeCard(
+                    tripType: 'day_wise', dailyMinPrice: Get.find<SplashController>().configModel!.vehicleDayWiseMinPrice ?? 0, amount: '', discountAmount: '',
+                    fareType: 'day', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false, isClockIcon: false,
+                    fromCart: widget.userData != null,
+                  ),
 
-                SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
-                    child: GetBuilder<TaxiCartController>(
-                      builder: (taxiCartController) {
-                        return !taxiCartController.isLoading ? Row(children: [
+                ]),
+              ),
+            ),
+            const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                          Expanded(
-                            child: CustomButton(
-                              buttonText: 'cancel'.tr,
-                              color: Theme.of(context).disabledColor,
-                              onPressed: ()=> Get.back(),
-                            ),
-                          ),
-                          const SizedBox(width: Dimensions.paddingSizeSmall),
+            (widget.userData != null ? taxiCartController.tripType == 'hourly' : taxiLocationController.tripType == 'hourly') ? CustomTextField(
+              controller: estimateTimeController,
+              titleText: 'Ex: 5',
+              inputType: TextInputType.number,
+              labelText: 'estimate_time'.tr,
+              isNumber: true,
+            ) : (widget.userData != null ? taxiCartController.tripType == 'day_wise' : taxiLocationController.tripType == 'day_wise') ? CustomTextField(
+              controller: estimateDayController,
+              titleText: 'Ex: 5',
+              inputType: TextInputType.number,
+              labelText: 'estimate_day'.tr,
+              isNumber: true,
+            ) : const SizedBox(),
 
-                          Expanded(
-                            child: CustomButton(
-                              buttonText: 'update'.tr,
-                              onPressed: () async {
-                                String tripType = widget.userData != null ? taxiCartController.tripType : taxiLocationController.tripType;
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
+                child: GetBuilder<TaxiCartController>(
+                  builder: (taxiCartController) {
+                    return !taxiCartController.isLoading ? Row(children: [
 
-                                if(tripType == 'hourly' && (estimateTimeController.text.isEmpty || double.parse(estimateTimeController.text) == 0)) {
-                                  showCustomSnackBar('please_enter_estimate_time'.tr, getXSnackBar: true);
-                                } else if(tripType == 'day_wise' && (estimateDayController.text.isEmpty || double.parse(estimateDayController.text) == 0)){
-                                  showCustomSnackBar('please_enter_estimate_days'.tr, getXSnackBar: true);
-                                } else {
-                                  bool isCartExistType = await CartHelper.checkTypeInCart(taxiCartController.cartList, tripType);
-                                  double? estimatedDay = double.tryParse(estimateDayController.text * 24);
+                      Expanded(
+                        child: CustomButton(
+                          buttonText: 'cancel'.tr,
+                          color: Theme.of(context).disabledColor,
+                          onPressed: ()=> Get.back(),
+                        ),
+                      ),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                                  CarCart cart = CarCart(
-                                    applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
-                                    rentalType: tripType,
-                                    estimatedHour: tripType == 'hourly' ? estimateTimeController.text : tripType == 'day_wise' ? estimatedDay.toString() : '${widget.userData!.estimatedHours??0}',
-                                  );
+                      Expanded(
+                        child: CustomButton(
+                          buttonText: 'update'.tr,
+                          onPressed: () async {
+                            String tripType = widget.userData != null ? taxiCartController.tripType : taxiLocationController.tripType;
 
-                                  if(isCartExistType) {
-                                    taxiCartController.updateUserData(cart: cart, userId: widget.userData!.id!).then((success) async {
-                                      if(success) {
-                                        await taxiCartController.getCarCartList();
-                                        Get.back();
-                                      }
-                                    });
-                                  } else {
+                            if(tripType == 'hourly' && (estimateTimeController.text.isEmpty || double.parse(estimateTimeController.text) == 0)) {
+                              showCustomSnackBar('please_enter_estimate_time'.tr, getXSnackBar: true);
+                            } else if(tripType == 'day_wise' && (estimateDayController.text.isEmpty || double.parse(estimateDayController.text) == 0)){
+                              showCustomSnackBar('please_enter_estimate_days'.tr, getXSnackBar: true);
+                            } else {
+                              bool isCartExistType = await CartHelper.checkTypeInCart(taxiCartController.cartList, tripType);
+                              double? estimatedDay = double.tryParse(estimateDayController.text * 24);
+
+                              CarCart cart = CarCart(
+                                applyMethod: true, distance: widget.userData!.distance, destinationTime: widget.userData!.destinationTime,
+                                rentalType: tripType,
+                                estimatedHour: tripType == 'hourly' ? estimateTimeController.text : tripType == 'day_wise' ? estimatedDay.toString() : '${widget.userData!.estimatedHours??0}',
+                              );
+
+                              if(isCartExistType) {
+                                taxiCartController.updateUserData(cart: cart, userId: widget.userData!.id!).then((success) async {
+                                  if(success) {
+                                    await taxiCartController.getCarCartList();
                                     Get.back();
-                                    Get.dialog(TripVehicleListDialog(rentalType: tripType, cart: cart, userId: widget.userData!.id!));
                                   }
+                                });
+                              } else {
+                                Get.back();
+                                Get.dialog(TripVehicleListDialog(rentalType: tripType, cart: cart, userId: widget.userData!.id!));
+                              }
 
-                                }
-                              },
-                            ),
-                          ),
+                            }
+                          },
+                        ),
+                      ),
 
-                        ]) : const Center(child: CircularProgressIndicator());
-                      }
-                    ),
-                  ),
+                    ]) : const Center(child: CircularProgressIndicator());
+                  }
                 ),
+              ),
+            ),
 
-              ]),
-            );
-          }
+          ]),
         );
-      }
-    );
+      });
+    });
   }
-
 }
