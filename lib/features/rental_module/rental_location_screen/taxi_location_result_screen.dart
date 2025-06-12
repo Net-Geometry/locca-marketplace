@@ -259,12 +259,12 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
   Future<void> _addToCart(TaxiLocationController locationController, TaxiCartController taxiCartController, VehicleModel vehicle) async {
     CartLocation pick = CartLocation(lat: locationController.fromAddress!.latitude, lng: locationController.fromAddress!.longitude, locationName: locationController.fromAddress!.address);
     CartLocation destination = CartLocation(lat: locationController.toAddress!.latitude, lng: locationController.toAddress!.longitude, locationName: locationController.toAddress!.address);
-    double? estimatedDay = double.tryParse(locationController.estimateDayController.text) ?? 0 * 24;
+    double? estimatedDay = (double.tryParse(locationController.estimateDayController.text) ?? 0) * 24;
 
     CarCart cart = CarCart(
       vehicleId: vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
       pickupTime: DateConverter.formatDate(locationController.finalTripDateTime!),
-      rentalType: locationController.tripType, estimatedHour: locationController.tripType == 'day_wise' ? estimatedDay.toStringAsFixed(2) : locationController.estimateTimeController.text,
+      rentalType: locationController.tripType, estimatedHour: locationController.tripType == 'day_wise' ? estimatedDay.toStringAsFixed(0) : locationController.estimateTimeController.text,
       destinationTime: locationController.duration, distance: locationController.distance,
     );
 

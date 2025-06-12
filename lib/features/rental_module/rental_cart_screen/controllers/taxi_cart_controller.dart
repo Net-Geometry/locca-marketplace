@@ -234,7 +234,7 @@ class TaxiCartController extends GetxController implements GetxService {
 
   void decideAddToCart(TaxiCartController taxiCartController, CarCart cart, VehicleModel vehicle, {String? selectedLocationRentalType, int? cartIndex, bool? isIncrement}) {
     String vehicleRentalType = '';
-    bool haveBothTripType = vehicle.tripHourly! && vehicle.tripDistance!;
+    bool haveBothTripType = vehicle.tripHourly! && vehicle.tripDistance! && vehicle.tripDayWise!;
     UserData? userData = taxiCartController.carCartModel!.userData!;
 
     vehicleRentalType = _configureType(vehicle);
@@ -342,6 +342,8 @@ class TaxiCartController extends GetxController implements GetxService {
   bool _checkVehicleRentalType(String type, VehicleModel vehicle) {
     if(type == 'hourly') {
       return vehicle.tripHourly!;
+    }else if(type == 'day_wise'){
+      return vehicle.tripDayWise!;
     } else {
       return vehicle.tripDistance!;
     }
@@ -351,7 +353,9 @@ class TaxiCartController extends GetxController implements GetxService {
     String type = '';
     if(vehicle.tripHourly!) {
       type = 'hourly';
-    } else if(vehicle.tripDistance!) {
+    }else if(vehicle.tripDayWise!) {
+      type = 'day_wise';
+    }  else if(vehicle.tripDistance!) {
       type = 'distance_wise';
     }
     return type;

@@ -163,7 +163,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                   '${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'
                       ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0
                       : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise'
-                      ? '${taxiCartController.carCartModel?.userData?.estimatedHours ?? 0 / 24}'
+                      ? '${(taxiCartController.carCartModel?.userData?.estimatedHours ?? 0) / 24}'
                       : taxiCartController.carCartModel?.userData?.estimatedHours??0}'
                       ' ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'? 'km'.tr : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise' ? 'day' : 'hrs'.tr}',
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),

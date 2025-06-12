@@ -62,6 +62,8 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
           bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
           String rentalType = taxiCartController.carCartModel!.userData!.rentalType!;
+
+          print('rental============Type: $rentalType');
           double tripCost = TaxiPriceHelper.calculateTripCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
 
           double productDiscountPrice = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, tripCost: tripCost, calculateProviderDiscount: false);
@@ -347,11 +349,21 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
               child: Column(children: [
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text(
+                  /*Text(
                     '${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'
                         ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0
                         : taxiCartController.carCartModel?.userData?.estimatedHours??0}'
                         ' ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'? 'km'.tr : 'hrs'.tr}',
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
+                  ),*/
+
+                  Text(
+                    '${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'
+                        ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0
+                        : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise'
+                        ? '${(taxiCartController.carCartModel?.userData?.estimatedHours ?? 0) / 24}'
+                        : taxiCartController.carCartModel?.userData?.estimatedHours??0}'
+                        ' ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'? 'km'.tr : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise' ? 'day' : 'hrs'.tr}',
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
                   ),
 

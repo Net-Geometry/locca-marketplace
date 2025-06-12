@@ -317,7 +317,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                 double discountPrice = 0;
 
                 double estimatedDay = 0;
-                estimatedDay = taxiCartController.carCartModel?.userData?.estimatedHours ?? 0 / 24;
+                estimatedDay = (taxiCartController.carCartModel?.userData?.estimatedHours ?? 0) / 24;
 
                 if(isExistInCartPosition != -1) {
                   quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
@@ -436,11 +436,12 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
 
       CartLocation pick = CartLocation(lat: taxiCartController.carCartModel!.userData!.pickupLocation!.lat, lng: taxiCartController.carCartModel!.userData!.pickupLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.pickupLocation!.locationName);
       CartLocation destination = CartLocation(lat: taxiCartController.carCartModel!.userData!.destinationLocation!.lat, lng: taxiCartController.carCartModel!.userData!.destinationLocation!.lng, locationName: taxiCartController.carCartModel!.userData!.destinationLocation!.locationName);
+      double? estimatedDay = (taxiCartController.carCartModel!.userData!.estimatedHours ?? 0) * 24;
 
       CarCart cart = CarCart(
         vehicleId: vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
         pickupTime: taxiCartController.carCartModel!.userData!.pickupTime,
-        rentalType: taxiCartController.carCartModel!.userData!.rentalType, estimatedHour: taxiCartController.carCartModel!.userData!.estimatedHours.toString(),
+        rentalType: taxiCartController.carCartModel!.userData!.rentalType, estimatedHour: taxiCartController.carCartModel!.userData!.rentalType == 'day_wise' ? estimatedDay.toStringAsFixed(0) : taxiCartController.carCartModel!.userData!.estimatedHours.toString(),
         destinationTime: taxiCartController.carCartModel!.userData!.destinationTime, distance: taxiCartController.carCartModel!.userData!.distance,
       );
 
@@ -460,10 +461,12 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
         locationName: Get.find<TaxiLocationController>().toAddress!.address,
       );
 
+      double? estimatedDay = (double.tryParse(Get.find<TaxiLocationController>().estimateDayController.text) ?? 0) * 24;
+
       CarCart cart = CarCart(
         vehicleId: vehicle.id, quantity: 1, pickupLocation: pick, destinationLocation: destination,
         pickupTime: DateConverter.formatDate(Get.find<TaxiLocationController>().finalTripDateTime!),
-        rentalType: Get.find<TaxiLocationController>().tripType, estimatedHour: Get.find<TaxiLocationController>().estimateTimeController.text,
+        rentalType: Get.find<TaxiLocationController>().tripType, estimatedHour: Get.find<TaxiLocationController>().tripType == 'day_wise' ? estimatedDay.toStringAsFixed(0) : Get.find<TaxiLocationController>().estimateTimeController.text,
         destinationTime: Get.find<TaxiLocationController>().duration, distance: Get.find<TaxiLocationController>().distance,
       );
 
