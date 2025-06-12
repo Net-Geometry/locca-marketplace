@@ -1535,5 +1535,6 @@
   "change_amount" : "Change Amount",
   "specify_the_amount_of_change_the_deliveryman_needs_to_bring_when_delivering_the_order" : "Specify the amount of change the deliveryman needs to bring when delivering the order.",
   "your_provided_phone_number_use_as_a_login_credential" : "Your provided phone number use as a login credential",
-  "get_your_recent_purchase_from_the_shop_you_recently_ordered": "Get your recent purchase from the shop you recently ordered"
+  "get_your_recent_purchase_from_the_shop_you_recently_ordered": "Get your recent purchase from the shop you recently ordered",
+  "total_day" : "Total Day"
 }

@@ -97,6 +97,14 @@ class TripStatusView extends StatelessWidget {
 
           Text(' - ${tripDetailsModel.estimatedHours}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black))
 
+        ]) : tripDetailsModel.tripType == 'day_wise' ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+
+          Icon(Icons.calendar_view_day, size: Dimensions.fontSizeExtraLarge, color: Colors.grey.shade600),
+
+          Text('total_day'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.6))),
+
+          Text(' - ${((tripDetailsModel.estimatedHours ?? 0) / 24).toStringAsFixed(2)}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.black))
+
         ]) : Row(mainAxisAlignment: MainAxisAlignment.center, children: [
 
           Icon(Icons.social_distance, size: Dimensions.fontSizeExtraLarge, color: Colors.grey.shade600),

@@ -114,7 +114,7 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
               controller: estimateDayController,
               titleText: 'Ex: 5',
               inputType: TextInputType.number,
-              labelText: 'estimate_day'.tr,
+              labelText: 'estimate_days'.tr,
               isNumber: true,
             ) : const SizedBox(),
 
