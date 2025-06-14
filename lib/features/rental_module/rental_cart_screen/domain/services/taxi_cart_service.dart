@@ -91,4 +91,9 @@ class TaxiCartService implements TaxiCartServiceInterface {
     return await taxiCartRepositoryInterface.applyTaxiCoupon(couponCode, providerId);
   }
 
+  @override
+  Future<Response> getTripTax({required double tripAmount, required String tripType, required int providerId, String? note, String? guestName, String? guestPhone, String? guestEmail, String? couponCode, required String scheduleTime, required bool isSchedule}) async {
+    return await taxiCartRepositoryInterface.getTripTax(tripAmount: tripAmount, tripType: tripType, providerId: providerId, note: note, guestName: guestName, guestPhone: guestPhone, guestEmail: guestEmail, couponCode: couponCode, scheduleTime: scheduleTime, isSchedule: isSchedule);
+  }
+
 }

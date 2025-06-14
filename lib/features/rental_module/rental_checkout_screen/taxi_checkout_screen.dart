@@ -47,23 +47,27 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
   double? _payableAmount = 0;
 
   @override
-  void initState() {
-    super.initState();
-
-    // Get.find<TaxiCartController>().removeCoupon();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout'.tr),
       body: GetBuilder<TaxiCartController>(builder: (taxiCartController) {
         return GetBuilder<TaxiLocationController>(builder: (taxiLocationController) {
 
-          bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
+          //bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
           String rentalType = taxiCartController.carCartModel!.userData!.rentalType!;
 
-          print('rental============Type: $rentalType');
+          int providerId = taxiCartController.cartList[0].provider!.id!;
+          String schedule = taxiCartController.carCartModel!.userData!.pickupTime!;
+
+          DateTime selectedTime = DateConverter.dateTimeStringToDate(schedule);
+          String scheduleTime = DateConverter.formatDate(selectedTime);
+
+          if(!DateConverter.isAfterCurrentDateTime(selectedTime)) {
+            selectedTime = DateTime.now();
+            scheduleTime = DateConverter.formatDate(DateTime.now());
+          }
+          bool isScheduled = !DateConverter.isSameDate(selectedTime);
+
           double tripCost = TaxiPriceHelper.calculateTripCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
 
           double productDiscountPrice = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, tripCost: tripCost, calculateProviderDiscount: false);
@@ -73,11 +77,23 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
           double couponDiscount = taxiCartController.couponDiscount;
           double subtotal = tripCost - tripDiscount - couponDiscount;
-          double vat = _calculateTax(taxIncluded: taxIncluded, orderAmount: subtotal, taxPercent: taxiCartController.cartList[0].provider!.tax);
+          //double vat = 0;
+
+          if(taxiCartController.isFirstTime){
+            taxiCartController.getTripTax(
+              tripAmount: subtotal, tripType: rentalType, providerId: providerId,
+              //note: noteTextController.text,
+              //guestName: guestNameTextEditingController.text, guestPhone: numberWithCountryCode, guestEmail: guestEmailController.text,
+              //couponCode: taxiCartController.couponCode,
+              scheduleTime: scheduleTime, isSchedule: isScheduled,
+            );
+          }
+          print('Trip_Tax: ${taxiCartController.tripTax}');
+          //double vat = _calculateTax(taxIncluded: taxIncluded, orderAmount: subtotal, taxPercent: taxiCartController.cartList[0].provider!.tax);
+
           double serviceFee = Get.find<SplashController>().configModel!.additionCharge??0;
-          double total = subtotal + (taxIncluded ? 0 : vat) + serviceFee;
-          int providerId = taxiCartController.cartList[0].provider!.id!;
-          String schedule = taxiCartController.carCartModel!.userData!.pickupTime!;
+          double total = subtotal + ((taxiCartController.taxIncluded == 1) ? 0 : taxiCartController.tripTax!) + serviceFee;
+
           if(_payableAmount != total && AuthHelper.isLoggedIn()) {
             _payableAmount = total;
             showCashBackSnackBar();
@@ -291,8 +307,8 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
                       child: BillDetailsWidget(
                         tripCost: tripCost, tripDiscountCost: tripDiscount, couponDiscountCost: couponDiscount,
-                        subtotal: subtotal, vat: vat, serviceFee: serviceFee,
-                        taxInclude: taxIncluded, taxPercent: taxiCartController.cartList[0].provider!.tax,
+                        subtotal: subtotal, vat: taxiCartController.tripTax!, serviceFee: serviceFee,
+                        taxInclude: (taxiCartController.taxIncluded == 1), taxPercent: taxiCartController.cartList[0].provider!.tax,
                       ),
                     ),
 
@@ -349,14 +365,6 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
               child: Column(children: [
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  /*Text(
-                    '${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'
-                        ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0
-                        : taxiCartController.carCartModel?.userData?.estimatedHours??0}'
-                        ' ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'? 'km'.tr : 'hrs'.tr}',
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
-                  ),*/
-
                   Text(
                     '${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'
                         ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0

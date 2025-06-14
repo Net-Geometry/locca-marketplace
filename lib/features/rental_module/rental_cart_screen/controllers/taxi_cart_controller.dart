@@ -40,6 +40,14 @@ class TaxiCartController extends GetxController implements GetxService {
   String _tripType = 'distance_wise';
   String get tripType => _tripType;
 
+  bool _isFirstTime = true;
+  bool get isFirstTime => _isFirstTime;
+
+  double? _tripTax = 0.0;
+  double? get tripTax => _tripTax;
+
+  int? _taxIncluded;
+  int? get taxIncluded => _taxIncluded;
 
   void selectTripType(String type, {bool willUpdate = true}) {
     _tripType = type;
@@ -230,6 +238,18 @@ class TaxiCartController extends GetxController implements GetxService {
     update();
 
     return success;
+  }
+
+  Future<void> getTripTax({required double tripAmount, required String tripType, required int providerId, String? note, String? guestName, String? guestPhone, String? guestEmail, String? couponCode, required String scheduleTime, required bool isSchedule}) async {
+    Response response = await taxiCartServiceInterface.getTripTax(tripAmount: tripAmount, tripType: tripType, providerId: providerId, note: note, guestName: guestName, guestPhone: guestPhone, guestEmail: guestEmail, couponCode: couponCode, scheduleTime: scheduleTime, isSchedule: isSchedule);
+    if(response.statusCode == 200) {
+      _isFirstTime = false;
+      _tripTax = double.tryParse(response.body['tax_amount'].toString()) ?? 0.0;
+      _taxIncluded = response.body['tax_included'];
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
   }
 
   void decideAddToCart(TaxiCartController taxiCartController, CarCart cart, VehicleModel vehicle, {String? selectedLocationRentalType, int? cartIndex, bool? isIncrement}) {

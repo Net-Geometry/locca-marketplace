@@ -14,6 +14,7 @@ class AppConstants {
   static const bool useReactWebsite = false;
 
   static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
+  //static const String baseUrl = 'http://192.168.50.73:8000';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
@@ -198,6 +199,7 @@ class AppConstants {
   static const String addTaxiReviewUri = '/api/v1/rental/user/review/add';
   static const String getPopularTaxiSuggestionUri = '/api/v1/rental/vehicle/popular-suggestion/';
   static const String getProviderBannerUri = '/api/v1/rental/banners';
+  static const String getTripTaxUri = '/api/v1/rental/user/trip/get-tax';
 
   /// Shared Key
   static const String theme = '6ammart_theme';
