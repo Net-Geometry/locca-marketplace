@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/business/domain/models/package_model.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart';
@@ -37,8 +38,8 @@ class StoreRegistrationService implements StoreRegistrationServiceInterface {
   }
 
   @override
-  Future<Response> registerStore(StoreBodyModel store, XFile? logo, XFile? cover) async {
-    return await storeRegistrationRepoInterface.registerStore(store, logo, cover);
+  Future<Response> registerStore(StoreBodyModel store, XFile? logo, XFile? cover, List<MultipartDocument> tinFiles) async {
+    return await storeRegistrationRepoInterface.registerStore(store, logo, cover, tinFiles);
   }
 
   @override

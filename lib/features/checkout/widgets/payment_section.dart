@@ -8,6 +8,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/features/checkout/widgets/payment_method_bottom_sheet.dart';
+
 class PaymentSection extends StatelessWidget {
   final int? storeId;
   final bool isCashOnDeliveryActive;
@@ -94,7 +95,7 @@ class PaymentSection extends StatelessWidget {
               child: Row(children: [
                 Builder(
                   builder: (context) {
-                    print('=======pay: ${checkoutController.paymentMethodIndex}==== ${checkoutController.isPartialPay}');
+                    //print('=======pay: ${checkoutController.paymentMethodIndex}==== ${checkoutController.isPartialPay}');
                     return Text(
                       checkoutController.paymentMethodIndex == 0 ? '${'cash_on_delivery'.tr} ${checkoutController.isPartialPay ? '(${'partial'.tr})' : ''}'
                           : checkoutController.paymentMethodIndex == 1 && !checkoutController.isPartialPay ? 'wallet_payment'.tr

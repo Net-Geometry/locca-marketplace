@@ -1,6 +1,9 @@
 import 'dart:convert';
-import 'package:flutter/foundation.dart';
+import 'dart:io';
+import 'package:path/path.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:get/get_connect/http/src/request/request.dart';
+import 'package:http_parser/http_parser.dart';
 import 'package:sixam_mart/api/api_checker.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/common/models/error_response.dart';
@@ -11,6 +14,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter/foundation.dart';
 
 class ApiClient extends GetxService {
   final String appBaseUrl;
@@ -112,7 +116,7 @@ class ApiClient extends GetxService {
     }
   }
 
-  Future<Response> postMultipartData(String uri, Map<String, String> body, List<MultipartBody> multipartBody, {Map<String, String>? headers, bool handleError = true}) async {
+  /*Future<Response> postMultipartData(String uri, Map<String, String> body, List<MultipartBody> multipartBody, {Map<String, String>? headers, bool handleError = true}) async {
     try {
       if(kDebugMode) {
         print('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
@@ -136,6 +140,47 @@ class ApiClient extends GetxService {
         }
       });
       request.fields.addAll(newBody);
+      http.Response response = await http.Response.fromStream(await request.send());
+      return handleResponse(response, uri, handleError);
+    } catch (e) {
+      return Response(statusCode: 1, statusText: noInternetMessage);
+    }
+  }*/
+
+  Future<Response> postMultipartData(String uri, Map<String, String> body, List<MultipartBody> multipartBody, {List<MultipartDocument>? multipartDocument, Map<String, String>? headers, bool handleError = true}) async {
+    try {
+      debugPrint('====> API Call: $uri\nHeader: $_mainHeaders');
+      debugPrint('====> API Body: $body with ${multipartBody.length} and multipart ${multipartDocument?.length}');
+      http.MultipartRequest request = http.MultipartRequest('POST', Uri.parse(appBaseUrl+uri));
+      request.headers.addAll(headers ?? _mainHeaders);
+      for(MultipartBody multipart in multipartBody) {
+        if(multipart.file != null) {
+          if(kIsWeb) {
+            Uint8List list = await multipart.file!.readAsBytes();
+            http.MultipartFile part = http.MultipartFile(
+              multipart.key, multipart.file!.readAsBytes().asStream(), list.length,
+              filename: basename(multipart.file!.path), contentType: MediaType('image', 'jpg'),
+            );
+            request.files.add(part);
+          }else {
+            File file = File(multipart.file!.path);
+            request.files.add(http.MultipartFile(
+              multipart.key, file.readAsBytes().asStream(), file.lengthSync(), filename: file.path.split('/').last,
+            ));
+          }
+        }
+      }
+
+      if(multipartDocument != null && multipartDocument.isNotEmpty){
+        for(MultipartDocument file in multipartDocument){
+          File other = File(file.file!.files.single.path!);
+          Uint8List list0 = await other.readAsBytes();
+          var part = http.MultipartFile(file.key, other.readAsBytes().asStream(), list0.length, filename: basename(other.path));
+          request.files.add(part);
+        }
+      }
+
+      request.fields.addAll(body);
       http.Response response = await http.Response.fromStream(await request.send());
       return handleResponse(response, uri, handleError);
     } catch (e) {
@@ -219,4 +264,10 @@ class MultipartBody {
   XFile? file;
 
   MultipartBody(this.key, this.file);
+}
+
+class MultipartDocument {
+  String key;
+  FilePickerResult? file;
+  MultipartDocument(this.key, this.file);
 }

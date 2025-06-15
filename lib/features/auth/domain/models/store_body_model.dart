@@ -2,7 +2,7 @@ import 'dart:convert';
 
 class StoreBodyModel {
   String? translation;
-  String? tax;
+  //String? tax;
   String? minDeliveryTime;
   String? maxDeliveryTime;
   String? lat;
@@ -21,7 +21,7 @@ class StoreBodyModel {
 
   StoreBodyModel({
     this.translation,
-    this.tax,
+    //this.tax,
     this.minDeliveryTime,
     this.maxDeliveryTime,
     this.lat,
@@ -41,7 +41,7 @@ class StoreBodyModel {
 
   StoreBodyModel.fromJson(Map<String, dynamic> json) {
     translation = json['translation'];
-    tax = json['tax'];
+    //tax = json['tax'];
     minDeliveryTime = json['min_delivery_time'];
     maxDeliveryTime = json['max_delivery_time'];
     lat = json['lat'];
@@ -64,7 +64,7 @@ class StoreBodyModel {
   Map<String, String> toJson() {
     final Map<String, String> data = <String, String>{};
     data['translations'] = translation!;
-    data['tax'] = tax!;
+    //data['tax'] = tax!;
     data['minimum_delivery_time'] = minDeliveryTime!;
     data['maximum_delivery_time'] = maxDeliveryTime!;
     data['latitude'] = lat!;

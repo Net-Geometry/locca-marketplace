@@ -1,6 +1,8 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/business/controllers/business_controller.dart';
 import 'package:sixam_mart/features/business/domain/models/package_model.dart';
@@ -113,6 +115,9 @@ class StoreRegistrationController extends GetxController implements GetxService 
 
   final List<int> _pickupZoneIdList = [];
   List<int> get pickupZoneIdList => _pickupZoneIdList;
+
+  final List<FilePickerResult> _tinFiles = [];
+  List<FilePickerResult>? get tinFiles => _tinFiles;
 
   void setSelectedPickupZone(String? zone, int? zoneId) {
     if (zone != null && zoneId != null) {
@@ -301,7 +306,19 @@ class StoreRegistrationController extends GetxController implements GetxService 
   Future<void> registerStore(StoreBodyModel storeBody) async {
     _isLoading = true;
     update();
-    Response? response = await storeRegistrationServiceInterface.registerStore(storeBody, _pickedLogo, _pickedCover);
+
+    List<FilePickerResult> tinFiles = [];
+
+    for (FilePickerResult element in _tinFiles) {
+      tinFiles.add(element);
+    }
+
+    List<MultipartDocument> document = [];
+    for (FilePickerResult result in tinFiles) {
+      document.add(MultipartDocument('documents[]', result));
+    }
+
+    Response? response = await storeRegistrationServiceInterface.registerStore(storeBody, _pickedLogo, _pickedCover, document);
     if(response.statusCode == 200) {
       Get.find<HomeController>().saveRegistrationSuccessfulSharedPref(true);
       int? storeId = response.body['store_id'];
@@ -314,7 +331,6 @@ class StoreRegistrationController extends GetxController implements GetxService 
           packageId: packageId,
         ));
       }
-      // Get.offAllNamed(RouteHelper.getBusinessPlanRoute(storeId, packageId));
     }
     _isLoading = false;
     update();
@@ -360,6 +376,39 @@ class StoreRegistrationController extends GetxController implements GetxService 
 
   void selectSubscriptionCard(int index){
     _activeSubscriptionIndex = index;
+    update();
+  }
+
+  Future<void> pickFiles() async {
+    FilePickerResult? result;
+
+    if(GetPlatform.isWeb){
+      result = await FilePicker.platform.pickFiles(
+        withReadStream: true,
+        allowMultiple: false,
+      );
+    }else{
+      result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png'],
+        allowMultiple: false,
+      );
+    }
+
+    if (result != null && result.files.isNotEmpty) {
+      for (var file in result.files) {
+        if (file.size > 2000000) {
+          showCustomSnackBar('please_upload_lower_size_file'.tr);
+        } else {
+          _tinFiles.add(result);
+        }
+      }
+      update();
+    }
+  }
+
+  void removeFile(int index) {
+    _tinFiles.removeAt(index);
     update();
   }
 

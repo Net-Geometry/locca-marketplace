@@ -214,6 +214,7 @@ class Images {
   static const String fireIcon = 'assets/image/fire.png';
   static const String orderPlaceHolder = 'assets/image/order_place_holder.png';
   static const String emailWithPhoneIcon = 'assets/image/email_with_phone.png';
+  static const String uploadIcon = 'assets/image/upload_icon.png';
 
   ///Svg images
   static const String referBg = 'assets/image/refer_bg.svg';

@@ -49,7 +49,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
 
   final List<TextEditingController> _nameController = [];
   final List<TextEditingController> _addressController = [];
-  final TextEditingController _vatController = TextEditingController();
+  //final TextEditingController _vatController = TextEditingController();
   final TextEditingController _fNameController = TextEditingController();
   final TextEditingController _lNameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
@@ -58,7 +58,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
   final TextEditingController _confirmPasswordController = TextEditingController();
   final List<FocusNode> _nameFocus = [];
   final List<FocusNode> _addressFocus = [];
-  final FocusNode _vatFocus = FocusNode();
+  //final FocusNode _vatFocus = FocusNode();
   final FocusNode _fNameFocus = FocusNode();
   final FocusNode _lNameFocus = FocusNode();
   final FocusNode _phoneFocus = FocusNode();
@@ -425,9 +425,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                               boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.1), spreadRadius: 1, blurRadius: 10, offset: const Offset(0, 1))],
                             ),
                             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeDefault),
-                            child: Column(children: [
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                              CustomTextField(
+                              /*CustomTextField(
                                 key: _storePrefScrollKey,
                                 titleText: 'write_vat_tax_amount'.tr,
                                 labelText: 'vat_tax'.tr,
@@ -444,6 +444,177 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                                 ),
                                 required: true,
                                 validator: (value) => ValidateCheck.validateEmptyText(value, "vendor_vat_tax_field_is_required".tr),
+                              ),*/
+                              Text('tin_certificate'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
+
+                              Text('vehicle_doc_format'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                              const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                              SizedBox(
+                                height: 70,
+                                child: GridView.builder(
+                                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 1, mainAxisExtent: 220,
+                                    mainAxisSpacing: 10, crossAxisSpacing: 10,
+                                  ),
+                                  scrollDirection: Axis.horizontal,
+                                  shrinkWrap: true,
+                                  itemCount: storeRegController.tinFiles!.length + 1,
+                                  itemBuilder: (context, index) {
+                                    if (index == storeRegController.tinFiles?.length) {
+                                      return InkWell(
+                                        onTap: () {
+                                          if ((storeRegController.tinFiles?.length)! < 6) {
+                                            storeRegController.pickFiles();
+                                          } else {
+                                            showCustomSnackBar('maximum_image_limit_is_6'.tr);
+                                          }
+                                        },
+                                        child: DottedBorder(
+                                          borderType: BorderType.RRect,
+                                          radius: const Radius.circular(Dimensions.radiusDefault),
+                                          dashPattern: const [8, 4],
+                                          strokeWidth: 1,
+                                          color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.2) : const Color(0xFFE5E5E5),
+                                          child: Container(
+                                            height: 70,
+                                            width: 220,
+                                            decoration: BoxDecoration(
+                                              color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.05) : const Color(0xFFFAFAFA),
+                                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                            ),
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              children: [
+                                                const SizedBox(width: Dimensions.paddingSizeSmall),
+                                                CustomAssetImageWidget(Images.uploadIcon, height: 40, width: 40, color: Get.isDarkMode ? Colors.grey : null),
+                                                const SizedBox(width: Dimensions.paddingSizeSmall),
+                                                RichText(
+                                                  textAlign: TextAlign.center,
+                                                  text: TextSpan(
+                                                    children: [
+                                                      TextSpan(
+                                                        text: 'click_to_upload'.tr,
+                                                        style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.blue),
+                                                      ),
+                                                      const TextSpan(text: '\n'),
+                                                      TextSpan(
+                                                        text: 'or_drag_and_drop'.tr,
+                                                        style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7)),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                    return DottedBorder(
+                                      borderType: BorderType.RRect,
+                                      radius: const Radius.circular(Dimensions.radiusDefault),
+                                      dashPattern: const [8, 4],
+                                      strokeWidth: 1,
+                                      color: const Color(0xFFE5E5E5),
+                                      child: SizedBox(
+                                        width: 220,
+                                        child: Stack(
+                                          children: [
+                                            Container(
+                                              padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                                              height: 70,
+                                              width: double.infinity,
+                                              decoration: BoxDecoration(
+                                                color: const Color(0xFFFAFAFA),
+                                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                              ),
+                                              child: Row(
+                                                children: [
+                                                  Flexible(
+                                                    child: Column(
+                                                      mainAxisAlignment: MainAxisAlignment.center,
+                                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                                      children: [
+                                                        Builder(
+                                                          builder: (context) {
+                                                            final filePath = storeRegController.tinFiles![index].paths[0];
+                                                            final fileName = filePath!.split('/').last.toLowerCase();
+
+                                                            if (fileName.endsWith('.pdf')) {
+                                                              // Show PDF preview
+                                                              return Row(
+                                                                children: [
+                                                                  const Icon(Icons.picture_as_pdf, size: 40, color: Colors.red),
+                                                                  const SizedBox(width: 10),
+                                                                  Expanded(
+                                                                    child: Text(
+                                                                      fileName,
+                                                                      overflow: TextOverflow.ellipsis,
+                                                                    ),
+                                                                  ),
+                                                                  const SizedBox(width: 35),
+                                                                ],
+                                                              );
+                                                            } else if (fileName.endsWith('.doc') || fileName.endsWith('.docx')) {
+                                                              // Show Word document preview
+                                                              return Row(
+                                                                children: [
+                                                                  const Icon(Icons.description, size: 40, color: Colors.blue),
+                                                                  const SizedBox(width: 10),
+                                                                  Expanded(
+                                                                    child: Text(
+                                                                      fileName,
+                                                                      overflow: TextOverflow.ellipsis,
+                                                                    ),
+                                                                  ),
+                                                                  const SizedBox(width: 35),
+                                                                ],
+                                                              );
+                                                            } else {
+                                                              // Show generic file preview
+                                                              return Row(
+                                                                children: [
+                                                                  const Icon(Icons.insert_drive_file, size: 40, color: Colors.grey),
+                                                                  const SizedBox(width: 10),
+                                                                  Expanded(
+                                                                    child: Text(
+                                                                      fileName,
+                                                                      overflow: TextOverflow.ellipsis,
+                                                                    ),
+                                                                  ),
+                                                                  const SizedBox(width: 35),
+                                                                ],
+                                                              );
+                                                            }
+                                                          },
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            Positioned(
+                                              right: 0,
+                                              top: 0,
+                                              child: InkWell(
+                                                onTap: () {
+                                                  storeRegController.removeFile(index);
+                                                },
+                                                child: const Padding(
+                                                  padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                                  child: Icon(Icons.delete_forever, color: Colors.red),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+
+                                  },
+                                ),
                               ),
                               const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
@@ -845,9 +1016,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
 
             Row(children: [
 
-              Expanded(child: Column(children: [
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                CustomTextField(
+                /*CustomTextField(
                   titleText: 'write_vat_tax_amount'.tr,
                   labelText: 'vat_tax'.tr,
                   controller: _vatController,
@@ -863,6 +1034,177 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   ),
                   required: true,
                   validator: (value) => ValidateCheck.validateEmptyText(value, "vendor_vat_tax_field_is_required".tr),
+                ),*/
+                Text('tin_certificate'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
+
+                Text('vehicle_doc_format'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                SizedBox(
+                  height: 70,
+                  child: GridView.builder(
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 1, mainAxisExtent: 220,
+                      mainAxisSpacing: 10, crossAxisSpacing: 10,
+                    ),
+                    scrollDirection: Axis.horizontal,
+                    shrinkWrap: true,
+                    itemCount: storeRegController.tinFiles!.length + 1,
+                    itemBuilder: (context, index) {
+                      if (index == storeRegController.tinFiles?.length) {
+                        return InkWell(
+                          onTap: () {
+                            if ((storeRegController.tinFiles?.length)! < 6) {
+                              storeRegController.pickFiles();
+                            } else {
+                              showCustomSnackBar('maximum_image_limit_is_6'.tr);
+                            }
+                          },
+                          child: DottedBorder(
+                            borderType: BorderType.RRect,
+                            radius: const Radius.circular(Dimensions.radiusDefault),
+                            dashPattern: const [8, 4],
+                            strokeWidth: 1,
+                            color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.2) : const Color(0xFFE5E5E5),
+                            child: Container(
+                              height: 70,
+                              width: 220,
+                              decoration: BoxDecoration(
+                                color: Get.isDarkMode ? Colors.white.withValues(alpha: 0.05) : const Color(0xFFFAFAFA),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  const SizedBox(width: Dimensions.paddingSizeSmall),
+                                  CustomAssetImageWidget(Images.uploadIcon, height: 40, width: 40, color: Get.isDarkMode ? Colors.grey : null),
+                                  const SizedBox(width: Dimensions.paddingSizeSmall),
+                                  RichText(
+                                    textAlign: TextAlign.center,
+                                    text: TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: 'click_to_upload'.tr,
+                                          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.blue),
+                                        ),
+                                        const TextSpan(text: '\n'),
+                                        TextSpan(
+                                          text: 'or_drag_and_drop'.tr,
+                                          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7)),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      }
+                      return DottedBorder(
+                        borderType: BorderType.RRect,
+                        radius: const Radius.circular(Dimensions.radiusDefault),
+                        dashPattern: const [8, 4],
+                        strokeWidth: 1,
+                        color: const Color(0xFFE5E5E5),
+                        child: SizedBox(
+                          width: 220,
+                          child: Stack(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                                height: 70,
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFFAFAFA),
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Flexible(
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Builder(
+                                            builder: (context) {
+                                              final filePath = storeRegController.tinFiles![index].paths[0];
+                                              final fileName = filePath!.split('/').last.toLowerCase();
+
+                                              if (fileName.endsWith('.pdf')) {
+                                                // Show PDF preview
+                                                return Row(
+                                                  children: [
+                                                    const Icon(Icons.picture_as_pdf, size: 40, color: Colors.red),
+                                                    const SizedBox(width: 10),
+                                                    Expanded(
+                                                      child: Text(
+                                                        fileName,
+                                                        overflow: TextOverflow.ellipsis,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 35),
+                                                  ],
+                                                );
+                                              } else if (fileName.endsWith('.doc') || fileName.endsWith('.docx')) {
+                                                // Show Word document preview
+                                                return Row(
+                                                  children: [
+                                                    const Icon(Icons.description, size: 40, color: Colors.blue),
+                                                    const SizedBox(width: 10),
+                                                    Expanded(
+                                                      child: Text(
+                                                        fileName,
+                                                        overflow: TextOverflow.ellipsis,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 35),
+                                                  ],
+                                                );
+                                              } else {
+                                                // Show generic file preview
+                                                return Row(
+                                                  children: [
+                                                    const Icon(Icons.insert_drive_file, size: 40, color: Colors.grey),
+                                                    const SizedBox(width: 10),
+                                                    Expanded(
+                                                      child: Text(
+                                                        fileName,
+                                                        overflow: TextOverflow.ellipsis,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(width: 35),
+                                                  ],
+                                                );
+                                              }
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Positioned(
+                                right: 0,
+                                top: 0,
+                                child: InkWell(
+                                  onTap: () {
+                                    storeRegController.removeFile(index);
+                                  },
+                                  child: const Padding(
+                                    padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                    child: Icon(Icons.delete_forever, color: Colors.red),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+
+                    },
+                  ),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeExtraOverLarge),
 
@@ -1241,7 +1583,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
               _fNameController.text = '';
               _lNameController.text = '';
               _lNameController.text = '';
-              _vatController.text = '';
+              //_vatController.text = '';
               _passwordController.text = '';
               _confirmPasswordController.text = '';
               for(int i =0; i< _nameController.length; i++ ){
@@ -1295,7 +1637,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 break;
               }
             }
-            String vat = _vatController.text.trim();
+            //String vat = _vatController.text.trim();
             String minTime = storeRegController.storeMinTime;
             String maxTime = storeRegController.storeMaxTime;
             String fName = _fNameController.text.trim();
@@ -1318,9 +1660,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 if(defaultDataNull) {
                   _scrollToKey(_storeInfoScrollKey);
                 }
-                if(vat.isEmpty){
+                /*if(vat.isEmpty){
                   _scrollToKey(_storePrefScrollKey);
-                }
+                }*/
                 if(_formKeyFirst!.currentState!.validate()){
                   if(defaultDataNull) {
                     showCustomSnackBar('enter_vendor_name'.tr);
@@ -1339,9 +1681,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   }else if(storeRegController.restaurantLocation == null) {
                     showCustomSnackBar('set_vendor_location'.tr);
                     _scrollToKey(_locationInfoScrollKey);
-                  }else if(vat.isEmpty) {
+                  }/*else if(vat.isEmpty) {
                     showCustomSnackBar('enter_vat_amount'.tr);
-                  }else if(minTime.isEmpty) {
+                  }*/else if(minTime.isEmpty) {
                     showCustomSnackBar('enter_minimum_delivery_time'.tr);
                   }else if(maxTime.isEmpty) {
                     showCustomSnackBar('enter_maximum_delivery_time'.tr);
@@ -1366,9 +1708,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                     showCustomSnackBar('please_select_zone'.tr);
                   }else if(storeRegController.selectedModuleIndex == -1) {
                     showCustomSnackBar('please_select_module_first'.tr);
-                  }else if(vat.isEmpty) {
+                  }/*else if(vat.isEmpty) {
                     showCustomSnackBar('enter_vat_amount'.tr);
-                  }else if(minTime.isEmpty) {
+                  }*/else if(minTime.isEmpty) {
                     showCustomSnackBar('enter_minimum_delivery_time'.tr);
                   }else if(maxTime.isEmpty) {
                     showCustomSnackBar('enter_maximum_delivery_time'.tr);
@@ -1423,7 +1765,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
               }
 
               storeRegController.registerStore(StoreBodyModel(
-                translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
+                translation: jsonEncode(translation), /*tax: vat,*/ minDeliveryTime: minTime,
                 maxDeliveryTime: maxTime, lat: storeRegController.restaurantLocation!.latitude.toString(), email: email,
                 lng: storeRegController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
                 password: password, zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id.toString(),
