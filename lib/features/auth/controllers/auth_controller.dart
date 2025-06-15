@@ -45,18 +45,6 @@ class AuthController extends GetxController implements GetxService {
 
   var countryDialCode= "+880";
 
-/*  Future<ResponseModel> registration(SignUpBodyModel signUpBody) async {
-    _isLoading = true;
-    update();
-    ResponseModel responseModel = await authServiceInterface.registration(signUpBody, Get.find<SplashController>().configModel!.customerVerification!);
-    if (responseModel.isSuccess && !Get.find<SplashController>().configModel!.customerVerification!) {
-      Get.find<ProfileController>().getUserInfo();
-    }
-    _isLoading = false;
-    update();
-    return responseModel;
-  }*/
-
   Future<ResponseModel> registration(SignUpBodyModel signUpBody) async {
     _isLoading = true;
     update();
@@ -94,17 +82,6 @@ class AuthController extends GetxController implements GetxService {
     update();
     return responseModel;
   }
-
-  /*Future<void> loginWithSocialMedia(SocialLogInBody socialLogInBody) async {
-    _isLoading = true;
-    update();
-    bool canNavigateToLocation = await authServiceInterface.loginWithSocialMedia(socialLogInBody, 60, Get.find<SplashController>().configModel!.customerVerification!);
-    if(canNavigateToLocation) {
-      Get.find<LocationController>().navigateToLocationScreen('sign-in');
-    }
-    _isLoading = false;
-    update();
-  }*/
 
   Future<ResponseModel> loginWithSocialMedia(SocialLogInBody socialLogInBody) async {
     _isLoading = true;
