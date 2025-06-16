@@ -123,25 +123,16 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
   }
 
   @override
-  Future<Response> getTripTax({required double tripAmount, required String tripType, required int providerId, String? note, String? guestName, String? guestPhone, String? guestEmail, String? couponCode, required String scheduleTime, required bool isSchedule}) async {
+  Future<Response> getTripTax({required double tripAmount, required String tripType, required int providerId, required String scheduleTime, required bool isSchedule}) async {
     Map<String, dynamic> data = {
       "trip_amount": tripAmount,
       "trip_type": tripType,
       "provider_id": providerId,
-      //"coupon_code": couponCode ?? '',
-      "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude??0,
-      "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude??0,
-      //"additional_note": note,
+      "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude ?? 0,
+      "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude ?? 0,
       "schedule_at": scheduleTime,
       "scheduled": isSchedule ? 1 : 0,
     };
-    /*if(!AuthHelper.isLoggedIn()) {
-      data.addAll({
-        "contact_person_name": guestName,
-        "contact_person_number": guestPhone,
-        "contact_person_email": guestEmail,
-      });
-    }*/
     Response response = await apiClient.postData('${AppConstants.getTripTaxUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', data);
     return response;
   }

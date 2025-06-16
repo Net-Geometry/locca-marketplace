@@ -53,7 +53,6 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
       body: GetBuilder<TaxiCartController>(builder: (taxiCartController) {
         return GetBuilder<TaxiLocationController>(builder: (taxiLocationController) {
 
-          //bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
           String rentalType = taxiCartController.carCartModel!.userData!.rentalType!;
 
           int providerId = taxiCartController.cartList[0].provider!.id!;
@@ -77,19 +76,10 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
           double couponDiscount = taxiCartController.couponDiscount;
           double subtotal = tripCost - tripDiscount - couponDiscount;
-          //double vat = 0;
 
           if(taxiCartController.isFirstTime){
-            taxiCartController.getTripTax(
-              tripAmount: subtotal, tripType: rentalType, providerId: providerId,
-              //note: noteTextController.text,
-              //guestName: guestNameTextEditingController.text, guestPhone: numberWithCountryCode, guestEmail: guestEmailController.text,
-              //couponCode: taxiCartController.couponCode,
-              scheduleTime: scheduleTime, isSchedule: isScheduled,
-            );
+            taxiCartController.getTripTax(tripAmount: subtotal, tripType: rentalType, providerId: providerId, scheduleTime: scheduleTime, isSchedule: isScheduled);
           }
-          print('Trip_Tax: ${taxiCartController.tripTax}');
-          //double vat = _calculateTax(taxIncluded: taxIncluded, orderAmount: subtotal, taxPercent: taxiCartController.cartList[0].provider!.tax);
 
           double serviceFee = Get.find<SplashController>().configModel!.additionCharge??0;
           double total = subtotal + ((taxiCartController.taxIncluded == 1) ? 0 : taxiCartController.tripTax!) + serviceFee;
@@ -102,256 +92,256 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
           return Column(children: [
             Expanded(
               child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(/*horizontal: Dimensions.paddingSizeLarge, */vertical: Dimensions.paddingSizeSmall),
-                  child: Column(children: [
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                child: Column(children: [
 
-                    //Selected Vehicle
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                      child: Column(children: [
+                  //Selected Vehicle
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                    child: Column(children: [
 
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                          Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                        Text('selected_vehicle'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
-                          CustomInkWell(
-                            onTap: ()=> Get.back(),
-                            radius: Dimensions.radiusSmall,
-                            child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
-                          ),
-                        ]),
-
-                        ListView.builder(
-                          itemCount: taxiCartController.cartList.length,
-                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemBuilder: (context, index) {
-                            return CheckoutVehicleCard(cart: taxiCartController.cartList[index]);
-                          },
+                        CustomInkWell(
+                          onTap: ()=> Get.back(),
+                          radius: Dimensions.radiusSmall,
+                          child: Image.asset(Images.taxiEditIcon, height: 20, width: 20),
                         ),
                       ]),
-                    ),
 
-                    Container(height: Dimensions.paddingSizeExtraSmall,
-                      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                      color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
-                    ),
-
-                    if(AuthHelper.isGuestLoggedIn())
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text('delivery_information'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor)),
-
-                          const SizedBox(height: Dimensions.paddingSizeLarge),
-                          CustomTextField(
-                            labelText: 'contact_person_name'.tr,
-                            titleText: 'write_name'.tr,
-                            inputType: TextInputType.name,
-                            controller: guestNameTextEditingController,
-                            focusNode: guestNameNode,
-                            nextFocus: guestNumberNode,
-                            capitalization: TextCapitalization.words,
-                            required: true,
-                          ),
-                          const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                          CustomTextField(
-                            labelText: 'contact_person_number'.tr,
-                            titleText: 'write_number'.tr,
-                            controller: guestNumberTextEditingController,
-                            focusNode: guestNumberNode,
-                            nextFocus: guestEmailNode,
-                            inputType: TextInputType.phone,
-                            isPhone: true,
-                            required: true,
-                            onCountryChanged: (CountryCode countryCode) {
-                              countryDialCode = countryCode.dialCode;
-                            },
-                            countryDialCode: CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code ?? Get.find<LocalizationController>().locale.countryCode,
-                          ),
-                          const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                          CustomTextField(
-                            titleText: 'enter_email'.tr,
-                            labelText: 'email'.tr,
-                            controller: guestEmailController,
-                            focusNode: guestEmailNode,
-                            inputAction: TextInputAction.done,
-                            inputType: TextInputType.emailAddress,
-                            prefixIcon: Icons.mail,
-                            required: true,
-                          ),
-                          const SizedBox(height: Dimensions.paddingSizeLarge),
-                        ]),
+                      ListView.builder(
+                        itemCount: taxiCartController.cartList.length,
+                        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          return CheckoutVehicleCard(cart: taxiCartController.cartList[index]);
+                        },
                       ),
+                    ]),
+                  ),
 
-                    if(AuthHelper.isLoggedIn())
-                      Column(children: [
+                  Container(height: Dimensions.paddingSizeExtraSmall,
+                    margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                    color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
+                  ),
 
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                          child: Column(children: [
-                            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-
-                              Text('promo_code'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-
-                              CustomInkWell(
-                                onTap: () {
-                                  Get.bottomSheet(
-                                    const CheckoutCouponBottomSheet(),
-                                    backgroundColor: Colors.transparent, isScrollControlled: true,
-                                  ).then((val) {
-                                    if(val != null) {
-                                      couponTextController.text = val;
-                                    }
-                                  });
-                                },
-                                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                child: Text('${'add_voucher'.tr} +', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey),),
-                              ),
-                            ]),
-
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-                              child: SizedBox(height: 46,
-                                child: TextField(
-                                  controller: couponTextController,
-                                  decoration: InputDecoration(
-                                    prefixIcon: Icon(Icons.discount_outlined, size: Dimensions.fontSizeLarge,),
-                                    hintText: 'enter_promo_code'.tr,
-                                    hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault),
-                                    filled: true,
-                                    suffixIcon: Padding(
-                                      padding: const EdgeInsets.all(5),
-                                      child: !taxiCartController.isCouponLoading ? taxiCartController.couponDiscount <= 0 ? ElevatedButton(
-                                        onPressed: () {
-                                          taxiCartController.applyTaxiCoupon(couponTextController.text, subtotal, providerId);
-                                        },
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: Theme.of(context).primaryColor,
-                                          foregroundColor: Colors.white,
-                                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(8),
-                                          ),
-                                        ),
-                                        child: Text(
-                                          'apply'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                        ),
-                                      ) : InkWell(
-                                        onTap: () {
-                                          couponTextController.text = '';
-                                          taxiCartController.removeCoupon(willUpdate: true);
-                                        },
-                                        child: const Icon(Icons.clear, color: Colors.red),
-                                      ) : const Padding(
-                                        padding: EdgeInsets.all(8.0),
-                                        child: SizedBox(height: 20, width: 20, child: CircularProgressIndicator()),
-                                      ),
-                                    ),
-                                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                      borderSide: BorderSide(color:  Colors.grey[300]!, width: 1,),
-                                    ),
-                                    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                      borderSide: BorderSide(color: Colors.grey[300]!, width: 1,),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                      borderSide: BorderSide(color: Colors.grey[400]!, width: 1.5,),
-                                    ),
-                                    contentPadding: const EdgeInsets.symmetric(horizontal: 13),
-                                  ),
-                                ),
-                              ),
-                            )
-                          ]),
-                        ),
-                      ]),
-
-                    Container(
-                      height: Dimensions.paddingSizeExtraSmall,
-                      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                      color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
-                    ),
-
-                    //Additional Notes
+                  if(AuthHelper.isGuestLoggedIn())
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('delivery_information'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor)),
 
-                        Text('additional_note'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
+                        CustomTextField(
+                          labelText: 'contact_person_name'.tr,
+                          titleText: 'write_name'.tr,
+                          inputType: TextInputType.name,
+                          controller: guestNameTextEditingController,
+                          focusNode: guestNameNode,
+                          nextFocus: guestNumberNode,
+                          capitalization: TextCapitalization.words,
+                          required: true,
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                        Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                          child: CustomTextField(
-                            controller: noteTextController,
-                            titleText: 'ex_please_provide_good_conditioned_vehicle'.tr,
-                            showLabelText: false,
-                            maxLines: 3,
-                            inputType: TextInputType.multiline,
-                            inputAction: TextInputAction.done,
-                            capitalization: TextCapitalization.sentences,
-                          ),
-                        )
+                        CustomTextField(
+                          labelText: 'contact_person_number'.tr,
+                          titleText: 'write_number'.tr,
+                          controller: guestNumberTextEditingController,
+                          focusNode: guestNumberNode,
+                          nextFocus: guestEmailNode,
+                          inputType: TextInputType.phone,
+                          isPhone: true,
+                          required: true,
+                          onCountryChanged: (CountryCode countryCode) {
+                            countryDialCode = countryCode.dialCode;
+                          },
+                          countryDialCode: CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code ?? Get.find<LocalizationController>().locale.countryCode,
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                        CustomTextField(
+                          titleText: 'enter_email'.tr,
+                          labelText: 'email'.tr,
+                          controller: guestEmailController,
+                          focusNode: guestEmailNode,
+                          inputAction: TextInputAction.done,
+                          inputType: TextInputType.emailAddress,
+                          prefixIcon: Icons.mail,
+                          required: true,
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
                       ]),
                     ),
 
-                    Container(
-                      height: Dimensions.paddingSizeExtraSmall,
-                      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                      color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
-                    ),
+                  if(AuthHelper.isLoggedIn())
+                    Column(children: [
 
-                    //Bill Details
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
-                      child: BillDetailsWidget(
-                        tripCost: tripCost, tripDiscountCost: tripDiscount, couponDiscountCost: couponDiscount,
-                        subtotal: subtotal, vat: taxiCartController.tripTax!, serviceFee: serviceFee,
-                        taxInclude: (taxiCartController.taxIncluded == 1), taxPercent: taxiCartController.cartList[0].provider!.tax,
-                      ),
-                    ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                        child: Column(children: [
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                    //Terms & Condition
-                    Container(height: 65,
-                      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                      color: Theme.of(context).primaryColor.withValues(alpha: 0.02),
-                      child: Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-                        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text('*', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),),
-                          const SizedBox(width: Dimensions.paddingSizeSmall),
+                            Text('promo_code'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
 
-                          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                            Text('by_placing_the_booking_you_are_agreed_to_the'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),),
-
-                            InkWell(
-                              onTap: (){
+                            CustomInkWell(
+                              onTap: () {
                                 Get.bottomSheet(
-                                  const CheckoutTermsAndCondition(),
+                                  const CheckoutCouponBottomSheet(),
                                   backgroundColor: Colors.transparent, isScrollControlled: true,
-                                );
+                                ).then((val) {
+                                  if(val != null) {
+                                    couponTextController.text = val;
+                                  }
+                                });
                               },
-                              child: Row(children: [
-                                Text('terms_and_conditions'.tr, style: robotoRegular.copyWith(
-                                  fontSize: Dimensions.fontSizeSmall,
-                                  color: Theme.of(context).primaryColor,
-                                  decoration: TextDecoration.underline,
-                                  decorationColor: Theme.of(context).primaryColor,
-                                  decorationThickness: 1.5, // Adjust thickness
-                                  height: 1.5,
-                                )),
-                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                              child: Text('${'add_voucher'.tr} +', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.grey),),
+                            ),
+                          ]),
 
-                                Icon(Icons.info_outline, color: Theme.of(context).primaryColor, size: Dimensions.fontSizeSmall,)
-                              ]),
-                            )
-                          ])
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                            child: SizedBox(height: 46,
+                              child: TextField(
+                                controller: couponTextController,
+                                decoration: InputDecoration(
+                                  prefixIcon: Icon(Icons.discount_outlined, size: Dimensions.fontSizeLarge,),
+                                  hintText: 'enter_promo_code'.tr,
+                                  hintStyle: robotoRegular.copyWith (color: Colors.grey[400], fontSize: Dimensions.fontSizeDefault),
+                                  filled: true,
+                                  suffixIcon: Padding(
+                                    padding: const EdgeInsets.all(5),
+                                    child: !taxiCartController.isCouponLoading ? taxiCartController.couponDiscount <= 0 ? ElevatedButton(
+                                      onPressed: () {
+                                        taxiCartController.applyTaxiCoupon(couponTextController.text, subtotal, providerId);
+                                      },
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Theme.of(context).primaryColor,
+                                        foregroundColor: Colors.white,
+                                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                      ),
+                                      child: Text(
+                                        'apply'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                      ),
+                                    ) : InkWell(
+                                      onTap: () {
+                                        couponTextController.text = '';
+                                        taxiCartController.removeCoupon(willUpdate: true);
+                                      },
+                                      child: const Icon(Icons.clear, color: Colors.red),
+                                    ) : const Padding(
+                                      padding: EdgeInsets.all(8.0),
+                                      child: SizedBox(height: 20, width: 20, child: CircularProgressIndicator()),
+                                    ),
+                                  ),
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                    borderSide: BorderSide(color:  Colors.grey[300]!, width: 1,),
+                                  ),
+                                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                    borderSide: BorderSide(color: Colors.grey[300]!, width: 1,),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                    borderSide: BorderSide(color: Colors.grey[400]!, width: 1.5,),
+                                  ),
+                                  contentPadding: const EdgeInsets.symmetric(horizontal: 13),
+                                ),
+                              ),
+                            ),
+                          )
                         ]),
                       ),
+                    ]),
+
+                  Container(
+                    height: Dimensions.paddingSizeExtraSmall,
+                    margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                    color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
+                  ),
+
+                  //Additional Notes
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                      Text('additional_note'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+
+                      Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                        child: CustomTextField(
+                          controller: noteTextController,
+                          titleText: 'ex_please_provide_good_conditioned_vehicle'.tr,
+                          showLabelText: false,
+                          maxLines: 3,
+                          inputType: TextInputType.multiline,
+                          inputAction: TextInputAction.done,
+                          capitalization: TextCapitalization.sentences,
+                        ),
+                      )
+                    ]),
+                  ),
+
+                  Container(
+                    height: Dimensions.paddingSizeExtraSmall,
+                    margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                    color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
+                  ),
+
+                  //Bill Details
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
+                    child: BillDetailsWidget(
+                      tripCost: tripCost, tripDiscountCost: tripDiscount, couponDiscountCost: couponDiscount,
+                      subtotal: subtotal, vat: taxiCartController.tripTax!, serviceFee: serviceFee,
+                      taxInclude: (taxiCartController.taxIncluded == 1), taxPercent: taxiCartController.cartList[0].provider!.tax,
                     ),
-                  ]),
-                ),
+                  ),
+
+                  //Terms & Condition
+                  Container(height: 65,
+                    margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                    color: Theme.of(context).primaryColor.withValues(alpha: 0.02),
+                    child: Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('*', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),),
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                          Text('by_placing_the_booking_you_are_agreed_to_the'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),),
+
+                          InkWell(
+                            onTap: (){
+                              Get.bottomSheet(
+                                const CheckoutTermsAndCondition(),
+                                backgroundColor: Colors.transparent, isScrollControlled: true,
+                              );
+                            },
+                            child: Row(children: [
+                              Text('terms_and_conditions'.tr, style: robotoRegular.copyWith(
+                                fontSize: Dimensions.fontSizeSmall,
+                                color: Theme.of(context).primaryColor,
+                                decoration: TextDecoration.underline,
+                                decorationColor: Theme.of(context).primaryColor,
+                                decorationThickness: 1.5, // Adjust thickness
+                                height: 1.5,
+                              )),
+                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                              Icon(Icons.info_outline, color: Theme.of(context).primaryColor, size: Dimensions.fontSizeSmall,)
+                            ]),
+                          )
+                        ])
+                      ]),
+                    ),
+                  ),
+                ]),
+              ),
             ),
 
             ExtraDiscountViewWidget(extraDiscount: extraDiscount),
@@ -426,16 +416,6 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
         });
       }),
     );
-  }
-
-  double _calculateTax({required bool taxIncluded, required double orderAmount, required double? taxPercent}) {
-    double tax = 0;
-    if(taxIncluded){
-      tax = orderAmount * taxPercent! /(100 + taxPercent);
-    }else{
-      tax = PriceConverter.calculation(orderAmount, taxPercent, 'percent', 1);
-    }
-    return PriceConverter.toFixed(tax);
   }
 
   Future<void> showCashBackSnackBar() async {

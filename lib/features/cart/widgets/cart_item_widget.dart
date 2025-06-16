@@ -40,7 +40,7 @@ class _CartItemWidgetState extends State<CartItemWidget> {
     double? endingPrice = _calculatePrice(item: widget.cart.item, isStartingPrice: false);
     String? variationText = _setupVariationText(cart: widget.cart).$1;
     String addOnText = _setupAddonsText(cart: widget.cart) ?? '';
-    double addonPrice = _calculateAddonPrice(widget.cart);
+    //double addonPrice = _calculateAddonPrice(widget.cart);
 
     int addonCount = widget.cart.addOnIds?.length ?? 0;
     int variationCount = _setupVariationText(cart: widget.cart).$2;
@@ -56,8 +56,6 @@ class _CartItemWidgetState extends State<CartItemWidget> {
     }
 
     double totalPrice = _calculatePriceWithVariation(cartModel: widget.cart, discount: discount, discountType: discountType);
-
-    print('====count: ${widget.cart.addOnIds?.length}');
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 0),
@@ -358,11 +356,8 @@ class _CartItemWidgetState extends State<CartItemWidget> {
           }
         }
       }
-      print('==food==price ==> ${cartModel.item?.name}: $price + ${_calculateAddonPrice(cartModel)} + ${PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType, isFoodVariation: true)! * cartModel.quantity!}');
+
       price = price + _calculateAddonPrice(cartModel) + (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType, isFoodVariation: true)! * cartModel.quantity!);
-      print('==food==price: $price');
-
-
 
     } else {
 

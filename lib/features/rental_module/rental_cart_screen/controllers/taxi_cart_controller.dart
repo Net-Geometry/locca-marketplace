@@ -240,8 +240,8 @@ class TaxiCartController extends GetxController implements GetxService {
     return success;
   }
 
-  Future<void> getTripTax({required double tripAmount, required String tripType, required int providerId, String? note, String? guestName, String? guestPhone, String? guestEmail, String? couponCode, required String scheduleTime, required bool isSchedule}) async {
-    Response response = await taxiCartServiceInterface.getTripTax(tripAmount: tripAmount, tripType: tripType, providerId: providerId, note: note, guestName: guestName, guestPhone: guestPhone, guestEmail: guestEmail, couponCode: couponCode, scheduleTime: scheduleTime, isSchedule: isSchedule);
+  Future<void> getTripTax({required double tripAmount, required String tripType, required int providerId, required String scheduleTime, required bool isSchedule}) async {
+    Response response = await taxiCartServiceInterface.getTripTax(tripAmount: tripAmount, tripType: tripType, providerId: providerId, scheduleTime: scheduleTime, isSchedule: isSchedule);
     if(response.statusCode == 200) {
       _isFirstTime = false;
       _tripTax = double.tryParse(response.body['tax_amount'].toString()) ?? 0.0;

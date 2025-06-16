@@ -25,9 +25,6 @@ class BillDetailsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-    print('vat======>> $vat');
-
     return Column(
       spacing: Dimensions.paddingSizeSmall, crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -70,13 +67,12 @@ class BillDetailsWidget extends StatelessWidget {
             Text(PriceConverter.convertPrice(subtotal, forTaxi: true), style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
-          Get.find<TaxiCartController>().taxIncluded == null ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          (Get.find<TaxiCartController>().taxIncluded == null || taxInclude!) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Row(mainAxisSize: MainAxisSize.min, children: [
               Text('vat'.tr, style: robotoRegular),
-              Text(' (${taxInclude! ? '${'included'.tr} $taxPercent%' : '$taxPercent%'})', style: robotoRegular),
             ]),
 
-            Text(' ${PriceConverter.convertPrice(vat, forTaxi: true)}', style: robotoRegular, textDirection: TextDirection.ltr),
+            Text('+ ${PriceConverter.convertPrice(vat, forTaxi: true)}', style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
           if(Get.find<SplashController>().configModel!.additionalChargeStatus!)

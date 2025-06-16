@@ -9,5 +9,5 @@ abstract class TaxiCartRepositoryInterface<CarCart> implements RepositoryInterfa
   Future<bool> clearTaxiCart({int? vehicleId, int? quantity, String? pickupTime, String? rentalType});
   Future<CarCartModel?> clearMultipleTaxiCart(List<int> ids);
   Future<TaxiCouponModel?> applyTaxiCoupon(String couponCode, int? providerId);
-  Future<Response> getTripTax({required double tripAmount, required String tripType, required int providerId, String? note, String? guestName, String? guestPhone, String? guestEmail, String? couponCode, required String scheduleTime, required bool isSchedule});
+  Future<Response> getTripTax({required double tripAmount, required String tripType, required int providerId, required String scheduleTime, required bool isSchedule});
 }

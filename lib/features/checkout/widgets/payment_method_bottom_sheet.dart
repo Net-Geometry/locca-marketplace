@@ -73,8 +73,8 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
-    bool isLoggedIn = AuthHelper.isLoggedIn();
-    bool isDesktop = ResponsiveHelper.isDesktop(context);
+    //bool isLoggedIn = AuthHelper.isLoggedIn();
+    //bool isDesktop = ResponsiveHelper.isDesktop(context);
 
     return SizedBox(
       width: 550,
