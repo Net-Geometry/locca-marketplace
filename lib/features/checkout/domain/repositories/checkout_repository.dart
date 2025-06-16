@@ -69,6 +69,8 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
       'order_note': note,
       'dm_tips': dmTips,
       'delivery_instruction': deliveryInstruction,
+      'payment_method': 'cash_on_delivery',
+      'order_type': 'delivery',
     };
     return await apiClient.postMultipartData(AppConstants.placePrescriptionOrderUri, body, orderAttachment, handleError: false);
   }
@@ -108,5 +110,10 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
     throw UnimplementedError();
   }
 
+  @override
+  Future<Response> getOrderTax(PlaceOrderBodyModel orderBody) async {
+    Response response = await apiClient.postData(AppConstants.getOrderTaxUri, orderBody.toJson());
+    return response;
+  }
   
 }

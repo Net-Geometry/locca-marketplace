@@ -78,7 +78,7 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
           double subtotal = tripCost - tripDiscount - couponDiscount;
 
           if(taxiCartController.isFirstTime){
-            taxiCartController.getTripTax(tripAmount: subtotal, tripType: rentalType, providerId: providerId, scheduleTime: scheduleTime, isSchedule: isScheduled);
+            taxiCartController.getTripTax(tripAmount: subtotal, tripType: rentalType, providerId: providerId, couponCode: '', scheduleTime: scheduleTime, isSchedule: isScheduled);
           }
 
           double serviceFee = Get.find<SplashController>().configModel!.additionCharge??0;
@@ -217,7 +217,9 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
                                     padding: const EdgeInsets.all(5),
                                     child: !taxiCartController.isCouponLoading ? taxiCartController.couponDiscount <= 0 ? ElevatedButton(
                                       onPressed: () {
-                                        taxiCartController.applyTaxiCoupon(couponTextController.text, subtotal, providerId);
+                                        taxiCartController.applyTaxiCoupon(couponTextController.text, subtotal, providerId).then((value) {
+                                          taxiCartController.getTripTax(tripAmount: subtotal, tripType: rentalType, providerId: providerId, couponCode: couponTextController.text, scheduleTime: scheduleTime, isSchedule: isScheduled);
+                                        });
                                       },
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: Theme.of(context).primaryColor,

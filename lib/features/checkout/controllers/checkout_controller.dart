@@ -5,6 +5,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/api/api_checker.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
@@ -139,6 +140,23 @@ class CheckoutController extends GetxController implements GetxService {
 
   double _exchangeAmount = 0;
   double get exchangeAmount => _exchangeAmount;
+
+  bool _isCreateAccount = false;
+  bool get isCreateAccount => _isCreateAccount;
+
+  bool _isFirstTime = true;
+  bool get isFirstTime => _isFirstTime;
+
+  double? _orderTax = 0.0;
+  double? get orderTax => _orderTax;
+
+  int? _taxIncluded;
+  int? get taxIncluded => _taxIncluded;
+
+  void updateFirstTime() {
+    _isFirstTime = true;
+    update();
+  }
 
   void setExchangeAmount(double value) {
     _exchangeAmount = value;
@@ -555,14 +573,23 @@ class CheckoutController extends GetxController implements GetxService {
     }
   }
 
-  bool _isCreateAccount = false;
-  bool get isCreateAccount => _isCreateAccount;
-
   void toggleCreateAccount({bool willUpdate = true}){
     _isCreateAccount = !_isCreateAccount;
     if(willUpdate) {
       update();
     }
+  }
+
+  Future<void> getOrderTax(PlaceOrderBodyModel placeOrderBody) async {
+    Response response = await checkoutServiceInterface.getOrderTax(placeOrderBody);
+    if(response.statusCode == 200) {
+      _isFirstTime = false;
+      _orderTax = double.tryParse(response.body['tax_amount'].toString()) ?? 0.0;
+      _taxIncluded = response.body['tax_included'];
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
   }
 
 }

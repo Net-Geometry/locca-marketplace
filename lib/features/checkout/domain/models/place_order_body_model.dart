@@ -49,23 +49,23 @@ class PlaceOrderBodyModel {
     required String paymentMethod,
     required int? storeId,
     required double? distance,
-    required String? scheduleAt,
+    String? scheduleAt,
     required double? discountAmount,
-    required double taxAmount,
+    double? taxAmount,
     required String orderNote,
-    required String? address,
+    String? address,
     required AddressModel? receiverDetails,
-    required String? latitude,
-    required String? longitude,
-    required int? senderZoneId,
-    required String contactPersonName,
-    required String? contactPersonNumber,
-    required String? addressType,
+    String? latitude,
+    String? longitude,
+    int? senderZoneId,
+    String? contactPersonName,
+    String? contactPersonNumber,
+    String? addressType,
     required String? parcelCategoryId,
     required String? chargePayer,
-    required String streetNumber,
-    required String house,
-    required String floor,
+    String? streetNumber,
+    String? house,
+    String? floor,
     required String dmTips,
     required String unavailableItemNote,
     required String deliveryInstruction,
@@ -73,7 +73,7 @@ class PlaceOrderBodyModel {
     required int partialPayment,
     required int guestId,
     required int isBuyNow,
-    required String? guestEmail,
+    String? guestEmail,
     required double? extraPackagingAmount,
     required int? createNewUser,
     required String? password,
@@ -232,8 +232,8 @@ class PlaceOrderBodyModel {
     if (_senderZoneId != null) {
       data['sender_zone_id'] = _senderZoneId.toString();
     }
-    data['contact_person_name'] = _contactPersonName!;
-    data['contact_person_number'] = _contactPersonNumber!;
+    data['contact_person_name'] = _contactPersonName ?? '';
+    data['contact_person_number'] = _contactPersonNumber ?? '';
     data['address_type'] = _addressType ?? '';
     if (_parcelCategoryId != null) {
       data['parcel_category_id'] = _parcelCategoryId!;

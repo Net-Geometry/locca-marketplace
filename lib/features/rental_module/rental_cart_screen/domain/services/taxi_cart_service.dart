@@ -92,8 +92,8 @@ class TaxiCartService implements TaxiCartServiceInterface {
   }
 
   @override
-  Future<Response> getTripTax({required double tripAmount, required String tripType, required int providerId, required String scheduleTime, required bool isSchedule}) async {
-    return await taxiCartRepositoryInterface.getTripTax(tripAmount: tripAmount, tripType: tripType, providerId: providerId, scheduleTime: scheduleTime, isSchedule: isSchedule);
+  Future<Response> getTripTax({required double tripAmount, required String tripType, required int providerId, String? couponCode, required String scheduleTime, required bool isSchedule}) async {
+    return await taxiCartRepositoryInterface.getTripTax(tripAmount: tripAmount, tripType: tripType, providerId: providerId, couponCode: couponCode, scheduleTime: scheduleTime, isSchedule: isSchedule);
   }
 
 }

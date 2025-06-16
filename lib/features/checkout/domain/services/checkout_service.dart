@@ -120,4 +120,9 @@ class CheckoutService implements CheckoutServiceInterface {
     return await checkoutRepositoryInterface.placePrescriptionOrder(storeId, distance, address, longitude, latitude, note, orderAttachment, dmTips, deliveryInstruction);
   }
 
+  @override
+  Future<Response> getOrderTax(PlaceOrderBodyModel placeOrderBody) async {
+    return await checkoutRepositoryInterface.getOrderTax(placeOrderBody);
+  }
+
 }

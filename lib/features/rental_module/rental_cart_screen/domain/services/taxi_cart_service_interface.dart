@@ -16,5 +16,5 @@ abstract class TaxiCartServiceInterface{
   int isExistInCart(List<Carts> cartList, int? vehicleID);
   Future<Response> updateUserData({required CarCart cart, required int userId});
   Future<TaxiCouponModel?> applyTaxiCoupon(String couponCode, int? providerId);
-  Future<Response> getTripTax({required double tripAmount, required String tripType, required int providerId, required String scheduleTime, required bool isSchedule});
+  Future<Response> getTripTax({required double tripAmount, required String tripType, required int providerId, String? couponCode, required String scheduleTime, required bool isSchedule});
 }

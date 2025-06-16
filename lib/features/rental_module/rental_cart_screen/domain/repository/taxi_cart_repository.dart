@@ -123,13 +123,14 @@ class TaxiCartRepository implements TaxiCartRepositoryInterface<CarCart>{
   }
 
   @override
-  Future<Response> getTripTax({required double tripAmount, required String tripType, required int providerId, required String scheduleTime, required bool isSchedule}) async {
+  Future<Response> getTripTax({required double tripAmount, required String tripType, required int providerId, String? couponCode, required String scheduleTime, required bool isSchedule}) async {
     Map<String, dynamic> data = {
       "trip_amount": tripAmount,
       "trip_type": tripType,
       "provider_id": providerId,
-      "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude ?? 0,
-      "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude ?? 0,
+      "coupon_code": couponCode ?? '',
+      "latitude": AddressHelper.getUserAddressFromSharedPref()?.latitude??0,
+      "longitude": AddressHelper.getUserAddressFromSharedPref()?.longitude??0,
       "schedule_at": scheduleTime,
       "scheduled": isSchedule ? 1 : 0,
     };

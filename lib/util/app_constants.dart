@@ -14,6 +14,7 @@ class AppConstants {
   static const bool useReactWebsite = false;
 
   //static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
+
   static const String baseUrl = 'http://192.168.50.73:8000';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
@@ -148,6 +149,7 @@ class AppConstants {
   static const String firebaseAuthVerify = '/api/v1/auth/firebase-verify-token';
   static const String personalInformationUri = '/api/v1/auth/update-info';
   static const String firebaseResetPassword = '/api/v1/auth/firebase-reset-password';
+  static const String getOrderTaxUri = '/api/v1/customer/order/get-Tax';
 
   ///Subscription
   static const String businessPlanUri = '/api/v1/vendor/business_plan';
