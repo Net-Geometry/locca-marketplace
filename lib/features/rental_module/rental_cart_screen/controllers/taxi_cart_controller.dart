@@ -252,6 +252,11 @@ class TaxiCartController extends GetxController implements GetxService {
     update();
   }
 
+  void updateFirstTime() {
+    _isFirstTime = true;
+    update();
+  }
+
   void decideAddToCart(TaxiCartController taxiCartController, CarCart cart, VehicleModel vehicle, {String? selectedLocationRentalType, int? cartIndex, bool? isIncrement}) {
     String vehicleRentalType = '';
     bool haveBothTripType = vehicle.tripHourly! && vehicle.tripDistance! && vehicle.tripDayWise!;

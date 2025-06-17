@@ -59,6 +59,8 @@ class TripVehicleListDialog extends StatelessWidget {
                     bool isExist = false;
                     if(rentalType == 'hourly') {
                       isExist = vehicle.tripHourly!;
+                    } else if(rentalType == 'day_wise') {
+                      isExist = vehicle.tripDayWise!;
                     } else {
                       isExist = vehicle.tripDistance!;
                     }
@@ -85,16 +87,16 @@ class TripVehicleListDialog extends StatelessWidget {
 
                             Text('${vehicle.name}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall)),
 
-                            Text('${vehicle.tripHourly! ? 'hourly'.tr : ''} ${vehicle.tripDistance! ? ', ${'distance_wise'.tr}' : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey.shade700),),
+                            Text('${vehicle.tripHourly! ? 'hourly'.tr : ''}, ${vehicle.tripDayWise! ? 'day_wise'.tr : ''} ${vehicle.tripDistance! ? ', ${'distance_wise'.tr}' : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.grey.shade700),),
 
                             Row(spacing: Dimensions.paddingSizeExtraSmall, children: [
                               Text(
-                                PriceConverter.convertPrice(vehicle.tripHourly! ? vehicle.hourlyPrice! : vehicle.distancePrice!, forTaxi: true),
+                                PriceConverter.convertPrice(vehicle.tripHourly! ? vehicle.hourlyPrice! : vehicle.tripDayWise! ? vehicle.dayWisePrice! : vehicle.distancePrice!, forTaxi: true),
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, decoration: TextDecoration.lineThrough, color: Theme.of(context).disabledColor, decorationColor: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5)),
                               ),
 
                               Text(
-                                PriceConverter.convertPrice(vehicle.tripHourly! ? (vehicle.hourlyPrice! - hourlyDiscount) : (vehicle.distancePrice! - distanceWiseDiscount), forTaxi: true),
+                                PriceConverter.convertPrice(vehicle.tripHourly! ? (vehicle.hourlyPrice! - hourlyDiscount) : vehicle.tripDayWise! ? (vehicle.dayWisePrice! - distanceWiseDiscount) : (vehicle.distancePrice! - distanceWiseDiscount), forTaxi: true),
                                 style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
                               ),
                             ]),
@@ -184,6 +186,8 @@ class TripVehicleListDialog extends StatelessWidget {
     List<int> ids = [];
     for (var cart in cartList) {
       if(rentalType == 'hourly' && !cart.vehicle!.tripHourly!) {
+        ids.add(cart.id!);
+      }else if(rentalType == 'day_wise' && !cart.vehicle!.tripDayWise!) {
         ids.add(cart.id!);
       } else if(!cart.vehicle!.tripDistance!){
         ids.add(cart.id!);

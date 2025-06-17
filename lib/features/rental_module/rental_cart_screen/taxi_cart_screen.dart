@@ -176,6 +176,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
                 child: CustomButton(
                   buttonText: 'proceed_to_checkout'.tr,
                   onPressed: () {
+                    taxiCartController.updateFirstTime();
                     Get.to(()=> const TaxiCheckoutScreen());
                   },
                 ),

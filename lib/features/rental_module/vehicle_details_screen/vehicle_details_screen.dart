@@ -121,7 +121,6 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
             distanceWiseDiscount = PriceConverter.calculation(vehicle.distancePrice!, discount, discountType, 1);
             hourlyDiscount = PriceConverter.calculation(vehicle.hourlyPrice!, discount, discountType, 1);
             dayWiseDiscount = PriceConverter.calculation(vehicle.dayWisePrice!, discount, discountType, 1);
-
           }
 
           return vehicle != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

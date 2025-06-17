@@ -32,8 +32,6 @@ class ItemCard extends StatelessWidget {
     double? discount = item.storeDiscount == 0 ? item.discount : item.storeDiscount;
     String? discountType = item.storeDiscount == 0 ? item.discountType : 'percent';
 
-    print('ItemCard: ${item.name} - Discount: $discount ${item.discount} || ${item.storeDiscount}, DiscountType: $discountType');
-
     return OnHover(
       isItem: true,
       child: Stack(children: [

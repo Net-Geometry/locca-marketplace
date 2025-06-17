@@ -6,7 +6,9 @@ class CartHelper{
     for (var cart in cartList) {
       if(rentalType == 'hourly') {
         status = cart.vehicle!.tripHourly!;
-      } else {
+      } else if(rentalType == 'day_wise') {
+        status = cart.vehicle!.tripDayWise!;
+      }else {
         status = cart.vehicle!.tripDistance!;
       }
       if(!status) {
