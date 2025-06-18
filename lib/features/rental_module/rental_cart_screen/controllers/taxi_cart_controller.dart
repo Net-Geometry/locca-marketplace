@@ -247,6 +247,7 @@ class TaxiCartController extends GetxController implements GetxService {
       _tripTax = double.tryParse(response.body['tax_amount'].toString()) ?? 0.0;
       _taxIncluded = response.body['tax_included'];
     } else {
+      _isFirstTime = false;
       ApiChecker.checkApi(response);
     }
     update();

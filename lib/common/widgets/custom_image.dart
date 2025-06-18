@@ -1,4 +1,3 @@
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -17,20 +16,18 @@ class CustomImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return AnimatedScale(
-      scale: isHovered ? 1.1 : 1.0, // Scale animation
+      scale: isHovered ? 1.1 : 1.0,
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
       child: kIsWeb ? Image.network(
-          image, height: height, width: width, fit: fit,
-          errorBuilder: (context, error, stackTrace) {
-            return Image.asset(
-              placeholder.isNotEmpty ? placeholder : (isNotification ? Images.notificationPlaceholder : Images.placeholder),
-              height: height, width: width, fit: fit,
-            );
-          })
-          : CachedNetworkImage(
+        image, height: height, width: width, fit: fit,
+        errorBuilder: (context, error, stackTrace) {
+          return Image.asset(
+            placeholder.isNotEmpty ? placeholder : (isNotification ? Images.notificationPlaceholder : Images.placeholder),
+            height: height, width: width, fit: fit,
+          );
+        }) : CachedNetworkImage(
         color: color,
         imageUrl: image, height: height, width: width, fit: fit,
         placeholder: (context, url) => Image.asset(

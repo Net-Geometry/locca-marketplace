@@ -124,7 +124,7 @@ class TaxiPriceHelper {
     return hourlyDiscount;
   }
 
-  static double getDiscountPrice(double providerDiscountPrice, double productDiscountPrice) {
+  static double getDiscountPrice(double providerDiscountPrice, double productDiscountPrice, double totalPrice) {
     double discountPrice = 0;
     if(providerDiscountPrice > productDiscountPrice) {
       discountPrice = providerDiscountPrice;
@@ -133,7 +133,7 @@ class TaxiPriceHelper {
     } else {
       discountPrice = productDiscountPrice;
     }
-    return discountPrice;
+    return discountPrice > totalPrice ? totalPrice : discountPrice;
   }
 
   static double getExtraDiscountPrice(double providerDiscountPrice, double productDiscountPrice) {

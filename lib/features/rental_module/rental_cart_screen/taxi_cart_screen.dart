@@ -55,7 +55,7 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
           double providerDiscountPrice = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, calculateProviderDiscount: true);
 
           extraDiscount = TaxiPriceHelper.getExtraDiscountPrice(providerDiscountPrice, productDiscountPrice);
-          discountPrice = TaxiPriceHelper.getDiscountPrice(providerDiscountPrice, productDiscountPrice);
+          discountPrice = TaxiPriceHelper.getDiscountPrice(providerDiscountPrice, productDiscountPrice, totalPrice);
 
         }
         totalPrice = totalPrice - discountPrice;
