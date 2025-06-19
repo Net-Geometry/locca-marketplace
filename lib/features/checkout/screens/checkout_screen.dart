@@ -216,7 +216,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             couponDiscount: couponDiscount, cartList: _cartList, referralDiscount: referralDiscount,
           );
 
-          if(checkoutController.isFirstTime){
+          if(checkoutController.isFirstTime || (couponController.discount! > 0 && !checkoutController.isFirstTime)){
 
             AddressModel? finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
 
@@ -917,7 +917,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     return PriceConverter.toFixed(orderAmount);
   }
 
-  double _calculateTax({required bool taxIncluded, required double orderAmount, required double? taxPercent}) {
+/*  double _calculateTax({required bool taxIncluded, required double orderAmount, required double? taxPercent}) {
     double tax = 0;
     if(taxIncluded){
       tax = orderAmount * taxPercent! /(100 + taxPercent);
@@ -925,7 +925,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       tax = PriceConverter.calculation(orderAmount, taxPercent, 'percent', 1);
     }
     return PriceConverter.toFixed(tax);
-  }
+  }*/
 
   double _calculateSubTotal({required double price, required double addOns, required double variations, required List<CartModel?>? cartList}) {
     double subTotal = 0;
