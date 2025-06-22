@@ -165,18 +165,21 @@ class _MyAppState extends State<MyApp> {
             transitionDuration: const Duration(milliseconds: 500),
             builder: (BuildContext context, widget) {
               return MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1)), child: Material(
-                child: Stack(children: [
+                child: SafeArea(
+                  top: false, bottom: GetPlatform.isAndroid,
+                  child: Stack(children: [
 
-                  widget!,
+                    widget!,
 
-                  GetBuilder<SplashController>(builder: (splashController){
-                    if(!splashController.savedCookiesData && !splashController.getAcceptCookiesStatus(splashController.configModel != null ? splashController.configModel!.cookiesText! : '')){
-                      return ResponsiveHelper.isWeb() ? const Align(alignment: Alignment.bottomCenter, child: CookiesView()) : const SizedBox();
-                    }else{
-                      return const SizedBox();
-                    }
-                  })
-                ]),
+                    GetBuilder<SplashController>(builder: (splashController){
+                      if(!splashController.savedCookiesData && !splashController.getAcceptCookiesStatus(splashController.configModel != null ? splashController.configModel!.cookiesText! : '')){
+                        return ResponsiveHelper.isWeb() ? const Align(alignment: Alignment.bottomCenter, child: CookiesView()) : const SizedBox();
+                      }else{
+                        return const SizedBox();
+                      }
+                    })
+                  ]),
+                ),
               ));
           },
           );
