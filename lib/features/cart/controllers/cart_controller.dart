@@ -110,8 +110,8 @@ class CartController extends GetxController implements GetxService {
     for (var cartModel in cartList) {
 
       isFoodVariation = ModuleHelper.getModuleConfig(cartModel.item!.moduleType).newVariation!;
-      double? discount = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discount : cartModel.item!.storeDiscount;
-      String? discountType = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discountType : 'percent';
+      double? discount = cartModel.item!.discount;
+      String? discountType = cartModel.item!.discountType;
 
       List<AddOns> addOnList = cartServiceInterface.prepareAddonList(cartModel);
 

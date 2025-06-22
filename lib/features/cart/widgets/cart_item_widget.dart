@@ -45,8 +45,8 @@ class _CartItemWidgetState extends State<CartItemWidget> {
     int addonCount = widget.cart.addOnIds?.length ?? 0;
     int variationCount = _setupVariationText(cart: widget.cart).$2;
 
-    double? discount = widget.cart.item!.storeDiscount == 0 ? widget.cart.item!.discount : widget.cart.item!.storeDiscount;
-    String? discountType = widget.cart.item!.storeDiscount == 0 ? widget.cart.item!.discountType : 'percent';
+    double? discount = widget.cart.item!.discount;
+    String? discountType = widget.cart.item!.discountType;
     String genericName = '';
 
     if(widget.cart.item!.genericName != null && widget.cart.item!.genericName!.isNotEmpty) {

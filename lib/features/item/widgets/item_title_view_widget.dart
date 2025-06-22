@@ -47,8 +47,8 @@ class ItemTitleViewWidget extends StatelessWidget {
       startingPrice = item!.price;
     }
 
-    double? discount = (Get.find<ItemController>().item!.availableDateStarts != null || Get.find<ItemController>().item!.storeDiscount == 0) ? Get.find<ItemController>().item!.discount : Get.find<ItemController>().item!.storeDiscount;
-    String? discountType = (Get.find<ItemController>().item!.availableDateStarts != null || Get.find<ItemController>().item!.storeDiscount == 0) ? Get.find<ItemController>().item!.discountType : 'percent';
+    double? discount = Get.find<ItemController>().item!.discount;
+    String? discountType = Get.find<ItemController>().item!.discountType;
 
     return ResponsiveHelper.isDesktop(context) ? GetBuilder<ItemController>(builder: (itemController){
       return Column(

@@ -201,9 +201,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           double price = _calculatePrice(store: checkoutController.store, cartList: _cartList);
           double addOns = _calculateAddonsPrice(store: checkoutController.store, cartList: _cartList);
           double variations = _calculateVariationPrice(store: checkoutController.store, cartList: _cartList, calculateWithoutDiscount: true);
-          double? discount = _calculateDiscount(
-            store: checkoutController.store, cartList: _cartList, price: price, addOns: addOns,
-          );
+          double? itemDiscountPrice = _calculateDiscountPrice(store: checkoutController.store, cartList: _cartList, price: price, addOns: addOns, calStoreDiscount: false);
+          double? storeDiscountPrice = _calculateDiscountPrice(store: checkoutController.store, cartList: _cartList, price: price, addOns: addOns, calStoreDiscount: true);
+          
+          print('itemDiscountPrice: $itemDiscountPrice, storeDiscountPrice: $storeDiscountPrice');
+          double extraDiscount = _getExtraDiscountPrice(storeDiscountPrice, itemDiscountPrice);
+          double? discount = _getDiscountPrice(storeDiscountPrice, itemDiscountPrice);
           double couponDiscount = PriceConverter.toFixed(couponController.discount!);
           //bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
 
@@ -388,7 +391,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         isPrescriptionRequired: isPrescriptionRequired, checkoutButton: _orderPlaceButton(
                           checkoutController, todayClosed, tomorrowClosed, orderAmount,
                           deliveryCharge, checkoutController.orderTax!, discount, total, maxCodOrderAmount, isPrescriptionRequired,
-                        ), referralDiscount: referralDiscount, variationPrice: isPassedVariationPrice ? variations : 0,
+                        ),
+                        referralDiscount: referralDiscount, variationPrice: isPassedVariationPrice ? variations : 0, extraDiscount: extraDiscount,
                       )),
                     ]),
                   ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -417,7 +421,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       isPrescriptionRequired: isPrescriptionRequired, checkoutButton: _orderPlaceButton(
                         checkoutController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge,
                       checkoutController.orderTax!, discount, total, maxCodOrderAmount, isPrescriptionRequired,
-                      ), referralDiscount: referralDiscount, variationPrice: isPassedVariationPrice ? variations : 0,
+                      ),
+                      referralDiscount: referralDiscount, variationPrice: isPassedVariationPrice ? variations : 0, extraDiscount: extraDiscount,
                     )
                   ]),
                 )),
@@ -831,18 +836,25 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     }
   }
 
-  double _calculateDiscount({required Store? store, required List<CartModel?>? cartList, required double price, required double addOns}) {
+  double _calculateDiscountPrice({required Store? store, required List<CartModel?>? cartList, required double price, required double addOns, required bool calStoreDiscount}) {
     double discount = 0;
     if (store != null && cartList != null) {
       for (var cartModel in cartList) {
         double? dis = (store.discount != null
             && DateConverter.isAvailable(store.discount!.startTime, store.discount!.endTime))
-            && cartModel!.item!.flashSale != 1
+            /*&& cartModel!.item!.flashSale != 1*/ && calStoreDiscount
             ? store.discount!.discount : cartModel!.item!.discount;
+
+        print('store discount: ${store.discount?.discount}, item discount: ${cartModel?.item!.discount}, flash sale: ${cartModel?.item!.flashSale}');
+
         String? disType = (store.discount != null
             && DateConverter.isAvailable(store.discount!.startTime, store.discount!.endTime))
-            && cartModel.item!.flashSale != 1
-            ? 'percent' : cartModel.item!.discountType;
+            /*&& cartModel!.item!.flashSale != 1*/ && calStoreDiscount
+            ? 'percent' : cartModel?.item!.discountType;
+
+        print('store discount type: ${store.discount?.discountType}, item discount type: ${cartModel!.item!.discountType}');
+
+
         if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
           double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
           discount = discount + d;
@@ -870,20 +882,46 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
             discount = discount + d;
           }
+        }
 
+      }
+    }
+
+    if(calStoreDiscount){
+      if (store != null && store.discount != null) {
+        if (store.discount!.maxDiscount != 0 && store.discount!.maxDiscount! < discount) {
+          discount = store.discount!.maxDiscount!;
+        }
+        if (store.discount!.minPurchase != 0 && store.discount!.minPurchase! > (price + addOns)) {
+          discount = 0;
         }
       }
     }
-
-    if (store != null && store.discount != null) {
-      if (store.discount!.maxDiscount != 0 && store.discount!.maxDiscount! < discount) {
-        discount = store.discount!.maxDiscount!;
-      }
-      if (store.discount!.minPurchase != 0 && store.discount!.minPurchase! > (price + addOns)) {
-        discount = 0;
-      }
-    }
     return PriceConverter.toFixed(discount);
+  }
+
+  double _getDiscountPrice(double storeDiscountPrice, double itemDiscountPrice) {
+    double discountPrice = 0;
+    if(storeDiscountPrice > itemDiscountPrice) {
+      discountPrice = storeDiscountPrice;
+    } else if(itemDiscountPrice > storeDiscountPrice) {
+      discountPrice = itemDiscountPrice;
+    } else {
+      discountPrice = itemDiscountPrice;
+    }
+    return discountPrice;
+  }
+
+  double _getExtraDiscountPrice(double storeDiscountPrice, double itemDiscountPrice) {
+    double extraDiscount = 0;
+    if(storeDiscountPrice > itemDiscountPrice) {
+      extraDiscount = storeDiscountPrice - itemDiscountPrice;
+    } else if(itemDiscountPrice > storeDiscountPrice) {
+      extraDiscount = 0;
+    } else {
+      extraDiscount = 0;
+    }
+    return extraDiscount;
   }
 
   double _calculateFoodVariationDiscount({required CartModel? cartModel}) {

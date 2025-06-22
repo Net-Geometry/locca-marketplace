@@ -29,8 +29,8 @@ class ItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double? discount = item.storeDiscount == 0 ? item.discount : item.storeDiscount;
-    String? discountType = item.storeDiscount == 0 ? item.discountType : 'percent';
+    double? discount = item.discount;
+    String? discountType = item.discountType;
 
     return OnHover(
       isItem: true,

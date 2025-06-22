@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/checkout/widgets/prescription_image_picker_widget.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
+import 'package:sixam_mart/features/rental_module/common/widgets/extra_discount_view_widget.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/common/models/config_model.dart';
@@ -39,12 +40,13 @@ class BottomSection extends StatelessWidget {
   final bool isPrescriptionRequired;
   final double referralDiscount;
   final double variationPrice;
+  final double extraDiscount;
 
   const BottomSection({super.key, required this.checkoutController, required this.total, required this.module, required this.subTotal,
     required this.discount, required this.couponController, required this.taxIncluded, required this.tax,
     required this.deliveryCharge, required this.todayClosed, required this.tomorrowClosed,
     required this.orderAmount, this.maxCodOrderAmount, this.storeId, this.taxPercent, required this.price,
-    required this.addOns, this.checkoutButton, required this.isPrescriptionRequired, required this.referralDiscount, required this.variationPrice});
+    required this.addOns, this.checkoutButton, required this.isPrescriptionRequired, required this.referralDiscount, required this.variationPrice, required this.extraDiscount});
 
   @override
   Widget build(BuildContext context) {
@@ -89,8 +91,11 @@ class BottomSection extends StatelessWidget {
             PrescriptionImagePickerWidget(checkoutController: checkoutController, storeId: storeId, isPrescriptionRequired: isPrescriptionRequired),
 
             const CheckoutCondition(),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
 
-            const SizedBox(height: Dimensions.paddingSizeLarge),
+            ExtraDiscountViewWidget(extraDiscount: extraDiscount),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
+
             ResponsiveHelper.isDesktop(context) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.start, children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,17 +103,15 @@ class BottomSection extends StatelessWidget {
                   Row(
                     children: [
                       Text( 'total_amount'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
-                      storeId == null ? const SizedBox()
-                          : Text(
-                          'Once_your_order_is_confirmed_you_will_receive'.tr,
-                          style: robotoRegular.copyWith(
-                              fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).disabledColor,
-                          ),
+                      storeId == null ? const SizedBox() : Text(
+                        'Once_your_order_is_confirmed_you_will_receive'.tr,
+                        style: robotoRegular.copyWith(
+                            fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).disabledColor,
+                        ),
                       ),
                     ],
                   ),
-                  storeId == null ? const SizedBox()
-                      : Text(
+                  storeId == null ? const SizedBox() : Text(
                     'a_notification_with_your_bill_total'.tr,
                     style: robotoRegular.copyWith(
                       fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).disabledColor,

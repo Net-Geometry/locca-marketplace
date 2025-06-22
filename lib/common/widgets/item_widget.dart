@@ -63,8 +63,8 @@ class ItemWidget extends StatelessWidget {
       discountType = store!.discount != null ? store!.discount!.discountType : 'percent';
       isAvailable = store!.open == 1 && store!.active!;
     }else {
-      discount = (item!.storeDiscount == 0 || isCampaign) ? item!.discount : item!.storeDiscount;
-      discountType = (item!.storeDiscount == 0 || isCampaign) ? item!.discountType : 'percent';
+      discount = item!.discount;
+      discountType = item!.discountType;
       isAvailable = DateConverter.isAvailable(item!.availableTimeStarts, item!.availableTimeEnds);
     }
 

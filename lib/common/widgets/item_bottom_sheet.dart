@@ -84,9 +84,9 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
         double? price = widget.item!.price;
         double variationPrice = 0;
         Variation? variation;
-        double? initialDiscount = (widget.isCampaign || widget.item!.storeDiscount == 0) ? widget.item!.discount : widget.item!.storeDiscount;
-        double? discount = (widget.isCampaign || widget.item!.storeDiscount == 0) ? widget.item!.discount : widget.item!.storeDiscount;
-        String? discountType = (widget.isCampaign || widget.item!.storeDiscount == 0) ? widget.item!.discountType : 'percent';
+        double? initialDiscount = widget.item!.discount;
+        double? discount = widget.item!.discount;
+        String? discountType = widget.item!.discountType;
         int? stock = widget.item!.stock ?? 0;
 
         if(discountType == 'amount'){

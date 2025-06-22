@@ -28,8 +28,8 @@ class ReviewItemCard extends StatelessWidget {
     bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
     bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
 
-    double? discount = item?.storeDiscount == 0 ? item?.discount : item?.storeDiscount;
-    String? discountType = item?.storeDiscount == 0 ? item?.discountType : 'percent';
+    double? discount = item?.discount;
+    String? discountType = item?.discountType;
 
     return TextHover(
       builder: (hovered) {

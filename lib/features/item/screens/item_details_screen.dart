@@ -139,12 +139,12 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                         const SizedBox(height: 20),
 
                         Builder(
-                            builder: (context) {
-                              return ItemTitleViewWidget(
-                                item: itemController.item, inStorePage: widget.inStorePage, isCampaign: itemController.item!.availableDateStarts != null,
-                                inStock: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0),
-                              );
-                            }
+                          builder: (context) {
+                            return ItemTitleViewWidget(
+                              item: itemController.item, inStorePage: widget.inStorePage, isCampaign: itemController.item!.availableDateStarts != null,
+                              inStock: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0),
+                            );
+                          }
                         ),
                         const Divider(height: 20, thickness: 2),
 
