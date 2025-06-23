@@ -86,8 +86,8 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                 }
               }
 
-              double? discount = (itemController.item!.availableDateStarts != null || itemController.item!.storeDiscount == 0) ? itemController.item!.discount : itemController.item!.storeDiscount;
-              String? discountType = (itemController.item!.availableDateStarts != null || itemController.item!.storeDiscount == 0) ? itemController.item!.discountType : 'percent';
+              double? discount = itemController.item!.discount;
+              String? discountType = itemController.item!.discountType;
               double priceWithDiscount = PriceConverter.convertWithDiscount(price, discount, discountType)!;
               double priceWithQuantity = priceWithDiscount * itemController.quantity!;
               double addonsCost = 0;

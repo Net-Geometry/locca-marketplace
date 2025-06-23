@@ -219,91 +219,93 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             couponDiscount: couponDiscount, cartList: _cartList, referralDiscount: referralDiscount,
           );
 
-          if(checkoutController.isFirstTime || (couponController.discount! > 0 && !checkoutController.isFirstTime)){
+          Future.delayed(const Duration(milliseconds: 100), () {
+            if(checkoutController.isFirstTime || (couponController.discount! > 0 && !checkoutController.isFirstTime)){
 
-            AddressModel? finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
+              AddressModel? finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
 
-            if(isGuestLogIn && checkoutController.orderType == 'take_away') {
-              String number = checkoutController.countryDialCode! + guestContactPersonNumberController.text;
-              finalAddress = AddressModel(contactPersonName: guestContactPersonNameController.text, contactPersonNumber: number,
-                address: AddressHelper.getUserAddressFromSharedPref()!.address!, latitude: AddressHelper.getUserAddressFromSharedPref()!.latitude,
-                longitude: AddressHelper.getUserAddressFromSharedPref()!.longitude, zoneId: AddressHelper.getUserAddressFromSharedPref()!.zoneId,
-                email: guestEmailController.text,
-              );
-            }
+              if(isGuestLogIn && checkoutController.orderType == 'take_away') {
+                String number = checkoutController.countryDialCode! + guestContactPersonNumberController.text;
+                finalAddress = AddressModel(contactPersonName: guestContactPersonNameController.text, contactPersonNumber: number,
+                  address: AddressHelper.getUserAddressFromSharedPref()!.address!, latitude: AddressHelper.getUserAddressFromSharedPref()!.latitude,
+                  longitude: AddressHelper.getUserAddressFromSharedPref()!.longitude, zoneId: AddressHelper.getUserAddressFromSharedPref()!.zoneId,
+                  email: guestEmailController.text,
+                );
+              }
 
-            if(!isGuestLogIn && finalAddress!.contactPersonNumber == 'null'){
-              finalAddress.contactPersonNumber = Get.find<ProfileController>().userInfoModel!.phone;
-            }
+              if(!isGuestLogIn && finalAddress!.contactPersonNumber == 'null'){
+                finalAddress.contactPersonNumber = Get.find<ProfileController>().userInfoModel!.phone;
+              }
 
-            if(widget.storeId == null){
+              if(widget.storeId == null){
 
-              List<OnlineCart> carts = [];
-              for (int index = 0; index < _cartList!.length; index++) {
-                CartModel cart = _cartList![index]!;
-                List<int?> addOnIdList = [];
-                List<int?> addOnQtyList = [];
-                for (var addOn in cart.addOnIds!) {
-                  addOnIdList.add(addOn.id);
-                  addOnQtyList.add(addOn.quantity);
-                }
+                List<OnlineCart> carts = [];
+                for (int index = 0; index < _cartList!.length; index++) {
+                  CartModel cart = _cartList![index]!;
+                  List<int?> addOnIdList = [];
+                  List<int?> addOnQtyList = [];
+                  for (var addOn in cart.addOnIds!) {
+                    addOnIdList.add(addOn.id);
+                    addOnQtyList.add(addOn.quantity);
+                  }
 
-                List<OrderVariation> variations = [];
-                if(Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation!) {
-                  for(int i=0; i<cart.item!.foodVariations!.length; i++) {
-                    if(cart.foodVariations![i].contains(true)) {
-                      variations.add(OrderVariation(name: cart.item!.foodVariations![i].name, values: OrderVariationValue(label: [])));
-                      for(int j=0; j<cart.item!.foodVariations![i].variationValues!.length; j++) {
-                        if(cart.foodVariations![i][j]!) {
-                          variations[variations.length-1].values!.label!.add(cart.item!.foodVariations![i].variationValues![j].level);
+                  List<OrderVariation> variations = [];
+                  if(Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation!) {
+                    for(int i=0; i<cart.item!.foodVariations!.length; i++) {
+                      if(cart.foodVariations![i].contains(true)) {
+                        variations.add(OrderVariation(name: cart.item!.foodVariations![i].name, values: OrderVariationValue(label: [])));
+                        for(int j=0; j<cart.item!.foodVariations![i].variationValues!.length; j++) {
+                          if(cart.foodVariations![i][j]!) {
+                            variations[variations.length-1].values!.label!.add(cart.item!.foodVariations![i].variationValues![j].level);
+                          }
                         }
                       }
                     }
                   }
+                  carts.add(OnlineCart(
+                    cart.id, cart.item!.id, cart.isCampaign! ? cart.item!.id : null,
+                    cart.discountedPrice.toString(), '',
+                    Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? null : cart.variation,
+                    Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? variations : null,
+                    cart.quantity, addOnIdList, cart.addOns, addOnQtyList, 'Item', itemType: !widget.fromCart ? "AppModelsItemCampaign" : null,
+                  ));
                 }
-                carts.add(OnlineCart(
-                  cart.id, cart.item!.id, cart.isCampaign! ? cart.item!.id : null,
-                  cart.discountedPrice.toString(), '',
-                  Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? null : cart.variation,
-                  Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? variations : null,
-                  cart.quantity, addOnIdList, cart.addOns, addOnQtyList, 'Item', itemType: !widget.fromCart ? "AppModelsItemCampaign" : null,
-                ));
-              }
 
-              PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
-                cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: checkoutController.distance,
-                /*scheduleAt: !checkoutController.store!.scheduleOrder! ? null : (checkoutController.selectedDateSlot == 0
+                PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
+                  cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: checkoutController.distance,
+                  /*scheduleAt: !checkoutController.store!.scheduleOrder! ? null : (checkoutController.selectedDateSlot == 0
                     && checkoutController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),*/
-                orderAmount: subTotal, orderNote: checkoutController.noteController.text, orderType: checkoutController.orderType,
-                paymentMethod: checkoutController.paymentMethodIndex == 0 ? 'cash_on_delivery'
-                    : checkoutController.paymentMethodIndex == 1 ? 'wallet'
-                    : checkoutController.paymentMethodIndex == 2 ? 'digital_payment' : 'offline_payment',
-                couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
-                    && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
-                storeId: _cartList![0]!.item!.storeId,
-                //address: finalAddress.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude,
-                //senderZoneId: null, addressType: finalAddress.addressType,
-                //contactPersonName: finalAddress.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} '
-                    //'${Get.find<ProfileController>().userInfoModel!.lName}',
-                //contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone,
-                //streetNumber: isGuestLogIn ? finalAddress.streetNumber??'' : checkoutController.streetNumberController.text.trim(),
-                //house: isGuestLogIn ? finalAddress.house??'' : checkoutController.houseController.text.trim(),
-                //floor: isGuestLogIn ? finalAddress.floor??'' : checkoutController.floorController.text.trim(),
-                discountAmount: discount, receiverDetails: null, parcelCategoryId: null,
-                chargePayer: null, dmTips: (checkoutController.orderType == 'take_away' || checkoutController.tipController.text == 'not_now') ? '' : checkoutController.tipController.text.trim(),
-                cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
-                unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
-                deliveryInstruction: checkoutController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[checkoutController.selectedInstruction] : '',
-                partialPayment: checkoutController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(AuthHelper.getGuestId()) : 0,
-                isBuyNow: widget.fromCart ? 0 : 1,
-                //guestEmail: isGuestLogIn ? finalAddress.email : null,
-                extraPackagingAmount: Get.find<CartController>().needExtraPackage ? checkoutController.store!.extraPackagingAmount : 0,
-                createNewUser: checkoutController.isCreateAccount ? 1 : 0, password: guestPasswordController.text,
-              );
+                  orderAmount: subTotal, orderNote: checkoutController.noteController.text, orderType: checkoutController.orderType,
+                  paymentMethod: checkoutController.paymentMethodIndex == 0 ? 'cash_on_delivery'
+                      : checkoutController.paymentMethodIndex == 1 ? 'wallet'
+                      : checkoutController.paymentMethodIndex == 2 ? 'digital_payment' : 'offline_payment',
+                  couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
+                      && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
+                  storeId: _cartList![0]!.item!.storeId,
+                  //address: finalAddress.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude,
+                  //senderZoneId: null, addressType: finalAddress.addressType,
+                  //contactPersonName: finalAddress.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} '
+                  //'${Get.find<ProfileController>().userInfoModel!.lName}',
+                  //contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone,
+                  //streetNumber: isGuestLogIn ? finalAddress.streetNumber??'' : checkoutController.streetNumberController.text.trim(),
+                  //house: isGuestLogIn ? finalAddress.house??'' : checkoutController.houseController.text.trim(),
+                  //floor: isGuestLogIn ? finalAddress.floor??'' : checkoutController.floorController.text.trim(),
+                  discountAmount: discount, receiverDetails: null, parcelCategoryId: null,
+                  chargePayer: null, dmTips: (checkoutController.orderType == 'take_away' || checkoutController.tipController.text == 'not_now') ? '' : checkoutController.tipController.text.trim(),
+                  cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
+                  unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
+                  deliveryInstruction: checkoutController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[checkoutController.selectedInstruction] : '',
+                  partialPayment: checkoutController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(AuthHelper.getGuestId()) : 0,
+                  isBuyNow: widget.fromCart ? 0 : 1,
+                  //guestEmail: isGuestLogIn ? finalAddress.email : null,
+                  extraPackagingAmount: Get.find<CartController>().needExtraPackage ? checkoutController.store!.extraPackagingAmount : 0,
+                  createNewUser: checkoutController.isCreateAccount ? 1 : 0, password: guestPasswordController.text,
+                );
 
-              checkoutController.getOrderTax(placeOrderBody);
+                checkoutController.getOrderTax(placeOrderBody);
+              }
             }
-          }
+          });
 
           /*double tax = _calculateTax(
             taxIncluded: taxIncluded, orderAmount: orderAmount, taxPercent: _taxPercent,
