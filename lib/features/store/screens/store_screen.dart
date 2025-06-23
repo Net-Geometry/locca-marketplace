@@ -10,7 +10,6 @@ import 'package:sixam_mart/features/category/domain/models/category_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -144,11 +143,10 @@ class _StoreScreenState extends State<StoreScreen> {
                                     color: Theme.of(context).primaryColor,
                                   ),
                                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                  child: Text('${store?.discount!.discountType == 'percent' ? '${store?.discount!.discount}% ${'off'.tr}'
-                                      : '${PriceConverter.convertPrice(store?.discount!.discount)} ${'off'.tr}'} '
-                                      '${'on_all_products'.tr}, ${'after_minimum_purchase'.tr} ${PriceConverter.convertPrice(store?.discount!.minPurchase)},'
-                                      ' ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(store!.discount!.startTime!)} '
-                                      '- ${DateConverter.convertTimeToTime(store.discount!.endTime!)}',
+                                  child: Text('${store?.discount!.discountType == 'percent' ? '${store?.discount!.discount}%'
+                                      : PriceConverter.convertPrice(store?.discount!.discount)} '
+                                      '${'discount_will_be_applicable_when_order_amount_exceeds_is_more_than'.tr} ${PriceConverter.convertPrice(store?.discount!.minPurchase)},'
+                                      ' ${'Max'.tr}: ${PriceConverter.convertPrice(store?.discount!.maxDiscount)} ${'discount_is_applicable'.tr}',
                                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
                                       color: Colors.black,
                                     ),
@@ -202,11 +200,10 @@ class _StoreScreenState extends State<StoreScreen> {
                                 borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
                               ),
                               padding: EdgeInsets.all(Dimensions.paddingSizeExtraSmall - (GetPlatform.isAndroid ? (scrollingRate * Dimensions.paddingSizeExtraSmall) : 0)),
-                              child: Text('${store.discount!.discountType == 'percent' ? '${store.discount!.discount}% ${'off'.tr}'
-                                  : '${PriceConverter.convertPrice(store.discount!.discount)} ${'off'.tr}'} '
-                                  '${'on_all_products'.tr}, ${'after_minimum_purchase'.tr} ${PriceConverter.convertPrice(store.discount!.minPurchase)},'
-                                  ' ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(store.discount!.startTime!)} '
-                                  '- ${DateConverter.convertTimeToTime(store.discount!.endTime!)}',
+                              child: Text('${store.discount!.discountType == 'percent' ? '${store.discount!.discount}%'
+                                  : PriceConverter.convertPrice(store.discount!.discount)} '
+                                  '${'discount_will_be_applicable_when_order_amount_exceeds_is_more_than'.tr} ${PriceConverter.convertPrice(store.discount!.minPurchase)},'
+                                  ' ${'Max'.tr}: ${PriceConverter.convertPrice(store.discount!.maxDiscount)} ${'discount_is_applicable'.tr}',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
                                   color: Colors.black.withValues(alpha: 1 - scrollingRate),
                                 ),

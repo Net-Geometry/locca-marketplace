@@ -1538,5 +1538,6 @@
   "get_your_recent_purchase_from_the_shop_you_recently_ordered": "Get your recent purchase from the shop you recently ordered",
   "total_day" : "Total Day",
   "tin_certificate" : "TIN Certificate",
-  "vehicle_doc_format" : "PDF, DOC, IMAGE Less Than 2 MB"
+  "vehicle_doc_format" : "PDF, DOC, IMAGE Less Than 2 MB",
+  "discount_will_be_applicable_when_order_amount_exceeds_is_more_than" : "discount will be applicable when order amount exceeds is more than"
 }
