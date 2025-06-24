@@ -504,6 +504,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                   isSelected: parcelController.paymentIndex == 3,
                   offlineMethodList: parcelController.offlineMethodList!,
                   isOfflinePaymentActive: _isOfflinePaymentActive,
+                  disablePayment: parcelController.offlineMethodList!.isEmpty,
                   onTap: () {
                     parcelController.setPaymentIndex(3, true);
                   },
