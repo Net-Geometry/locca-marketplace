@@ -58,7 +58,7 @@ class LocationSearchDialogWidget extends StatelessWidget {
               child: Row(children: [
                 const Icon(Icons.location_on),
                 Expanded(
-                  child: Text(suggestion.description!, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                  child: Text(suggestion.description ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.displayMedium!.copyWith(
                     color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeLarge,
                   )),
                 ),

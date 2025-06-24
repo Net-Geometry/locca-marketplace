@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -126,7 +127,11 @@ class LocationService implements LocationServiceInterface{
     Response response = await locationRepoInterface.searchLocation(text);
     if (response.statusCode == 200) {
       predictionList = [];
-      response.body['suggestions'].forEach((prediction) => predictionList.add(PredictionModel.fromJson(prediction)));
+      try {
+        response.body['suggestions'].forEach((prediction) => predictionList.add(PredictionModel.fromJson(prediction)));
+      } catch (e) {
+        log('$e');
+      }
     } else {
       showCustomSnackBar(response.body['error_message'] ?? response.bodyString);
     }
