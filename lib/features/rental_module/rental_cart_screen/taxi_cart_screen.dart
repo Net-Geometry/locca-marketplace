@@ -17,10 +17,9 @@ import 'package:sixam_mart/features/rental_module/widgets/trip_from_to_card.dart
 import 'package:sixam_mart/features/rental_module/widgets/vehicle_card.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
-
-import '../../../util/dimensions.dart';
-import '../../../util/styles.dart';
+import 'package:sixam_mart/util/styles.dart';
 
 class TaxiCartScreen extends StatefulWidget {
   final bool? fromSelectVehicleScreen;

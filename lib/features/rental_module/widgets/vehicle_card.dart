@@ -186,17 +186,20 @@ class _VehicleCardState extends State<VehicleCard> {
               priceWithoutDiscount = (tripHourly ? widget.vehicle.hourlyPrice??0 : tripDayWise ? widget.vehicle.dayWisePrice ?? 0 : widget.vehicle.distancePrice??0);
               double totalDiscountPrice = tripHourly ? hourlyDiscount : tripDayWise ? dayWiseDiscount : distanceWiseDiscount;
 
-              return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.end, children: [
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                  Text(
+                  discountType == 'amount' ? const SizedBox() : Text(
                     PriceConverter.convertPrice(priceWithoutDiscount, forTaxi: true),
                     style: robotoRegular.copyWith (fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough, decorationColor: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha: 0.5)),
                   ),
-                  const SizedBox(height: 2),
+                  SizedBox(height: discountType == 'amount' ? 0 : 2),
 
                   Row(children: [
-                    Text(
+                    discountType == 'amount' ? Text(
+                      PriceConverter.convertPrice(priceWithoutDiscount, forTaxi: true),
+                      style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
+                    ) : Text(
                       PriceConverter.convertPrice(priceWithoutDiscount - totalDiscountPrice, forTaxi: true),
                       style: robotoBold.copyWith (color: Theme.of(context).primaryColor),
                     ),
