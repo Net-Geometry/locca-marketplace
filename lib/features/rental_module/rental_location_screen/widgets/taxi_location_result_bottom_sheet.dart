@@ -161,6 +161,7 @@ class _TaxiLocationResultBottomSheetState extends State<TaxiLocationResultBottom
                             tripType: 'distance_wise', amount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.distancePrice??0, discount: discount, discountType: discountType),
                             fareType: 'km', indicatorIcon: Icons.radio_button_off, isVehicleDetailScene: false, isClockIcon: false,
                             haveVehicle: widget.vehicle != null, distanceMinPrice: Get.find<SplashController>().configModel!.vehicleDistanceMinPrice??0,
+                            discountType: discountType,
                           ) : const SizedBox(),
 
                           SizedBox(width: showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
@@ -169,6 +170,7 @@ class _TaxiLocationResultBottomSheetState extends State<TaxiLocationResultBottom
                             tripType: 'hourly', amount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0), discountAmount: PriceConverter.convertPrice(widget.vehicle?.hourlyPrice??0, discountType: discountType, discount: discount),
                             fareType: 'hr', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
                             isClockIcon: false, haveVehicle: widget.vehicle != null, hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0,
+                            discountType: discountType,
                           ) : const SizedBox(),
 
                           SizedBox(width: showTripTypeDistance || showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
@@ -177,6 +179,7 @@ class _TaxiLocationResultBottomSheetState extends State<TaxiLocationResultBottom
                             tripType: 'day_wise', amount: PriceConverter.convertPrice(0), discountAmount: (widget.vehicle != null ? PriceConverter.convertPrice(widget.vehicle!.hourlyPrice! - 0) : ''),
                             fareType: 'day', indicatorIcon: Icons.radio_button_checked, isVehicleDetailScene: false,
                             isClockIcon: false, haveVehicle: widget.vehicle != null, dailyMinPrice: Get.find<SplashController>().configModel!.vehicleDayWiseMinPrice??0,
+                            discountType: discountType,
                           ) : const SizedBox(),
                         ]),
                       ),
