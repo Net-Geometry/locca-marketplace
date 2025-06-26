@@ -322,8 +322,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                   quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
                   cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
 
-                  double a = taxiCartController.carCartModel?.userData?.rentalType == 'hourly' ? vehicle.hourlyPrice??0 : vehicle.distancePrice??0;
-                  double b = taxiCartController.carCartModel?.userData?.rentalType == 'hourly' ? taxiCartController.carCartModel!.userData!.estimatedHours! : taxiCartController.carCartModel!.userData!.distance!;
+                  double a = taxiCartController.carCartModel?.userData?.rentalType == 'hourly' ? (vehicle.hourlyPrice ?? 0) : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise' ? (vehicle.dayWisePrice ?? 0) : (vehicle.distancePrice ?? 0);
+                  double b = taxiCartController.carCartModel?.userData?.rentalType == 'hourly' ? taxiCartController.carCartModel!.userData!.estimatedHours! : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise' ? estimatedDay : taxiCartController.carCartModel!.userData!.distance!;
                   priceWithoutDiscount = (a * b) * cartQuantity;
 
                   discountPrice = _calculateDiscount(priceWithoutDiscount, discount, discountType, vehicle);

@@ -28,8 +28,10 @@ class OrderViewWidget extends StatelessWidget {
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: GetBuilder<OrderController>(builder: (orderController) {
         PaginatedOrderModel? paginatedOrderModel;
-        if(orderController.runningOrderModel != null && orderController.historyOrderModel != null) {
-          paginatedOrderModel = isRunning ? orderController.runningOrderModel : orderController.historyOrderModel;
+        if(orderController.runningOrderModel != null) {
+          paginatedOrderModel = orderController.runningOrderModel;
+        }else if(orderController.historyOrderModel != null) {
+          paginatedOrderModel = orderController.historyOrderModel;
         }
 
         return paginatedOrderModel != null ? paginatedOrderModel.orders!.isNotEmpty ? RefreshIndicator(

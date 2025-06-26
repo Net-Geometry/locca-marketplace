@@ -43,8 +43,8 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
   void initState() {
     super.initState();
 
-    isPhone = Get.find<SplashController>().configModel!.centralizeLoginSetup!.phoneVerificationStatus! && (Get.find<SplashController>().configModel!.isSmsActive! || Get.find<SplashController>().configModel!.firebaseOtpVerification!);
-    isEmail = Get.find<SplashController>().configModel!.centralizeLoginSetup!.emailVerificationStatus! && Get.find<SplashController>().configModel!.isMailActive!;
+    isPhone = (Get.find<SplashController>().configModel!.isSmsActive! || Get.find<SplashController>().configModel!.firebaseOtpVerification!);
+    isEmail = Get.find<SplashController>().configModel!.isMailActive!;
 
     _formKeyLogin = GlobalKey<FormState>();
     if (!kIsWeb) {

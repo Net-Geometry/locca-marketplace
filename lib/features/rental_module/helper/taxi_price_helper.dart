@@ -7,7 +7,7 @@ class TaxiPriceHelper {
   static double calculateTripCost(List<Carts> cartList, UserData userData) {
     double tripCost = 0;
     String rentalType = userData.rentalType!;
-    double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : rentalType == 'day_wise' ? (userData.estimatedHours ?? 0) / 24 : userData.distance??1;
+    double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours ?? 1 : rentalType == 'day_wise' ? (userData.estimatedHours ?? 0) / 24 : userData.distance??1;
     if(cartList.isEmpty) {
       return tripCost;
     }
@@ -33,7 +33,7 @@ class TaxiPriceHelper {
     double discountPrice = 0;
     String discountType = '';
     String rentalType = userData.rentalType!;
-    double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : rentalType == 'day_wise' ? userData.estimatedHours ?? 0 / 24 : userData.distance??1;
+    double distanceOrHour = rentalType == 'hourly' ? userData.estimatedHours??1 : rentalType == 'day_wise' ? ((userData.estimatedHours ?? 0) / 24) : userData.distance??1;
     if(cartList.isEmpty) {
       return tripDiscountCost;
     }
