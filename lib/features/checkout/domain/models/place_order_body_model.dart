@@ -68,7 +68,7 @@ class PlaceOrderBodyModel {
     String? floor,
     required String dmTips,
     required String unavailableItemNote,
-    required String deliveryInstruction,
+    String? deliveryInstruction,
     required int cutlery,
     required int partialPayment,
     required int guestId,

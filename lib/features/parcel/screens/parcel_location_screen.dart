@@ -2,6 +2,7 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
@@ -259,6 +260,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                   parcelController.pickupAddress!,
                   parcelController.destinationAddress!,
                 ));
+                Get.find<CheckoutController>().updateFirstTime();
               }
            }
           },

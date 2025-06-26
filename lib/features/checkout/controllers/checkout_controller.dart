@@ -587,6 +587,7 @@ class CheckoutController extends GetxController implements GetxService {
       _orderTax = double.tryParse(response.body['tax_amount'].toString()) ?? 0.0;
       _taxIncluded = response.body['tax_included'];
     } else {
+      _isFirstTime = false;
       ApiChecker.checkApi(response);
     }
     update();

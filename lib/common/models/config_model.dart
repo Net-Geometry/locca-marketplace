@@ -56,7 +56,6 @@ class ConfigModel {
   int? cancellationPolicyStatus;
   int? shippingPolicyStatus;
   bool? prescriptionStatus;
-  int? taxIncluded;
   String? cookiesText;
   int? homeDeliveryStatus;
   int? takeawayStatus;
@@ -142,7 +141,6 @@ class ConfigModel {
     this.cancellationPolicyStatus,
     this.shippingPolicyStatus,
     this.prescriptionStatus,
-    this.taxIncluded,
     this.cookiesText,
     this.homeDeliveryStatus,
     this.takeawayStatus,
@@ -248,7 +246,6 @@ class ConfigModel {
     cancellationPolicyStatus = json['cancelation_policy'];
     shippingPolicyStatus = json['shipping_policy'];
     prescriptionStatus = json['prescription_order_status'];
-    taxIncluded = json['tax_included'];
     cookiesText = json['cookies_text'];
     homeDeliveryStatus = json['home_delivery_status'];
     takeawayStatus = json['takeaway_status'];
@@ -355,7 +352,6 @@ class ConfigModel {
     if (appleLogin != null) {
       data['apple_login'] = appleLogin!.map((v) => v.toJson()).toList();
     }
-    data['tax_included'] = taxIncluded;
     data['cookies_text'] = cookiesText;
     data['home_delivery_status'] = homeDeliveryStatus;
     data['takeaway_status'] = takeawayStatus;
