@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
-import 'package:sixam_mart/features/location/controllers/location_controller.dart';
+import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -56,8 +56,8 @@ class AddressConfirmDialogue extends StatelessWidget {
               ),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              GetBuilder<LocationController>(builder: (locationController) {
-                return !locationController.isLoading ? Row( children: [
+              GetBuilder<AddressController>(builder: (addressController) {
+                return !addressController.isLoading ? Row( children: [
                   SizedBox(width: isDesktop ? Dimensions.paddingSizeExtremeLarge : 0),
                   Expanded(child: TextButton(
                     onPressed: () => onYesPressed(),

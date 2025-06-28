@@ -748,17 +748,20 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   }
 
   Widget button(LocationController locationController) {
-    return Container(
-      width: Dimensions.webMaxWidth,
-      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-      child: CustomButton(
-        radius: Dimensions.radiusSmall,
-        isBold: false,
-        isLoading: locationController.isLoading,
-        buttonText: widget.forGuest ? 'done'.tr : widget.address == null
-            ? 'save_location'.tr : 'update_address'.tr,
-        onPressed: () async => _onSaveOrUpdateButtonPressed(locationController),
-      ),
+    return GetBuilder<AddressController>(
+      builder: (addressController) {
+        return Container(
+          width: Dimensions.webMaxWidth,
+          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          child: CustomButton(
+            radius: Dimensions.radiusSmall,
+            isBold: false,
+            isLoading: addressController.isLoading,
+            buttonText: widget.forGuest ? 'done'.tr : widget.address == null ? 'save_location'.tr : 'update_address'.tr,
+            onPressed: () async => _onSaveOrUpdateButtonPressed(locationController),
+          ),
+        );
+      }
     );
   }
 

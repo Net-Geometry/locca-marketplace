@@ -386,16 +386,17 @@ class _CartItemWidgetState extends State<CartItemWidget> {
 
     if(Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation!) {
       if(cart.foodVariations!.isNotEmpty) {
+        print('cart.foodVariations: ${cart.foodVariations?.length}');
         for(int index=0; index<cart.foodVariations!.length; index++) {
           if(cart.foodVariations![index].contains(true)) {
             variationText = '${variationText!}${variationText.isNotEmpty ? ', ' : ''}${cart.item!.foodVariations![index].name} (';
             for(int i=0; i<cart.foodVariations![index].length; i++) {
               if(cart.foodVariations![index][i]!) {
                 variationText = '${variationText!}${variationText.endsWith('(') ? '' : ', '}${cart.item!.foodVariations![index].variationValues![i].level}';
+                count ++;
               }
             }
             variationText = '${variationText!})';
-            count ++;
           }
         }
       }
