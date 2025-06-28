@@ -2,7 +2,6 @@ import 'dart:convert';
 
 class StoreBodyModel {
   String? translation;
-  //String? tax;
   String? minDeliveryTime;
   String? maxDeliveryTime;
   String? lat;
@@ -18,10 +17,11 @@ class StoreBodyModel {
   String? businessPlan;
   String? packageId;
   List<String>? pickUpZoneIds;
+  String? tin;
+  String? tinExpireDate;
 
   StoreBodyModel({
     this.translation,
-    //this.tax,
     this.minDeliveryTime,
     this.maxDeliveryTime,
     this.lat,
@@ -37,11 +37,12 @@ class StoreBodyModel {
     this.businessPlan,
     this.packageId,
     this.pickUpZoneIds,
+    this.tin,
+    this.tinExpireDate,
   });
 
   StoreBodyModel.fromJson(Map<String, dynamic> json) {
     translation = json['translation'];
-    //tax = json['tax'];
     minDeliveryTime = json['min_delivery_time'];
     maxDeliveryTime = json['max_delivery_time'];
     lat = json['lat'];
@@ -59,12 +60,13 @@ class StoreBodyModel {
     if (json['pickup_zone_id'] != null) {
       pickUpZoneIds = json['pickup_zone_id'].cast<String>();
     }
+    tin = json['tin'];
+    tinExpireDate = json['tin_expire_date'];
   }
 
   Map<String, String> toJson() {
     final Map<String, String> data = <String, String>{};
     data['translations'] = translation!;
-    //data['tax'] = tax!;
     data['minimum_delivery_time'] = minDeliveryTime!;
     data['maximum_delivery_time'] = maxDeliveryTime!;
     data['latitude'] = lat!;
@@ -82,6 +84,8 @@ class StoreBodyModel {
     if (pickUpZoneIds != null) {
       data['pickup_zone_id'] = json.encode(pickUpZoneIds);
     }
+    data['tin'] = tin ?? '';
+    data['tin_expire_date'] = tinExpireDate ?? '';
     return data;
   }
 }

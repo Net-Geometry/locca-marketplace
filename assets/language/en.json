@@ -1537,7 +1537,19 @@
   "your_provided_phone_number_use_as_a_login_credential" : "Your provided phone number use as a login credential",
   "get_your_recent_purchase_from_the_shop_you_recently_ordered": "Get your recent purchase from the shop you recently ordered",
   "total_day" : "Total Day",
-  "tin_certificate" : "TIN Certificate",
   "vehicle_doc_format" : "PDF, DOC, IMAGE Less Than 2 MB",
-  "discount_will_be_applicable_when_order_amount_exceeds_is_more_than" : "discount will be applicable when order amount exceeds is more than"
+  "discount_will_be_applicable_when_order_amount_exceeds_is_more_than" : "discount will be applicable when order amount exceeds is more than",
+  "tin_certificate" : "TIN Certificate",
+  "no_tax" : "No Tax",
+  "taxpayer_identification_number_tin" : "Taxpayer Identification Number (TIN)",
+  "tin" : "TIN",
+  "business_tin" : "Business TIN",
+  "vendor_tin_field_is_required" : "Vendor TIN field is required",
+  "enter_tin" : "Enter TIN",
+  "select_tin_expire_date" : "Select TIN Expire Date",
+  "upload_tin_certificate" : "Upload TIN Certificate",
+  "click_to_upload" : "Click to Upload",
+  "or_drag_and_drop" : "Or Drag and Drop",
+  "select_date" : "Select Date",
+  "expire_date": "Expire Date"
 }

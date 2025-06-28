@@ -15,6 +15,7 @@ import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart'
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/auth/domain/models/store_body_model.dart';
 import 'package:sixam_mart/features/auth/domain/services/store_registration_service_interface.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 
 class StoreRegistrationController extends GetxController implements GetxService {
@@ -118,6 +119,9 @@ class StoreRegistrationController extends GetxController implements GetxService 
 
   final List<FilePickerResult> _tinFiles = [];
   List<FilePickerResult>? get tinFiles => _tinFiles;
+
+  String? _tinExpireDate;
+  String? get tinExpireDate => _tinExpireDate;
 
   void setSelectedPickupZone(String? zone, int? zoneId) {
     if (zone != null && zoneId != null) {
@@ -315,7 +319,7 @@ class StoreRegistrationController extends GetxController implements GetxService 
 
     List<MultipartDocument> document = [];
     for (FilePickerResult result in tinFiles) {
-      document.add(MultipartDocument('documents[]', result));
+      document.add(MultipartDocument('tin_certificate_image', result));
     }
 
     Response? response = await storeRegistrationServiceInterface.registerStore(storeBody, _pickedLogo, _pickedCover, document);
@@ -409,6 +413,11 @@ class StoreRegistrationController extends GetxController implements GetxService 
 
   void removeFile(int index) {
     _tinFiles.removeAt(index);
+    update();
+  }
+
+  Future<void> setTinExpireDate(DateTime dateTime) async {
+    _tinExpireDate = DateConverter.dateToDate(dateTime);
     update();
   }
 
