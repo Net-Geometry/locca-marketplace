@@ -17,6 +17,7 @@ import 'package:sixam_mart/features/rental_module/widgets/trip_from_to_card.dart
 import 'package:sixam_mart/features/rental_module/widgets/vehicle_card.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -48,6 +49,12 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
         double totalPrice = 0;
         double discountPrice = 0;
         double extraDiscount = 0;
+
+        String? rentalType = taxiCartController.carCartModel?.userData?.rentalType;
+
+        double estimatedDay = 0;
+        estimatedDay = (taxiCartController.carCartModel?.userData?.estimatedHours ?? 0) / 24;
+
         if(taxiCartController.cartList.isNotEmpty && taxiCartController.carCartModel != null && taxiCartController.carCartModel!.userData != null) {
           totalPrice = TaxiPriceHelper.calculateTripCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!);
           double productDiscountPrice = TaxiPriceHelper.calculateDiscountCost(taxiCartController.cartList, taxiCartController.carCartModel!.userData!, calculateProviderDiscount: false);
@@ -159,12 +166,11 @@ class _TaxiCartScreenState extends State<TaxiCartScreen> {
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text(
-                  '${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'
-                      ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0
-                      : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise'
-                      ? '${(taxiCartController.carCartModel?.userData?.estimatedHours ?? 0) / 24}'
+                  '${rentalType == AppConstants.dayWise ? 'duration'.tr : 'estimated'.tr} ${rentalType == AppConstants.distanceWise
+                      ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3) ?? 0
+                      : rentalType == AppConstants.dayWise ? estimatedDay.toStringAsFixed(0)
                       : taxiCartController.carCartModel?.userData?.estimatedHours??0}'
-                      ' ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'? 'km'.tr : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise' ? 'day' : 'hrs'.tr}',
+                      ' ${rentalType == AppConstants.distanceWise ? 'km'.tr : rentalType == AppConstants.dayWise ? 'day' : 'hrs'.tr}',
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
                 ),
                 Text(PriceConverter.convertPrice(totalPrice, forTaxi: true), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),

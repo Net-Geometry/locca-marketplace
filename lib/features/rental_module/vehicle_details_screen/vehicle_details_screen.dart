@@ -19,6 +19,7 @@ import 'package:sixam_mart/features/rental_module/widgets/vehicle_grid_item.dart
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/string_extension.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -314,6 +315,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                 double price = 0;
                 double priceWithoutDiscount = 0;
                 double discountPrice = 0;
+                String? rentalType = taxiCartController.carCartModel?.userData?.rentalType;
 
                 double estimatedDay = 0;
                 estimatedDay = (taxiCartController.carCartModel?.userData?.estimatedHours ?? 0) / 24;
@@ -322,8 +324,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                   quantity = taxiCartController.getCartQuantity(isExistInCartPosition);
                   cartId = taxiCartController.getCartId(isExistInCartPosition)??0;
 
-                  double a = taxiCartController.carCartModel?.userData?.rentalType == 'hourly' ? (vehicle.hourlyPrice ?? 0) : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise' ? (vehicle.dayWisePrice ?? 0) : (vehicle.distancePrice ?? 0);
-                  double b = taxiCartController.carCartModel?.userData?.rentalType == 'hourly' ? taxiCartController.carCartModel!.userData!.estimatedHours! : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise' ? estimatedDay : taxiCartController.carCartModel!.userData!.distance!;
+                  double a = rentalType == AppConstants.hourly ? (vehicle.hourlyPrice ?? 0) : rentalType == AppConstants.dayWise ? (vehicle.dayWisePrice ?? 0) : (vehicle.distancePrice ?? 0);
+                  double b = rentalType == AppConstants.hourly ? taxiCartController.carCartModel!.userData!.estimatedHours! : rentalType == AppConstants.dayWise ? estimatedDay : taxiCartController.carCartModel!.userData!.distance!;
                   priceWithoutDiscount = (a * b) * cartQuantity;
 
                   discountPrice = _calculateDiscount(priceWithoutDiscount, discount, discountType, vehicle);
@@ -341,10 +343,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                     if(isExistInCartPosition != -1)
                       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                        Text('${'estimated'.tr} (${taxiCartController.carCartModel?.userData?.rentalType == 'hourly'
-                            ? '${taxiCartController.carCartModel?.userData?.estimatedHours}${'hr'.tr}' :
-                            taxiCartController.carCartModel?.userData?.rentalType == 'day_wise' ? '$estimatedDay ${'day'.tr}'
-                            : '${taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0}${'km'.tr}' })',
+                        Text('${rentalType == AppConstants.dayWise ? 'duration'.tr : 'estimated'.tr} (${rentalType == AppConstants.hourly ? '${taxiCartController.carCartModel?.userData?.estimatedHours}${'hr'.tr}' :
+                          rentalType == AppConstants.dayWise ? '${estimatedDay.toStringAsFixed(0)} ${'day'.tr}' : '${taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0}${'km'.tr}' })',
                           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
                         ),
 

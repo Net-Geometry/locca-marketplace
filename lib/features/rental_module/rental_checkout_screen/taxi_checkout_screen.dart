@@ -21,6 +21,7 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -54,6 +55,9 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
         return GetBuilder<TaxiLocationController>(builder: (taxiLocationController) {
 
           String rentalType = taxiCartController.carCartModel!.userData!.rentalType!;
+
+          double estimatedDay = 0;
+          estimatedDay = (taxiCartController.carCartModel?.userData?.estimatedHours ?? 0) / 24;
 
           int providerId = taxiCartController.cartList[0].provider!.id!;
           String schedule = taxiCartController.carCartModel!.userData!.pickupTime!;
@@ -358,12 +362,11 @@ class _TaxiCheckoutScreenState extends State<TaxiCheckoutScreen> {
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text(
-                    '${'estimated'.tr} ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'
-                        ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3)??0
-                        : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise'
-                        ? '${(taxiCartController.carCartModel?.userData?.estimatedHours ?? 0) / 24}'
-                        : taxiCartController.carCartModel?.userData?.estimatedHours??0}'
-                        ' ${taxiCartController.carCartModel?.userData?.rentalType == 'distance_wise'? 'km'.tr : taxiCartController.carCartModel?.userData?.rentalType == 'day_wise' ? 'day' : 'hrs'.tr}',
+                    '${rentalType == AppConstants.dayWise ? 'duration'.tr : 'estimated'.tr} ${rentalType == AppConstants.distanceWise
+                      ? taxiCartController.carCartModel?.userData?.distance?.toStringAsFixed(3) ?? 0
+                      : rentalType == AppConstants.dayWise ? estimatedDay.toStringAsFixed(0)
+                      : taxiCartController.carCartModel?.userData?.estimatedHours??0}'
+                      ' ${rentalType == AppConstants.distanceWise ? 'km'.tr : rentalType == AppConstants.dayWise ? 'day' : 'hrs'.tr}',
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
                   ),
 

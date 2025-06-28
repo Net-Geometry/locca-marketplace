@@ -329,4 +329,8 @@ class AppConstants {
   //taxi seats..
   static List<String> seats = ['1-4', '5-8', '9-13', '14+'];
 
+  ///Rental Type
+  static const String hourly = 'hourly';
+  static const String distanceWise = 'distance_wise';
+  static const String dayWise = 'day_wise';
 }
