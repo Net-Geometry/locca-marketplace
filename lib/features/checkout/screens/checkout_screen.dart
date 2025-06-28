@@ -311,7 +311,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 : deliveryCharge != -1 ? PriceConverter.convertPrice(deliveryCharge) : 'calculating'.tr;
           }
 
-          double extraPackagingCharge = _calculateExtraPackagingCharge(checkoutController);
+          double extraPackagingCharge = widget.storeId != null ? 0 : _calculateExtraPackagingCharge(checkoutController);
 
           double total = _calculateTotal(
             subTotal: subTotal, deliveryCharge: deliveryCharge, discount: discount,

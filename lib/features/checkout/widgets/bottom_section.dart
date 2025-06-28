@@ -203,14 +203,14 @@ class BottomSection extends StatelessWidget {
             ) : const SizedBox.shrink(),
             SizedBox(height: !takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
-            (checkoutController.store!.extraPackagingStatus! && Get.find<CartController>().needExtraPackage) ? Row(
+            storeId == null ? (checkoutController.store!.extraPackagingStatus! && Get.find<CartController>().needExtraPackage) ? Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('extra_packaging'.tr, style: robotoRegular),
                 Text('(+) ${PriceConverter.convertPrice(checkoutController.store!.extraPackagingAmount!)}', style: robotoRegular, textDirection: TextDirection.ltr),
               ],
-            ) : const SizedBox.shrink(),
-            SizedBox(height: checkoutController.store!.extraPackagingStatus! && Get.find<CartController>().needExtraPackage ? Dimensions.paddingSizeSmall : 0.0),
+            ) : const SizedBox.shrink() : const SizedBox(),
+            SizedBox(height: storeId == null ? (checkoutController.store!.extraPackagingStatus! && Get.find<CartController>().needExtraPackage) ? Dimensions.paddingSizeSmall : 0.0 : 0.0),
 
             (AuthHelper.isGuestLoggedIn() && checkoutController.guestAddress == null)
             ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
