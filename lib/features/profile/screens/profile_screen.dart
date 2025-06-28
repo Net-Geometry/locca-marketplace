@@ -119,6 +119,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                             ]),
                           ),
+                          const SizedBox(width: Dimensions.paddingSizeDefault),
 
                           isLoggedIn ? InkWell(
                             onTap: ()=> Get.toNamed(RouteHelper.getUpdateProfileRoute()),

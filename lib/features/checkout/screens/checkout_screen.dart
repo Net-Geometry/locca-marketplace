@@ -203,12 +203,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           double variations = _calculateVariationPrice(store: checkoutController.store, cartList: _cartList, calculateWithoutDiscount: true);
           double? itemDiscountPrice = _calculateDiscountPrice(store: checkoutController.store, cartList: _cartList, price: price, addOns: addOns, calStoreDiscount: false);
           double? storeDiscountPrice = _calculateDiscountPrice(store: checkoutController.store, cartList: _cartList, price: price, addOns: addOns, calStoreDiscount: true);
-          
-          print('itemDiscountPrice: $itemDiscountPrice, storeDiscountPrice: $storeDiscountPrice');
+
           double extraDiscount = _getExtraDiscountPrice(storeDiscountPrice, itemDiscountPrice);
           double? discount = _getDiscountPrice(storeDiscountPrice, itemDiscountPrice);
           double couponDiscount = PriceConverter.toFixed(couponController.discount!);
-          //bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
 
           double subTotal = _calculateSubTotal(price: price, addOns: addOns, variations: variations, cartList: _cartList);
 
@@ -219,7 +217,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             couponDiscount: couponDiscount, cartList: _cartList, referralDiscount: referralDiscount,
           );
 
-          Future.delayed(const Duration(milliseconds: 100), () {
+          Future.delayed(const Duration(milliseconds: 50), () {
             if(checkoutController.isFirstTime || (couponController.discount! > 0 && !checkoutController.isFirstTime)){
 
               AddressModel? finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
@@ -237,9 +235,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 finalAddress.contactPersonNumber = Get.find<ProfileController>().userInfoModel!.phone;
               }
 
-              if(widget.storeId == null){
+              List<OnlineCart> carts = [];
 
-                List<OnlineCart> carts = [];
+              if(widget.storeId == null){
                 for (int index = 0; index < _cartList!.length; index++) {
                   CartModel cart = _cartList![index]!;
                   List<int?> addOnIdList = [];
@@ -270,26 +268,17 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     cart.quantity, addOnIdList, cart.addOns, addOnQtyList, 'Item', itemType: !widget.fromCart ? "AppModelsItemCampaign" : null,
                   ));
                 }
+              }
 
                 PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
                   cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: checkoutController.distance,
-                  /*scheduleAt: !checkoutController.store!.scheduleOrder! ? null : (checkoutController.selectedDateSlot == 0
-                    && checkoutController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),*/
-                  orderAmount: subTotal, orderNote: checkoutController.noteController.text, orderType: checkoutController.orderType,
+                  orderAmount: widget.storeId == null ? subTotal : 0, orderNote: checkoutController.noteController.text, orderType: checkoutController.orderType,
                   paymentMethod: checkoutController.paymentMethodIndex == 0 ? 'cash_on_delivery'
                       : checkoutController.paymentMethodIndex == 1 ? 'wallet'
                       : checkoutController.paymentMethodIndex == 2 ? 'digital_payment' : 'offline_payment',
                   couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
                       && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
-                  storeId: _cartList![0]!.item!.storeId,
-                  //address: finalAddress.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude,
-                  //senderZoneId: null, addressType: finalAddress.addressType,
-                  //contactPersonName: finalAddress.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} '
-                  //'${Get.find<ProfileController>().userInfoModel!.lName}',
-                  //contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone,
-                  //streetNumber: isGuestLogIn ? finalAddress.streetNumber??'' : checkoutController.streetNumberController.text.trim(),
-                  //house: isGuestLogIn ? finalAddress.house??'' : checkoutController.houseController.text.trim(),
-                  //floor: isGuestLogIn ? finalAddress.floor??'' : checkoutController.floorController.text.trim(),
+                  storeId: (widget.storeId == null) ? _cartList![0]!.item!.storeId : widget.storeId,
                   discountAmount: discount, receiverDetails: null, parcelCategoryId: null,
                   chargePayer: null, dmTips: (checkoutController.orderType == 'take_away' || checkoutController.tipController.text == 'not_now') ? '' : checkoutController.tipController.text.trim(),
                   cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
@@ -297,19 +286,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   deliveryInstruction: checkoutController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[checkoutController.selectedInstruction] : '',
                   partialPayment: checkoutController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(AuthHelper.getGuestId()) : 0,
                   isBuyNow: widget.fromCart ? 0 : 1,
-                  //guestEmail: isGuestLogIn ? finalAddress.email : null,
                   extraPackagingAmount: Get.find<CartController>().needExtraPackage ? checkoutController.store!.extraPackagingAmount : 0,
                   createNewUser: checkoutController.isCreateAccount ? 1 : 0, password: guestPasswordController.text,
+                  isPrescriptionOrder: widget.storeId == null ? false : true,
                 );
 
                 checkoutController.getOrderTax(placeOrderBody);
-              }
             }
           });
-
-          /*double tax = _calculateTax(
-            taxIncluded: taxIncluded, orderAmount: orderAmount, taxPercent: _taxPercent,
-          );*/
 
           double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus!
               ? Get.find<SplashController>().configModel!.additionCharge! : 0;
@@ -844,20 +828,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       for (var cartModel in cartList) {
         double? dis = (store.discount != null
             && DateConverter.isAvailable(store.discount!.startTime, store.discount!.endTime))
-            /*&& cartModel!.item!.flashSale != 1*/ && calStoreDiscount
-            ? store.discount!.discount : cartModel!.item!.discount;
-
-        print('store discount: ${store.discount?.discount}, item discount: ${cartModel?.item!.discount}, flash sale: ${cartModel?.item!.flashSale}');
+            && calStoreDiscount ? store.discount!.discount : cartModel!.item!.discount;
 
         String? disType = (store.discount != null
             && DateConverter.isAvailable(store.discount!.startTime, store.discount!.endTime))
-            /*&& cartModel!.item!.flashSale != 1*/ && calStoreDiscount
-            ? 'percent' : cartModel?.item!.discountType;
+            && calStoreDiscount ? 'percent' : cartModel?.item!.discountType;
 
-        print('store discount type: ${store.discount?.discountType}, item discount type: ${cartModel!.item!.discountType}');
-
-
-        if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
+        if(Get.find<SplashController>().getModuleConfig(cartModel!.item!.moduleType).newVariation!) {
           double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
           discount = discount + d;
           if(disType == 'percent' && discount != 0) {

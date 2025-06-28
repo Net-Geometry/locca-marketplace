@@ -39,6 +39,7 @@ class PlaceOrderBodyModel {
   double? _extraPackagingAmount;
   int? _createNewUser;
   String? _password;
+  bool? isPrescriptionOrder;
 
   PlaceOrderBodyModel({
     required List<OnlineCart> cart,
@@ -77,6 +78,7 @@ class PlaceOrderBodyModel {
     required double? extraPackagingAmount,
     required int? createNewUser,
     required String? password,
+    this.isPrescriptionOrder = false,
   }) {
     _cart = cart;
     _couponDiscountAmount = couponDiscountAmount;
@@ -114,6 +116,7 @@ class PlaceOrderBodyModel {
     _extraPackagingAmount = extraPackagingAmount;
     _createNewUser = createNewUser;
     _password = password;
+    isPrescriptionOrder = isPrescriptionOrder ?? false;
   }
 
   List<OnlineCart>? get cart => _cart;
@@ -151,6 +154,7 @@ class PlaceOrderBodyModel {
   double? get extraPackagingAmount => _extraPackagingAmount;
   int? get createNewUser => _createNewUser;
   String? get password => _password;
+  bool? get isPrescription => isPrescriptionOrder;
 
   PlaceOrderBodyModel.fromJson(Map<String, dynamic> json) {
     if (json['cart'] != null) {
@@ -195,6 +199,7 @@ class PlaceOrderBodyModel {
     _extraPackagingAmount = json['extra_packaging_amount'] != null && json['extra_packaging_amount'] != 'null' ? double.parse(json['extra_packaging_amount'].toString()) : null;
     _createNewUser = json['create_new_user'] != null ? int.parse(json['create_new_user'].toString()) : null;
     _password = json['password'];
+    isPrescriptionOrder = json['is_prescription'] != null ? json['is_prescription'] == 'true' : false;
   }
 
   Map<String, String> toJson() {
@@ -263,6 +268,7 @@ class PlaceOrderBodyModel {
     if (_password != null) {
       data['password'] = _password!;
     }
+    data['is_prescription'] = isPrescriptionOrder == true ? 'true' : 'false';
     return data;
   }
 }

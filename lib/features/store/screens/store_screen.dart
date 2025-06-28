@@ -1,6 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
@@ -801,10 +802,13 @@ class _StoreScreenState extends State<StoreScreen> {
                 ),
 
                 InkWell(
-                  onTap: () => Get.toNamed(
-                    RouteHelper.getCheckoutRoute('prescription', storeId: storeController.store!.id),
-                    arguments: CheckoutScreen(fromCart: false, cartList: null, storeId: storeController.store!.id),
-                  ),
+                  onTap: () {
+                    Get.find<CheckoutController>().updateFirstTime();
+                    Get.toNamed(
+                      RouteHelper.getCheckoutRoute('prescription', storeId: storeController.store!.id),
+                      arguments: CheckoutScreen(fromCart: false, cartList: null, storeId: storeController.store!.id),
+                    );
+                  },
                   child: Container(
                     decoration: BoxDecoration(
                       color: Theme.of(context).primaryColor,
