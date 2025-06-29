@@ -38,7 +38,6 @@ import 'package:sixam_mart/features/store/widgets/store_description_view_widget.
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/store/widgets/store_details_screen_shimmer_widget.dart';
-
 import '../widgets/bottom_cart_widget.dart';
 
 class StoreScreen extends StatefulWidget {
@@ -149,7 +148,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                       '${'discount_will_be_applicable_when_order_amount_exceeds_is_more_than'.tr} ${PriceConverter.convertPrice(store?.discount!.minPurchase)},'
                                       ' ${'Max'.tr}: ${PriceConverter.convertPrice(store?.discount!.maxDiscount)} ${'discount_is_applicable'.tr}',
                                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
-                                      color: Colors.black,
+                                      color: Colors.white,
                                     ),
                                     textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
                                   ),
@@ -187,7 +186,7 @@ class _StoreScreenState extends State<StoreScreen> {
                   title: CustomizableSpaceBarWidget(
                     builder: (context, scrollingRate) {
                       return Container(
-                        height: store!.discount != null ? 145 : 100,
+                        height: store!.discount != null ? 165 : 100,
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
                           borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
@@ -200,15 +199,15 @@ class _StoreScreenState extends State<StoreScreen> {
                                 color: Theme.of(context).primaryColor.withValues(alpha: 1 - scrollingRate),
                                 borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
                               ),
-                              padding: EdgeInsets.all(Dimensions.paddingSizeExtraSmall - (GetPlatform.isAndroid ? (scrollingRate * Dimensions.paddingSizeExtraSmall) : 0)),
+                              padding: EdgeInsets.all(Dimensions.paddingSizeSmall - (GetPlatform.isAndroid ? (scrollingRate * Dimensions.paddingSizeSmall) : 0)),
                               child: Text('${store.discount!.discountType == 'percent' ? '${store.discount!.discount}%'
                                   : PriceConverter.convertPrice(store.discount!.discount)} '
                                   '${'discount_will_be_applicable_when_order_amount_exceeds_is_more_than'.tr} ${PriceConverter.convertPrice(store.discount!.minPurchase)},'
-                                  ' ${'Max'.tr}: ${PriceConverter.convertPrice(store.discount!.maxDiscount)} ${'discount_is_applicable'.tr}',
+                                  ' ${'Max'.tr}: ${PriceConverter.convertPrice(store.discount!.maxDiscount)} ${'discount_is_applicable'.tr} ${'discount_is_applicable'.tr}',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
-                                  color: Colors.black.withValues(alpha: 1 - scrollingRate),
+                                  color: Colors.white.withValues(alpha: 1 - scrollingRate),
                                 ),
-                                textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center, maxLines: 3, overflow: TextOverflow.ellipsis,
                               ),
                             ) : const SizedBox(),
 
@@ -222,7 +221,7 @@ class _StoreScreenState extends State<StoreScreen> {
                               child: Align(
                                 alignment: Alignment.bottomLeft,
                                 child: Container(
-                                  height: 100, color: Theme.of(context).cardColor.withValues(alpha: scrollingRate == 0.0 ? 1 : 0),
+                                  height: 89, color: Theme.of(context).cardColor.withValues(alpha: scrollingRate == 0.0 ? 1 : 0),
                                   padding: EdgeInsets.only(
                                     left: Get.find<LocalizationController>().isLtr ? 20 : 0,
                                     right: Get.find<LocalizationController>().isLtr ? 0 : 20,
