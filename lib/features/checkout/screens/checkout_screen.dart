@@ -80,6 +80,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   final FocusNode guestConfirmPasswordNode = FocusNode();
 
   bool _firstTimeCheckPayment = false;
+  bool _calledOrderTax = false;
 
   @override
   void initState() {
@@ -218,7 +219,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           );
 
           Future.delayed(const Duration(milliseconds: 50), () {
-            if(checkoutController.isFirstTime || (couponController.discount! > 0 && !checkoutController.isFirstTime)){
+            if(checkoutController.isFirstTime || (couponController.discount! > 0 && !checkoutController.isFirstTime && !_calledOrderTax)){
+              if(couponController.discount! > 0){
+                _calledOrderTax = true;
+              }
               List<OnlineCart> carts = [];
 
               if(widget.storeId == null){
