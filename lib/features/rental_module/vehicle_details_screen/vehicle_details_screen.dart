@@ -349,9 +349,9 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen> {
                         ),
 
                         Row(spacing: Dimensions.paddingSizeExtraSmall, children: [
-                          Text(PriceConverter.convertPrice(priceWithoutDiscount, forTaxi: true),
+                          /*Text(PriceConverter.convertPrice(priceWithoutDiscount, forTaxi: true),
                             style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough, decorationColor: Theme.of(context).disabledColor),
-                          ),
+                          ),*/
 
                           Text(PriceConverter.convertPrice(price, forTaxi: true), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
 

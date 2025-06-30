@@ -325,6 +325,7 @@ class TaxiCartController extends GetxController implements GetxService {
                 if(cartIndex != null) {
                   taxiCartController.setQuantity(isIncrement!, cartIndex, stock: vehicle.vehicleIdentitiesCount);
                 } else {
+                  cart.estimatedHour = userData.estimatedHours?.toString();
                   await taxiCartController.addToCart(cart);
                   await taxiCartController.getCarCartList();
                 }
