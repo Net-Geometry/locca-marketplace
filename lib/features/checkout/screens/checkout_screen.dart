@@ -219,22 +219,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
           Future.delayed(const Duration(milliseconds: 50), () {
             if(checkoutController.isFirstTime || (couponController.discount! > 0 && !checkoutController.isFirstTime)){
-
-              AddressModel? finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
-
-              if(isGuestLogIn && checkoutController.orderType == 'take_away') {
-                String number = checkoutController.countryDialCode! + guestContactPersonNumberController.text;
-                finalAddress = AddressModel(contactPersonName: guestContactPersonNameController.text, contactPersonNumber: number,
-                  address: AddressHelper.getUserAddressFromSharedPref()!.address!, latitude: AddressHelper.getUserAddressFromSharedPref()!.latitude,
-                  longitude: AddressHelper.getUserAddressFromSharedPref()!.longitude, zoneId: AddressHelper.getUserAddressFromSharedPref()!.zoneId,
-                  email: guestEmailController.text,
-                );
-              }
-
-              if(!isGuestLogIn && finalAddress!.contactPersonNumber == 'null'){
-                finalAddress.contactPersonNumber = Get.find<ProfileController>().userInfoModel!.phone;
-              }
-
               List<OnlineCart> carts = [];
 
               if(widget.storeId == null){

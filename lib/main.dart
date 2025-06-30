@@ -168,7 +168,6 @@ class _MyAppState extends State<MyApp> {
                 child: SafeArea(
                   top: false, bottom: GetPlatform.isAndroid,
                   child: Stack(children: [
-
                     widget!,
 
                     GetBuilder<SplashController>(builder: (splashController){

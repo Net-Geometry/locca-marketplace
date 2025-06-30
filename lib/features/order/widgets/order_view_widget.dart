@@ -59,13 +59,12 @@ class OrderViewWidget extends StatelessWidget {
                         await orderController.getHistoryOrders(offset!, isUpdate: true);
                       }
                     },
-                    totalSize: isRunning ? orderController.runningOrderModel!.totalSize : orderController.historyOrderModel!.totalSize,
-                    offset: isRunning ? orderController.runningOrderModel!.offset : orderController.historyOrderModel!.offset,
+                    totalSize: isRunning ? orderController.runningOrderModel?.totalSize : orderController.historyOrderModel?.totalSize,
+                    offset: isRunning ? orderController.runningOrderModel?.offset : orderController.historyOrderModel?.offset,
                     itemView: GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : Dimensions.paddingSizeLarge,
                         mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : 0,
-                        // childAspectRatio: ResponsiveHelper.isDesktop(context) ? 5 : 4.5,
                         mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 130 : 100,
                         crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
                       ),
