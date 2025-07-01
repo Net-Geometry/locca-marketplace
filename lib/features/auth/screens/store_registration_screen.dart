@@ -481,7 +481,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
 
                               CustomTextField(
                                 hintText: 'taxpayer_identification_number_tin'.tr,
-                                labelText: 'tin'.tr,
+                                labelText: 'tin_number'.tr,
                                 controller: _tinNumberController,
                                 inputAction: TextInputAction.done,
                                 inputType: TextInputType.number,
@@ -494,7 +494,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                                 onTap: () async {
                                   final DateTime? pickedDate = await showDatePicker(
                                     context: context,
-                                    firstDate: DateTime(1900),
+                                    firstDate: DateTime.now(),
                                     initialDate: DateTime.now(),
                                     lastDate: DateTime(2100),
                                   );
@@ -581,11 +581,11 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                                                   text: 'click_to_upload'.tr,
                                                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.blue),
                                                 ),
-                                                const TextSpan(text: '\n'),
-                                                TextSpan(
-                                                  text: 'or_drag_and_drop'.tr,
-                                                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7)),
-                                                ),
+                                                // const TextSpan(text: '\n'),
+                                                // TextSpan(
+                                                //   text: 'or_drag_and_drop'.tr,
+                                                //   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7)),
+                                                // ),
                                               ],
                                             ),
                                           ),
@@ -1263,9 +1263,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             boxShadow: [BoxShadow(color: Colors.grey.withValues(alpha: 0.1), spreadRadius: 1, blurRadius: 10, offset: const Offset(0, 1))],
           ),
           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeDefault),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
                 CustomTextField(
                   hintText: 'taxpayer_identification_number_tin'.tr,
@@ -1282,7 +1282,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   onTap: () async {
                     final DateTime? pickedDate = await showDatePicker(
                       context: context,
-                      firstDate: DateTime(1900),
+                      firstDate: DateTime.now(),
                       initialDate: DateTime.now(),
                       lastDate: DateTime(2100),
                     );
@@ -1337,9 +1337,12 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                Text('tin_certificate'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                Row(children: [
+                  Text('tin_certificate'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                  Text('(${'vehicle_doc_format'.tr})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
 
-                Text('vehicle_doc_format'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                ]),
+
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 storeRegController.tinFiles!.isEmpty ? InkWell(
@@ -1373,11 +1376,11 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                                   text: 'click_to_upload'.tr,
                                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Colors.blue),
                                 ),
-                                const TextSpan(text: '\n'),
-                                TextSpan(
-                                  text: 'or_drag_and_drop'.tr,
-                                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7)),
-                                ),
+                                // const TextSpan(text: '\n'),
+                                // TextSpan(
+                                //   text: 'or_drag_and_drop'.tr,
+                                //   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7)),
+                                // ),
                               ],
                             ),
                           ),

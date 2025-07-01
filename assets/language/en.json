@@ -1552,5 +1552,6 @@
   "or_drag_and_drop" : "Or Drag and Drop",
   "select_date" : "Select Date",
   "expire_date": "Expire Date",
-  "duration" : "Duration"
+  "duration" : "Duration",
+  "tin_number" : "Tin Number"
 }

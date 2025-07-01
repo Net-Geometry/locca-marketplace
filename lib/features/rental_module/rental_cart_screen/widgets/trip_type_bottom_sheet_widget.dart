@@ -71,7 +71,7 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
             SizedBox(
-              height: 130,
+              height: 135,
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
@@ -100,7 +100,7 @@ class _TripTypeBottomSheetWidgetState extends State<TripTypeBottomSheetWidget> {
                 ]),
               ),
             ),
-            const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
             (widget.userData != null ? taxiCartController.tripType == 'hourly' : taxiLocationController.tripType == 'hourly') ? CustomTextField(
               controller: estimateTimeController,
