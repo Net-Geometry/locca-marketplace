@@ -115,6 +115,24 @@ class StoreController extends GetxController implements GetxService {
   String _topOfferSort = '';
   String get topOfferSort => _topOfferSort;
 
+  bool _isAvailableItems = false;
+  bool get isAvailableItems => _isAvailableItems;
+
+  bool _isDiscountedItems = false;
+  bool get isDiscountedItems => _isDiscountedItems;
+
+  List<String>? _filter = [];
+  List<String>? get filter => _filter;
+
+  int _rating = -1;
+  int get rating => _rating;
+
+  double _lowerValue = 0;
+  double get lowerValue => _lowerValue;
+
+  double _upperValue = 0;
+  double get upperValue => _upperValue;
+
   double getRestaurantDistance(LatLng storeLatLng){
     double distance = 0;
     distance = Geolocator.distanceBetween(storeLatLng.latitude, storeLatLng.longitude,
@@ -485,8 +503,13 @@ class StoreController extends GetxController implements GetxService {
       }
     }
     ItemModel? storeItemModel = await storeServiceInterface.getStoreItemList(
-      storeID, offset,
-      (_store != null && _store!.categoryIds!.isNotEmpty && _categoryIndex != 0) ? _categoryList![_categoryIndex].id : 0, type,
+      storeID: storeID, offset: offset,
+      categoryID: (_store != null && _store!.categoryIds!.isNotEmpty && _categoryIndex != 0) ? _categoryList![_categoryIndex].id : 0,
+      type: type,
+      filter: _filter,
+      rating: _rating == -1 ? null : _rating,
+      lowerValue: _lowerValue == 0 ? null : _lowerValue,
+      upperValue: _upperValue == 0 ? null : _upperValue,
     );
     if (storeItemModel != null) {
       if (offset == 1) {
@@ -603,6 +626,59 @@ class StoreController extends GetxController implements GetxService {
     } else {
       String shareUrl = '${AppConstants.webHostedUrl}${filteringUrl(store!.slug ?? '')}';
       Share.share(shareUrl);
+    }
+  }
+
+  void setRating(int rate) {
+    _rating = rate;
+    update();
+  }
+
+  void setLowerValue(double value) {
+    _lowerValue = value;
+    update();
+  }
+
+  void setUpperValue(double value) {
+    _upperValue = value;
+    update();
+  }
+
+  void toggleAvailableItems() {
+    _isAvailableItems = !_isAvailableItems;
+    if(_isAvailableItems) {
+      _filter!.add("available_now");
+    } else {
+      _filter!.remove("available_now");
+    }
+    update();
+  }
+
+  void toggleDiscountedItems() {
+    _isDiscountedItems = !_isDiscountedItems;
+    if(_isDiscountedItems) {
+      _filter!.add("discounted");
+    } else {
+      _filter!.remove("discounted");
+    }
+    update();
+  }
+
+  void setLowerAndUpperValue(double lower, double upper) {
+    _lowerValue = lower;
+    _upperValue = upper;
+    update();
+  }
+
+  void resetFilter({bool isUpdate = true}) {
+    _isAvailableItems = false;
+    _isDiscountedItems = false;
+    _rating = -1;
+    _lowerValue = 0;
+    _upperValue = 0;
+    _filter = [];
+    if(isUpdate) {
+      update();
     }
   }
 

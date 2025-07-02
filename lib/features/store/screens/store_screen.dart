@@ -38,7 +38,8 @@ import 'package:sixam_mart/features/store/widgets/store_description_view_widget.
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/store/widgets/store_details_screen_shimmer_widget.dart';
-import '../widgets/bottom_cart_widget.dart';
+import 'package:sixam_mart/features/store/widgets/bottom_cart_widget.dart';
+import 'package:sixam_mart/features/store/widgets/filter_widget.dart';
 
 class StoreScreen extends StatefulWidget {
   final Store? store;
@@ -69,6 +70,7 @@ class _StoreScreenState extends State<StoreScreen> {
   }
 
   Future<void> initDataCall() async {
+    Get.find<StoreController>().resetFilter(isUpdate: false);
     if(Get.find<StoreController>().isSearching) {
       Get.find<StoreController>().changeSearchStatus(isUpdate: false);
     }
@@ -698,13 +700,35 @@ class _StoreScreenState extends State<StoreScreen> {
                               child: Icon(Icons.search, size: 28, color: Theme.of(context).primaryColor),
                             ),
                           ) : const SizedBox(),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                          storeController.type.isNotEmpty ? VegFilterWidget(
+                          InkWell(
+                            onTap: () {
+                              List<double?> prices = [];
+                              for (var product in Get.find<StoreController>().storeItemModel!.items!) {
+                                prices.add(product.price);
+                              }
+                              prices.sort();
+                              double? maxValue = prices.isNotEmpty ? prices[prices.length-1] : 1000;
+                              Get.dialog(FilterWidget(maxValue: maxValue));
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                color: Theme.of(context).cardColor,
+                                border: Border.all(color: Theme.of(context).primaryColor, width: 1),
+                              ),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                              child: Icon(Icons.filter_list, size: 24, color: Theme.of(context).primaryColor),
+                            ),
+                          ),
+
+                          /*storeController.type.isNotEmpty ? VegFilterWidget(
                               type: storeController.type,
                               onSelected: (String type) {
-                                storeController.getStoreItemList(storeController.store!.id, 1, type, true);
+                                storeController.getStoreItemList(storeController.store!.id, 1,  true);
                               },
-                          ) : const SizedBox(),
+                          ) : const SizedBox(),*/
 
                         ]),
                       ),

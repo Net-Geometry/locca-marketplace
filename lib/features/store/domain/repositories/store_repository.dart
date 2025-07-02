@@ -217,10 +217,11 @@ class StoreRepository implements StoreRepositoryInterface {
   }
 
   @override
-  Future<ItemModel?> getStoreItemList(int? storeID, int offset, int? categoryID, String type) async {
+  Future<ItemModel?> getStoreItemList({int? storeID, required int offset, int? categoryID, String? type, List<String>? filter, int? rating, double? lowerValue, double? upperValue}) async {
     ItemModel? storeItemModel;
+    final filterString = filter != null ? jsonEncode(filter) : null;
     Response response = await apiClient.getData(
-      '${AppConstants.storeItemUri}?store_id=$storeID&category_id=$categoryID&offset=$offset&limit=13&type=$type');
+      '${AppConstants.storeItemUri}?store_id=$storeID&category_id=$categoryID&offset=$offset&limit=13&type=$type&filter=$filterString&rating_count=${rating ?? ''}&min_price=${lowerValue ?? ''}&max_price=${upperValue ?? ''}');
     if(response.statusCode == 200){
       storeItemModel = ItemModel.fromJson(response.body);
     }
