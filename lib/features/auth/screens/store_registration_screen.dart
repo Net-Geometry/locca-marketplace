@@ -1395,6 +1395,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   strokeWidth: 1,
                   color: const Color(0xFFE5E5E5),
                   child: SizedBox(
+                    height: 120,
                     width: double.infinity,
                     child: Stack(
                       children: [
@@ -1409,64 +1410,67 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                           child: Row(
                             children: [
                               Flexible(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Builder(
-                                      builder: (context) {
-                                        final filePath = storeRegController.tinFiles![0].paths[0];
-                                        final fileName = filePath!.split('/').last.toLowerCase();
+                                child: SizedBox(
+                                  height: 120,
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Builder(
+                                        builder: (context) {
+                                          final file = storeRegController.tinFiles![0].files[0];
+                                          final fileName = file.name.toLowerCase();
 
-                                        if (fileName.endsWith('.pdf')) {
-                                          // Show PDF preview
-                                          return Row(
-                                            children: [
-                                              const Icon(Icons.picture_as_pdf, size: 40, color: Colors.red),
-                                              const SizedBox(width: 10),
-                                              Expanded(
-                                                child: Text(
-                                                  fileName,
-                                                  overflow: TextOverflow.ellipsis,
+                                          if (fileName.endsWith('.pdf')) {
+                                            // Show PDF preview
+                                            return Row(
+                                              children: [
+                                                const Icon(Icons.picture_as_pdf, size: 40, color: Colors.red),
+                                                const SizedBox(width: 10),
+                                                Expanded(
+                                                  child: Text(
+                                                    fileName,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
                                                 ),
-                                              ),
-                                              const SizedBox(width: 35),
-                                            ],
-                                          );
-                                        } else if (fileName.endsWith('.doc') || fileName.endsWith('.docx')) {
-                                          // Show Word document preview
-                                          return Row(
-                                            children: [
-                                              const Icon(Icons.description, size: 40, color: Colors.blue),
-                                              const SizedBox(width: 10),
-                                              Expanded(
-                                                child: Text(
-                                                  fileName,
-                                                  overflow: TextOverflow.ellipsis,
+                                                const SizedBox(width: 35),
+                                              ],
+                                            );
+                                          } else if (fileName.endsWith('.doc') || fileName.endsWith('.docx')) {
+                                            // Show Word document preview
+                                            return Row(
+                                              children: [
+                                                const Icon(Icons.description, size: 40, color: Colors.blue),
+                                                const SizedBox(width: 10),
+                                                Expanded(
+                                                  child: Text(
+                                                    fileName,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
                                                 ),
-                                              ),
-                                              const SizedBox(width: 35),
-                                            ],
-                                          );
-                                        } else {
-                                          // Show generic file preview
-                                          return Row(
-                                            children: [
-                                              const Icon(Icons.insert_drive_file, size: 40, color: Colors.grey),
-                                              const SizedBox(width: 10),
-                                              Expanded(
-                                                child: Text(
-                                                  fileName,
-                                                  overflow: TextOverflow.ellipsis,
+                                                const SizedBox(width: 35),
+                                              ],
+                                            );
+                                          } else {
+                                            // Show generic file preview
+                                            return Row(
+                                              children: [
+                                                const Icon(Icons.insert_drive_file, size: 40, color: Colors.grey),
+                                                const SizedBox(width: 10),
+                                                Expanded(
+                                                  child: Text(
+                                                    fileName,
+                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
                                                 ),
-                                              ),
-                                              const SizedBox(width: 35),
-                                            ],
-                                          );
-                                        }
-                                      },
-                                    ),
-                                  ],
+                                                const SizedBox(width: 35),
+                                              ],
+                                            );
+                                          }
+                                        },
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ],

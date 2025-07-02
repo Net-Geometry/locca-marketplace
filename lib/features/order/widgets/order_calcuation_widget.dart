@@ -113,8 +113,8 @@ class OrderCalculationWidget extends StatelessWidget {
                     ]),
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
-                    taxIncluded ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('vat_tax'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('${'vat_tax'.tr} ${taxIncluded ? '(inc.)' : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
                     ]),
                     const SizedBox(height: 10),
@@ -181,8 +181,8 @@ class OrderCalculationWidget extends StatelessWidget {
                     ]) : const SizedBox(),
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
-                    taxIncluded ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('vat_tax'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('${'vat_tax'.tr} ${taxIncluded ? '(inc.)' : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
                     ]),
                     const SizedBox(height: 10),

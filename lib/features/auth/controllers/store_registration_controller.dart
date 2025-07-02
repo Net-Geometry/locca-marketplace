@@ -388,7 +388,7 @@ class StoreRegistrationController extends GetxController implements GetxService 
 
     if(GetPlatform.isWeb){
       result = await FilePicker.platform.pickFiles(
-        withReadStream: true,
+        withReadStream: false,
         allowMultiple: false,
       );
     }else{

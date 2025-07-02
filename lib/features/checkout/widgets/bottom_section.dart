@@ -188,11 +188,11 @@ class BottomSection extends StatelessWidget {
               const SizedBox(height: Dimensions.paddingSizeSmall),
             ]) : const SizedBox(),
 
-            (Get.find<CheckoutController>().taxIncluded == null || taxIncluded) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('vat_tax'.tr, style: robotoRegular),
+            (checkoutController.taxIncluded == null) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('${'vat_tax'.tr} ${taxIncluded ? '(inc.)' : ''}', style: robotoRegular),
               Text(('(+) ') + PriceConverter.convertPrice(tax), style: robotoRegular, textDirection: TextDirection.ltr),
             ]),
-            SizedBox(height: (Get.find<CheckoutController>().taxIncluded == null || taxIncluded) ? 0 : Dimensions.paddingSizeSmall),
+            SizedBox(height: (checkoutController.taxIncluded == null) ? 0 : Dimensions.paddingSizeSmall),
 
             (!takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
