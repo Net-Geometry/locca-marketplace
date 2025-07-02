@@ -70,6 +70,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
   void initCall(){
 
+    Get.find<CheckoutController>().resetOrderTax();
     Get.find<ParcelController>().getOfflineMethodList();
     Get.find<ParcelController>().getDmTipMostTapped();
     Get.find<ParcelController>().setPaymentIndex(-1, false);

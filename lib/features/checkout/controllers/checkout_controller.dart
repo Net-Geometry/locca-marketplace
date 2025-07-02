@@ -158,6 +158,11 @@ class CheckoutController extends GetxController implements GetxService {
     update();
   }
 
+  void resetOrderTax() {
+    _orderTax = 0.0;
+    _taxIncluded = null;
+  }
+
   void setExchangeAmount(double value) {
     _exchangeAmount = value;
   }
