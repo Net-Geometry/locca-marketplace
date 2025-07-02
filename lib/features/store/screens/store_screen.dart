@@ -531,9 +531,30 @@ class _StoreScreenState extends State<StoreScreen> {
                                       ],
                                     ),
                                   ),
-                                  const SizedBox(width: Dimensions.paddingSizeSmall),
+                                  const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                                  (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
+                                  InkWell(
+                                    onTap: () {
+                                      List<double?> prices = [];
+                                      for (var product in Get.find<StoreController>().storeItemModel!.items!) {
+                                        prices.add(product.price);
+                                      }
+                                      prices.sort();
+                                      double? maxValue = prices.isNotEmpty ? prices[prices.length-1] : 1000;
+                                      Get.dialog(FilterWidget(maxValue: maxValue));
+                                    },
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                        color: Theme.of(context).cardColor,
+                                        border: Border.all(color: Theme.of(context).primaryColor, width: 1),
+                                      ),
+                                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                      child: Icon(Icons.filter_list, size: 24, color: Theme.of(context).primaryColor),
+                                    ),
+                                  ),
+
+                                  /*(Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
                                   ? SizedBox(
                                     width: 300,
                                     height:  30,
@@ -562,7 +583,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                         );
                                       },
                                     ),
-                                  ) : const SizedBox(),
+                                  ) : const SizedBox(),*/
                                 ],
                               ),
                               const SizedBox(height: Dimensions.paddingSizeSmall),
