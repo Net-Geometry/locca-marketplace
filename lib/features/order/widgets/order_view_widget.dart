@@ -28,9 +28,9 @@ class OrderViewWidget extends StatelessWidget {
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: GetBuilder<OrderController>(builder: (orderController) {
         PaginatedOrderModel? paginatedOrderModel;
-        if(orderController.runningOrderModel != null) {
+        if(isRunning) {
           paginatedOrderModel = orderController.runningOrderModel;
-        }else if(orderController.historyOrderModel != null) {
+        }else {
           paginatedOrderModel = orderController.historyOrderModel;
         }
 
@@ -205,7 +205,7 @@ class OrderViewWidget extends StatelessWidget {
                                         )),
                                       ]),
                                     ),
-                                  ) : Text(
+                                  ) : isParcel ? const SizedBox() : Text(
                                     '${paginatedOrderModel.orders![index].detailsCount} ${paginatedOrderModel.orders![index].detailsCount! > 1 ? 'items'.tr : 'item'.tr}',
                                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                                   ),
