@@ -92,6 +92,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
       _nameFocus.add(FocusNode());
       _addressFocus.add(FocusNode());
     }
+    Get.find<StoreRegistrationController>().resetData();
     Get.find<StoreRegistrationController>().storeStatusChange(0.1, isUpdate: false);
     Get.find<StoreRegistrationController>().getZoneList();
     Get.find<StoreRegistrationController>().selectModuleIndex(-1, canUpdate: false);

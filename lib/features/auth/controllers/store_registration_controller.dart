@@ -421,4 +421,12 @@ class StoreRegistrationController extends GetxController implements GetxService 
     update();
   }
 
+  void resetData(){
+    _tinExpireDate = null;
+    _tinFiles.clear();
+    _storeMinTime = '--';
+    _storeMaxTime = '--';
+    _storeTimeUnit = 'minute';
+  }
+
 }

@@ -116,41 +116,10 @@ class ApiClient extends GetxService {
     }
   }
 
-  /*Future<Response> postMultipartData(String uri, Map<String, String> body, List<MultipartBody> multipartBody, {Map<String, String>? headers, bool handleError = true}) async {
-    try {
-      if(kDebugMode) {
-        print('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
-        print('====> API Body: $body with ${multipartBody.length} picture');
-      }
-      http.MultipartRequest request = http.MultipartRequest('POST', Uri.parse(appBaseUrl+uri));
-      request.headers.addAll(headers ?? _mainHeaders);
-      for(MultipartBody multipart in multipartBody) {
-        if(multipart.file != null) {
-          Uint8List list = await multipart.file!.readAsBytes();
-          request.files.add(http.MultipartFile(
-            multipart.key, multipart.file!.readAsBytes().asStream(), list.length,
-            filename: '${DateTime.now().toString()}.png',
-          ));
-        }
-      }
-      Map<String, String> newBody = {};
-      body.forEach((s, i) {
-        if(i.isNotEmpty) {
-          newBody.addAll({s: i});
-        }
-      });
-      request.fields.addAll(newBody);
-      http.Response response = await http.Response.fromStream(await request.send());
-      return handleResponse(response, uri, handleError);
-    } catch (e) {
-      return Response(statusCode: 1, statusText: noInternetMessage);
-    }
-  }*/
-
-  Future<Response> postMultipartData(String uri, Map<String, String> body, List<MultipartBody> multipartBody, {List<MultipartDocument>? multipartDocument, Map<String, String>? headers, bool handleError = true}) async {
+  Future<Response> postMultipartData(String uri, Map<String, String> body, List<MultipartBody> multipartBody, {List<MultipartDocument>? multipartDoc, Map<String, String>? headers, bool handleError = true}) async {
     try {
       debugPrint('====> API Call: $uri\nHeader: $_mainHeaders');
-      debugPrint('====> API Body: $body with ${multipartBody.length} and multipart ${multipartDocument?.length}');
+      debugPrint('====> API Body: $body with ${multipartBody.length} and multipart ${multipartDoc?.length}');
       http.MultipartRequest request = http.MultipartRequest('POST', Uri.parse(appBaseUrl+uri));
       request.headers.addAll(headers ?? _mainHeaders);
       for(MultipartBody multipart in multipartBody) {
@@ -171,12 +140,23 @@ class ApiClient extends GetxService {
         }
       }
 
-      if(multipartDocument != null && multipartDocument.isNotEmpty){
-        for(MultipartDocument file in multipartDocument){
-          File other = File(file.file!.files.single.path!);
-          Uint8List list0 = await other.readAsBytes();
-          var part = http.MultipartFile(file.key, other.readAsBytes().asStream(), list0.length, filename: basename(other.path));
-          request.files.add(part);
+      if(multipartDoc != null && multipartDoc.isNotEmpty){
+        for(MultipartDocument file in multipartDoc){
+          if(kIsWeb) {
+            PlatformFile platformFile = file.file!.files.first;
+            request.files.add(
+              http.MultipartFile.fromBytes(
+                file.key,
+                platformFile.bytes!,
+                filename: platformFile.name,
+              ),
+            );
+          } else {
+            File other = File(file.file!.files.single.path!);
+            Uint8List list0 = await other.readAsBytes();
+            var part = http.MultipartFile(file.key, other.readAsBytes().asStream(), list0.length, filename: basename(other.path));
+            request.files.add(part);
+          }
         }
       }
 
