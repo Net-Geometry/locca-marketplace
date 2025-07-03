@@ -68,9 +68,9 @@ class PackageCardWidget extends StatelessWidget {
               style: robotoBold.copyWith(fontSize: 35, color: canSelect ? Theme.of(context).cardColor : Colors.cyan.shade700),
             ),
 
-            Text('${packages.validity}' 'days'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+            Text('${packages.validity}' 'days'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: canSelect ? Theme.of(context).cardColor : Theme.of(context).disabledColor)),
 
-            Divider(color: Theme.of(context).disabledColor.withValues(alpha: 0.5), indent: 70, endIndent: 70, thickness: 1),
+            Divider(color: canSelect ? Theme.of(context).cardColor : Theme.of(context).disabledColor.withValues(alpha: 0.5), indent: 70, endIndent: 70, thickness: 1),
             const SizedBox(height: Dimensions.paddingSizeDefault),
 
 

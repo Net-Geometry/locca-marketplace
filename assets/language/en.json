@@ -1479,7 +1479,7 @@
   "trip_booking" : "Trip booking",
   "pickup" : "Pickup",
   "trip" : "Trip",
-  "taxi_bill_info" : "Price may vary based on time or distance or day and total trip cost calculated accordingly.",
+  "taxi_bill_info" : "Trip cost will vary depending on time, distance, or rental days.",
   "estimated_pickup_time_time" : "Estimated Pickup Time",
   "minimum_pickup_time_can_not_be_empty" : "Minimum pickup time can not be empty",
   "maximum_pickup_time_can_not_be_empty" : "Maximum pickup time can not be empty",
