@@ -568,11 +568,11 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                       ) : const SizedBox.shrink(),
                       SizedBox(height: Get.find<SplashController>().configModel!.additionalChargeStatus! ? Dimensions.paddingSizeSmall : 0),
 
-                      (checkoutController.taxIncluded == null) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                        Text('${'vat_tax'.tr} ${checkoutController.taxIncluded == 1 ? '(inc.)' : ''}', style: robotoRegular),
+                      ((checkoutController.taxIncluded == null) || (checkoutController.taxIncluded == 1)) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        Text('vat_tax'.tr, style: robotoRegular),
                         Text(('(+) ') + PriceConverter.convertPrice(checkoutController.orderTax), style: robotoRegular, textDirection: TextDirection.ltr),
                       ]),
-                      SizedBox(height: (checkoutController.taxIncluded == null) ? 0 : Dimensions.paddingSizeSmall),
+                      SizedBox(height: ((checkoutController.taxIncluded == null) || (checkoutController.taxIncluded == 1)) ? 0 : Dimensions.paddingSizeSmall),
 
                       Get.find<SplashController>().configModel!.additionalChargeStatus! ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                         Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
@@ -588,7 +588,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                       ),
 
                       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                        Text('total_amount'.tr, style: robotoMedium),
+                        Text('${'total_amount'.tr} ${checkoutController.taxIncluded == 1 ? 'vat_tax_inc'.tr : ''}', style: robotoMedium),
                         PriceConverter.convertAnimationPrice(total, textStyle: robotoMedium),
                       ]),
 

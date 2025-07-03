@@ -1553,5 +1553,6 @@
   "select_date" : "Select Date",
   "expire_date": "Expire Date",
   "duration" : "Duration",
-  "tin_number" : "Tin Number"
+  "tin_number" : "Tin Number",
+  "vat_tax_inc" : "VAT/Tax (Inc.)"
 }

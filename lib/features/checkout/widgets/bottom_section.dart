@@ -152,7 +152,7 @@ class BottomSection extends StatelessWidget {
         child: Column(
           children: [
             storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text(module.addOn! ? 'subtotal'.tr : 'item_price'.tr, style: robotoMedium),
+              Text(module.addOn! ? '${'subtotal'.tr} ${taxIncluded ? 'vat_tax_inc'.tr : ''}' : '${'item_price'.tr} ${taxIncluded ? 'vat_tax_inc'.tr : ''}', style: robotoMedium),
               Text(PriceConverter.convertPrice(subTotal), style: robotoMedium, textDirection: TextDirection.ltr),
             ]) : const SizedBox(),
             SizedBox(height: storeId == null ? Dimensions.paddingSizeSmall : 0),
@@ -188,11 +188,11 @@ class BottomSection extends StatelessWidget {
               const SizedBox(height: Dimensions.paddingSizeSmall),
             ]) : const SizedBox(),
 
-            (checkoutController.taxIncluded == null) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('${'vat_tax'.tr} ${taxIncluded ? '(inc.)' : ''}', style: robotoRegular),
+            (checkoutController.taxIncluded == null || taxIncluded) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('vat_tax'.tr, style: robotoRegular),
               Text(('(+) ') + PriceConverter.convertPrice(tax), style: robotoRegular, textDirection: TextDirection.ltr),
             ]),
-            SizedBox(height: (checkoutController.taxIncluded == null) ? 0 : Dimensions.paddingSizeSmall),
+            SizedBox(height: (checkoutController.taxIncluded == null || taxIncluded) ? 0 : Dimensions.paddingSizeSmall),
 
             (!takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

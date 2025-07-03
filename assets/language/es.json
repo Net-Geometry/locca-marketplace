@@ -1546,5 +1546,6 @@
   "select_date": "Seleccione fecha",
   "expire_date": "Fecha de vencimiento",
   "duration": "Duración",
-  "tin_number": "Número TIN"
+  "tin_number": "Número TIN",
+  "vat_tax_inc" : "IVA incluido"
 }

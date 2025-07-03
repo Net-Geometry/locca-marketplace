@@ -145,7 +145,7 @@ class OrderCalculationWidget extends StatelessWidget {
                     Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('${'subtotal'.tr} ${taxIncluded ? 'tax_included'.tr : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                        Text('${'subtotal'.tr} ${taxIncluded ? 'vat_tax_inc'.tr : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                         Text(PriceConverter.convertPrice(subTotal), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
                       ],
                     ) : const SizedBox(),
@@ -181,11 +181,11 @@ class OrderCalculationWidget extends StatelessWidget {
                     ]) : const SizedBox(),
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    taxIncluded ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('${'vat_tax'.tr} ${taxIncluded ? '(inc.)' : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
                     ]),
-                    const SizedBox(height: 10),
+                    SizedBox(height: taxIncluded ? 0 : 10),
 
                     (dmTips > 0) ? Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

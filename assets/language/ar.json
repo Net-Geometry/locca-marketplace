@@ -1546,5 +1546,6 @@
   "select_date": "حدد التاريخ",
   "expire_date": "تاريخ الانتهاء",
   "duration": "المدة",
-  "tin_number": "رقم TIN"
+  "tin_number": "رقم TIN",
+  "vat_tax_inc" : "ضريبة القيمة المضافة/الضريبة (شاملة)"
 }

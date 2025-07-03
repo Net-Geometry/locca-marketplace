@@ -63,13 +63,13 @@ class BillDetailsWidget extends StatelessWidget {
           const Divider(),
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('subtotal'.tr, style: robotoRegular),
+            Text('${'subtotal'.tr} ${taxInclude! ? 'vat_tax_inc'.tr : ''}', style: robotoBold),
             Text(PriceConverter.convertPrice(subtotal, forTaxi: true), style: robotoRegular, textDirection: TextDirection.ltr),
           ]),
 
           (Get.find<TaxiCartController>().taxIncluded == null || taxInclude!) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Row(mainAxisSize: MainAxisSize.min, children: [
-              Text('vat'.tr, style: robotoRegular),
+              Text('vat_tax'.tr, style: robotoRegular),
             ]),
 
             Text('+ ${PriceConverter.convertPrice(vat, forTaxi: true)}', style: robotoRegular, textDirection: TextDirection.ltr),

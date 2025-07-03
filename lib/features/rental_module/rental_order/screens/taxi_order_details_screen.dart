@@ -160,8 +160,8 @@ class _TaxiOrderDetailsScreenState extends State<TaxiOrderDetailsScreen> {
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
                           RichText(text: TextSpan(children: <TextSpan>[
-                            TextSpan(text: 'estimated'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color)),
-                            TextSpan(text: taxInclude ? '(inc. VAT/TAX)' : '', style: robotoMedium.copyWith(fontSize: 10, color: Theme.of(context).disabledColor))
+                            TextSpan(text: '${'estimated'.tr} ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color)),
+                            TextSpan(text: taxInclude ? 'vat_tax_inc'.tr : '', style: robotoMedium.copyWith(fontSize: 10, color: Theme.of(context).disabledColor))
                           ])),
 
                           Text(PriceConverter.convertPrice(total, forTaxi: true), style: robotoBold.copyWith(fontSize: 18)),
