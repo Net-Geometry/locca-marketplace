@@ -152,7 +152,7 @@ class BottomSection extends StatelessWidget {
         child: Column(
           children: [
             storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text(module.addOn! ? '${'subtotal'.tr} ${taxIncluded ? 'vat_tax_inc'.tr : ''}' : '${'item_price'.tr} ${taxIncluded ? 'vat_tax_inc'.tr : ''}', style: robotoMedium),
+              Text(module.addOn! ? 'subtotal'.tr : 'item_price'.tr, style: robotoRegular),
               Text(PriceConverter.convertPrice(subTotal), style: robotoMedium, textDirection: TextDirection.ltr),
             ]) : const SizedBox(),
             SizedBox(height: storeId == null ? Dimensions.paddingSizeSmall : 0),

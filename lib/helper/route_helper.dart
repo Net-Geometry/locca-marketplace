@@ -439,7 +439,7 @@ class RouteHelper {
     GetPage(name: checkout, page: () {
       CheckoutScreen? checkoutScreen = Get.arguments;
       bool fromCart = Get.parameters['page'] == 'cart';
-      return getRoute(checkoutScreen ?? (!fromCart ? const NotFound() : CheckoutScreen(
+      return getRoute(checkoutScreen ?? (/*!fromCart ? const NotFound() :*/ CheckoutScreen(
         cartList: null, fromCart: Get.parameters['page'] == 'cart', storeId: Get.parameters['store-id'] != 'null' ? int.parse(Get.parameters['store-id']!) : null,
       )));
     }),

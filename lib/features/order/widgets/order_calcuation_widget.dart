@@ -113,11 +113,12 @@ class OrderCalculationWidget extends StatelessWidget {
                     ]),
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('${'vat_tax'.tr} ${taxIncluded ? '(inc.)' : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                    (tax > 0) || !taxIncluded ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('vat_tax'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+
                       Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
-                    ]),
-                    const SizedBox(height: 10),
+                    ]) : const SizedBox(),
+                    SizedBox(height: (tax > 0) || !taxIncluded ? 10 : 0),
 
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
@@ -145,7 +146,7 @@ class OrderCalculationWidget extends StatelessWidget {
                     Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text('${'subtotal'.tr} ${taxIncluded ? 'vat_tax_inc'.tr : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                        Text('subtotal'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                         Text(PriceConverter.convertPrice(subTotal), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
                       ],
                     ) : const SizedBox(),
@@ -181,11 +182,11 @@ class OrderCalculationWidget extends StatelessWidget {
                     ]) : const SizedBox(),
                     (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
-                    taxIncluded ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('${'vat_tax'.tr} ${taxIncluded ? '(inc.)' : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                    (tax > 0) || !taxIncluded ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('vat_tax'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
-                    ]),
-                    SizedBox(height: taxIncluded ? 0 : 10),
+                    ]) : const SizedBox(),
+                    SizedBox(height: (tax > 0) || !taxIncluded ? 10 : 0),
 
                     (dmTips > 0) ? Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -275,10 +276,17 @@ class OrderCalculationWidget extends StatelessWidget {
               ),
             ) : Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              child: Row(children: [
                 Text('total_amount'.tr, style: robotoMedium.copyWith(
                   fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor,
                 )),
+
+                taxIncluded ? Text(' ${'vat_tax_inc'.tr}', style: robotoMedium.copyWith(
+                  fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor,
+                )) : const SizedBox(),
+
+                const Expanded(child: SizedBox()),
+
                 Text(
                   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
                   style: robotoMedium.copyWith(fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),

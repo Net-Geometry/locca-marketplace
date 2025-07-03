@@ -587,8 +587,15 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                         child: Divider(thickness: 1, color: Theme.of(context).hintColor.withValues(alpha: 0.5)),
                       ),
 
-                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                        Text('${'total_amount'.tr} ${checkoutController.taxIncluded == 1 ? 'vat_tax_inc'.tr : ''}', style: robotoMedium),
+                      Row(children: [
+                        Text('total_amount'.tr, style: robotoMedium),
+
+                        checkoutController.taxIncluded == 1  ? Text(' ${'vat_tax_inc'.tr}', style: robotoMedium.copyWith(
+                          fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor,
+                        )) : const SizedBox(),
+
+                        const Expanded(child: SizedBox()),
+
                         PriceConverter.convertAnimationPrice(total, textStyle: robotoMedium),
                       ]),
 

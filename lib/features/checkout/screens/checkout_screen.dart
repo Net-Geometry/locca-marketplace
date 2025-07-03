@@ -412,11 +412,18 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeExtraSmall),
-                      child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      child: Row(children: [
                         Text(
                           checkoutController.isPartialPay ? 'due_payment'.tr : 'total_amount'.tr,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                         ),
+
+                        (checkoutController.taxIncluded == 1) ? Text(' ${'vat_tax_inc'.tr}', style: robotoMedium.copyWith(
+                          fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor,
+                        )) : const SizedBox(),
+
+                        const Expanded(child: SizedBox()),
+
                         PriceConverter.convertAnimationPrice(
                           checkoutController.viewTotalPrice,
                           textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
