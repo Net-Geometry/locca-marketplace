@@ -162,7 +162,7 @@ class _TaxiLocationResultScreenState extends State<TaxiLocationResultScreen> {
                             isClockIcon: false, haveVehicle: widget.vehicle != null, hourMinPrice: Get.find<SplashController>().configModel!.vehicleHourlyMinPrice??0,
                             discountType: discountType,
                           ) : const SizedBox(),
-                          SizedBox(width: showTripTypeDistance || showTripTypeDistance ? Dimensions.paddingSizeDefault : 0),
+                          SizedBox(width: showTripTypeDistance || showTripTypeDay ? Dimensions.paddingSizeDefault : 0),
 
                           showTripTypeDay ? TripTypeCard(
                             tripType: 'day_wise', amount: PriceConverter.convertPrice(widget.vehicle?.dayWisePrice ?? 0), discountAmount: (widget.vehicle != null ? PriceConverter.convertPrice(widget.vehicle!.dayWisePrice! - dayWiseDiscount) : ''),

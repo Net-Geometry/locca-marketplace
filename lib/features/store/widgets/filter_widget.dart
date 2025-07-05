@@ -1,5 +1,6 @@
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -16,16 +17,18 @@ class FilterWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
 
-    print('FilterWidget maxValue: $maxValue');
-
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
       insetPadding: const EdgeInsets.all(30),
       clipBehavior: Clip.antiAliasWithSaveLayer,
       child: Container(
-        width: 600,
+        width: ResponsiveHelper.isDesktop(context) ? 400 : 600,
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
         child: GetBuilder<StoreController>(builder: (storeController) {
+
+          double lowerValue = storeController.lowerValue.clamp(0, maxValue!);
+          double upperValue = storeController.upperValue.clamp(0, maxValue!);
+
           return SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -37,7 +40,7 @@ class FilterWidget extends StatelessWidget {
                   child: const Icon(Icons.close),
                 ),
               ]),
-              const SizedBox(height: 30),
+              const SizedBox(height: 20),
 
               isFood ? CustomCheckBoxWidget(
                 title: 'currently_available_items'.tr,
@@ -59,13 +62,13 @@ class FilterWidget extends StatelessWidget {
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('price'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                 RangeSlider(
-                  values: RangeValues(storeController.lowerValue, storeController.upperValue),
-                  max: maxValue!.toInt().toDouble(),
+                  values: RangeValues(lowerValue, upperValue),
                   min: 0,
+                  max: maxValue!.toDouble(),
                   divisions: maxValue!.toInt(),
                   activeColor: Theme.of(context).primaryColor,
                   inactiveColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
-                  labels: RangeLabels(storeController.lowerValue.toString(), storeController.upperValue.toString()),
+                  labels: RangeLabels(lowerValue.toString(), upperValue.toString()),
                   onChanged: (RangeValues rangeValues) {
                     storeController.setLowerAndUpperValue(rangeValues.start, rangeValues.end);
                   },
@@ -96,7 +99,7 @@ class FilterWidget extends StatelessWidget {
                   },
                 ),
               ),
-              const SizedBox(height: 80),
+              const SizedBox(height: 50),
 
               Row(children: [
                 Expanded(
