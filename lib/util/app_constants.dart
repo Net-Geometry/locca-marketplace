@@ -5,7 +5,7 @@ import 'package:sixam_mart/util/images.dart';
 
 class AppConstants {
   static const String appName = '6amMart';
-  static const double appVersion = 3.1;
+  static const double appVersion = 3.1; ///Flutter sdk 3.32.5
 
   static const String fontFamily = 'Roboto';
   static const bool payInWevView = false;
@@ -13,9 +13,7 @@ class AppConstants {
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'https://6ammart-install.6amdev.xyz';
-
-  //static const String baseUrl = 'http://192.168.50.243:8000';
+  static const String baseUrl = 'https://6ammart-dev.6amdev.xyz';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
