@@ -125,4 +125,11 @@ class CheckoutService implements CheckoutServiceInterface {
     return await checkoutRepositoryInterface.getOrderTax(placeOrderBody);
   }
 
+  @override
+  Future<Response> getDeliveryCompanyData() async {
+    return await checkoutRepositoryInterface.getDeliveryCompanyData();
+
+  }
+
 }
+

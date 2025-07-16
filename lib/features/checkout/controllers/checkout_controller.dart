@@ -7,6 +7,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/api/api_checker.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
+import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -25,6 +26,7 @@ import 'package:sixam_mart/features/checkout/widgets/order_successfull_dialog.da
 import 'package:sixam_mart/features/checkout/widgets/partial_pay_dialog_widget.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/module_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -246,7 +248,7 @@ class CheckoutController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getOfflineMethodList()async {
+  Future<void> getOfflinePaymentMethodList()async {
     _offlineMethodList = null;
     _offlineMethodList = await checkoutServiceInterface.getOfflineMethodList();
     update();
@@ -597,5 +599,65 @@ class CheckoutController extends GetxController implements GetxService {
     }
     update();
   }
+
+
+
+
+
+  ///------- GET DELIVERY COMPANY -------- ///
+  ///
+  String? _selectedCompanyId;
+
+  void selectDeliveryCompany(String id) {
+    _selectedCompanyId = id;
+    update();
+  }
+  String? get selectedCompanyId => _selectedCompanyId;
+
+  // DeliveryCompanyModel? get selectedCompany {
+  //   if (_selectedCompanyId == null || _deliveryCompanyList == null) return null;
+  //   return _deliveryCompanyList!.firstWhere(
+  //           (company) => company.id == _selectedCompanyId,
+  //       orElse: () => _deliveryCompanyList!.first);
+  // }
+
+  DeliveryCompanyModel? get selectedCompany {
+    if (_selectedCompanyId == null || _deliveryCompanyList == null) return null;
+    return _deliveryCompanyList!.firstWhereOrNull((c) => c.id == _selectedCompanyId);
+  }
+
+
+
+
+  List<DeliveryCompanyModel>? _deliveryCompanyList;
+  List<DeliveryCompanyModel>? get deliveryCompanyList => _deliveryCompanyList;
+
+  Future<void> getDeliveryCompanies() async {
+    if(ModuleHelper.getModule() != null || ModuleHelper.getCacheModule() != null) {
+      _isLoading = true;
+      // Response response = await checkoutServiceInterface.getDeliveryCompanyData();
+    //
+    // if (response.statusCode == 200) {
+    //     _deliveryCompanyList = [];
+    //     response.body.forEach((company) => _deliveryCompanyList!.add(DeliveryCompanyModel.fromJson(company)));
+    //   } else {
+    //     ApiChecker.checkApi(response);
+    //   }
+
+      _deliveryCompanyList = [
+        DeliveryCompanyModel(id: '1', name: 'Fast Delivery', logo: 'https://example.com/fast_delivery.png'),
+        DeliveryCompanyModel(id: '2', name: 'Express Delivery', logo: 'https://example.com/express_delivery.png'),
+        DeliveryCompanyModel(id: '3', name: 'x Delivery', logo: 'https://example.com/express_delivery.png'),
+        DeliveryCompanyModel(id: '4', name: 'c Delivery', logo: 'https://example.com/express_delivery.png'),
+        DeliveryCompanyModel(id: '5', name: 'sd Delivery', logo: 'https://example.com/express_delivery.png'),
+      ];
+
+      _isLoading = false;
+      update();
+    }
+  }
+
+
+
 
 }

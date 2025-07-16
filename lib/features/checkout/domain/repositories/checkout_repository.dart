@@ -115,5 +115,11 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
     Response response = await apiClient.postData(AppConstants.getOrderTaxUri, orderBody.toJson());
     return response;
   }
+
+ @override
+  Future<Response> getDeliveryCompanyData() async {
+   Response response = await apiClient.getData(AppConstants.getOrderTaxUri);
+   return response;
+  }
   
 }

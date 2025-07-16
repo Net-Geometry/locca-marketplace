@@ -1,7 +1,9 @@
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
+import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
@@ -22,6 +24,7 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
@@ -36,6 +39,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/features/checkout/widgets/bottom_section.dart';
 import 'package:sixam_mart/features/checkout/widgets/top_section.dart';
 import 'package:flutter/material.dart';
+
 
 class CheckoutScreen extends StatefulWidget {
   final List<CartModel?>? cartList;
@@ -102,7 +106,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       Get.find<CheckoutController>().getDmTipMostTapped();
       Get.find<CheckoutController>().setPreferenceTimeForView('', isUpdate: false);
 
-      Get.find<CheckoutController>().getOfflineMethodList();
+      Get.find<CheckoutController>().getOfflinePaymentMethodList();
 
       if(Get.find<CheckoutController>().isCreateAccount) {
         Get.find<CheckoutController>().toggleCreateAccount(willUpdate: false);
@@ -123,6 +127,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           Get.find<AddressController>().getAddressList();
         }
       }
+
+      Get.find<CheckoutController>().getDeliveryCompanies();
 
       if(widget.storeId == null){
         _cartList = [];
@@ -386,6 +392,20 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       guestPasswordNode: guestPasswordNode, guestConfirmPasswordNode: guestConfirmPasswordNode, variationPrice: isPassedVariationPrice ? variations : 0,
                       deliveryChargeForView: _deliveryChargeForView, badWeatherCharge: badWeatherChargeForToolTip, extraChargeForToolTip: extraChargeForToolTip,
                     ),
+
+
+                    /// --------- Select Delivery Company Section UI --------- ///
+                    ///
+                    ///
+
+                       ChooseDeliveryCompanySection(),
+
+
+
+                    ///
+                    ///
+                    /// --------- End Of Delivery Company Section UI --------- ///
+
 
                     BottomSection(
                       checkoutController: checkoutController, total: total, module: module!, subTotal: subTotal,
@@ -1092,4 +1112,218 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     }
   }
 
+}
+
+class _CompanyListInline extends StatelessWidget {
+  final CheckoutController controller;
+
+  const _CompanyListInline(this.controller);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: controller.deliveryCompanyList!.map((company) {
+        bool isSelected = controller.selectedCompanyId == company.id;
+
+        final String companyId = company.id ?? '';
+        final String companyName = company.name ?? '';
+        final String expectedDeliveryDate = company.expectedDeliveryDate ?? '';
+        final String logoUrl = company.logo ?? '';
+
+        return InkWell(
+          onTap: () {
+            assert(company.id != null, 'Company ID should not be null');
+            controller.selectDeliveryCompany(company.id ?? '');
+          },
+          child: Card(
+            margin: const EdgeInsets.symmetric(vertical: 4),
+            child: ListTile(
+              leading: Image.network(
+                logoUrl,
+                width: 40,
+                height: 40,
+              ),
+              title: Text(companyName),
+              subtitle: Text(
+                '${expectedDeliveryDate} | ${PriceConverter.convertPrice(100)}',
+              ),
+              trailing: Radio<String>(
+                value: companyId,
+                groupValue: controller.selectedCompanyId,
+                onChanged: (_) => controller.selectDeliveryCompany(companyId),
+              ),
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+}
+
+
+
+class DeliveryCompanyBottomSheet extends StatelessWidget {
+  const DeliveryCompanyBottomSheet({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
+      ),
+      child: GetBuilder<CheckoutController>(
+        builder: (controller) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'choose_delivery_agency'.tr,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+              ),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+              ...controller.deliveryCompanyList!.map((company) {
+                bool isSelected = controller.selectedCompanyId == company.id;
+
+                final String companyId = company.id ?? '';
+                final String companyName = company.name ?? '';
+                final String expectedDeliveryDate = company.expectedDeliveryDate ?? '';
+                final String logoUrl = company.logo ?? '';
+
+
+
+
+                return InkWell(
+                  onTap: () {
+                    controller.selectDeliveryCompany(companyId);
+                    Get.back();
+                  },
+                  child: Card(
+                    margin: const EdgeInsets.symmetric(vertical: 4),
+                    child: ListTile(
+                      leading: Image.network(
+                        logoUrl,
+                        width: 40,
+                        height: 40,
+                      ),
+                      title: Text(companyName),
+                      subtitle: Text(
+                          '${expectedDeliveryDate} | ${PriceConverter.convertPrice(100)}'),
+                      trailing: Radio<String>(
+                        value: companyId,
+                        groupValue: controller.selectedCompanyId,
+                        onChanged: (_) {
+                          controller.selectDeliveryCompany(companyId);
+                          Get.back();
+                        },
+                      ),
+                    ),
+                  ),
+                );
+              }),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+
+
+
+class ChooseDeliveryCompanySection extends StatelessWidget {
+  const ChooseDeliveryCompanySection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<CheckoutController>(
+      builder: (checkoutController) {
+
+        DeliveryCompanyModel? selectedCompany = checkoutController.selectedCompany;
+
+
+        return Container(
+          decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withValues(alpha: 0.05), blurRadius: 10)],
+            ),
+            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                Text( 'choose_delivery_agency'.tr, style: robotoMedium),
+                  InkWell(
+                  onTap: (){
+                    Get.bottomSheet(
+                      const DeliveryCompanyBottomSheet(),
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                    );
+                  },
+                  child: Image.asset(Images.paymentSelect, height: 24, width: 24),
+                  ),
+                ],
+              ),
+              const Divider(),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+              /// Selected Delivery Company
+
+              InkWell(
+                onTap: () {},
+                child: Row(
+                  children: [
+                    Icon(Icons.credit_card, size: 12,),
+                    // CustomImage(image: selectedCompany?.logo ?? ''),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Builder(
+                            builder: (context) {
+                              String displayText = checkoutController.selectedCompany?.name ??
+                                  'select_delivery_company'.tr;
+
+                              return Text(
+                                displayText,
+                                style: robotoMedium.copyWith(
+                                  fontSize: Dimensions.fontSizeSmall,
+                                  color: checkoutController.selectedCompany != null
+                                      ? Theme.of(context).textTheme.bodyMedium!.color
+                                      : Theme.of(context).disabledColor,
+                                ),
+                              );
+                            },
+                          ),
+                          checkoutController.selectedCompany == null
+                              ? Padding(
+                            padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
+                            child: Icon(Icons.warning_rounded,
+                                size: 16, color: Theme.of(context).colorScheme.error),
+                          )
+                              : const SizedBox(),
+                        ],
+                      ),
+                    ),
+
+                    checkoutController.paymentMethodIndex != -1
+                        ? PriceConverter.convertAnimationPrice(
+                      checkoutController.viewTotalPrice,
+                      textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                          )
+                        : const SizedBox(),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          );
+      },
+    );
+  }
 }

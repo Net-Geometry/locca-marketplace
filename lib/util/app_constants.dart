@@ -13,7 +13,7 @@ class AppConstants {
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'https://locca.com.my';
+  static const String baseUrl = 'http://192.168.50.170/6amtech/product/6ammart/Backend-6amMart';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
