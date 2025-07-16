@@ -118,7 +118,7 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
 
  @override
   Future<Response> getDeliveryCompanyData() async {
-   Response response = await apiClient.getData(AppConstants.getOrderTaxUri);
+   Response response = await apiClient.getData(AppConstants.ezParcelPriceCheck);
    return response;
   }
   

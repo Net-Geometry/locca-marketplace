@@ -352,7 +352,10 @@ Future<Map<String, Map<String, String>>> init() async {
   ParcelServiceInterface parcelServiceInterface = ParcelService(parcelRepositoryInterface: Get.find(), checkoutRepositoryInterface: Get.find());
   Get.lazyPut(() => parcelServiceInterface);
 
-  AddressServiceInterface addressServiceInterface = AddressService(addressRepoInterface: Get.find());
+  AddressRepository addressRepository = AddressRepository(apiClient: Get.find());
+  Get.lazyPut(() => addressRepository);
+
+  AddressServiceInterface addressServiceInterface = AddressService(addressRepoInterface: Get.find(), addressRepo: Get.find());
   Get.lazyPut(() => addressServiceInterface);
 
   OrderServiceInterface orderServiceInterface = OrderService(orderRepositoryInterface: Get.find());

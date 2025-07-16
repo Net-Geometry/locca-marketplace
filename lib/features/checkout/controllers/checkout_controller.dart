@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -614,48 +616,59 @@ class CheckoutController extends GetxController implements GetxService {
   }
   String? get selectedCompanyId => _selectedCompanyId;
 
-  // DeliveryCompanyModel? get selectedCompany {
+  // Rate? get selectedCompany {
   //   if (_selectedCompanyId == null || _deliveryCompanyList == null) return null;
   //   return _deliveryCompanyList!.firstWhere(
-  //           (company) => company.id == _selectedCompanyId,
+  //           (company) => company.rateId == _selectedCompanyId,
   //       orElse: () => _deliveryCompanyList!.first);
   // }
 
-  DeliveryCompanyModel? get selectedCompany {
+  Rate? get selectedCompany {
     if (_selectedCompanyId == null || _deliveryCompanyList == null) return null;
-    return _deliveryCompanyList!.firstWhereOrNull((c) => c.id == _selectedCompanyId);
+    return _deliveryCompanyList!.firstWhereOrNull((c) => c.rateId == _selectedCompanyId);
   }
 
 
 
 
-  List<DeliveryCompanyModel>? _deliveryCompanyList;
-  List<DeliveryCompanyModel>? get deliveryCompanyList => _deliveryCompanyList;
+  List<Rate>? _deliveryCompanyList;
+  List<Rate>? get deliveryCompanyList => _deliveryCompanyList;
 
   Future<void> getDeliveryCompanies() async {
-    if(ModuleHelper.getModule() != null || ModuleHelper.getCacheModule() != null) {
+    if (ModuleHelper.getModule() != null || ModuleHelper.getCacheModule() != null) {
       _isLoading = true;
-      // Response response = await checkoutServiceInterface.getDeliveryCompanyData();
-    //
-    // if (response.statusCode == 200) {
-    //     _deliveryCompanyList = [];
-    //     response.body.forEach((company) => _deliveryCompanyList!.add(DeliveryCompanyModel.fromJson(company)));
-    //   } else {
-    //     ApiChecker.checkApi(response);
-    //   }
+      update();
 
-      _deliveryCompanyList = [
-        DeliveryCompanyModel(id: '1', name: 'Fast Delivery', logo: 'https://example.com/fast_delivery.png'),
-        DeliveryCompanyModel(id: '2', name: 'Express Delivery', logo: 'https://example.com/express_delivery.png'),
-        DeliveryCompanyModel(id: '3', name: 'x Delivery', logo: 'https://example.com/express_delivery.png'),
-        DeliveryCompanyModel(id: '4', name: 'c Delivery', logo: 'https://example.com/express_delivery.png'),
-        DeliveryCompanyModel(id: '5', name: 'sd Delivery', logo: 'https://example.com/express_delivery.png'),
-      ];
+      try {
+        Response response = await checkoutServiceInterface.getDeliveryCompanyData();
+
+        if (response.statusCode == 200 && response.body != null) {
+          log('lalala response: ${response.body}');
+          EasyParcelRateResponse easyParcelRateResponse =
+          EasyParcelRateResponse.fromJson(response.body);
+
+          if (easyParcelRateResponse.data.result.isNotEmpty) {
+            log('lalala if');
+            _deliveryCompanyList =
+                easyParcelRateResponse.data.result.first.rates;
+          } else {
+            log('lalala else');
+            _deliveryCompanyList = [];
+          }
+        } else {
+          ApiChecker.checkApi(response);
+          _deliveryCompanyList = [];
+        }
+      } catch (e) {
+        print("Error fetching delivery companies: $e");
+        _deliveryCompanyList = [];
+      }
 
       _isLoading = false;
       update();
     }
   }
+
 
 
 

@@ -78,4 +78,16 @@ class AddressRepository implements AddressRepositoryInterface<AddressModel> {
     }
   }
 
+
+
+  Future<Response> getEzParcelCountryList() async {
+    Response response = await apiClient.getData(AppConstants.ezParcelCountryListUri);
+     return response;
+  }
+
+  Future<Response> getEzParcelStateList({required String country}) async {
+    Response response = await apiClient.getData(AppConstants.ezParcelStateListUri);
+    return response;
+  }
+
 }

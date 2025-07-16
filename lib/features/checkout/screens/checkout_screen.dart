@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -1114,51 +1116,51 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
 }
 
-class _CompanyListInline extends StatelessWidget {
-  final CheckoutController controller;
-
-  const _CompanyListInline(this.controller);
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: controller.deliveryCompanyList!.map((company) {
-        bool isSelected = controller.selectedCompanyId == company.id;
-
-        final String companyId = company.id ?? '';
-        final String companyName = company.name ?? '';
-        final String expectedDeliveryDate = company.expectedDeliveryDate ?? '';
-        final String logoUrl = company.logo ?? '';
-
-        return InkWell(
-          onTap: () {
-            assert(company.id != null, 'Company ID should not be null');
-            controller.selectDeliveryCompany(company.id ?? '');
-          },
-          child: Card(
-            margin: const EdgeInsets.symmetric(vertical: 4),
-            child: ListTile(
-              leading: Image.network(
-                logoUrl,
-                width: 40,
-                height: 40,
-              ),
-              title: Text(companyName),
-              subtitle: Text(
-                '${expectedDeliveryDate} | ${PriceConverter.convertPrice(100)}',
-              ),
-              trailing: Radio<String>(
-                value: companyId,
-                groupValue: controller.selectedCompanyId,
-                onChanged: (_) => controller.selectDeliveryCompany(companyId),
-              ),
-            ),
-          ),
-        );
-      }).toList(),
-    );
-  }
-}
+// class _CompanyListInline extends StatelessWidget {
+//   final CheckoutController controller;
+//
+//   const _CompanyListInline(this.controller);
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Column(
+//       children: controller.deliveryCompanyList!.map((company) {
+//         bool isSelected = controller.selectedCompanyId == company.id;
+//
+//         final String companyId = company.id ?? '';
+//         final String companyName = company.name ?? '';
+//         final String expectedDeliveryDate = company.expectedDeliveryDate ?? '';
+//         final String logoUrl = company.logo ?? '';
+//
+//         return InkWell(
+//           onTap: () {
+//             assert(company.id != null, 'Company ID should not be null');
+//             controller.selectDeliveryCompany(company.id ?? '');
+//           },
+//           child: Card(
+//             margin: const EdgeInsets.symmetric(vertical: 4),
+//             child: ListTile(
+//               leading: Image.network(
+//                 logoUrl,
+//                 width: 40,
+//                 height: 40,
+//               ),
+//               title: Text(companyName),
+//               subtitle: Text(
+//                 '${expectedDeliveryDate} | ${PriceConverter.convertPrice(100)}',
+//               ),
+//               trailing: Radio<String>(
+//                 value: companyId,
+//                 groupValue: controller.selectedCompanyId,
+//                 onChanged: (_) => controller.selectDeliveryCompany(companyId),
+//               ),
+//             ),
+//           ),
+//         );
+//       }).toList(),
+//     );
+//   }
+// }
 
 
 
@@ -1167,70 +1169,82 @@ class DeliveryCompanyBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
-      ),
-      child: GetBuilder<CheckoutController>(
-        builder: (controller) {
-          return Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'choose_delivery_agency'.tr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-              ),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-              ...controller.deliveryCompanyList!.map((company) {
-                bool isSelected = controller.selectedCompanyId == company.id;
-
-                final String companyId = company.id ?? '';
-                final String companyName = company.name ?? '';
-                final String expectedDeliveryDate = company.expectedDeliveryDate ?? '';
-                final String logoUrl = company.logo ?? '';
-
-
-
-
-                return InkWell(
-                  onTap: () {
-                    controller.selectDeliveryCompany(companyId);
-                    Get.back();
-                  },
-                  child: Card(
-                    margin: const EdgeInsets.symmetric(vertical: 4),
-                    child: ListTile(
-                      leading: Image.network(
-                        logoUrl,
-                        width: 40,
-                        height: 40,
-                      ),
-                      title: Text(companyName),
-                      subtitle: Text(
-                          '${expectedDeliveryDate} | ${PriceConverter.convertPrice(100)}'),
-                      trailing: Radio<String>(
-                        value: companyId,
-                        groupValue: controller.selectedCompanyId,
-                        onChanged: (_) {
-                          controller.selectDeliveryCompany(companyId);
-                          Get.back();
-                        },
-                      ),
+    return DraggableScrollableSheet(
+      initialChildSize: 0.6,
+      minChildSize: 0.3,
+      maxChildSize: 0.9,
+      expand: false,
+      builder: (context, scrollController) {
+        return Container(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+          decoration: BoxDecoration(
+            color: Theme
+                .of(context)
+                .cardColor,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
+          ),
+          child: GetBuilder<CheckoutController>(
+            builder: (controller) {
+              log(controller.deliveryCompanyList!.length.toString());
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Choose Delivery Agency'.tr,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                  ),
+                  const SizedBox(height: Dimensions.paddingSizeSmall),
+                  Expanded(
+                    child: ListView.builder(
+                      controller: scrollController,
+                      itemCount: controller.deliveryCompanyList!.length,
+                      itemBuilder: (context, index) {
+                        final company = controller.deliveryCompanyList![index];
+                        bool isSelected = controller.selectedCompanyId == company.rateId;
+                        final String companyId = company.rateId ?? '';
+                        final String companyName = company.courierName ?? '';
+                        final String expectedDeliveryDate = company.delivery ?? '';
+                        final String logoUrl = company.courierLogo ?? '';
+                        return InkWell(
+                          onTap: () {
+                            controller.selectDeliveryCompany(companyId);
+                            Get.back();
+                          },
+                          child: Card(
+                            margin: const EdgeInsets.symmetric(vertical: 4),
+                            child: ListTile(
+                              leading: Image.network(
+                                logoUrl,
+                                width: 40,
+                                height: 40,
+                              ),
+                              title: Text(companyName),
+                              subtitle: Text(
+                                  '${expectedDeliveryDate} | ${PriceConverter.convertPrice(100)}'),
+                              trailing: Radio<String>(
+                                value: companyId,
+                                groupValue: controller.selectedCompanyId,
+                                onChanged: (_) {
+                                  controller.selectDeliveryCompany(companyId);
+                                  Get.back();
+                                },
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
-                );
-              }),
-            ],
-          );
-        },
-      ),
+                ],
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }
-
 
 
 
@@ -1242,7 +1256,7 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
     return GetBuilder<CheckoutController>(
       builder: (checkoutController) {
 
-        DeliveryCompanyModel? selectedCompany = checkoutController.selectedCompany;
+        Rate? selectedCompany = checkoutController.selectedCompany;
 
 
         return Container(
@@ -1256,7 +1270,7 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                Text( 'choose_delivery_agency'.tr, style: robotoMedium),
+                Text( 'Choose Delivery Agency'.tr, style: robotoMedium),
                   InkWell(
                   onTap: (){
                     Get.bottomSheet(
@@ -1286,7 +1300,7 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
                         children: [
                           Builder(
                             builder: (context) {
-                              String displayText = checkoutController.selectedCompany?.name ??
+                              String displayText = checkoutController.selectedCompany?.courierName ??
                                   'select_delivery_company'.tr;
 
                               return Text(

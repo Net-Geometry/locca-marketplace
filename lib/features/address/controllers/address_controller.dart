@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
+import 'package:sixam_mart/features/address/domain/models/ez_parcel_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/address/domain/services/address_service_interface.dart';
@@ -74,6 +75,37 @@ class AddressController extends GetxController implements GetxService {
       }
     }
     return responseModel;
+  }
+
+
+
+  /// ------------- NEW CUSTOMIZATION -> 3rd Party Address API ------------- ///
+  ///
+  List<EasyParcelCountryModel>? _ezParcelCountryList = [];
+  List<EasyParcelCountryModel>? get ezParcelCountryList => _ezParcelCountryList;
+
+  List<EasyParcelStateModel>? _ezParcelStateList = [];
+  List<EasyParcelStateModel>? get ezParcelStateList => _ezParcelStateList;
+
+
+  Future<void> getEzParcelCountryList() async {
+    _ezParcelCountryList = [];
+    final response = await addressServiceInterface.getEzParcelCountryList();
+    if (response.isOk) {
+      final List<dynamic> data = response.body['data'];
+      _ezParcelCountryList?.addAll(data.map((e) => EasyParcelCountryModel.fromJson(e)).toList());
+    }
+    update();
+  }
+
+  Future<void> getEzParcelStateList({required String country}) async {
+    _ezParcelStateList = [];
+    final response = await addressServiceInterface.getEzParcelStateList(country: country);
+    if (response.isOk) {
+      final List<dynamic> data = response.body['data'];
+      _ezParcelStateList?.addAll(data.map((e) => EasyParcelStateModel.fromJson(e)).toList());
+    }
+    update();
   }
 
 }

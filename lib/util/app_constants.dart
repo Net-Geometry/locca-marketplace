@@ -14,6 +14,15 @@ class AppConstants {
   static const bool useReactWebsite = false;
 
   static const String baseUrl = 'http://192.168.50.170/6amtech/product/6ammart/Backend-6amMart';
+
+  static const String ezParcelCountryListUri = '/api/v1/customer/order/easy-parcel/country-list';
+  static const String ezParcelStateListUri = '/api/v1/customer/order/easy-parcel/state-list';
+
+  // todo: dynamic
+
+  static const String ezParcelPriceCheck = '/api/v1/customer/order/easy-parcel/rate-check?pick_code=10050&pick_state=png&pick_country=MY&send_code=11950&send_state=png&send_country=MY&weight=5';
+
+
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
