@@ -180,6 +180,8 @@ class EasyParcelAddressSection extends StatelessWidget {
                     ],
                   ),
                 ),
+                const SizedBox(height: 16),
+
               ],
             ],
           ],

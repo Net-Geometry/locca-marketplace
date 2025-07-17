@@ -22,6 +22,8 @@ class AddressModel {
 
   String? easyParcelCountryId;
   String? easyParcelStateId;
+  String? postalCode;
+
 
   EasyParcelCountryModel? easyParcelCountry;
   EasyParcelStateModel? easyParcelState;
@@ -44,6 +46,7 @@ class AddressModel {
     this.zoneData,
     this.areaIds,
     this.email,
+    this.postalCode,
     this.easyParcelCountryId,
     this.easyParcelStateId,
     this.easyParcelCountry,
@@ -87,6 +90,7 @@ class AddressModel {
       easyParcelState =
           EasyParcelStateModel.fromJson(json['easy_parcel_state']);
     }
+    postalCode = json['postal_code']?.toString();
 
   }
 
@@ -106,6 +110,7 @@ class AddressModel {
     data['road'] = streetNumber;
     data['house'] = house;
     data['floor'] = floor;
+    data['postal_code'] = postalCode;
     if (zoneData != null) {
       data['zone_data'] = zoneData!.map((v) => v.toJson()).toList();
     }

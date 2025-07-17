@@ -56,6 +56,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final TextEditingController _houseController = TextEditingController();
   final TextEditingController _floorController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _postalCodeController = TextEditingController();
   final FocusNode _addressNode = FocusNode();
   final FocusNode _levelNode = FocusNode();
   final FocusNode _nameNode = FocusNode();
@@ -102,6 +103,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       _streetNumberController.text = widget.address!.streetNumber ?? '';
       _houseController.text = widget.address!.house ?? '';
       _floorController.text = widget.address!.floor ?? '';
+      _postalCodeController.text = widget.address!.postalCode ?? '';
     } else if (Get
         .find<ProfileController>()
         .userInfoModel != null && _contactPersonNameController.text.isEmpty) {
@@ -768,7 +770,13 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
                   /// New Customization --------
                   ///
-                  EasyParcelAddressSection(),
+                  const EasyParcelAddressSection(),
+                  CustomTextField(
+                    labelText: 'postal_code'.tr,
+                    titleText: '9400'.tr,
+                    inputType: TextInputType.number,
+                    controller: _postalCodeController,
+                  ),
 
                   const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
@@ -947,8 +955,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       showCustomSnackBar('invalid_phone_number'.tr);
     } else if (widget.forGuest && _emailController.text.isEmpty) {
       showCustomSnackBar('please_enter_contact_person_email'.tr);
-    }
-    else if (Get.find<AddressController>().validateEasyParcelAddress() == false) {
+    } else if(_postalCodeController.text.isEmpty){
+      showCustomSnackBar('please_enter_postal_code'.tr);
+    } else if (Get.find<AddressController>().validateEasyParcelAddress() == false) {
       showCustomSnackBar(Get.find<AddressController>().validationMessage ?? 'please_select_valid_country_state'.tr);
     } else {
       AddressModel addressModel = AddressModel(
@@ -964,6 +973,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         house: _houseController.text,
         floor: _floorController.text,
         /// New Fields
+        postalCode: _postalCodeController.text,
         easyParcelCountryId: Get.find<AddressController>().selectedCountry?.id,
         easyParcelStateId: Get.find<AddressController>().selectedState?.id,
         easyParcelCountry: Get.find<AddressController>().selectedCountry,
