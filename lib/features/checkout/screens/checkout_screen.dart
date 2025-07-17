@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
@@ -130,7 +129,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         }
       }
 
-      Get.find<CheckoutController>().getDeliveryCompanies();
 
       if(widget.storeId == null){
         _cartList = [];
@@ -400,8 +398,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     ///
                     ///
 
-                       ChooseDeliveryCompanySection(),
-
+                       ChooseDeliveryCompanySection(address: address),
 
 
                     ///
@@ -510,6 +507,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             }
           }
 
+          final finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
+             if ((finalAddress?.easyParcelCountryId == null || finalAddress?.easyParcelCountryId!.isEmpty == true)
+            || (finalAddress?.easyParcelStateId == null || finalAddress?.easyParcelStateId!.isEmpty == true)) {
+            showCustomSnackBar('please_select_country_and_state_from_delivery_address'.tr);
+            }
           if(isGuestLogIn && checkoutController.guestAddress == null && checkoutController.orderType != 'take_away') {
             showCustomSnackBar('please_setup_your_delivery_address_first'.tr);
           } else if(isGuestLogIn && checkoutController.orderType == 'take_away' && guestContactPersonNameController.text.isEmpty) {
@@ -722,7 +724,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     if(store != null) {
       for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
         for(Modules m in zData.modules!) {
-          if(m.id == Get.find<SplashController>().module!.id && m.pivot!.zoneId == store.zoneId) {
+          if(m.id == Get.find<SplashController>().module?.id && m.pivot!.zoneId == store.zoneId) {
             moduleData = m.pivot;
             break;
           }
@@ -987,7 +989,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       for(ZoneData zData in address.zoneData!) {
 
         for(Modules m in zData.modules!) {
-          if(m.id == Get.find<SplashController>().module!.id && m.pivot!.zoneId == store.zoneId) {
+          if(m.id == Get.find<SplashController>().module?.id && m.pivot!.zoneId == store.zoneId) {
             moduleData = m.pivot;
             break;
           }
@@ -1116,59 +1118,18 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
 }
 
-// class _CompanyListInline extends StatelessWidget {
-//   final CheckoutController controller;
-//
-//   const _CompanyListInline(this.controller);
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Column(
-//       children: controller.deliveryCompanyList!.map((company) {
-//         bool isSelected = controller.selectedCompanyId == company.id;
-//
-//         final String companyId = company.id ?? '';
-//         final String companyName = company.name ?? '';
-//         final String expectedDeliveryDate = company.expectedDeliveryDate ?? '';
-//         final String logoUrl = company.logo ?? '';
-//
-//         return InkWell(
-//           onTap: () {
-//             assert(company.id != null, 'Company ID should not be null');
-//             controller.selectDeliveryCompany(company.id ?? '');
-//           },
-//           child: Card(
-//             margin: const EdgeInsets.symmetric(vertical: 4),
-//             child: ListTile(
-//               leading: Image.network(
-//                 logoUrl,
-//                 width: 40,
-//                 height: 40,
-//               ),
-//               title: Text(companyName),
-//               subtitle: Text(
-//                 '${expectedDeliveryDate} | ${PriceConverter.convertPrice(100)}',
-//               ),
-//               trailing: Radio<String>(
-//                 value: companyId,
-//                 groupValue: controller.selectedCompanyId,
-//                 onChanged: (_) => controller.selectDeliveryCompany(companyId),
-//               ),
-//             ),
-//           ),
-//         );
-//       }).toList(),
-//     );
-//   }
-// }
-
 
 
 class DeliveryCompanyBottomSheet extends StatelessWidget {
-  const DeliveryCompanyBottomSheet({super.key});
+  final List<AddressModel> address;
+  const DeliveryCompanyBottomSheet({super.key, required this.address});
 
   @override
   Widget build(BuildContext context) {
+
+
+
+
     return DraggableScrollableSheet(
       initialChildSize: 0.6,
       minChildSize: 0.3,
@@ -1249,15 +1210,13 @@ class DeliveryCompanyBottomSheet extends StatelessWidget {
 
 
 class ChooseDeliveryCompanySection extends StatelessWidget {
-  const ChooseDeliveryCompanySection({super.key});
+  final List<AddressModel> address;
+  const ChooseDeliveryCompanySection({super.key, required this.address});
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CheckoutController>(
       builder: (checkoutController) {
-
-        Rate? selectedCompany = checkoutController.selectedCompany;
-
 
         return Container(
           decoration: BoxDecoration(
@@ -1273,11 +1232,46 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
                 Text( 'Choose Delivery Agency'.tr, style: robotoMedium),
                   InkWell(
                   onTap: (){
-                    Get.bottomSheet(
-                      const DeliveryCompanyBottomSheet(),
-                      isScrollControlled: true,
-                      backgroundColor: Colors.transparent,
-                    );
+
+
+                    //       // Get.find<CheckoutController>().getDeliveryCompanies();
+
+                    final CheckoutController checkoutController = Get.find<CheckoutController>();
+                    final bool isGuestLogIn = AuthHelper.isGuestLoggedIn();
+                    final finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
+
+                    if(finalAddress?.easyParcelCountryId == null || finalAddress?.easyParcelCountryId.toString() == 'null' || finalAddress?.easyParcelCountryId!.isEmpty == true) {
+                      showCustomSnackBar('please_select_country_and_state_from_delivery_address_first'.tr);
+                      return;
+                    }
+
+                    /// Extra check for Malaysia -> It should already be validated in the backend while adding address
+
+                    if (
+                    finalAddress?.easyParcelCountry != null &&
+                        finalAddress?.easyParcelCountry!.countryCode?.toUpperCase() == 'MY' &&
+                        (
+                            finalAddress?.easyParcelState == null ||
+                                finalAddress?.easyParcelState!.id == null ||
+                                finalAddress?.easyParcelStateId == null ||
+                                finalAddress?.easyParcelStateId.toString() == 'null'
+                        )
+                    ) {
+                      showCustomSnackBar('you_must_select_the_state_from_address_for_this_country'.tr);
+                      return;
+                    }
+
+
+                    print('============== Selected Address ==============');
+                    print('${finalAddress?.easyParcelCountryId ?? 'x'}');
+                    print(finalAddress?.toJson());
+
+
+                    // Get.bottomSheet(
+                    //   DeliveryCompanyBottomSheet(address: address),
+                    //   isScrollControlled: true,
+                    //   backgroundColor: Colors.transparent,
+                    // );
                   },
                   child: Image.asset(Images.paymentSelect, height: 24, width: 24),
                   ),
@@ -1292,7 +1286,7 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
                 onTap: () {},
                 child: Row(
                   children: [
-                    Icon(Icons.credit_card, size: 12,),
+                    const Icon(Icons.credit_card, size: 12,),
                     // CustomImage(image: selectedCompany?.logo ?? ''),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
                     Expanded(
