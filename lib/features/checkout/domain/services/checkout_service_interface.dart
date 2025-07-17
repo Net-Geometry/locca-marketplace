@@ -18,6 +18,14 @@ abstract class CheckoutServiceInterface {
   Future<Response> placeOrder(PlaceOrderBodyModel orderBody, List<MultipartBody> orderAttachment);
   Future<Response> placePrescriptionOrder(int? storeId, double? distance, String address, String longitude, String latitude, String note, List<MultipartBody> orderAttachment, String dmTips, String deliveryInstruction);
   Future<Response> getOrderTax(PlaceOrderBodyModel placeOrderBody);
-  Future<Response> getDeliveryCompanyData();
+  Future<Response> getDeliveryCompanyData({
+    required String pickCode,
+    required String pickState,
+    required String pickCountry,
+    required String sendCode,
+    required String sendState,
+    required String sendCountry,
+    required String weight,
+});
 }
 

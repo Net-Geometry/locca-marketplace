@@ -634,26 +634,41 @@ class CheckoutController extends GetxController implements GetxService {
 
   List<Rate>? _deliveryCompanyList;
   List<Rate>? get deliveryCompanyList => _deliveryCompanyList;
+  bool _isGettingDeliveryRates = false;
+  bool get isGettingDeliveryRates => _isGettingDeliveryRates;
 
-  Future<void> getDeliveryCompanies() async {
+  Future<void> getDeliveryCompaniesWithRateCheck({
+    required String pickCode,
+    required String pickState,
+    required String pickCountry,
+    required String sendCode,
+    required String sendState,
+    required String sendCountry,
+    required String weight,
+  }) async {
     if (ModuleHelper.getModule() != null || ModuleHelper.getCacheModule() != null) {
-      _isLoading = true;
+      _isGettingDeliveryRates = true;
       update();
 
       try {
-        Response response = await checkoutServiceInterface.getDeliveryCompanyData();
+        Response response = await checkoutServiceInterface.getDeliveryCompanyData(
+          pickCode: pickCode,
+          pickState: pickState,
+          pickCountry: pickCountry,
+          sendCode: sendCode,
+          sendState: sendState,
+          sendCountry: sendCountry,
+          weight: weight,
+        );
 
         if (response.statusCode == 200 && response.body != null) {
-          log('lalala response: ${response.body}');
           EasyParcelRateResponse easyParcelRateResponse =
           EasyParcelRateResponse.fromJson(response.body);
 
           if (easyParcelRateResponse.data.result.isNotEmpty) {
-            log('lalala if');
             _deliveryCompanyList =
                 easyParcelRateResponse.data.result.first.rates;
           } else {
-            log('lalala else');
             _deliveryCompanyList = [];
           }
         } else {
@@ -665,7 +680,7 @@ class CheckoutController extends GetxController implements GetxService {
         _deliveryCompanyList = [];
       }
 
-      _isLoading = false;
+      _isGettingDeliveryRates = false;
       update();
     }
   }

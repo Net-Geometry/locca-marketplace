@@ -117,8 +117,20 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
   }
 
  @override
-  Future<Response> getDeliveryCompanyData() async {
-   Response response = await apiClient.getData(AppConstants.ezParcelPriceCheck);
+  Future<Response> getDeliveryCompanyData({
+   required String pickCode,
+   required String pickState,
+   required String pickCountry,
+   required String sendCode,
+   required String sendState,
+   required String sendCountry,
+   required String weight,
+}) async {
+   Response response = await apiClient.getData(
+     '${AppConstants.ezParcelPriceCheck}?pick_code=$pickCode&pick_state=$pickState&pick_country=$pickCountry'
+     '&send_code=$sendCode&send_state=$sendState&send_country=$sendCountry&weight=$weight',
+     handleError: false,
+   );
    return response;
   }
   

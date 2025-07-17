@@ -46,6 +46,7 @@ class CheckoutScreen extends StatefulWidget {
   final List<CartModel?>? cartList;
   final bool fromCart;
   final int? storeId;
+
   const CheckoutScreen({super.key, required this.fromCart, required this.cartList, required this.storeId});
 
   @override
@@ -183,7 +184,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout'.tr),
-      endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+      endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       body: guestCheckoutPermission || AuthHelper.isLoggedIn() ? GetBuilder<CheckoutController>(builder: (checkoutController) {
 
         List<DropdownItem<int>> addressList = _getDropdownAddressList(context: context, addressList: Get.find<AddressController>().addressList, store: checkoutController.store);
@@ -286,7 +287,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   isPrescriptionOrder: widget.storeId == null ? false : true,
                 );
 
-                checkoutController.getOrderTax(placeOrderBody);
+              checkoutController.getOrderTax(placeOrderBody);
             }
           });
 
@@ -796,29 +797,32 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   double _calculateVariationPrice({required Store? store, required List<CartModel?>? cartList, bool calculateDiscount = false, bool calculateWithoutDiscount = false}) {
     double variationPrice = 0;
     double variationDiscount = 0;
-    if(store != null && cartList != null) {
+    if (store != null && cartList != null) {
       for (var cartModel in cartList) {
         double? discount = cartModel!.item!.storeDiscount == 0 ? cartModel.item!.discount : cartModel.item!.storeDiscount;
         String? discountType = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discountType : 'percent';
 
-        if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
+        if (Get
+            .find<SplashController>()
+            .getModuleConfig(cartModel.item!.moduleType)
+            .newVariation!) {
           isPassedVariationPrice = true;
-          for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
-            for(int i=0; i<cartModel.item!.foodVariations![index].variationValues!.length; i++) {
-              if(cartModel.foodVariations![index][i]!) {
-                variationPrice += (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType, isFoodVariation: true)! * cartModel.quantity!);
+          for (int index = 0; index < cartModel.item!.foodVariations!.length; index++) {
+            for (int i = 0; i < cartModel.item!.foodVariations![index].variationValues!.length; i++) {
+              if (cartModel.foodVariations![index][i]!) {
+                variationPrice +=
+                (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType, isFoodVariation: true)! * cartModel.quantity!);
                 variationDiscount += (cartModel.item!.foodVariations![index].variationValues![i].optionPrice! * cartModel.quantity!);
               }
             }
           }
         } else {
-
           String variationType = '';
-          for(int i=0; i<cartModel.variation!.length; i++) {
+          for (int i = 0; i < cartModel.variation!.length; i++) {
             variationType = cartModel.variation![i].type!;
           }
 
-          if(cartModel.item!.variations!.isNotEmpty) {
+          if (cartModel.item!.variations!.isNotEmpty) {
             for (Variation variation in cartModel.item!.variations!) {
               if (variation.type == variationType) {
                 variationPrice += (variation.price! * cartModel.quantity!);
@@ -829,13 +833,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             variationDiscount += (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!);
             variationPrice += (cartModel.item!.price! * cartModel.quantity!);
           }
-
         }
       }
     }
-    if(calculateDiscount) {
+    if (calculateDiscount) {
       return (variationDiscount - variationPrice);
-    } else if(calculateWithoutDiscount) {
+    } else if (calculateWithoutDiscount) {
       return variationDiscount;
     } else {
       return variationPrice;
@@ -854,20 +857,23 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             && DateConverter.isAvailable(store.discount!.startTime, store.discount!.endTime))
             && calStoreDiscount ? 'percent' : cartModel?.item!.discountType;
 
-        if(Get.find<SplashController>().getModuleConfig(cartModel!.item!.moduleType).newVariation!) {
+        if (Get
+            .find<SplashController>()
+            .getModuleConfig(cartModel!.item!.moduleType)
+            .newVariation!) {
           double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
           discount = discount + d;
-          if(disType == 'percent' && discount != 0) {
+          if (disType == 'percent' && discount != 0) {
             discount = discount + _calculateFoodVariationDiscount(cartModel: cartModel);
           }
         } else {
           String variationType = '';
           double variationPrice = 0;
           double variationWithoutDiscountPrice = 0;
-          for(int i=0; i<cartModel.variation!.length; i++) {
+          for (int i = 0; i < cartModel.variation!.length; i++) {
             variationType = cartModel.variation![i].type!;
           }
-          if(cartModel.item!.variations!.isNotEmpty){
+          if (cartModel.item!.variations!.isNotEmpty) {
             for (Variation variation in cartModel.item!.variations!) {
               if (variation.type == variationType) {
                 variationPrice += (PriceConverter.convertWithDiscount(variation.price!, dis, disType)! * cartModel.quantity!);
@@ -876,17 +882,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               }
             }
             discount = discount + (variationWithoutDiscountPrice - variationPrice);
-
           } else {
             double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
             discount = discount + d;
           }
         }
-
       }
     }
 
-    if(calStoreDiscount){
+    if (calStoreDiscount) {
       if (store != null && store.discount != null) {
         if (store.discount!.maxDiscount != 0 && store.discount!.maxDiscount! < discount) {
           discount = store.discount!.maxDiscount!;
@@ -901,9 +905,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   double _getDiscountPrice(double storeDiscountPrice, double itemDiscountPrice) {
     double discountPrice = 0;
-    if(storeDiscountPrice > itemDiscountPrice) {
+    if (storeDiscountPrice > itemDiscountPrice) {
       discountPrice = storeDiscountPrice;
-    } else if(itemDiscountPrice > storeDiscountPrice) {
+    } else if (itemDiscountPrice > storeDiscountPrice) {
       discountPrice = itemDiscountPrice;
     } else {
       discountPrice = itemDiscountPrice;
@@ -913,9 +917,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   double _getExtraDiscountPrice(double storeDiscountPrice, double itemDiscountPrice) {
     double extraDiscount = 0;
-    if(storeDiscountPrice > itemDiscountPrice) {
+    if (storeDiscountPrice > itemDiscountPrice) {
       extraDiscount = storeDiscountPrice - itemDiscountPrice;
-    } else if(itemDiscountPrice > storeDiscountPrice) {
+    } else if (itemDiscountPrice > storeDiscountPrice) {
       extraDiscount = 0;
     } else {
       extraDiscount = 0;
@@ -926,7 +930,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   double _calculateFoodVariationDiscount({required CartModel? cartModel}) {
     double variationPrice = 0;
     double variationDiscount = 0;
-    if(cartModel != null) {
+    if (cartModel != null) {
       double? discount = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discount : cartModel.item!.storeDiscount;
       String? discountType = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discountType : 'percent';
       for (int index = 0; index < cartModel.item!.foodVariations!.length; index++) {
@@ -944,10 +948,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     return (variationDiscount - variationPrice);
   }
 
-  double _calculateOrderAmount({required double price, required double variations, required double discount, required double addOns, required double couponDiscount, required List<CartModel?>? cartList, required double referralDiscount}) {
+  double _calculateOrderAmount({required double price, required double variations, required double discount, required double addOns, required double couponDiscount, required List<
+      CartModel?>? cartList, required double referralDiscount}) {
     double orderAmount = 0;
     double variationPrice = 0;
-    if(cartList != null && cartList.isNotEmpty && Get.find<SplashController>().getModuleConfig(cartList[0]?.item?.moduleType).newVariation!){
+    if (cartList != null && cartList.isNotEmpty && Get
+        .find<SplashController>()
+        .getModuleConfig(cartList[0]?.item?.moduleType)
+        .newVariation!) {
       variationPrice = variations;
     }
     orderAmount = (price + variationPrice - discount) + addOns - couponDiscount - referralDiscount;
@@ -968,10 +976,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     double subTotal = 0;
     bool isFoodVariation = false;
 
-    if(cartList != null && cartList.isNotEmpty) {
-      isFoodVariation = Get.find<SplashController>().getModuleConfig(cartList[0]!.item!.moduleType).newVariation!;
+    if (cartList != null && cartList.isNotEmpty) {
+      isFoodVariation = Get
+          .find<SplashController>()
+          .getModuleConfig(cartList[0]!.item!.moduleType)
+          .newVariation!;
     }
-    if(isFoodVariation){
+    if (isFoodVariation) {
       subTotal = price + addOns + variations;
     } else {
       subTotal = price;
@@ -995,7 +1006,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           }
         }
 
-        if(zData.id == store.zoneId) {
+        if (zData.id == store.zoneId) {
           zoneData = zData;
         }
       }
@@ -1003,47 +1014,57 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     double perKmCharge = 0;
     double minimumCharge = 0;
     double? maximumCharge = 0;
-    if(store != null && distance != null && distance != -1 && store.selfDeliverySystem == 1) {
+    if (store != null && distance != null && distance != -1 && store.selfDeliverySystem == 1) {
       perKmCharge = store.perKmShippingCharge!;
       minimumCharge = store.minimumShippingCharge!;
       maximumCharge = store.maximumShippingCharge;
-    }else if(store != null && distance != null && distance != -1 && moduleData != null) {
+    } else if (store != null && distance != null && distance != -1 && moduleData != null) {
       perKmCharge = moduleData.perKmShippingCharge!;
       minimumCharge = moduleData.minimumShippingCharge!;
       maximumCharge = moduleData.maximumShippingCharge;
     }
-    if(store != null && distance != null) {
+    if (store != null && distance != null) {
       deliveryCharge = distance * perKmCharge;
 
-      if(deliveryCharge < minimumCharge) {
+      if (deliveryCharge < minimumCharge) {
         deliveryCharge = minimumCharge;
-      }else if(maximumCharge != null && deliveryCharge > maximumCharge) {
+      } else if (maximumCharge != null && deliveryCharge > maximumCharge) {
         deliveryCharge = maximumCharge;
       }
     }
 
-    if(store != null && store.selfDeliverySystem == 0 && extraCharge != null) {
+    if (store != null && store.selfDeliverySystem == 0 && extraCharge != null) {
       extraChargeForToolTip = extraCharge;
       deliveryCharge = deliveryCharge + extraCharge;
     }
 
-    if(store != null && store.selfDeliverySystem == 0 && zoneData!.increaseDeliveryFeeStatus == 1) {
-      badWeatherChargeForToolTip = (deliveryCharge * (zoneData.increaseDeliveryFee!/100));
-      deliveryCharge = deliveryCharge + (deliveryCharge * (zoneData.increaseDeliveryFee!/100));
+    if (store != null && store.selfDeliverySystem == 0 && zoneData!.increaseDeliveryFeeStatus == 1) {
+      badWeatherChargeForToolTip = (deliveryCharge * (zoneData.increaseDeliveryFee! / 100));
+      deliveryCharge = deliveryCharge + (deliveryCharge * (zoneData.increaseDeliveryFee! / 100));
     }
 
     return deliveryCharge;
   }
 
-  double _calculateDeliveryCharge({required Store? store, required AddressModel address, required double? distance, required double? extraCharge, required double orderAmount, required String orderType}) {
+  double _calculateDeliveryCharge(
+      {required Store? store, required AddressModel address, required double? distance, required double? extraCharge, required double orderAmount, required String orderType}) {
     double deliveryCharge = _calculateOriginalDeliveryCharge(store: store, address: address, distance: distance, extraCharge: extraCharge);
 
-    ConfigModel? configModel = Get.find<SplashController>().configModel;
+    ConfigModel? configModel = Get
+        .find<SplashController>()
+        .configModel;
 
     if (orderType == 'take_away' || (store != null && store.freeDelivery!)
         || (configModel?.adminFreeDelivery?.status == true && (configModel?.adminFreeDelivery?.type != null && configModel?.adminFreeDelivery?.type == 'free_delivery_to_all_store'))
-        || (configModel?.adminFreeDelivery?.status == true && (configModel?.adminFreeDelivery?.type != null &&  configModel?.adminFreeDelivery?.type == 'free_delivery_by_order_amount') && (configModel!.adminFreeDelivery?.freeDeliveryOver != null && orderAmount >= configModel.adminFreeDelivery!.freeDeliveryOver!))
-        || Get.find<CouponController>().freeDelivery || (AuthHelper.isGuestLoggedIn() && (Get.find<CheckoutController>().guestAddress == null && Get.find<CheckoutController>().orderType != 'take_away'))) {
+        || (configModel?.adminFreeDelivery?.status == true && (configModel?.adminFreeDelivery?.type != null && configModel?.adminFreeDelivery?.type == 'free_delivery_by_order_amount') &&
+            (configModel!.adminFreeDelivery?.freeDeliveryOver != null && orderAmount >= configModel.adminFreeDelivery!.freeDeliveryOver!))
+        || Get
+            .find<CouponController>()
+            .freeDelivery || (AuthHelper.isGuestLoggedIn() && (Get
+        .find<CheckoutController>()
+        .guestAddress == null && Get
+        .find<CheckoutController>()
+        .orderType != 'take_away'))) {
       deliveryCharge = 0;
     }
 
@@ -1055,10 +1076,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     required double couponDiscount, required bool taxIncluded, required double tax,
     required String orderType, required double tips, required double additionalCharge, required double extraPackagingCharge,
   }) {
-
     return PriceConverter.toFixed(
-        subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax)
-            + ((orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? tips : 0)
+        subTotal + deliveryCharge - discount - couponDiscount + (taxIncluded ? 0 : tax)
+            + ((orderType != 'take_away' && Get
+            .find<SplashController>()
+            .configModel!
+            .dmTipsStatus == 1) ? tips : 0)
             + additionalCharge + extraPackagingCharge
     );
   }
@@ -1067,7 +1090,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     bool? status = false;
     ZoneData? zoneData;
     for (var data in addressModel!.zoneData!) {
-      if(data.id == checkoutController.store?.zoneId) {
+      if (data.id == checkoutController.store?.zoneId) {
         zoneData = data;
         break;
       }
@@ -1077,9 +1100,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   bool _checkPrescriptionRequired() {
-    if(widget.storeId == null && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment!) {
+    if (widget.storeId == null && Get
+        .find<SplashController>()
+        .configModel!
+        .moduleConfig!
+        .module!
+        .orderAttachment!) {
       for (var cart in _cartList!) {
-        if(cart!.item!.isPrescriptionRequired!) {
+        if (cart!.item!.isPrescriptionRequired!) {
           return true;
         }
       }
@@ -1088,7 +1116,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   double _calculateExtraPackagingCharge(CheckoutController checkoutController) {
-    if((checkoutController.store?.extraPackagingStatus ?? true) && (Get.find<CartController>().needExtraPackage)) {
+    if ((checkoutController.store?.extraPackagingStatus ?? true) && (Get
+        .find<CartController>()
+        .needExtraPackage)) {
       return checkoutController.store?.extraPackagingAmount ?? 0;
     }
     return 0;
@@ -1096,11 +1126,25 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   double _calculateReferralDiscount(double subTotal, double discount, double couponDiscount) {
     double referralDiscount = 0;
-    if(Get.find<ProfileController>().userInfoModel != null &&  Get.find<ProfileController>().userInfoModel!.isValidForDiscount!) {
-      if (Get.find<ProfileController>().userInfoModel!.discountAmountType! == "percentage") {
-        referralDiscount = (Get.find<ProfileController>().userInfoModel!.discountAmount! / 100) * (subTotal - discount - couponDiscount);
+    if (Get
+        .find<ProfileController>()
+        .userInfoModel != null && Get
+        .find<ProfileController>()
+        .userInfoModel!
+        .isValidForDiscount!) {
+      if (Get
+          .find<ProfileController>()
+          .userInfoModel!
+          .discountAmountType! == "percentage") {
+        referralDiscount = (Get
+            .find<ProfileController>()
+            .userInfoModel!
+            .discountAmount! / 100) * (subTotal - discount - couponDiscount);
       } else {
-        referralDiscount = Get.find<ProfileController>().userInfoModel!.discountAmount!;
+        referralDiscount = Get
+            .find<ProfileController>()
+            .userInfoModel!
+            .discountAmount!;
       }
     }
     return PriceConverter.toFixed(referralDiscount);
@@ -1108,10 +1152,16 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   Future<void> showCashBackSnackBar() async {
     await Get.find<HomeController>().getCashBackData(_payableAmount!);
-    double? cashBackAmount = Get.find<HomeController>().cashBackData?.cashbackAmount ?? 0;
-    String? cashBackType = Get.find<HomeController>().cashBackData?.cashbackType ?? '';
+    double? cashBackAmount = Get
+        .find<HomeController>()
+        .cashBackData
+        ?.cashbackAmount ?? 0;
+    String? cashBackType = Get
+        .find<HomeController>()
+        .cashBackData
+        ?.cashbackType ?? '';
     String text = '${'you_will_get'.tr} ${cashBackType == 'amount' ? PriceConverter.convertPrice(cashBackAmount) : '${cashBackAmount.toStringAsFixed(0)}%'} ${'cash_back_after_completing_order'.tr}';
-    if(cashBackAmount > 0) {
+    if (cashBackAmount > 0) {
       showCustomSnackBar(text, isError: false);
     }
   }
@@ -1119,161 +1169,195 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 }
 
 
-
 class DeliveryCompanyBottomSheet extends StatelessWidget {
-  final List<AddressModel> address;
-  const DeliveryCompanyBottomSheet({super.key, required this.address});
+  const DeliveryCompanyBottomSheet({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return GetBuilder<CheckoutController>(builder: (logic) {
 
-
-
-
-    return DraggableScrollableSheet(
-      initialChildSize: 0.6,
-      minChildSize: 0.3,
-      maxChildSize: 0.9,
-      expand: false,
-      builder: (context, scrollController) {
-        return Container(
-          padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-          decoration: BoxDecoration(
-            color: Theme
-                .of(context)
-                .cardColor,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
-          ),
-          child: GetBuilder<CheckoutController>(
-            builder: (controller) {
-              log(controller.deliveryCompanyList!.length.toString());
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Choose Delivery Agency'.tr,
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                  ),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
-                  Expanded(
-                    child: ListView.builder(
-                      controller: scrollController,
-                      itemCount: controller.deliveryCompanyList!.length,
-                      itemBuilder: (context, index) {
-                        final company = controller.deliveryCompanyList![index];
-                        bool isSelected = controller.selectedCompanyId == company.rateId;
-                        final String companyId = company.rateId ?? '';
-                        final String companyName = company.courierName ?? '';
-                        final String expectedDeliveryDate = company.delivery ?? '';
-                        final String logoUrl = company.courierLogo ?? '';
-                        return InkWell(
-                          onTap: () {
-                            controller.selectDeliveryCompany(companyId);
-                            Get.back();
-                          },
-                          child: Card(
-                            margin: const EdgeInsets.symmetric(vertical: 4),
-                            child: ListTile(
-                              leading: Image.network(
-                                logoUrl,
-                                width: 40,
-                                height: 40,
-                              ),
-                              title: Text(companyName),
-                              subtitle: Text(
-                                  '${expectedDeliveryDate} | ${PriceConverter.convertPrice(100)}'),
-                              trailing: Radio<String>(
-                                value: companyId,
-                                groupValue: controller.selectedCompanyId,
-                                onChanged: (_) {
-                                  controller.selectDeliveryCompany(companyId);
-                                  Get.back();
-                                },
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
-              );
-            },
+      if(logic.isGettingDeliveryRates){
+        return Center(
+          child: CircularProgressIndicator(
+            valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
           ),
         );
-      },
-    );
+      }
+
+      return DraggableScrollableSheet(
+        initialChildSize: 0.6,
+        minChildSize: 0.3,
+        maxChildSize: 0.9,
+        expand: false,
+        builder: (context, scrollController) {
+          return Container(
+            padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+            decoration: BoxDecoration(
+              color: Theme
+                  .of(context)
+                  .cardColor,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
+            ),
+            child: GetBuilder<CheckoutController>(
+              builder: (controller) {
+                log(controller.deliveryCompanyList!.length.toString());
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Choose Delivery Agency'.tr,
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+                    Expanded(
+                      child: ListView.builder(
+                        controller: scrollController,
+                        itemCount: controller.deliveryCompanyList!.length,
+                        itemBuilder: (context, index) {
+                          final company = controller.deliveryCompanyList![index];
+                          bool isSelected = controller.selectedCompanyId == company.rateId;
+                          final String companyId = company.rateId ?? '';
+                          final String companyName = company.courierName ?? '';
+                          final String expectedDeliveryDate = company.delivery ?? '';
+                          final String logoUrl = company.courierLogo ?? '';
+                          return InkWell(
+                            onTap: () {
+                              controller.selectDeliveryCompany(companyId);
+                              Get.back();
+                            },
+                            child: Card(
+                              margin: const EdgeInsets.symmetric(vertical: 4),
+                              child: ListTile(
+                                leading: Image.network(
+                                  logoUrl,
+                                  width: 40,
+                                  height: 40,
+                                ),
+                                title: Text(companyName),
+                                subtitle: Text(
+                                    '${expectedDeliveryDate} | ${PriceConverter.convertPrice(100)}'),
+                                trailing: Radio<String>(
+                                  value: companyId,
+                                  groupValue: controller.selectedCompanyId,
+                                  onChanged: (_) {
+                                    controller.selectDeliveryCompany(companyId);
+                                    Get.back();
+                                  },
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          );
+        },
+      );
+    });
   }
 }
 
 
-
 class ChooseDeliveryCompanySection extends StatelessWidget {
   final List<AddressModel> address;
+
   const ChooseDeliveryCompanySection({super.key, required this.address});
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CheckoutController>(
       builder: (checkoutController) {
-
         return Container(
           decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withValues(alpha: 0.05), blurRadius: 10)],
-            ),
-            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
+            color: Theme
+                .of(context)
+                .cardColor,
+            boxShadow: [BoxShadow(color: Theme
+                .of(context)
+                .primaryColor
+                .withValues(alpha: 0.05), blurRadius: 10)
+            ],
+          ),
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
           child: Column(
             children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                Text( 'Choose Delivery Agency'.tr, style: robotoMedium),
+                  Text('Choose Delivery Agency'.tr, style: robotoMedium),
                   InkWell(
-                  onTap: (){
+                    onTap: () {
+                      final CheckoutController checkoutController = Get.find<CheckoutController>();
+                      final bool isGuestLogIn = AuthHelper.isGuestLoggedIn();
+                      final finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
 
+                      if (finalAddress?.easyParcelCountryId == null || finalAddress?.easyParcelCountryId.toString() == 'null' || finalAddress?.easyParcelCountryId!.isEmpty == true) {
+                        showCustomSnackBar('please_select_country_and_state_from_delivery_address_first'.tr);
+                        return;
+                      }
+                      if (finalAddress?.postalCode.toString() == null || finalAddress?.postalCode == null) {
+                        showCustomSnackBar('please_select_a_valid_address_with_postal_code'.tr);
+                        return;
+                      }
 
-                    //       // Get.find<CheckoutController>().getDeliveryCompanies();
+                      /// Extra check for Malaysia -> It should already be validated in the backend while adding address
 
-                    final CheckoutController checkoutController = Get.find<CheckoutController>();
-                    final bool isGuestLogIn = AuthHelper.isGuestLoggedIn();
-                    final finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
+                      if (finalAddress?.easyParcelCountry != null && finalAddress?.easyParcelCountry!.countryCode?.toUpperCase() == 'MY' &&
+                          (
+                              finalAddress?.easyParcelState == null ||
+                                  finalAddress?.easyParcelState!.id == null ||
+                                  finalAddress?.easyParcelStateId == null ||
+                                  finalAddress?.easyParcelStateId.toString() == 'null'
+                          )
+                      ) {
+                        showCustomSnackBar('you_must_select_the_state_from_address_for_this_country'.tr);
+                        return;
+                      }
 
-                    if(finalAddress?.easyParcelCountryId == null || finalAddress?.easyParcelCountryId.toString() == 'null' || finalAddress?.easyParcelCountryId!.isEmpty == true) {
-                      showCustomSnackBar('please_select_country_and_state_from_delivery_address_first'.tr);
-                      return;
-                    }
+                      /// Store || Sender
+                      String pickCode = finalAddress?.postalCode.toString() ?? 'No Pick Code Here';
+                      String pickState = finalAddress?.easyParcelState?.stateCode?.toLowerCase() ?? 'No Pick State Here';
+                      String pickCountry = finalAddress?.easyParcelCountry?.countryCode?.toUpperCase() ?? 'No Pick Country Here';
 
-                    /// Extra check for Malaysia -> It should already be validated in the backend while adding address
+                      /// User || Receiver
+                      String sendCode = '11950';
+                      String sendState = 'png';
+                      String sendCountry = 'MY';
 
-                    if (
-                    finalAddress?.easyParcelCountry != null &&
-                        finalAddress?.easyParcelCountry!.countryCode?.toUpperCase() == 'MY' &&
-                        (
-                            finalAddress?.easyParcelState == null ||
-                                finalAddress?.easyParcelState!.id == null ||
-                                finalAddress?.easyParcelStateId == null ||
-                                finalAddress?.easyParcelStateId.toString() == 'null'
-                        )
-                    ) {
-                      showCustomSnackBar('you_must_select_the_state_from_address_for_this_country'.tr);
-                      return;
-                    }
+                      String weight = '5';
+                      print('============== Selected Address ==============');
+                      print('Pick Code: $pickCode');
+                      print('Pick State: $pickState');
+                      print('Pick Country: $pickCountry');
+                      print('Send Code: $sendCode');
+                      print('Send State: $sendState');
+                      print('Send Country: $sendCountry');
+                      print('Weight: $weight');
 
+                      // return;
 
-                    print('============== Selected Address ==============');
-                    print('${finalAddress?.easyParcelCountryId ?? 'x'}');
-                    print(finalAddress?.toJson());
+                      Get.find<CheckoutController>().getDeliveryCompaniesWithRateCheck(
+                        pickCode: '10050',
+                        pickState: 'png',
+                        pickCountry: 'MY',
+                        sendCode: '11950',
+                        sendState: 'png',
+                        sendCountry: 'MY',
+                        weight: weight,
+                      );
 
-
-                    // Get.bottomSheet(
-                    //   DeliveryCompanyBottomSheet(address: address),
-                    //   isScrollControlled: true,
-                    //   backgroundColor: Colors.transparent,
-                    // );
-                  },
-                  child: Image.asset(Images.paymentSelect, height: 24, width: 24),
+                      Get.bottomSheet(
+                        DeliveryCompanyBottomSheet(),
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                      );
+                    },
+                    child: Image.asset(Images.paymentSelect, height: 24, width: 24),
                   ),
                 ],
               ),
@@ -1302,8 +1386,14 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
                                 style: robotoMedium.copyWith(
                                   fontSize: Dimensions.fontSizeSmall,
                                   color: checkoutController.selectedCompany != null
-                                      ? Theme.of(context).textTheme.bodyMedium!.color
-                                      : Theme.of(context).disabledColor,
+                                      ? Theme
+                                      .of(context)
+                                      .textTheme
+                                      .bodyMedium!
+                                      .color
+                                      : Theme
+                                      .of(context)
+                                      .disabledColor,
                                 ),
                               );
                             },
@@ -1312,7 +1402,10 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
                               ? Padding(
                             padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
                             child: Icon(Icons.warning_rounded,
-                                size: 16, color: Theme.of(context).colorScheme.error),
+                                size: 16, color: Theme
+                                    .of(context)
+                                    .colorScheme
+                                    .error),
                           )
                               : const SizedBox(),
                         ],
@@ -1322,15 +1415,17 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
                     checkoutController.paymentMethodIndex != -1
                         ? PriceConverter.convertAnimationPrice(
                       checkoutController.viewTotalPrice,
-                      textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-                          )
+                      textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme
+                          .of(context)
+                          .primaryColor),
+                    )
                         : const SizedBox(),
                   ],
                 ),
               ),
             ],
           ),
-          );
+        );
       },
     );
   }

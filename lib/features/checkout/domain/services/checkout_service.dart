@@ -126,8 +126,24 @@ class CheckoutService implements CheckoutServiceInterface {
   }
 
   @override
-  Future<Response> getDeliveryCompanyData() async {
-    return await checkoutRepositoryInterface.getDeliveryCompanyData();
+  Future<Response> getDeliveryCompanyData({
+    required String pickCode,
+    required String pickState,
+    required String pickCountry,
+    required String sendCode,
+    required String sendState,
+    required String sendCountry,
+    required String weight,
+}) async {
+    return await checkoutRepositoryInterface.getDeliveryCompanyData(
+      pickCode: pickCode,
+      pickState: pickState,
+      pickCountry: pickCountry,
+      sendCode: sendCode,
+      sendState: sendState,
+      sendCountry: sendCountry,
+      weight: weight,
+    );
 
   }
 
