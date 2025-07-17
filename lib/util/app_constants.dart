@@ -13,7 +13,7 @@ class AppConstants {
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'http://192.168.50.170/6amtech/product/6ammart/Backend-6amMart';
+  static const String baseUrl = 'http://192.168.50.23/6amtech/product/6ammart/Backend-6amMart';
 
   static const String ezParcelCountryListUri = '/api/v1/customer/order/easy-parcel/country-list';
   static const String ezParcelStateListUri = '/api/v1/customer/order/easy-parcel/state-list';

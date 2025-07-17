@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
+import 'package:sixam_mart/features/address/widgets/ez_parcel_address_selection.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -768,7 +769,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
                   /// New Customization --------
                   ///
-                  CountryAndStateSection(),
+                  EasyParcelAddressSection(),
 
                   const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 

@@ -82,11 +82,17 @@ class AddressRepository implements AddressRepositoryInterface<AddressModel> {
 
   Future<Response> getEzParcelCountryList() async {
     Response response = await apiClient.getData(AppConstants.ezParcelCountryListUri);
+    if (response.statusCode != 200) {
+      throw Exception('Failed to load countries');
+    }
      return response;
   }
 
   Future<Response> getEzParcelStateList({required String country}) async {
-    Response response = await apiClient.getData(AppConstants.ezParcelStateListUri);
+    Response response = await apiClient.getData('${AppConstants.ezParcelStateListUri}?easy_parcel_country_id=$country');
+     if (response.statusCode != 200) {
+       throw Exception('Failed to load states for country: $country');
+     }
     return response;
   }
 

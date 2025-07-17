@@ -90,22 +90,84 @@ class AddressController extends GetxController implements GetxService {
 
   Future<void> getEzParcelCountryList() async {
     _ezParcelCountryList = [];
+    selectedCountry = null;
+    selectedState = null;
+    isCountryLoading = true;
+    update();
+
     final response = await addressServiceInterface.getEzParcelCountryList();
+
     if (response.isOk) {
-      final List<dynamic> data = response.body['data'];
-      _ezParcelCountryList?.addAll(data.map((e) => EasyParcelCountryModel.fromJson(e)).toList());
+      final List<dynamic> data = response.body;
+      _ezParcelCountryList?.addAll(
+        data.map((e) => EasyParcelCountryModel.fromJson(e)).toList(),
+      );
     }
+
+    isCountryLoading = false;
     update();
   }
 
+
   Future<void> getEzParcelStateList({required String country}) async {
     _ezParcelStateList = [];
+    selectedState = null;
+    isStateLoading = true;
+    update();
+
     final response = await addressServiceInterface.getEzParcelStateList(country: country);
+
     if (response.isOk) {
-      final List<dynamic> data = response.body['data'];
-      _ezParcelStateList?.addAll(data.map((e) => EasyParcelStateModel.fromJson(e)).toList());
+      final List<dynamic> data = response.body;
+      _ezParcelStateList?.addAll(
+        data.map((e) => EasyParcelStateModel.fromJson(e)).toList(),
+      );
     }
+
+    isStateLoading = false;
     update();
   }
+
+
+
+
+  /// ----------- E X P E R I M E N T A L ----------- ///
+
+  bool isCountryLoading = false;
+  bool isStateLoading = false;
+  String? validationMessage;
+
+  bool validateEasyParcelAddress() {
+    if (selectedCountry == null) {
+      Get.snackbar('Error', 'Please select a country.');
+      return false;
+    }
+
+    if (selectedCountry?.countryCode?.toUpperCase() == 'MY' && selectedState == null) {
+      validationMessage = 'Please select a state for Malaysia.';
+      Get.snackbar('Error', 'Please select a state for Malaysia.');
+      return false;
+    }
+
+    return true;
+  }
+
+
+  EasyParcelCountryModel? selectedCountry;
+  EasyParcelStateModel? selectedState;
+
+  void setSelectedCountry(EasyParcelCountryModel country) {
+    selectedCountry = country;
+    selectedState = null;
+    assert(country.countryCode != null, 'Country code cannot be null');
+    getEzParcelStateList(country: country.id!);
+    update();
+  }
+
+  void setSelectedState(EasyParcelStateModel state) {
+    selectedState = state;
+    update();
+  }
+
 
 }
