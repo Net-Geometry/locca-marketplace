@@ -1,3 +1,4 @@
+import 'package:sixam_mart/features/address/domain/models/ez_parcel_model.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 
 class AddressModel {
@@ -19,6 +20,12 @@ class AddressModel {
   List<int>? areaIds;
   String? email;
 
+  String? easyParcelCountryId;
+  String? easyParcelStateId;
+
+  EasyParcelCountryModel? easyParcelCountry;
+  EasyParcelStateModel? easyParcelState;
+
   AddressModel({
     this.id,
     this.addressType,
@@ -37,6 +44,10 @@ class AddressModel {
     this.zoneData,
     this.areaIds,
     this.email,
+    this.easyParcelCountryId,
+    this.easyParcelStateId,
+    this.easyParcelCountry,
+    this.easyParcelState,
   });
 
   AddressModel.fromJson(Map<String, dynamic> json) {
@@ -53,7 +64,9 @@ class AddressModel {
     contactPersonName = json['contact_person_name'];
     streetNumber = json['road'];
     house = json['house'];
-    floor = json['floor'] ;
+    floor = json['floor'];
+    easyParcelCountryId = json['easy_parcel_country_id'].toString();
+    easyParcelStateId = json['easy_parcel_state_id'].toString();
     if (json['zone_data'] != null) {
       zoneData = [];
       json['zone_data'].forEach((v) {
@@ -64,6 +77,17 @@ class AddressModel {
     if(json['contact_person_email'] != null) {
       email = json['contact_person_email'];
     }
+
+    if (json['easy_parcel_country'] != null) {
+      easyParcelCountry =
+          EasyParcelCountryModel.fromJson(json['easy_parcel_country']);
+    }
+
+    if (json['easy_parcel_state'] != null) {
+      easyParcelState =
+          EasyParcelStateModel.fromJson(json['easy_parcel_state']);
+    }
+
   }
 
   Map<String, dynamic> toJson() {
@@ -88,6 +112,16 @@ class AddressModel {
     data['area_ids'] = areaIds;
     if(email != null) {
       data['contact_person_email'] = email;
+    }
+    data['easy_parcel_country_id'] = easyParcelCountryId;
+    data['easy_parcel_state_id'] = easyParcelStateId;
+
+    if (easyParcelCountry != null) {
+      data['easy_parcel_country'] = easyParcelCountry!.toJson();
+    }
+
+    if (easyParcelState != null) {
+      data['easy_parcel_state'] = easyParcelState!.toJson();
     }
     return data;
   }

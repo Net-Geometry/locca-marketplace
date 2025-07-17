@@ -169,5 +169,26 @@ class AddressController extends GetxController implements GetxService {
     update();
   }
 
+  void initializeCountryAndState({AddressModel? address}) {
+    if (address != null) {
+      if (address.easyParcelCountry != null) {
+        selectedCountry = address.easyParcelCountry;
+        getEzParcelStateList(country: address.easyParcelCountry!.id!);
+      } else {
+        selectedCountry = null;
+      }
+
+      if (address.easyParcelState != null) {
+        selectedState = address.easyParcelState;
+      } else {
+        selectedState = null;
+      }
+    } else {
+      selectedCountry = null;
+      selectedState = null;
+    }
+    update();
+  }
+
 
 }

@@ -28,6 +28,18 @@ class EasyParcelCountryModel {
       translations: (json['translations'] as List?)?.map((e) => TranslationModel.fromJson(e)).toList(),
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'status': status,
+      'country_code': countryCode,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+      'translations': translations?.map((e) => e.toJson()).toList(),
+    };
+  }
 }
 
 class EasyParcelStateModel {
@@ -63,6 +75,19 @@ class EasyParcelStateModel {
       translations: (json['translations'] as List?)?.map((e) => TranslationModel.fromJson(e)).toList(),
     );
   }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'state_code': stateCode,
+      'status': status,
+      'easy_parcel_country_id': easyParcelCountryId,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+      'translations': translations?.map((e) => e.toJson()).toList(),
+    };
+  }
 }
 
 class TranslationModel {
@@ -97,5 +122,18 @@ class TranslationModel {
       createdAt: json['created_at']?.toString(),
       updatedAt: json['updated_at']?.toString(),
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'translationable_type': translationableType,
+      'translationable_id': translationableId,
+      'locale': locale,
+      'key': key,
+      'value': value,
+      'created_at': createdAt,
+      'updated_at': updatedAt,
+    };
   }
 }

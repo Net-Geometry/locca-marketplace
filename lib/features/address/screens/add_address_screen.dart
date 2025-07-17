@@ -4,6 +4,7 @@ import 'package:flutter/gestures.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/address/widgets/ez_parcel_address_selection.dart';
+import 'package:sixam_mart/features/chat/domain/models/chat_model.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -85,6 +86,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Get.find<AddressController>().getEzParcelCountryList();
+
+      Get.find<AddressController>().initializeCountryAndState(address: widget.address);
+
     });
 
 
@@ -439,11 +443,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                   ),
                                   child: Column(
                                     children: [
-
-                                      /// New Customization --------
-                                      CountryAndStateSection(),
-
-                                      ///
 
                                       CustomTextField(
                                         showTitle: true,
@@ -948,6 +947,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       showCustomSnackBar('invalid_phone_number'.tr);
     } else if (widget.forGuest && _emailController.text.isEmpty) {
       showCustomSnackBar('please_enter_contact_person_email'.tr);
+    }
+    else if (Get.find<AddressController>().validateEasyParcelAddress() == false) {
+      showCustomSnackBar(Get.find<AddressController>().validationMessage ?? 'please_select_valid_country_state'.tr);
     } else {
       AddressModel addressModel = AddressModel(
         id: widget.address?.id,
@@ -961,6 +963,11 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         streetNumber: _streetNumberController.text,
         house: _houseController.text,
         floor: _floorController.text,
+        /// New Fields
+        easyParcelCountryId: Get.find<AddressController>().selectedCountry?.id,
+        easyParcelStateId: Get.find<AddressController>().selectedState?.id,
+        easyParcelCountry: Get.find<AddressController>().selectedCountry,
+        easyParcelState: Get.find<AddressController>().selectedState,
       );
       return addressModel;
     }
@@ -1003,18 +1010,3 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 }
 
 
-class CountryAndStateSection extends StatelessWidget {
-  const CountryAndStateSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return GetBuilder<AddressController>(
-      builder: (addressController) {
-        return Container(
-          color: Colors.red,
-          child: Text('ss'),
-        );
-      },
-    );
-  }
-}
