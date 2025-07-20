@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -8,7 +6,6 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/api/api_checker.dart';
-import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
@@ -650,7 +647,8 @@ class CheckoutController extends GetxController implements GetxService {
   bool _isGettingDeliveryRates = false;
   bool get isGettingDeliveryRates => _isGettingDeliveryRates;
 
-  Future<void> getDeliveryCompaniesWithRateCheck({
+
+  Future<bool> getDeliveryCompaniesWithRateCheck({
     required String pickCode,
     required String pickState,
     required String pickCountry,
@@ -662,6 +660,8 @@ class CheckoutController extends GetxController implements GetxService {
     if (ModuleHelper.getModule() != null || ModuleHelper.getCacheModule() != null) {
       _isGettingDeliveryRates = true;
       update();
+
+      bool success = false;
 
       try {
         Response response = await checkoutServiceInterface.getDeliveryCompanyData(
@@ -681,22 +681,31 @@ class CheckoutController extends GetxController implements GetxService {
           if (easyParcelRateResponse.data.result.isNotEmpty) {
             _deliveryCompanyList =
                 easyParcelRateResponse.data.result.first.rates;
+            success = true;
           } else {
             _deliveryCompanyList = [];
+            success = false;
           }
         } else {
           ApiChecker.checkApi(response);
           _deliveryCompanyList = [];
+          success = false;
         }
       } catch (e) {
-        print("Error fetching delivery companies: $e");
+        debugPrint("Error fetching delivery companies: $e");
         _deliveryCompanyList = [];
+        success = false;
       }
 
       _isGettingDeliveryRates = false;
       update();
+
+      return success;
     }
+
+    return false;
   }
+
 
 
   Future<String> placeThirdPartyOrder({required EasyParcelOrderModel orderModel}) async {
@@ -802,9 +811,10 @@ class CheckoutController extends GetxController implements GetxService {
     return true;
   }
 
+  // todo: change this texts
   bool validateParcelWeight(double weight) {
     if (weight <= 0) {
-      showCustomSnackBar('facing_internal_error'.tr);
+      showCustomSnackBar('app_side_internal_error'.tr);
       return false;
     }
 

@@ -481,7 +481,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => OrderController(orderServiceInterface: Get.find()));
   Get.lazyPut(() => NotificationController(notificationServiceInterface: Get.find()));
   Get.lazyPut(() => CampaignController(campaignServiceInterface: Get.find()));
-  Get.lazyPut(() => ParcelController(parcelServiceInterface: Get.find()));
+  Get.lazyPut(() => ParcelController(parcelServiceInterface: Get.find(), addressServiceInterface: Get.find()));
   Get.lazyPut(() => WalletController(walletServiceInterface: Get.find()));
   Get.lazyPut(() => ChatController(chatServiceInterface: Get.find()));
   Get.lazyPut(() => FlashSaleController(flashSaleServiceInterface: Get.find()));

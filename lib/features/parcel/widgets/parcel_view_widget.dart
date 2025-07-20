@@ -89,55 +89,59 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                           TextButton.icon(
                             onPressed: () async {
                               if(ResponsiveHelper.isDesktop(Get.context)){
-                                showGeneralDialog(context: context, pageBuilder: (_,__,___) {
-                                  return SizedBox(
-                                    height: 300, width: 300,
-                                    child: PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: false, route:'', onPicked: (AddressModel address) async {
-
-                                      ZoneResponseModel responseModel = await Get.find<LocationController>().getZone(address.latitude.toString(), address.longitude.toString(), false);
-
-                                      AddressModel a = AddressModel(
-                                        id: address.id, addressType: address.addressType, contactPersonNumber: address.contactPersonNumber, contactPersonName: address.contactPersonName,
-                                        address: address.address, latitude: address.latitude, longitude: address.longitude, zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0,
-                                        zoneIds: address.zoneIds, method: address.method, streetNumber: address.streetNumber, house: address.house, floor: address.floor,
-                                        zoneData: responseModel.zoneData,
-                                      );
-
-                                      if(parcelController.isPickedUp!) {
-                                        parcelController.setPickupAddress(a, true);
-                                      }else {
-                                        parcelController.setDestinationAddress(a);
-                                      }
-                                    }),
-                                  );
-                                });
+                                // showGeneralDialog(context: context, pageBuilder: (_,__,___) {
+                                //   return SizedBox(
+                                //     height: 300, width: 300,
+                                //     child: PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: false, route:'', onPicked: (AddressModel address) async {
+                                //
+                                //       ZoneResponseModel responseModel = await Get.find<LocationController>().getZone(address.latitude.toString(), address.longitude.toString(), false);
+                                //
+                                //       AddressModel a = AddressModel(
+                                //         id: address.id, addressType: address.addressType, contactPersonNumber: address.contactPersonNumber, contactPersonName: address.contactPersonName,
+                                //         address: address.address, latitude: address.latitude, longitude: address.longitude, zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0,
+                                //         zoneIds: address.zoneIds, method: address.method, streetNumber: address.streetNumber, house: address.house, floor: address.floor,
+                                //         zoneData: responseModel.zoneData,
+                                //       );
+                                //
+                                //       if(parcelController.isPickedUp!) {
+                                //         parcelController.setPickupAddress(a, true);
+                                //       }else {
+                                //         parcelController.setDestinationAddress(a);
+                                //       }
+                                //     }),
+                                //   );
+                                // });
                               }else{
-                                Get.toNamed(RouteHelper.getPickMapRoute('parcel', false), arguments: PickMapScreen(
-                                  fromSignUp: false, fromAddAddress: false, canRoute: false, route: '', onPicked: (AddressModel address) async {
 
-                                  if(parcelController.isPickedUp!) {
-                                    ZoneResponseModel responseModel = await Get.find<LocationController>().getZone(address.latitude.toString(), address.longitude.toString(), false);
-                                    AddressModel pickupAddress = AddressModel(
-                                      id: address.id, addressType: address.addressType, contactPersonNumber: address.contactPersonNumber, contactPersonName: address.contactPersonName,
-                                      address: address.address, latitude: address.latitude, longitude: address.longitude, zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0,
-                                      zoneIds: responseModel.zoneIds, method: address.method, streetNumber: address.streetNumber, house: address.house, floor: address.floor,
-                                      zoneData: responseModel.zoneData,
-                                    );
-                                    parcelController.setPickupAddress(pickupAddress, true);
-                                    parcelController.setSenderAddressIndex(0);
-                                  }else {
-                                    ZoneResponseModel responseModel = await Get.find<LocationController>().getZone(address.latitude.toString(), address.longitude.toString(), false);
-                                    AddressModel a = AddressModel(
-                                      id: address.id, addressType: address.addressType, contactPersonNumber: address.contactPersonNumber, contactPersonName: address.contactPersonName,
-                                      address: address.address, latitude: address.latitude, longitude: address.longitude, zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0,
-                                      zoneIds: responseModel.zoneIds, method: address.method, streetNumber: address.streetNumber, house: address.house, floor: address.floor,
-                                      zoneData: responseModel.zoneData,
-                                    );
-                                    parcelController.setDestinationAddress(a);
-                                    parcelController.setReceiverAddressIndex(0);
-                                  }
-                                },
-                                ));
+                               Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0, isNavbar: true));
+
+                                // Get.toNamed(RouteHelper.getPickMapRoute('parcel', false), arguments: PickMapScreen(
+                                //   fromSignUp: false, fromAddAddress: false, canRoute: false, route: '', onPicked: (AddressModel address) async {
+                                //
+                                //   if(parcelController.isPickedUp!) {
+                                //     ZoneResponseModel responseModel = await Get.find<LocationController>().getZone(address.latitude.toString(), address.longitude.toString(), false);
+                                //     AddressModel pickupAddress = AddressModel(
+                                //       id: address.id, addressType: address.addressType, contactPersonNumber: address.contactPersonNumber, contactPersonName: address.contactPersonName,
+                                //       address: address.address, latitude: address.latitude, longitude: address.longitude, zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0,
+                                //       zoneIds: responseModel.zoneIds, method: address.method, streetNumber: address.streetNumber, house: address.house, floor: address.floor,
+                                //       zoneData: responseModel.zoneData,
+                                //     );
+                                //     parcelController.setPickupAddress(pickupAddress, true);
+                                //     parcelController.setSenderAddressIndex(0);
+                                //   }else {
+                                //     ZoneResponseModel responseModel = await Get.find<LocationController>().getZone(address.latitude.toString(), address.longitude.toString(), false);
+                                //     AddressModel a = AddressModel(
+                                //       id: address.id, addressType: address.addressType, contactPersonNumber: address.contactPersonNumber, contactPersonName: address.contactPersonName,
+                                //       address: address.address, latitude: address.latitude, longitude: address.longitude, zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0,
+                                //       zoneIds: responseModel.zoneIds, method: address.method, streetNumber: address.streetNumber, house: address.house, floor: address.floor,
+                                //       zoneData: responseModel.zoneData,
+                                //     );
+                                //     parcelController.setDestinationAddress(a);
+                                //     parcelController.setReceiverAddressIndex(0);
+                                //   }
+                                // },
+                                // ));
+
                               }
                             },
                             icon: const Icon(Icons.add, size: 20),
@@ -373,7 +377,8 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
     if(isSender) {
       address.add(pickupAddress!);
     } else if(!isSender) {
-      address.add(destinationAddress ?? AddressHelper.getUserAddressFromSharedPref()!);
+      // address.add(destinationAddress ?? AddressHelper.getUserAddressFromSharedPref()!);
+      address.add(destinationAddress!);
     }
 
     if(addressList != null && AuthHelper.isLoggedIn()) {

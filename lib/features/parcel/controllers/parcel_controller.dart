@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
+import 'package:sixam_mart/features/address/domain/models/ez_parcel_model.dart';
+import 'package:sixam_mart/features/address/domain/services/address_service_interface.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
@@ -20,13 +22,13 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-
-import '../domain/models/parcel_instruction_model.dart';
+import 'package:sixam_mart/features/parcel/domain/models/parcel_instruction_model.dart';
 import 'package:universal_html/html.dart' as html;
 
 class ParcelController extends GetxController implements GetxService {
   final ParcelServiceInterface parcelServiceInterface;
-  ParcelController({required this.parcelServiceInterface});
+  final AddressServiceInterface addressServiceInterface;
+  ParcelController({required this.parcelServiceInterface, required this.addressServiceInterface});
 
   List<ParcelCategoryModel>? _parcelCategoryList;
   List<ParcelCategoryModel>? get parcelCategoryList => _parcelCategoryList;

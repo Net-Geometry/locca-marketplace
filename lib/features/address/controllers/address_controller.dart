@@ -131,7 +131,7 @@ class AddressController extends GetxController implements GetxService {
 
 
 
-  /// ----------- E X P E R I M E N T A L ----------- ///
+  /// ----------- N E W - F E A T U R E ----------- ///
 
   bool isCountryLoading = false;
   bool isStateLoading = false;
