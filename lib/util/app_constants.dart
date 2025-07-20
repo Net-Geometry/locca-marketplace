@@ -13,15 +13,17 @@ class AppConstants {
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'http://192.168.50.23/6amtech/product/6ammart/Backend-6amMart';
+  static const String baseUrl = 'http://192.168.50.215/6amtech/product/6ammart/Backend-6amMart';
 
+  /// EZ INFO
   static const String ezParcelCountryListUri = '/api/v1/customer/order/easy-parcel/country-list';
   static const String ezParcelStateListUri = '/api/v1/customer/order/easy-parcel/state-list';
+  static const String ezParcelPriceCheckUri = '/api/v1/customer/order/easy-parcel/rate-check';
 
-  // todo: dynamic
-
-  static const String ezParcelPriceCheck = '/api/v1/customer/order/easy-parcel/rate-check?pick_code=10050&pick_state=png&pick_country=MY&send_code=11950&send_state=png&send_country=MY&weight=5';
-
+  /// EZ ORDER
+  static const String ezParcelPlaceOrderUri = '/api/v1/customer/order/easy-parcel/submit-order';
+  static const String ezParcelSandboxPaymentUri = '/api/v1/customer/order/easy-parcel/pay-for-sandbox-order';
+  static const String ezParcelTrackOrderUri = '/api/v1/customer/order/easy-parcel/track-parcel';
 
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';

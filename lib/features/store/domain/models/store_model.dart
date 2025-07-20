@@ -1,3 +1,5 @@
+import 'package:sixam_mart/features/address/domain/models/ez_parcel_model.dart';
+
 class StoreModel {
   int? totalSize;
   String? limit;
@@ -83,6 +85,16 @@ class Store {
   double? distance;
   String? storeOpeningTime;
 
+  /// NEW CUSTOMIZATION
+  String? easyParcelCountryId;
+  String? easyParcelStateId;
+  String? postalCode;
+
+
+  EasyParcelCountryModel? easyParcelCountry;
+  EasyParcelStateModel? easyParcelState;
+
+
   Store({
     this.id,
     this.name,
@@ -135,6 +147,13 @@ class Store {
     this.storeBusinessModel,
     this.distance,
     this.storeOpeningTime,
+
+
+    this.postalCode,
+    this.easyParcelCountryId,
+    this.easyParcelStateId,
+    this.easyParcelCountry,
+    this.easyParcelState,
   });
 
   Store.fromJson(Map<String, dynamic> json) {
@@ -205,6 +224,22 @@ class Store {
     storeBusinessModel = json['store_business_model'];
     distance = json['distance']?.toDouble();
     storeOpeningTime = json['current_opening_time'];
+
+
+    /// New Customization
+    easyParcelCountryId = json['easy_parcel_country_id'].toString();
+    easyParcelStateId = json['easy_parcel_state_id'].toString();
+
+    if (json['easy_parcel_country'] != null) {
+      easyParcelCountry =
+          EasyParcelCountryModel.fromJson(json['easy_parcel_country']);
+    }
+
+    if (json['easy_parcel_state'] != null) {
+      easyParcelState =
+          EasyParcelStateModel.fromJson(json['easy_parcel_state']);
+    }
+    postalCode = json['postal_code']?.toString();
   }
 
   Map<String, dynamic> toJson() {
@@ -267,6 +302,18 @@ class Store {
     }
     data['store_business_model'] = storeBusinessModel;
     data['distance'] = distance;
+
+    data['postal_code'] = postalCode;
+    data['easy_parcel_country_id'] = easyParcelCountryId;
+    data['easy_parcel_state_id'] = easyParcelStateId;
+
+    if (easyParcelCountry != null) {
+      data['easy_parcel_country'] = easyParcelCountry!.toJson();
+    }
+
+    if (easyParcelState != null) {
+      data['easy_parcel_state'] = easyParcelState!.toJson();
+    }
     return data;
   }
 }

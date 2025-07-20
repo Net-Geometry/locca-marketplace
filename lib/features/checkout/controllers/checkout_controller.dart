@@ -10,7 +10,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/api/api_checker.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
+import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
+import 'package:sixam_mart/features/checkout/domain/models/easy_parcel_order_model.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -290,6 +292,7 @@ class CheckoutController extends GetxController implements GetxService {
     _distance = null;
     _orderAttachment = null;
     _rawAttachment = null;
+    clearAllDeliveryCompanyData();
   }
 
   Future<void> initializeTimeSlot(Store store) async {
@@ -609,20 +612,30 @@ class CheckoutController extends GetxController implements GetxService {
 
   ///------- GET DELIVERY COMPANY -------- ///
   ///
+
+
+
+  double? _thirdPartyDeliveryCharge;
+  double? get thirdPartyDeliveryCharge => _thirdPartyDeliveryCharge;
+
   String? _selectedCompanyId;
 
   void selectDeliveryCompany(String id) {
     _selectedCompanyId = id;
+    if (_deliveryCompanyList != null) {
+      Rate? selectedCompany = _deliveryCompanyList!.firstWhereOrNull((c) => c.rateId == id);
+      if (selectedCompany != null) {
+        _thirdPartyDeliveryCharge = double.tryParse(selectedCompany.price);
+      } else {
+        _thirdPartyDeliveryCharge = null;
+      }
+    } else {
+      _thirdPartyDeliveryCharge = null;
+    }
     update();
   }
   String? get selectedCompanyId => _selectedCompanyId;
 
-  // Rate? get selectedCompany {
-  //   if (_selectedCompanyId == null || _deliveryCompanyList == null) return null;
-  //   return _deliveryCompanyList!.firstWhere(
-  //           (company) => company.rateId == _selectedCompanyId,
-  //       orElse: () => _deliveryCompanyList!.first);
-  // }
 
   Rate? get selectedCompany {
     if (_selectedCompanyId == null || _deliveryCompanyList == null) return null;
@@ -686,6 +699,122 @@ class CheckoutController extends GetxController implements GetxService {
   }
 
 
+  Future<String> placeThirdPartyOrder({required EasyParcelOrderModel orderModel}) async {
+
+    _isLoading = true;
+    update();
+    String? orderID = '';
+
+
+
+    Response response = await checkoutServiceInterface.placeThirdPartyOrder( easyParcelOrderModel: orderModel);
+    _isLoading = false;
+
+
+    if (response.statusCode == 200) {
+
+      orderID = response.body['data']['result'][0]['order_number'];
+
+      if(orderID != null && orderID.isNotEmpty) {
+        sandBoxPay(orderId: orderID);
+        // Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, '', createAccount: _isCreateAccount));
+      } else {
+        showCustomSnackBar('facing_internal_error'.tr);
+      }
+
+      print('============= 3rd party Order placed successfully: $orderID =============');
+    } else {
+      showCustomSnackBar(response.statusText);
+    }
+
+    update();
+
+    return orderID.toString();
+  }
+
+  Future<void> sandBoxPay({required String orderId}) async {
+
+    _isLoading = true;
+    update();
+    Response response = await checkoutServiceInterface.sandboxPaymentAfterOrder(orderNumber: orderId);
+    _isLoading = false;
+
+    if (response.statusCode == 200) {
+      showCustomSnackBar('Sandbox payment successful for order: $orderId');
+    } else {
+      showCustomSnackBar(response.statusText);
+    }
+    update();
+  }
+
+
+
+
+
+
+    ///------- END GET DELIVERY COMPANY -------- ///
+
+  void clearAllDeliveryCompanyData() {
+    _deliveryCompanyList = null;
+    _thirdPartyDeliveryCharge = null;
+    _selectedCompanyId = null;
+    _isGettingDeliveryRates = false;
+    update();
+  }
+
+
+  /// ------- HELPER METHODS FOR CHECKOUT -------- ///
+
+  double calculateTotalWeight({required List<CartModel?>? cartList}) {
+    double totalWeight = 0;
+    if (cartList != null) {
+      for (var cart in cartList) {
+        if (cart != null && cart.item != null && cart.item!.weight != null) {
+          totalWeight += double.tryParse(cart.item!.weight!.toString())! * cart.quantity!;
+        }
+      }
+    }
+    return totalWeight;
+  }
+
+  bool validateReceiverAddress(AddressModel? address) {
+    if (address?.easyParcelCountryId == null ||
+        address?.easyParcelCountryId.toString() == 'null' ||
+        address?.easyParcelCountryId!.isEmpty == true) {
+      showCustomSnackBar('please_select_country_and_state_from_delivery_address_first'.tr);
+      return false;
+    }
+
+    if (address?.postalCode == null || address?.postalCode!.isEmpty == true) {
+      showCustomSnackBar('please_select_a_valid_address_with_postal_code'.tr);
+      return false;
+    }
+
+    if (address?.easyParcelCountry?.countryCode?.toUpperCase() == 'MY' &&
+        (address?.easyParcelState == null ||
+            address?.easyParcelState!.id == null ||
+            address?.easyParcelStateId == null ||
+            address?.easyParcelStateId.toString() == 'null')) {
+      showCustomSnackBar('you_must_select_the_state_from_address_for_this_country'.tr);
+      return false;
+    }
+
+    return true;
+  }
+
+  bool validateParcelWeight(double weight) {
+    if (weight <= 0) {
+      showCustomSnackBar('facing_internal_error'.tr);
+      return false;
+    }
+
+    if (weight < 0.1) {
+      showCustomSnackBar('weight_must_be_atleast_0.1'.tr);
+      return false;
+    }
+
+    return true;
+  }
 
 
 

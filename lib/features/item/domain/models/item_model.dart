@@ -65,6 +65,7 @@ class ItemModel {
 
 class Item {
   int? id;
+  String? weight;
   String? name;
   String? description;
   String? imageFullUrl;
@@ -143,6 +144,7 @@ class Item {
     this.nutritionsName,
     this.allergiesName,
     this.genericName,
+    this.weight,
   });
 
   Item.fromJson(Map<String, dynamic> json) {
@@ -223,6 +225,7 @@ class Item {
     nutritionsName = json['nutritions_name']?.cast<String>();
     allergiesName = json['allergies_name']?.cast<String>();
     genericName = json['generic_name']?.cast<String>();
+    weight = json['weight']?.toString() ?? '';
   }
 
   Map<String, dynamic> toJson() {
@@ -276,6 +279,7 @@ class Item {
     data['nutritions_name'] = nutritionsName;
     data['allergies_name'] = allergiesName;
     data['generic_name'] = genericName;
+    data['weight'] = weight;
     return data;
   }
 }

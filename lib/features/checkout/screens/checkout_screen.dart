@@ -2,9 +2,11 @@ import 'dart:developer';
 
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
+import 'package:sixam_mart/features/checkout/domain/models/easy_parcel_order_model.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
@@ -297,15 +299,23 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             store: checkoutController.store, address: AddressHelper.getUserAddressFromSharedPref()!,
             distance: checkoutController.distance, extraCharge: checkoutController.extraCharge,
           );
-          double deliveryCharge = _calculateDeliveryCharge(
-            store: checkoutController.store, address: AddressHelper.getUserAddressFromSharedPref()!, distance: checkoutController.distance,
-            extraCharge: checkoutController.extraCharge, orderType: checkoutController.orderType!, orderAmount: orderAmount,
-          );
+          // double deliveryCharge = _calculateDeliveryCharge(
+          //   store: checkoutController.store, address: AddressHelper.getUserAddressFromSharedPref()!, distance: checkoutController.distance,
+          //   extraCharge: checkoutController.extraCharge, orderType: checkoutController.orderType!, orderAmount: orderAmount,
+          // );
 
-          if(checkoutController.orderType != 'take_away' && checkoutController.store != null) {
-            _deliveryChargeForView = (checkoutController.orderType == 'delivery' ? checkoutController.store!.freeDelivery! : true) ? 'free'.tr
-                : deliveryCharge != -1 ? PriceConverter.convertPrice(deliveryCharge) : 'calculating'.tr;
+          double deliveryCharge;
+          if (checkoutController.thirdPartyDeliveryCharge == null){
+            deliveryCharge = 0.0;
+          } else {
+            deliveryCharge = checkoutController.thirdPartyDeliveryCharge ?? 0.0;
           }
+
+          _deliveryChargeForView = (checkoutController.thirdPartyDeliveryCharge == null) ? "select_delivery_agency" : '${checkoutController.thirdPartyDeliveryCharge}';
+          // if(checkoutController.orderType != 'take_away' && checkoutController.store != null) {
+          //   _deliveryChargeForView = (checkoutController.orderType == 'delivery' ? checkoutController.store!.freeDelivery! : true) ? 'free'.tr
+          //       : deliveryCharge != -1 ? PriceConverter.convertPrice(deliveryCharge) : 'calculating'.tr;
+          // }
 
           double extraPackagingCharge = widget.storeId != null ? 0 : _calculateExtraPackagingCharge(checkoutController);
 
@@ -399,7 +409,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     ///
                     ///
 
-                       ChooseDeliveryCompanySection(address: address),
+
+                       ChooseDeliveryCompanySection(address: address, cartList: _cartList),
 
 
                     ///
@@ -507,6 +518,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               }
             }
           }
+          if (checkoutController.thirdPartyDeliveryCharge == null || checkoutController.selectedCompany == null) {
+            showCustomSnackBar('please_select_delivery_company'.tr);
+            return;
+          }
+
 
           final finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
              if ((finalAddress?.easyParcelCountryId == null || finalAddress?.easyParcelCountryId!.isEmpty == true)
@@ -660,16 +676,82 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   maxCodOrderAmount: maxCodOrderAmount, fromCart: widget.fromCart, isCodActive: _isCashOnDeliveryActive, forParcel: false,
                 ));
               } else {
-                checkoutController.placeOrder(placeOrderBody, checkoutController.store!.zoneId, total, maxCodOrderAmount, widget.fromCart, _isCashOnDeliveryActive!, checkoutController.pickedPrescriptions);
+
+
+                final CheckoutController checkoutController = Get.find<CheckoutController>();
+                final double totalWeight = checkoutController.calculateTotalWeight(cartList: _cartList!);
+
+                final bool isGuestLogIn = AuthHelper.isGuestLoggedIn();
+                final finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
+
+                if (!checkoutController.validateReceiverAddress(finalAddress)) return;
+
+
+                //store
+
+                /// Service ID
+                String serviceId = checkoutController.selectedCompany!.serviceId;
+
+                /// User || Receiver
+                String? sendCode = finalAddress?.postalCode;
+                String? sendState = finalAddress?.easyParcelState?.stateCode;
+                String? sendCountry = finalAddress?.easyParcelCountry?.countryCode;
+                String? sendName = finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} '
+                    '${Get.find<ProfileController>().userInfoModel!.lName}';
+                String? sendEmail = finalAddress?.email ?? Get.find<ProfileController>().userInfoModel!.email;
+                String? sendAddress = finalAddress?.address;
+                String? sendContact = finalAddress?.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone;
+
+                /// Store || Sender
+                final currentContextStore = Get.find<CheckoutController>().store;
+                String? pickCode = currentContextStore?.postalCode;
+                String? pickState = currentContextStore?.easyParcelState?.stateCode;
+                String? pickCountry = currentContextStore?.easyParcelCountry?.countryCode;
+                String? pickName = currentContextStore?.name;
+                String? pickContact = currentContextStore?.phone;
+                String? pickAddr1 = currentContextStore?.address;
+
+                final EasyParcelOrderModel orderModel = EasyParcelOrderModel(
+                  weight: totalWeight,
+                  content: 'Books',
+                  value: 1,
+                  serviceId: serviceId,
+
+                  /// Pick from ->
+
+                  pickName: pickName!,
+                  pickContact: '0123456789',
+                  pickAddr1: pickAddr1!,
+                  pickCity: 'My City',
+                  pickState: pickState!,
+                  pickCode: pickCode!,
+                  pickCountry: pickCountry!,
+
+                  /// Send to ->
+
+                  sendName: sendName,
+                  sendContact: '0123456789',
+                  sendEmail: sendEmail!,
+                  sendAddr1: sendAddress!,
+                  sendCity: 'His City',
+                  sendState: sendState!,
+                  sendCode: sendCode!,
+                  sendCountry: sendCountry!,
+                  collectDate: DateTime.now().toIso8601String(),
+                  sms: false,
+                );
+
+
+                checkoutController.placeThirdPartyOrder(orderModel: orderModel);
               }
             }else{
-              checkoutController.placePrescriptionOrder(
-                widget.storeId, checkoutController.store!.zoneId, checkoutController.distance,
-                finalAddress!.address!, finalAddress.longitude!, finalAddress.latitude!, checkoutController.noteController.text,
-                checkoutController.pickedPrescriptions, (checkoutController.orderType == 'take_away' || checkoutController.tipController.text == 'not_now')
-                ? '' : checkoutController.tipController.text.trim(), checkoutController.selectedInstruction != -1
-                ? AppConstants.deliveryInstructionList[checkoutController.selectedInstruction] : '', 0, 0, widget.fromCart, _isCashOnDeliveryActive!,
-              );
+              // checkoutController.placePrescriptionOrder(
+              //   widget.storeId, checkoutController.store!.zoneId, checkoutController.distance,
+              //   finalAddress!.address!, finalAddress.longitude!, finalAddress.latitude!, checkoutController.noteController.text,
+              //   checkoutController.pickedPrescriptions, (checkoutController.orderType == 'take_away' || checkoutController.tipController.text == 'not_now')
+              //   ? '' : checkoutController.tipController.text.trim(), checkoutController.selectedInstruction != -1
+              //   ? AppConstants.deliveryInstructionList[checkoutController.selectedInstruction] : '', 0, 0, widget.fromCart, _isCashOnDeliveryActive!,
+              // );
             }
           }
         } : null),
@@ -1193,9 +1275,7 @@ class DeliveryCompanyBottomSheet extends StatelessWidget {
           return Container(
             padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
             decoration: BoxDecoration(
-              color: Theme
-                  .of(context)
-                  .cardColor,
+              color: Theme.of(context).cardColor,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
             ),
             child: GetBuilder<CheckoutController>(
@@ -1206,7 +1286,7 @@ class DeliveryCompanyBottomSheet extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Choose Delivery Agency'.tr,
+                      'choose_delivery_agency'.tr,
                       style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                     ),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -1215,12 +1295,12 @@ class DeliveryCompanyBottomSheet extends StatelessWidget {
                         controller: scrollController,
                         itemCount: controller.deliveryCompanyList!.length,
                         itemBuilder: (context, index) {
-                          final company = controller.deliveryCompanyList![index];
-                          bool isSelected = controller.selectedCompanyId == company.rateId;
-                          final String companyId = company.rateId ?? '';
-                          final String companyName = company.courierName ?? '';
-                          final String expectedDeliveryDate = company.delivery ?? '';
-                          final String logoUrl = company.courierLogo ?? '';
+                          final Rate company = controller.deliveryCompanyList![index];
+                          final String companyId = company.rateId;
+                          final String companyName = company.courierName;
+                          final String expectedDeliveryDate = company.delivery;
+                          final String logoUrl = company.courierLogo;
+                          final double price = double.tryParse(company.price)!;
                           return InkWell(
                             onTap: () {
                               controller.selectDeliveryCompany(companyId);
@@ -1229,14 +1309,9 @@ class DeliveryCompanyBottomSheet extends StatelessWidget {
                             child: Card(
                               margin: const EdgeInsets.symmetric(vertical: 4),
                               child: ListTile(
-                                leading: Image.network(
-                                  logoUrl,
-                                  width: 40,
-                                  height: 40,
-                                ),
+                                leading: CustomImage(image: logoUrl, width: 40, height: 40),
                                 title: Text(companyName),
-                                subtitle: Text(
-                                    '${expectedDeliveryDate} | ${PriceConverter.convertPrice(100)}'),
+                                subtitle: Text('$expectedDeliveryDate | ${PriceConverter.convertPrice(price)}'),
                                 trailing: Radio<String>(
                                   value: companyId,
                                   groupValue: controller.selectedCompanyId,
@@ -1265,8 +1340,9 @@ class DeliveryCompanyBottomSheet extends StatelessWidget {
 
 class ChooseDeliveryCompanySection extends StatelessWidget {
   final List<AddressModel> address;
+  final List<CartModel?>? cartList;
 
-  const ChooseDeliveryCompanySection({super.key, required this.address});
+  const ChooseDeliveryCompanySection({super.key, required this.address, required this.cartList});
 
   @override
   Widget build(BuildContext context) {
@@ -1274,13 +1350,8 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
       builder: (checkoutController) {
         return Container(
           decoration: BoxDecoration(
-            color: Theme
-                .of(context)
-                .cardColor,
-            boxShadow: [BoxShadow(color: Theme
-                .of(context)
-                .primaryColor
-                .withValues(alpha: 0.05), blurRadius: 10)
+            color: Theme.of(context).cardColor,
+            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withValues(alpha: 0.05), blurRadius: 10)
             ],
           ),
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
@@ -1289,47 +1360,44 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Choose Delivery Agency'.tr, style: robotoMedium),
+                  Text('choose_delivery_agency'.tr, style: robotoMedium),
                   InkWell(
                     onTap: () {
                       final CheckoutController checkoutController = Get.find<CheckoutController>();
                       final bool isGuestLogIn = AuthHelper.isGuestLoggedIn();
                       final finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
 
-                      if (finalAddress?.easyParcelCountryId == null || finalAddress?.easyParcelCountryId.toString() == 'null' || finalAddress?.easyParcelCountryId!.isEmpty == true) {
-                        showCustomSnackBar('please_select_country_and_state_from_delivery_address_first'.tr);
-                        return;
-                      }
-                      if (finalAddress?.postalCode.toString() == null || finalAddress?.postalCode == null) {
-                        showCustomSnackBar('please_select_a_valid_address_with_postal_code'.tr);
-                        return;
-                      }
+                      if (!checkoutController.validateReceiverAddress(finalAddress)) return;
 
-                      /// Extra check for Malaysia -> It should already be validated in the backend while adding address
 
-                      if (finalAddress?.easyParcelCountry != null && finalAddress?.easyParcelCountry!.countryCode?.toUpperCase() == 'MY' &&
-                          (
-                              finalAddress?.easyParcelState == null ||
-                                  finalAddress?.easyParcelState!.id == null ||
-                                  finalAddress?.easyParcelStateId == null ||
-                                  finalAddress?.easyParcelStateId.toString() == 'null'
-                          )
-                      ) {
-                        showCustomSnackBar('you_must_select_the_state_from_address_for_this_country'.tr);
-                        return;
-                      }
-
-                      /// Store || Sender
-                      String pickCode = finalAddress?.postalCode.toString() ?? 'No Pick Code Here';
-                      String pickState = finalAddress?.easyParcelState?.stateCode?.toLowerCase() ?? 'No Pick State Here';
-                      String pickCountry = finalAddress?.easyParcelCountry?.countryCode?.toUpperCase() ?? 'No Pick Country Here';
+                      //store
 
                       /// User || Receiver
-                      String sendCode = '11950';
-                      String sendState = 'png';
-                      String sendCountry = 'MY';
+                      String? sendCode = finalAddress?.postalCode;
+                      String? sendState = finalAddress?.easyParcelState?.stateCode;
+                      String? sendCountry = finalAddress?.easyParcelCountry?.countryCode;
 
-                      String weight = '5';
+                      /// Store || Sender
+                      final currentContextStore = Get.find<CheckoutController>().store;
+
+                      String? pickCode = currentContextStore?.postalCode;
+                      String? pickState = currentContextStore?.easyParcelState?.stateCode;
+                      String? pickCountry = currentContextStore?.easyParcelCountry?.countryCode;
+
+
+                      double totalWeight = checkoutController.calculateTotalWeight(cartList: cartList);
+
+
+
+                      if (!checkoutController.validateParcelWeight(totalWeight)) return;
+
+                      if (pickCode == null || pickState == null || pickCountry == null ||
+                          sendCode == null || sendState == null || sendCountry == null || totalWeight == 0) {
+                        showCustomSnackBar('facing_internal_error'.tr);
+                        return;
+                      }
+
+                      String weight = totalWeight.toStringAsFixed(2);
                       print('============== Selected Address ==============');
                       print('Pick Code: $pickCode');
                       print('Pick State: $pickState');
@@ -1341,18 +1409,27 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
 
                       // return;
 
+                      // Get.find<CheckoutController>().getDeliveryCompaniesWithRateCheck(
+                      //   pickCode: '10050',
+                      //   pickState: 'png',
+                      //   pickCountry: 'MY',
+                      //   sendCode: '11950',
+                      //   sendState: 'png',
+                      //   sendCountry: 'MY',
+                      //   weight: weight,
+                      // );
                       Get.find<CheckoutController>().getDeliveryCompaniesWithRateCheck(
-                        pickCode: '10050',
-                        pickState: 'png',
-                        pickCountry: 'MY',
-                        sendCode: '11950',
-                        sendState: 'png',
-                        sendCountry: 'MY',
+                        pickCode: pickCode,
+                        pickState: pickState,
+                        pickCountry: pickCountry,
+                        sendCode: sendCode,
+                        sendState: sendState,
+                        sendCountry: sendCountry,
                         weight: weight,
                       );
 
                       Get.bottomSheet(
-                        DeliveryCompanyBottomSheet(),
+                        const DeliveryCompanyBottomSheet(),
                         isScrollControlled: true,
                         backgroundColor: Colors.transparent,
                       );
@@ -1370,8 +1447,9 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
                 onTap: () {},
                 child: Row(
                   children: [
-                    const Icon(Icons.credit_card, size: 12,),
-                    // CustomImage(image: selectedCompany?.logo ?? ''),
+
+                    (checkoutController.selectedCompany?.courierLogo == null) ? const Icon(Icons.credit_card, size: 12):
+                    CustomImage(image: checkoutController.selectedCompany?.courierLogo ?? '', height: 18, width: 18, fit: BoxFit.cover),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
                     Expanded(
                       child: Row(
@@ -1383,17 +1461,10 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
 
                               return Text(
                                 displayText,
-                                style: robotoMedium.copyWith(
-                                  fontSize: Dimensions.fontSizeSmall,
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
                                   color: checkoutController.selectedCompany != null
-                                      ? Theme
-                                      .of(context)
-                                      .textTheme
-                                      .bodyMedium!
-                                      .color
-                                      : Theme
-                                      .of(context)
-                                      .disabledColor,
+                                      ? Theme.of(context).textTheme.bodyMedium!.color
+                                      : Theme.of(context).disabledColor,
                                 ),
                               );
                             },
@@ -1401,11 +1472,7 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
                           checkoutController.selectedCompany == null
                               ? Padding(
                             padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
-                            child: Icon(Icons.warning_rounded,
-                                size: 16, color: Theme
-                                    .of(context)
-                                    .colorScheme
-                                    .error),
+                            child: Icon(Icons.warning_rounded, size: 16, color: Theme.of(context).colorScheme.error),
                           )
                               : const SizedBox(),
                         ],
@@ -1415,11 +1482,8 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
                     checkoutController.paymentMethodIndex != -1
                         ? PriceConverter.convertAnimationPrice(
                       checkoutController.viewTotalPrice,
-                      textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme
-                          .of(context)
-                          .primaryColor),
-                    )
-                        : const SizedBox(),
+                      textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                    ) : const SizedBox(),
                   ],
                 ),
               ),

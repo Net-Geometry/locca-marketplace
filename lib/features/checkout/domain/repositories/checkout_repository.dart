@@ -2,6 +2,7 @@ import 'package:get/get_connect/connect.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/checkout/domain/models/easy_parcel_order_model.dart';
 import 'package:sixam_mart/features/payment/domain/models/offline_method_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/checkout/domain/repositories/checkout_repository_interface.dart';
@@ -127,11 +128,25 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
    required String weight,
 }) async {
    Response response = await apiClient.getData(
-     '${AppConstants.ezParcelPriceCheck}?pick_code=$pickCode&pick_state=$pickState&pick_country=$pickCountry'
+     '${AppConstants.ezParcelPriceCheckUri}?pick_code=$pickCode&pick_state=$pickState&pick_country=$pickCountry'
      '&send_code=$sendCode&send_state=$sendState&send_country=$sendCountry&weight=$weight',
      handleError: false,
    );
    return response;
   }
-  
+
+  @override
+  Future<Response> placeThirdPartyOrder({required EasyParcelOrderModel easyParcelOrderModel}) async {
+    Response response = await apiClient.postData(AppConstants.ezParcelPlaceOrderUri, easyParcelOrderModel.toJson(), handleError: false);
+    return response;
+  }
+
+  @override
+  Future<Response> sandboxPaymentAfterOrder({required String orderNumber}) {
+    return apiClient.postData(
+      AppConstants.ezParcelSandboxPaymentUri,
+      {'order_no': orderNumber},
+      handleError: false,
+    );
+  }
 }
