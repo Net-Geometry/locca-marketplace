@@ -1,7 +1,6 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/api/api_client.dart';
-import 'package:sixam_mart/features/checkout/domain/models/easy_parcel_order_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/interfaces/repository_interface.dart';
 
@@ -23,14 +22,5 @@ abstract class CheckoutRepositoryInterface extends RepositoryInterface {
     required String sendCountry,
     required String weight,
   });
-
-  Future<Response> placeThirdPartyOrder({
-    required EasyParcelOrderModel easyParcelOrderModel,
-  });
-
-  Future<Response> sandboxPaymentAfterOrder({
-    required String orderNumber,
-  });
-
 }
 

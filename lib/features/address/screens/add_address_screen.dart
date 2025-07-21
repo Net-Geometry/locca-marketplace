@@ -57,6 +57,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final TextEditingController _floorController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _postalCodeController = TextEditingController();
+  final TextEditingController _cityController = TextEditingController();
   final FocusNode _addressNode = FocusNode();
   final FocusNode _levelNode = FocusNode();
   final FocusNode _nameNode = FocusNode();
@@ -104,6 +105,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       _houseController.text = widget.address!.house ?? '';
       _floorController.text = widget.address!.floor ?? '';
       _postalCodeController.text = widget.address!.postalCode ?? '';
+      _cityController.text = widget.address!.city ?? '';
     } else if (Get
         .find<ProfileController>()
         .userInfoModel != null && _contactPersonNameController.text.isEmpty) {
@@ -187,10 +189,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                   children: [
                     Container(
                       height: 64,
-                      color: Theme
-                          .of(context)
-                          .primaryColor
-                          .withValues(alpha: 0.10),
+                      color: Theme.of(context).primaryColor.withValues(alpha: 0.10),
                       child: Center(child: Text('address'.tr, style: robotoMedium)),
                     ),
                     const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -779,6 +778,13 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                   ),
 
                   const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
+                  CustomTextField(
+                    labelText: 'city'.tr,
+                    titleText: 'city'.tr,
+                    inputType: TextInputType.text,
+                    controller: _cityController,
+                  ),
+                  const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
 
                   CustomTextField(
@@ -957,6 +963,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       showCustomSnackBar('please_enter_contact_person_email'.tr);
     } else if(_postalCodeController.text.isEmpty){
       showCustomSnackBar('please_enter_postal_code'.tr);
+    } else if(_cityController.text.isEmpty){
+      showCustomSnackBar('please_enter_city'.tr);
     } else if (Get.find<AddressController>().validateEasyParcelAddress() == false) {
       showCustomSnackBar(Get.find<AddressController>().validationMessage ?? 'please_select_valid_country_state'.tr);
     } else {
@@ -974,6 +982,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         floor: _floorController.text,
         /// New Fields
         postalCode: _postalCodeController.text,
+        city: _cityController.text,
         easyParcelCountryId: Get.find<AddressController>().selectedCountry?.id,
         easyParcelStateId: Get.find<AddressController>().selectedState?.id,
         easyParcelCountry: Get.find<AddressController>().selectedCountry,

@@ -41,7 +41,36 @@ class PlaceOrderBodyModel {
   String? _password;
   bool? isPrescriptionOrder;
 
+
+
+  String? _serviceId;
+  String? _collectDate;
+  String? _weight;
+  String? _sendName;
+  String? _sendContact;
+  String? _sendAddr1;
+  String? _sendCity;
+  String? _sendState;
+  String? _sendCode;
+  String? _sendCountry;
+  String? _sendEmail;
+
+
   PlaceOrderBodyModel({
+    required String? collectDate,
+    required String? serviceId,
+    required String? weight,
+    required String? sendName,
+    required String? sendContact,
+    required String? sendAddr1,
+    required String? sendCity,
+    required String? sendState,
+    required String? sendCode,
+    required String? sendCountry,
+    required String? sendEmail,
+
+    ///---------------------------
+
     required List<OnlineCart> cart,
     required double? couponDiscountAmount,
     required String? couponCode,
@@ -79,7 +108,25 @@ class PlaceOrderBodyModel {
     required int? createNewUser,
     required String? password,
     this.isPrescriptionOrder = false,
+
   }) {
+    _serviceId = serviceId;
+    _collectDate = collectDate;
+    _weight = weight;
+    _sendName = sendName;
+    _sendContact = sendContact;
+    _sendAddr1 = sendAddr1;
+    _sendCity = sendCity;
+    _sendState = sendState;
+    _sendCode = sendCode;
+    _sendCountry = sendCountry;
+    _sendEmail = sendEmail;
+
+
+
+
+
+    ///---------------------------
     _cart = cart;
     _couponDiscountAmount = couponDiscountAmount;
     _orderAmount = orderAmount;
@@ -119,6 +166,18 @@ class PlaceOrderBodyModel {
     isPrescriptionOrder = isPrescriptionOrder ?? false;
   }
 
+  String? get serviceId => _serviceId;
+  String? get collectDate => _collectDate;
+  String? get weight => _weight;
+  String? get sendName => _sendName;
+  String? get sendContact => _sendContact;
+  String? get sendAddr1 => _sendAddr1;
+  String? get sendCity => _sendCity;
+  String? get sendState => _sendState;
+  String? get sendCode => _sendCode;
+  String? get sendCountry => _sendCountry;
+  String? get sendEmail => _sendEmail;
+  ///---------------------------
   List<OnlineCart>? get cart => _cart;
   double? get couponDiscountAmount => _couponDiscountAmount;
   double? get orderAmount => _orderAmount;
@@ -163,6 +222,22 @@ class PlaceOrderBodyModel {
         _cart!.add(OnlineCart.fromJson(v));
       });
     }
+    ///---------------------------
+
+    _serviceId = json['service_id'];
+    _collectDate = json['collect_date'];
+    _weight = json['weight'];
+    _sendName = json['send_name'];
+    _sendContact = json['send_contact'];
+    _sendAddr1 = json['send_addr1'];
+    _sendCity = json['send_city'];
+    _sendState = json['send_state'];
+    _sendCode = json['send_code'];
+    _sendCountry = json['send_country'];
+    _sendEmail = json['send_email'];
+
+
+    ///---------------------------
     _couponDiscountAmount = double.parse(json['coupon_discount_amount'] ?? 0.toString());
     _orderAmount = double.parse(json['order_amount'].toString());
     _orderType = json['order_type'];
@@ -204,6 +279,41 @@ class PlaceOrderBodyModel {
 
   Map<String, String> toJson() {
     final Map<String, String> data = <String, String>{};
+    if (_sendEmail != null) {
+      data['send_email'] = _sendEmail!;
+    }
+    if (_sendName != null) {
+      data['send_name'] = _sendName!;
+    }
+    if (_sendContact != null) {
+      data['send_contact'] = _sendContact!;
+    }
+    if (_sendAddr1 != null) {
+      data['send_addr1'] = _sendAddr1!;
+    }
+    if (_sendCity != null) {
+      data['send_city'] = _sendCity!;
+    }
+    if (_sendState != null) {
+      data['send_state'] = _sendState!;
+    }
+    if (_sendCode != null) {
+      data['send_code'] = _sendCode!;
+    }
+    if (_sendCountry != null) {
+      data['send_country'] = _sendCountry!;
+    }
+    if (_serviceId != null) {
+      data['service_id'] = _serviceId!;
+    }
+    if (_collectDate != null) {
+      data['collect_date'] = _collectDate!;
+    }
+    if (_weight != null) {
+      data['weight'] = _weight!;
+    }
+
+    ///---------------------------
     if (_cart != null) {
       data['cart'] = jsonEncode(_cart!.map((v) => v.toJson()).toList());
     }

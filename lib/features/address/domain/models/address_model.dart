@@ -23,8 +23,7 @@ class AddressModel {
   String? easyParcelCountryId;
   String? easyParcelStateId;
   String? postalCode;
-
-
+  String? city;
   EasyParcelCountryModel? easyParcelCountry;
   EasyParcelStateModel? easyParcelState;
 
@@ -51,6 +50,7 @@ class AddressModel {
     this.easyParcelStateId,
     this.easyParcelCountry,
     this.easyParcelState,
+    this.city,
   });
 
   AddressModel.fromJson(Map<String, dynamic> json) {
@@ -91,11 +91,13 @@ class AddressModel {
           EasyParcelStateModel.fromJson(json['easy_parcel_state']);
     }
     postalCode = json['postal_code']?.toString();
+    city = json['city']?.toString();
 
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+
     data['id'] = id;
     data['address_type'] = addressType;
     data['contact_person_number'] = contactPersonNumber;
@@ -128,6 +130,7 @@ class AddressModel {
     if (easyParcelState != null) {
       data['easy_parcel_state'] = easyParcelState!.toJson();
     }
+    data['city'] = city;
     return data;
   }
 }

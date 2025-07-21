@@ -9,7 +9,6 @@ import 'package:sixam_mart/api/api_checker.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
-import 'package:sixam_mart/features/checkout/domain/models/easy_parcel_order_model.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -415,7 +414,7 @@ class CheckoutController extends GetxController implements GetxService {
     }
   }
 
-  Future<String> placeOrder(PlaceOrderBodyModel placeOrderBody, int? zoneID, double amount, double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive, List<XFile>? orderAttachment, {bool isOfflinePay = false}) async {
+  Future<String> placeOrder(PlaceOrderBodyModel placeOrderBody, int? zoneID, double amount, double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive, List<XFile>? orderAttachment, {bool isOfflinePay = false} ) async {
     List<MultipartBody>? multiParts = [];
     for(XFile file in orderAttachment!) {
       multiParts.add(MultipartBody('order_attachment[]', file));
@@ -424,6 +423,13 @@ class CheckoutController extends GetxController implements GetxService {
     update();
     String orderID = '';
     String userID = '';
+
+
+    ///////////////////////////
+
+
+    //////////////////////////
+
     Response response = await checkoutServiceInterface.placeOrder(placeOrderBody, multiParts);
     _isLoading = false;
     if (response.statusCode == 200) {
@@ -454,6 +460,7 @@ class CheckoutController extends GetxController implements GetxService {
     update();
 
     return orderID;
+
   }
 
   Future<void> placePrescriptionOrder(int? storeId, int? zoneID, double? distance, String address, String longitude, String latitude, String note, List<XFile> orderAttachment,
@@ -705,59 +712,6 @@ class CheckoutController extends GetxController implements GetxService {
 
     return false;
   }
-
-
-
-  Future<String> placeThirdPartyOrder({required EasyParcelOrderModel orderModel}) async {
-
-    _isLoading = true;
-    update();
-    String? orderID = '';
-
-
-
-    Response response = await checkoutServiceInterface.placeThirdPartyOrder( easyParcelOrderModel: orderModel);
-    _isLoading = false;
-
-
-    if (response.statusCode == 200) {
-
-      orderID = response.body['data']['result'][0]['order_number'];
-
-      if(orderID != null && orderID.isNotEmpty) {
-        sandBoxPay(orderId: orderID);
-        // Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, '', createAccount: _isCreateAccount));
-      } else {
-        showCustomSnackBar('facing_internal_error'.tr);
-      }
-
-      print('============= 3rd party Order placed successfully: $orderID =============');
-    } else {
-      showCustomSnackBar(response.statusText);
-    }
-
-    update();
-
-    return orderID.toString();
-  }
-
-  Future<void> sandBoxPay({required String orderId}) async {
-
-    _isLoading = true;
-    update();
-    Response response = await checkoutServiceInterface.sandboxPaymentAfterOrder(orderNumber: orderId);
-    _isLoading = false;
-
-    if (response.statusCode == 200) {
-      showCustomSnackBar('Sandbox payment successful for order: $orderId');
-    } else {
-      showCustomSnackBar(response.statusText);
-    }
-    update();
-  }
-
-
-
 
 
 

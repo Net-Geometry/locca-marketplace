@@ -1,12 +1,8 @@
-import 'dart:developer';
 
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
-import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
-import 'package:sixam_mart/features/checkout/domain/models/easy_parcel_order_model.dart';
 import 'package:sixam_mart/features/checkout/widgets/choose_delivery_company_rate_section.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
@@ -28,7 +24,6 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
@@ -269,7 +264,24 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 }
               }
 
+              double totalWeight = checkoutController.calculateTotalWeight(cartList: _cartList);
+
+              final AddressModel? finalAddress = AddressHelper.getUserAddressFromSharedPref();
+
                 PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
+                  sendEmail: finalAddress?.email ?? Get.find<ProfileController>().userInfoModel!.email,
+                  sendName: finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} ''${Get.find<ProfileController>().userInfoModel!.lName}',
+                  sendContact: finalAddress?.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone,
+                  sendAddr1: finalAddress?.address,
+                  sendCity: finalAddress?.city,
+                  sendCode: finalAddress?.postalCode,
+                  sendState: finalAddress?.easyParcelState?.stateCode,
+                  sendCountry: finalAddress?.easyParcelCountry?.countryCode,
+                  collectDate: DateTime.now().toIso8601String(),
+                  weight: totalWeight.toStringAsFixed(2),
+                  serviceId: checkoutController.selectedCompany!.serviceId,
+
+
                   cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: checkoutController.distance,
                   orderAmount: widget.storeId == null ? subTotal : 0, orderNote: checkoutController.noteController.text, orderType: checkoutController.orderType,
                   paymentMethod: checkoutController.paymentMethodIndex == 0 ? 'cash_on_delivery'
@@ -641,7 +653,24 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 ));
               }
 
+
+              final double totalWeight = checkoutController.calculateTotalWeight(cartList: _cartList!);
+
+
+
               PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
+                sendEmail: finalAddress?.email ?? Get.find<ProfileController>().userInfoModel!.email,
+                sendName: finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} ''${Get.find<ProfileController>().userInfoModel!.lName}',
+                sendContact: finalAddress?.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone,
+                sendAddr1: finalAddress?.address,
+                sendCity: finalAddress?.city,
+                sendCode: finalAddress?.postalCode,
+                sendState: finalAddress?.easyParcelState?.stateCode,
+                sendCountry: finalAddress?.easyParcelCountry?.countryCode,
+                collectDate: DateTime.now().toIso8601String(),
+                weight: totalWeight.toStringAsFixed(2),
+                serviceId: checkoutController.selectedCompany!.serviceId,
+
                 cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: checkoutController.distance,
                 scheduleAt: !checkoutController.store!.scheduleOrder! ? null : (checkoutController.selectedDateSlot == 0
                     && checkoutController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),
@@ -654,9 +683,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 storeId: _cartList![0]!.item!.storeId,
                 address: finalAddress!.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude,
                 senderZoneId: null, addressType: finalAddress.addressType,
-                contactPersonName: finalAddress.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} '
-                    '${Get.find<ProfileController>().userInfoModel!.lName}',
-                contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone,
+                contactPersonName: finalAddress.contactPersonName,
+                contactPersonNumber: finalAddress.contactPersonName,
                 streetNumber: isGuestLogIn ? finalAddress.streetNumber??'' : checkoutController.streetNumberController.text.trim(),
                 house: isGuestLogIn ? finalAddress.house??'' : checkoutController.houseController.text.trim(),
                 floor: isGuestLogIn ? finalAddress.floor??'' : checkoutController.floorController.text.trim(),
@@ -677,82 +705,16 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   maxCodOrderAmount: maxCodOrderAmount, fromCart: widget.fromCart, isCodActive: _isCashOnDeliveryActive, forParcel: false,
                 ));
               } else {
-
-
-                final CheckoutController checkoutController = Get.find<CheckoutController>();
-                final double totalWeight = checkoutController.calculateTotalWeight(cartList: _cartList!);
-
-                final bool isGuestLogIn = AuthHelper.isGuestLoggedIn();
-                final finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
-
-                if (!checkoutController.validateReceiverAddress(finalAddress)) return;
-
-
-                //store
-
-                /// Service ID
-                String serviceId = checkoutController.selectedCompany!.serviceId;
-
-                /// User || Receiver
-                String? sendCode = finalAddress?.postalCode;
-                String? sendState = finalAddress?.easyParcelState?.stateCode;
-                String? sendCountry = finalAddress?.easyParcelCountry?.countryCode;
-                String? sendName = finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} '
-                    '${Get.find<ProfileController>().userInfoModel!.lName}';
-                String? sendEmail = finalAddress?.email ?? Get.find<ProfileController>().userInfoModel!.email;
-                String? sendAddress = finalAddress?.address;
-                String? sendContact = finalAddress?.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone;
-
-                /// Store || Sender
-                final currentContextStore = Get.find<CheckoutController>().store;
-                String? pickCode = currentContextStore?.postalCode;
-                String? pickState = currentContextStore?.easyParcelState?.stateCode;
-                String? pickCountry = currentContextStore?.easyParcelCountry?.countryCode;
-                String? pickName = currentContextStore?.name;
-                String? pickContact = currentContextStore?.phone;
-                String? pickAddr1 = currentContextStore?.address;
-
-                final EasyParcelOrderModel orderModel = EasyParcelOrderModel(
-                  weight: totalWeight,
-                  content: 'Books',
-                  value: 1,
-                  serviceId: serviceId,
-
-                  /// Pick from ->
-
-                  pickName: pickName!,
-                  pickContact: '0123456789',
-                  pickAddr1: pickAddr1!,
-                  pickCity: 'My City',
-                  pickState: pickState!,
-                  pickCode: pickCode!,
-                  pickCountry: pickCountry!,
-
-                  /// Send to ->
-
-                  sendName: sendName,
-                  sendContact: '0123456789',
-                  sendEmail: sendEmail!,
-                  sendAddr1: sendAddress!,
-                  sendCity: 'His City',
-                  sendState: sendState!,
-                  sendCode: sendCode!,
-                  sendCountry: sendCountry!,
-                  collectDate: DateTime.now().toIso8601String(),
-                  sms: false,
-                );
-
-
-                checkoutController.placeThirdPartyOrder(orderModel: orderModel);
+                checkoutController.placeOrder(placeOrderBody, checkoutController.store!.zoneId, total, maxCodOrderAmount, widget.fromCart, _isCashOnDeliveryActive!, checkoutController.pickedPrescriptions);
               }
             }else{
-              // checkoutController.placePrescriptionOrder(
-              //   widget.storeId, checkoutController.store!.zoneId, checkoutController.distance,
-              //   finalAddress!.address!, finalAddress.longitude!, finalAddress.latitude!, checkoutController.noteController.text,
-              //   checkoutController.pickedPrescriptions, (checkoutController.orderType == 'take_away' || checkoutController.tipController.text == 'not_now')
-              //   ? '' : checkoutController.tipController.text.trim(), checkoutController.selectedInstruction != -1
-              //   ? AppConstants.deliveryInstructionList[checkoutController.selectedInstruction] : '', 0, 0, widget.fromCart, _isCashOnDeliveryActive!,
-              // );
+              checkoutController.placePrescriptionOrder(
+                widget.storeId, checkoutController.store!.zoneId, checkoutController.distance,
+                finalAddress!.address!, finalAddress.longitude!, finalAddress.latitude!, checkoutController.noteController.text,
+                checkoutController.pickedPrescriptions, (checkoutController.orderType == 'take_away' || checkoutController.tipController.text == 'not_now')
+                ? '' : checkoutController.tipController.text.trim(), checkoutController.selectedInstruction != -1
+                ? AppConstants.deliveryInstructionList[checkoutController.selectedInstruction] : '', 0, 0, widget.fromCart, _isCashOnDeliveryActive!,
+              );
             }
           }
         } : null),
