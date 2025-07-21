@@ -281,8 +281,6 @@ class OrderController extends GetxController implements GetxService {
   String? get errorMessage => _errorMessage;
 
   Future<void> trackEzParcelOrder({required String awbNumber}) async {
-    print('======= API TRACK EZ PARCEL ORDER =======');
-    // _ezParcelTrackResponse = EzParcelTrackResponse.fromJson(jsonDecode(mockJson));
     _ezParcelTrackLoading = true;
     _ezParcelTrackResponse = null;
     _errorMessage = null;
@@ -294,7 +292,7 @@ class OrderController extends GetxController implements GetxService {
       if (response.statusCode == 200 && response.body != null) {
         _ezParcelTrackResponse = EzParcelTrackResponse.fromJson(response.body);
       } else {
-        _errorMessage = 'Failed to fetch tracking details. Please try again.';
+        _errorMessage = response.statusText ?? 'Failed to load tracking details.';
       }
     } catch (e) {
       _errorMessage = 'An error occurred: $e';
@@ -305,57 +303,3 @@ class OrderController extends GetxController implements GetxService {
   }
 
 }
-
-var mockJson = '''
-{
-  "api_status":"Success",
-  "error_code":"0",
-  "error_remark":"",
-  "result":[
-    {
-      "status_list":{
-        "0":{
-          "event_date":"2017-10-28",
-          "event_time":"11:40 AM",
-          "status":"Deliverd",
-          "location":"Penang"
-        },
-        "1":{
-          "event_date":"2017-06-28",
-          "event_time":"11:40 AM",
-          "status":"Parcel has been collected at Penang",
-          "location":"Penang"
-        },
-        "status":"",
-        "sender":"Yong Tat",
-        "receiver":"Sam"
-      },
-      "latest_status":"Deliverd",
-      "latest_update":"2017-10-28",
-      "awb":"238725129086"
-    },
-    {
-      "status_list":{
-        "0":{
-          "event_date":"2017-10-28",
-          "event_time":"11:40 AM",
-          "status":"Deliverd",
-          "location":"Penang"
-        },
-        "1":{
-          "event_date":"2017-06-28",
-          "event_time":"11:40 AM",
-          "status":"Parcel has been collected at Penang",
-          "location":"Penang"
-        },
-        "status":"",
-        "sender":"Yong Tat",
-        "receiver":"Sam"
-      },
-      "latest_status":"Deliverd",
-      "latest_update":"2017-10-28",
-      "awb":"238725129086"
-    }
-  ]
-}
-''';

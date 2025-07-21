@@ -157,7 +157,7 @@ class OrderRepository implements OrderRepositoryInterface {
 
   @override
   Future<Response> trackEzParcelOrder({required String awbNumber}) {
-    return apiClient.postData(AppConstants.ezParcelTrackOrderUri, {'awb_no': awbNumber});
+    return apiClient.postData(AppConstants.ezParcelTrackOrderUri, {'order_id': awbNumber});
   }
   
 }
