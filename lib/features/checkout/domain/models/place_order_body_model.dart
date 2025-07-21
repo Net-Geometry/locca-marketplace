@@ -54,6 +54,7 @@ class PlaceOrderBodyModel {
   String? _sendCode;
   String? _sendCountry;
   String? _sendEmail;
+  double? _ezParcelDeliveryCharge;
 
 
   PlaceOrderBodyModel({
@@ -68,6 +69,8 @@ class PlaceOrderBodyModel {
     required String? sendCode,
     required String? sendCountry,
     required String? sendEmail,
+    required double? ezParcelDeliveryCharge,
+
 
     ///---------------------------
 
@@ -121,6 +124,7 @@ class PlaceOrderBodyModel {
     _sendCode = sendCode;
     _sendCountry = sendCountry;
     _sendEmail = sendEmail;
+    _ezParcelDeliveryCharge = ezParcelDeliveryCharge;
 
 
 
@@ -177,6 +181,7 @@ class PlaceOrderBodyModel {
   String? get sendCode => _sendCode;
   String? get sendCountry => _sendCountry;
   String? get sendEmail => _sendEmail;
+  double? get ezParcelDeliveryCharge => _ezParcelDeliveryCharge;
   ///---------------------------
   List<OnlineCart>? get cart => _cart;
   double? get couponDiscountAmount => _couponDiscountAmount;
@@ -235,6 +240,7 @@ class PlaceOrderBodyModel {
     _sendCode = json['send_code'];
     _sendCountry = json['send_country'];
     _sendEmail = json['send_email'];
+    _ezParcelDeliveryCharge = json['delivery_charge'] != null ? double.parse(json['delivery_charge'].toString()) : null;
 
 
     ///---------------------------
@@ -279,6 +285,12 @@ class PlaceOrderBodyModel {
 
   Map<String, String> toJson() {
     final Map<String, String> data = <String, String>{};
+
+
+    if(ezParcelDeliveryCharge != null) {
+      data['delivery_charge'] = _ezParcelDeliveryCharge!.toString();
+    }
+
     if (_sendEmail != null) {
       data['send_email'] = _sendEmail!;
     }

@@ -38,6 +38,10 @@ class PaginatedOrderModel {
 class OrderModel {
   int? id;
   int? userId;
+  String? awbNumber;
+  String? ezParcelOrderNumber;
+  String? ezParcelTrackingUrl;
+  String? awbIdLink;
   double? orderAmount;
   double? couponDiscountAmount;
   String? couponDiscountTitle;
@@ -158,6 +162,10 @@ class OrderModel {
         this.flashStoreDiscountAmount,
         this.extraPackagingAmount,
         this.referrerBonusAmount,
+        this.awbNumber,
+        this.ezParcelOrderNumber,
+        this.ezParcelTrackingUrl,
+        this.awbIdLink
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -240,6 +248,10 @@ class OrderModel {
     flashStoreDiscountAmount = json['flash_store_discount_amount']?.toDouble();
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble();
     referrerBonusAmount = json['ref_bonus_amount']?.toDouble();
+    awbNumber = json['awb_no'];
+    ezParcelOrderNumber = json['easy_parcel_order_no'];
+    ezParcelTrackingUrl = json['tracking_url'];
+    awbIdLink = json['awb_id_link'];
   }
 
   Map<String, dynamic> toJson() {
@@ -318,6 +330,10 @@ class OrderModel {
     data['flash_store_discount_amount'] = flashStoreDiscountAmount;
     data['extra_packaging_amount'] = extraPackagingAmount;
     data['ref_bonus_amount'] = referrerBonusAmount;
+    data['awb_no'] = awbNumber;
+    data['easy_parcel_order_no'] = ezParcelOrderNumber;
+    data['tracking_url'] = ezParcelTrackingUrl;
+    data['awb_id_link'] = awbIdLink;
     return data;
   }
 }

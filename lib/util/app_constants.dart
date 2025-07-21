@@ -19,10 +19,6 @@ class AppConstants {
   static const String ezParcelCountryListUri = '/api/v1/customer/order/easy-parcel/country-list';
   static const String ezParcelStateListUri = '/api/v1/customer/order/easy-parcel/state-list';
   static const String ezParcelPriceCheckUri = '/api/v1/customer/order/easy-parcel/rate-check';
-
-  /// EZ ORDER
-  static const String ezParcelPlaceOrderUri = '/api/v1/customer/order/easy-parcel/submit-order';
-  static const String ezParcelSandboxPaymentUri = '/api/v1/customer/order/easy-parcel/pay-for-sandbox-order';
   static const String ezParcelTrackOrderUri = '/api/v1/customer/order/easy-parcel/track-parcel';
 
   static const String categoryUri = '/api/v1/categories';

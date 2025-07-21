@@ -154,5 +154,10 @@ class OrderRepository implements OrderRepositoryInterface {
   Future update(Map<String, dynamic> body, int? id) {
     throw UnimplementedError();
   }
+
+  @override
+  Future<Response> trackEzParcelOrder({required String awbNumber}) {
+    return apiClient.postData(AppConstants.ezParcelTrackOrderUri, {'awb_no': awbNumber});
+  }
   
 }

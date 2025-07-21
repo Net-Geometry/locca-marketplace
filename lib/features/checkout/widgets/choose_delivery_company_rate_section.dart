@@ -232,7 +232,7 @@ class _DeliveryCompanyBottomSheetState extends State<DeliveryCompanyBottomSheet>
                               child: ListTile(
                                 leading: CustomImage(image: logoUrl, width: 40, height: 40),
                                 title: Text(companyName),
-                                subtitle: Text('$expectedDeliveryDate | ${PriceConverter.convertPrice(price)}'),
+                                subtitle: Text('$expectedDeliveryDate | ${PriceConverter.convertPrice(price, )}'),
                                 trailing: Radio<String>(
                                   value: companyId,
                                   groupValue: controller.selectedCompanyId,

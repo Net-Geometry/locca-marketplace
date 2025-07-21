@@ -280,6 +280,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   collectDate: DateTime.now().toIso8601String(),
                   weight: totalWeight.toStringAsFixed(2),
                   serviceId: checkoutController.selectedCompany!.serviceId,
+                  ezParcelDeliveryCharge: checkoutController.thirdPartyDeliveryCharge,
+
 
 
                   cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: checkoutController.distance,
@@ -670,6 +672,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 collectDate: DateTime.now().toIso8601String(),
                 weight: totalWeight.toStringAsFixed(2),
                 serviceId: checkoutController.selectedCompany!.serviceId,
+                ezParcelDeliveryCharge: checkoutController.thirdPartyDeliveryCharge,
 
                 cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: checkoutController.distance,
                 scheduleAt: !checkoutController.store!.scheduleOrder! ? null : (checkoutController.selectedDateSlot == 0

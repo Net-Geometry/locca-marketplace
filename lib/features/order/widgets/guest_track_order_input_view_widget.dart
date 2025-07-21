@@ -117,7 +117,9 @@ class _GuestTrackOrderInputViewWidgetState extends State<GuestTrackOrderInputVie
                           } else {
                             orderController.trackOrder(orderId, null, false, contactNumber: numberWithCountryCode, fromGuestInput: true).then((response) {
                               if(response!.isSuccess) {
-                                Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
+                                Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: orderId));
+
+                                // Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
                               }
                             });
                           }
@@ -192,7 +194,9 @@ class _GuestTrackOrderInputViewWidgetState extends State<GuestTrackOrderInputVie
                       if(isOrder) {
                         orderController.trackOrder(orderId, null, false, contactNumber: numberWithCountryCode, fromGuestInput: true).then((response) {
                           if (response!.isSuccess) {
-                            Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
+                            Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: orderId));
+
+                            // Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
                           }
                         });
                       } else {

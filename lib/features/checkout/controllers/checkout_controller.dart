@@ -424,12 +424,6 @@ class CheckoutController extends GetxController implements GetxService {
     String orderID = '';
     String userID = '';
 
-
-    ///////////////////////////
-
-
-    //////////////////////////
-
     Response response = await checkoutServiceInterface.placeOrder(placeOrderBody, multiParts);
     _isLoading = false;
     if (response.statusCode == 200) {
@@ -629,6 +623,7 @@ class CheckoutController extends GetxController implements GetxService {
     if (_deliveryCompanyList != null) {
       Rate? selectedCompany = _deliveryCompanyList!.firstWhereOrNull((c) => c.rateId == id);
       if (selectedCompany != null) {
+        print('=========== Selected Delivery Price: ${selectedCompany.price} ============');
         _thirdPartyDeliveryCharge = double.tryParse(selectedCompany.price);
       } else {
         _thirdPartyDeliveryCharge = null;
@@ -779,7 +774,4 @@ class CheckoutController extends GetxController implements GetxService {
 
     return true;
   }
-
-
-
 }

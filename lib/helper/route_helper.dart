@@ -7,6 +7,7 @@ import 'package:sixam_mart/features/business/screens/subscription_payment_screen
 import 'package:sixam_mart/features/business/screens/subscription_success_or_failed_screen.dart';
 import 'package:sixam_mart/features/chat/domain/models/order_chat_model.dart';
 import 'package:sixam_mart/features/loyalty/screens/loyalty_screen.dart';
+import 'package:sixam_mart/features/order/screens/ez_parcel_order_tracking_screen.dart';
 import 'package:sixam_mart/features/profile/domain/models/update_user_model.dart';
 import 'package:sixam_mart/features/refer_and_earn/screens/refer_and_earn_screen.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -108,7 +109,6 @@ class RouteHelper {
   static const String orderSuccess = '/order-successful';
   static const String payment = '/payment';
   static const String checkout = '/checkout';
-  static const String orderTracking = '/track-order';
   static const String basicCampaign = '/basic-campaign';
   static const String html = '/html-page';
   static const String categories = '/categories';
@@ -141,7 +141,6 @@ class RouteHelper {
 
   static const String offlinePaymentScreen = '/offline-payment-screen';
   static const String flashSaleDetailsScreen = '/flash-sale-details-screen';
-  static const String guestTrackOrderScreen = '/guest-track-order-screen';
   static const String favourite = '/favourite';
   static const String brands = '/brands';
   static const String brandsItemScreen = '/brands-item-screen';
@@ -149,6 +148,15 @@ class RouteHelper {
   static const String subscriptionSuccess = '/subscription-success';
   static const String subscriptionPayment = '/subscription-payment';
   static const String newUserSetupScreen = '/new-user-setup-screen';
+
+  // static const String orderTracking = '/track-order';
+  // static const String guestTrackOrderScreen = '/guest-track-order-screen';
+
+
+
+  static const String ezParcelOrderTrackScreen = '/ez-parcel-order-track-screen';
+
+
 
   // static const String newHome = '/new-home';
   // static const String taxiModuleLocation = '/texi-module-location';
@@ -163,6 +171,9 @@ class RouteHelper {
   // static const String reviewDetailsScreen = '/review-details-screen';
 
 
+  static String getEzParcelTrackingScreen({required String awbNumber}) {
+    return '$ezParcelOrderTrackScreen?awb_number=$awbNumber';
+  }
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
   static String getSplashRoute(NotificationBodyModel? body) {
     String data = 'null';
@@ -218,7 +229,7 @@ class RouteHelper {
   static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {required String guestId, String? contactNumber, String? addFundUrl, String? subscriptionUrl, int? storeId, bool? createAccount, int? createUserId}
       ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod&guest-id=$guestId&number=$contactNumber&subscription-url=$subscriptionUrl&store_id=$storeId&create_account=$createAccount&create_user_id=$createUserId';
   static String getCheckoutRoute(String page,{int? storeId}) => '$checkout?page=$page&store-id=$storeId';
-  static String getOrderTrackingRoute(int? id, String? contactNumber) => '$orderTracking?id=$id&number=$contactNumber';
+  // static String getOrderTrackingRoute(int? id, String? contactNumber) => '$orderTracking?id=$id&number=$contactNumber';
   static String getBasicCampaignRoute(BasicCampaignModel basicCampaignModel) {
     String data = base64Encode(utf8.encode(jsonEncode(basicCampaignModel.toJson())));
     return '$basicCampaign?data=$data';
@@ -300,7 +311,7 @@ class RouteHelper {
     return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive&for_parcel=$forParcel';
   }
   static String getFlashSaleDetailsScreen(int id) => '$flashSaleDetailsScreen?id=$id';
-  static String getGuestTrackOrderScreen(String orderId, String number) => '$guestTrackOrderScreen?order_id=$orderId&number=$number';
+  // static String getGuestTrackOrderScreen(String orderId, String number) => '$guestTrackOrderScreen?order_id=$orderId&number=$number';
   static String getFavouriteScreen() => favourite;
   static String getBrandsScreen() => brands;
   static String getBrandsItemScreen(int brandId, String brandName) => '$brandsItemScreen?brandId=$brandId&brandName=$brandName';
@@ -443,7 +454,7 @@ class RouteHelper {
         cartList: null, fromCart: Get.parameters['page'] == 'cart', storeId: Get.parameters['store-id'] != 'null' ? int.parse(Get.parameters['store-id']!) : null,
       )));
     }),
-    GetPage(name: orderTracking, page: () => getRoute(OrderTrackingScreen(orderID: Get.parameters['id'], contactNumber: Get.parameters['number'],))),
+    // GetPage(name: orderTracking, page: () => getRoute(OrderTrackingScreen(orderID: Get.parameters['id'], contactNumber: Get.parameters['number'],))),
     GetPage(name: basicCampaign, page: () {
       BasicCampaignModel data = BasicCampaignModel.fromJson(jsonDecode(utf8.decode(base64Decode(Get.parameters['data']!.replaceAll(' ', '+')))));
       return getRoute(CampaignScreen(campaign: data));
@@ -546,9 +557,9 @@ class RouteHelper {
     },
     ),
     GetPage(name: flashSaleDetailsScreen, page: () => FlashSaleDetailsScreen(id: int.parse(Get.parameters['id']!))),
-    GetPage(name: guestTrackOrderScreen, page: () => GuestTrackOrderScreen(
-      orderId: Get.parameters['order_id']!, number: Get.parameters['number']!,
-    )),
+    // GetPage(name: guestTrackOrderScreen, page: () => GuestTrackOrderScreen(
+    //   orderId: Get.parameters['order_id']!, number: Get.parameters['number']!,
+    // )),
     GetPage(name: favourite, page: () => const FavouriteScreen()),
     GetPage(name: brands, page: () => const BrandsScreen()),
     GetPage(name: brandsItemScreen, page: () => BrandsItemScreen(
@@ -562,6 +573,11 @@ class RouteHelper {
       phone: Get.parameters['phone'] != '' && Get.parameters['phone'] != 'null' ? Get.parameters['phone']!.replaceAll(' ', '+') : null,
       email: Get.parameters['email'] != '' && Get.parameters['email'] != 'null' ? Get.parameters['email']!.replaceAll(' ', '+') : null,
     )),
+
+    GetPage(name: ezParcelOrderTrackScreen, page: () {
+      String awbNumber = Get.parameters['awb_number']!;
+      return getRoute(EzParcelTrackingScreen(awbNumber: awbNumber));
+    }),
 
     // GetPage(name: newHome, page: () => getRoute(const TaxiHomeScreen())),
     // GetPage(name: taxiModuleLocation, page: () {

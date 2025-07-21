@@ -9,6 +9,7 @@ abstract class OrderRepositoryInterface extends RepositoryInterface {
   Future getList({int? offset, bool isRunningOrder = false, bool isHistoryOrder = false, bool isCancelReasons = false, bool isRefundReasons = false, bool fromDashboard, bool isSupportReasons = false});
   Future<Response> submitRefundRequest(Map<String, String> body, XFile? data);
   Future<Response> trackOrder(String? orderID, String? guestId, {String? contactNumber});
+  Future<Response> trackEzParcelOrder({required String awbNumber});
   Future<bool> cancelOrder(String orderID, String? reason, {String? guestId});
   Future<Response> switchToCOD(String? orderID, {String? guestId});
 }

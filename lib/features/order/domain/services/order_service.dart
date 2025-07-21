@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
+import 'package:sixam_mart/features/order/domain/models/ez_parcel_track_response.dart';
 import 'package:sixam_mart/features/order/domain/models/order_cancellation_body.dart';
 import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
@@ -145,5 +146,12 @@ class OrderService implements OrderServiceInterface {
 
     }
   }
+
+  @override
+  Future<Response> trackEzParcelOrder({required String awbNumber}) async{
+  return await orderRepositoryInterface.trackEzParcelOrder(awbNumber: awbNumber);
+  }
+
+
 
 }

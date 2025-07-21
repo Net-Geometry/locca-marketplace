@@ -19,4 +19,5 @@ abstract class OrderServiceInterface {
   void paymentRedirect({required String url, required bool canRedirect, required String? contactNumber,
     required Function onClose, required final String? addFundUrl, required final String? subscriptionUrl,
     required final String orderID, int? storeId, required bool createAccount, required String guestId});
+  Future<Response> trackEzParcelOrder({required String awbNumber});
 }

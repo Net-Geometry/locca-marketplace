@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
+import 'package:sixam_mart/features/order/domain/models/ez_parcel_track_response.dart';
 import 'package:sixam_mart/features/order/domain/models/order_cancellation_body.dart';
 import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
@@ -267,4 +270,92 @@ class OrderController extends GetxController implements GetxService {
       createAccount: createAccount, guestId: guestId,
     );
   }
+
+  /// TRACK EZ PARCEL ORDER
+  EzParcelTrackResponse? _ezParcelTrackResponse;
+  EzParcelTrackResponse? get ezParcelTrackResponse => _ezParcelTrackResponse;
+
+  bool _ezParcelTrackLoading = false;
+  bool get ezParcelTrackLoading => _ezParcelTrackLoading;
+  String? _errorMessage;
+  String? get errorMessage => _errorMessage;
+
+  Future<void> trackEzParcelOrder({required String awbNumber}) async {
+    print('======= API TRACK EZ PARCEL ORDER =======');
+    // _ezParcelTrackResponse = EzParcelTrackResponse.fromJson(jsonDecode(mockJson));
+    _ezParcelTrackLoading = true;
+    _ezParcelTrackResponse = null;
+    _errorMessage = null;
+    update();
+
+    try {
+      final response = await orderServiceInterface.trackEzParcelOrder(awbNumber: awbNumber);
+
+      if (response.statusCode == 200 && response.body != null) {
+        _ezParcelTrackResponse = EzParcelTrackResponse.fromJson(response.body);
+      } else {
+        _errorMessage = 'Failed to fetch tracking details. Please try again.';
+      }
+    } catch (e) {
+      _errorMessage = 'An error occurred: $e';
+    } finally {
+      _ezParcelTrackLoading = false;
+      update();
+    }
+  }
+
 }
+
+var mockJson = '''
+{
+  "api_status":"Success",
+  "error_code":"0",
+  "error_remark":"",
+  "result":[
+    {
+      "status_list":{
+        "0":{
+          "event_date":"2017-10-28",
+          "event_time":"11:40 AM",
+          "status":"Deliverd",
+          "location":"Penang"
+        },
+        "1":{
+          "event_date":"2017-06-28",
+          "event_time":"11:40 AM",
+          "status":"Parcel has been collected at Penang",
+          "location":"Penang"
+        },
+        "status":"",
+        "sender":"Yong Tat",
+        "receiver":"Sam"
+      },
+      "latest_status":"Deliverd",
+      "latest_update":"2017-10-28",
+      "awb":"238725129086"
+    },
+    {
+      "status_list":{
+        "0":{
+          "event_date":"2017-10-28",
+          "event_time":"11:40 AM",
+          "status":"Deliverd",
+          "location":"Penang"
+        },
+        "1":{
+          "event_date":"2017-06-28",
+          "event_time":"11:40 AM",
+          "status":"Parcel has been collected at Penang",
+          "location":"Penang"
+        },
+        "status":"",
+        "sender":"Yong Tat",
+        "receiver":"Sam"
+      },
+      "latest_status":"Deliverd",
+      "latest_update":"2017-10-28",
+      "awb":"238725129086"
+    }
+  ]
+}
+''';

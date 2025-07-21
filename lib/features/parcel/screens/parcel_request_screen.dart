@@ -146,7 +146,21 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                     cutlery: 0, unavailableItemNote: '',
                     partialPayment: 0, guestId: AuthHelper.isGuestLoggedIn() ? int.parse(AuthHelper.getGuestId()) : 0, isBuyNow: 0,
                     guestEmail: widget.pickedUpAddress.email ?? '', extraPackagingAmount: null,
-                    createNewUser: checkoutController.isCreateAccount ? 1 : 0, password: _guestPasswordController.text, collectDate: '', serviceId: '', weight: '', sendName: '', sendContact: '', sendAddr1: '', sendCity: '', sendState: '', sendCode: '', sendCountry: '', sendEmail: '',
+                    createNewUser: checkoutController.isCreateAccount ? 1 : 0, password: _guestPasswordController.text,
+
+                    collectDate: DateTime.now().toIso8601String(),
+                    serviceId: '',
+                    weight: '',
+                    sendName: '',
+                    sendContact: '',
+                    sendAddr1: '',
+                    sendCity: '',
+                    sendState: '',
+                    sendCode: '',
+                    sendCountry: '',
+                    sendEmail: '',
+                    ezParcelDeliveryCharge: null,
+
                   );
 
                   checkoutController.getOrderTax(placeOrderBody);
@@ -667,7 +681,19 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             deliveryInstruction: (isInstructionSelected ? '${parcelController.parcelInstructionList![parcelController.selectedIndexNote!].instruction}' : '') + (isInstructionSelected ? (isCustomNote ? " (${parcelController.customNote})" : '') : (isCustomNote ? parcelController.customNote ?? '' : '')),
             partialPayment: 0, guestId: AuthHelper.isGuestLoggedIn() ? int.parse(AuthHelper.getGuestId()) : 0, isBuyNow: 0,
             guestEmail: widget.pickedUpAddress.email ?? '', extraPackagingAmount: null,
-            createNewUser: Get.find<CheckoutController>().isCreateAccount ? 1 : 0, password: _guestPasswordController.text, collectDate: '', serviceId: '', weight: '', sendName: '', sendContact: '', sendAddr1: '', sendCity: '', sendState: '', sendCode: '', sendCountry: '', sendEmail: '',
+            createNewUser: Get.find<CheckoutController>().isCreateAccount ? 1 : 0, password: _guestPasswordController.text,
+            collectDate: '',
+            serviceId: '',
+            weight: '',
+            sendName: '',
+            sendContact: '',
+            sendAddr1: '',
+            sendCity: '',
+            sendState: '',
+            sendCode: '',
+            sendCountry: '',
+            sendEmail: '',
+            ezParcelDeliveryCharge: null,
           );
           if(parcelController.paymentIndex == 3) {
             Get.toNamed(RouteHelper.getOfflinePaymentScreen(placeOrderBody: placeOrderBody, zoneId: widget.pickedUpAddress.zoneId, total: charge, maxCodOrderAmount: 0, fromCart: false, isCodActive: false, forParcel: true));
