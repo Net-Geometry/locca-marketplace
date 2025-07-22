@@ -623,7 +623,6 @@ class CheckoutController extends GetxController implements GetxService {
     if (_deliveryCompanyList != null) {
       Rate? selectedCompany = _deliveryCompanyList!.firstWhereOrNull((c) => c.rateId == id);
       if (selectedCompany != null) {
-        print('=========== Selected Delivery Price: ${selectedCompany.price} ============');
         _thirdPartyDeliveryCharge = double.tryParse(selectedCompany.price);
       } else {
         _thirdPartyDeliveryCharge = null;

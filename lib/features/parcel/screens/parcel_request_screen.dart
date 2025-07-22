@@ -602,15 +602,15 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                           style: robotoRegular.copyWith(color: parcelController.distance == -1 ? Colors.red : Theme.of(context).textTheme.bodyMedium!.color),
                         ),
                       ]),
-                      SizedBox(height: Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
-
-                      (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text('delivery_man_tips'.tr, style: robotoRegular),
-                          Text('(+) ${PriceConverter.convertPrice(dmTips)}', style: robotoRegular, textDirection: TextDirection.ltr),
-                        ],
-                      ) : const SizedBox.shrink(),
+                      // SizedBox(height: Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
+                      //
+                      // (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
+                      //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      //   children: [
+                      //     Text('delivery_man_tips'.tr, style: robotoRegular),
+                      //     Text('(+) ${PriceConverter.convertPrice(dmTips)}', style: robotoRegular, textDirection: TextDirection.ltr),
+                      //   ],
+                      // ) : const SizedBox.shrink(),
                       SizedBox(height: Get.find<SplashController>().configModel!.additionalChargeStatus! ? Dimensions.paddingSizeSmall : 0),
 
                       ((checkoutController.taxIncluded == null) || (checkoutController.taxIncluded == 1)) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

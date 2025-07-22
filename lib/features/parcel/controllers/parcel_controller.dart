@@ -4,13 +4,11 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/api/api_checker.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
-import 'package:sixam_mart/features/address/domain/models/ez_parcel_model.dart';
 import 'package:sixam_mart/features/address/domain/services/address_service_interface.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
 import 'package:sixam_mart/features/checkout/domain/repositories/checkout_repository.dart';
 import 'package:sixam_mart/features/checkout/domain/services/checkout_service.dart';
-import 'package:sixam_mart/features/checkout/domain/services/checkout_service_interface.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
@@ -468,7 +466,6 @@ class ParcelController extends GetxController implements GetxService {
     if (_deliveryCompanyList != null) {
       Rate? selectedCompany = _deliveryCompanyList!.firstWhereOrNull((c) => c.rateId == id);
       if (selectedCompany != null) {
-        print('=========== Selected Delivery Price: ${selectedCompany.price} ============');
         _thirdPartyDeliveryCharge = double.tryParse(selectedCompany.price);
       } else {
         _thirdPartyDeliveryCharge = null;
@@ -576,14 +573,14 @@ class ParcelController extends GetxController implements GetxService {
         address?.easyParcelCountryId.toString() == 'null' ||
         address?.easyParcelCountryId!.isEmpty == true) {
       showCustomSnackBar(
-          'Please select the country and state for the pickup address.'
+          'pickup_country_state_required'.tr
       );
       return false;
     }
 
     if (address?.postalCode == null || address?.postalCode!.isEmpty == true) {
       showCustomSnackBar(
-          'The pickup address must include a valid postal code.'
+          'pickup_postal_code_required'.tr
       );
       return false;
     }
@@ -594,7 +591,7 @@ class ParcelController extends GetxController implements GetxService {
             address?.easyParcelStateId == null ||
             address?.easyParcelStateId.toString() == 'null')) {
       showCustomSnackBar(
-          'For Malaysia, please select a **state** for the **pickup address**.'
+          'pickup_state_required_malaysia'.tr
       );
       return false;
     }
@@ -607,14 +604,14 @@ class ParcelController extends GetxController implements GetxService {
         address?.easyParcelCountryId.toString() == 'null' ||
         address?.easyParcelCountryId!.isEmpty == true) {
       showCustomSnackBar(
-          'Please select the country and state for the destination address.'
+          'destination_country_state_required'.tr
       );
       return false;
     }
 
     if (address?.postalCode == null || address?.postalCode!.isEmpty == true) {
       showCustomSnackBar(
-          'The destination address must include a valid postal code.'
+          'destination_postal_code_required'.tr
       );
       return false;
     }
@@ -625,7 +622,7 @@ class ParcelController extends GetxController implements GetxService {
             address?.easyParcelStateId == null ||
             address?.easyParcelStateId.toString() == 'null')) {
       showCustomSnackBar(
-          'For Malaysia, please select a state for the destination address.'
+          'destination_state_required_malaysia'.tr
       );
       return false;
     }

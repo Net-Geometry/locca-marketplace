@@ -96,10 +96,10 @@ class ChooseDeliveryCompanySection extends StatelessWidget {
                         children: [
                           Builder(
                             builder: (context) {
-                              String displayText = checkoutController.selectedCompany?.courierName ?? 'select_delivery_company'.tr;
+                              String? displayText = checkoutController.selectedCompany?.courierName;
 
                               return Text(
-                                displayText,
+                                displayText ?? 'select_delivery_agency'.tr,
                                 style: robotoMedium.copyWith(
                                   fontSize: Dimensions.fontSizeSmall,
                                   color: checkoutController.selectedCompany != null ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).disabledColor,
@@ -201,6 +201,16 @@ class _DeliveryCompanyBottomSheetState extends State<DeliveryCompanyBottomSheet>
             ),
             child: GetBuilder<CheckoutController>(
               builder: (controller) {
+
+                if (controller.deliveryCompanyList == null || controller.deliveryCompanyList!.isEmpty) {
+                  return Center(
+                    child: Text(
+                      'no_delivery_company_found'.tr,
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).disabledColor),
+                    ),
+                  );
+                }
+
                 return Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,

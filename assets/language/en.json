@@ -1564,6 +1564,8 @@
 
 
   "select_country": "Select Country",
+  "choose_delivery_agency": "Choose Delivery Agency",
+  "select_delivery_agency": "Select A Delivery Agency",
   "search_select_country": "Search & Select Country",
   "search_country": "Search Country",
   "name_not_found": "Name not found",
@@ -1581,5 +1583,26 @@
   "enter_nadi_member_number" : "Enter Nadi Member Number",
   "verifying_nadi_number" : "Verifying Nadi Number",
   "please_select_valid_country_state": "Please select a valid country and state.",
-  "delivery_agency": "Delivery Agency"
+  "delivery_agency": "Delivery Agency",
+  "no_delivery_company_found": "No delivery company found",
+  "app_side_internal_error": "An internal error occurred in the app",
+  "please_enter_valid_weight": "Please enter a valid weight",
+  "weight_must_be_atleast_0.1kg": "Weight must be at least 0.1 kg",
+  "pickup_country_state_required": "Please select the country and state for the pickup address.",
+  "pickup_postal_code_required": "The pickup address must include a valid postal code.",
+  "pickup_state_required_malaysia": "For Malaysia, please select a state for the pickup address.",
+  "destination_country_state_required": "Please select the country and state for the destination address.",
+  "destination_postal_code_required": "The destination address must include a valid postal code.",
+  "destination_state_required_malaysia": "For Malaysia, please select a state for the destination address.",
+  "please_select_country_and_state_from_delivery_address_first": "Please select the country and state from the delivery address first.",
+  "please_select_a_valid_address_with_postal_code": "Please select a valid address with a postal code.",
+  "you_must_select_the_state_from_address_for_this_country": "You must select the state from the address for this country.",
+  "weight_must_be_atleast_0": "Weight must be at least 0.",
+  "please_select_country_and_state_from_delivery_address": "Please select the country and state from the delivery address.",
+  "please_select_a_delivery_company": "Please select a delivery company.",
+  "parcel_weight_in_kg": "Parcel weight (in kg)"
+
+
+
+
 }

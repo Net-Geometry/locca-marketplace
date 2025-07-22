@@ -209,7 +209,7 @@ class _DeliveryCompanyBottomSheetState extends State<DeliveryCompanyBottomSheet>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'choose_delivery_agency'.tr,
+                      'select_delivery_agency'.tr,
                       style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                     ),
                     const SizedBox(height: Dimensions.paddingSizeSmall),

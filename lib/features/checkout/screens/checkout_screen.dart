@@ -326,7 +326,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             deliveryCharge = checkoutController.thirdPartyDeliveryCharge ?? 0.0;
           }
 
-          _deliveryChargeForView = (checkoutController.thirdPartyDeliveryCharge == null) ? "select_delivery_agency" : '${checkoutController.thirdPartyDeliveryCharge}';
+          _deliveryChargeForView = (checkoutController.thirdPartyDeliveryCharge == null) ? " Select A Delivery Agency" : '${checkoutController.thirdPartyDeliveryCharge}';
           // if(checkoutController.orderType != 'take_away' && checkoutController.store != null) {
           //   _deliveryChargeForView = (checkoutController.orderType == 'delivery' ? checkoutController.store!.freeDelivery! : true) ? 'free'.tr
           //       : deliveryCharge != -1 ? PriceConverter.convertPrice(deliveryCharge) : 'calculating'.tr;
