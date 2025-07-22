@@ -19,6 +19,7 @@ class StoreBodyModel {
   List<String>? pickUpZoneIds;
   String? tin;
   String? tinExpireDate;
+  String? nadiNumber;
 
   StoreBodyModel({
     this.translation,
@@ -39,6 +40,7 @@ class StoreBodyModel {
     this.pickUpZoneIds,
     this.tin,
     this.tinExpireDate,
+    this.nadiNumber
   });
 
   StoreBodyModel.fromJson(Map<String, dynamic> json) {
@@ -62,6 +64,7 @@ class StoreBodyModel {
     }
     tin = json['tin'];
     tinExpireDate = json['tin_expire_date'];
+    nadiNumber = json['nadi_number'];
   }
 
   Map<String, String> toJson() {
@@ -86,6 +89,7 @@ class StoreBodyModel {
     }
     data['tin'] = tin ?? '';
     data['tin_expire_date'] = tinExpireDate ?? '';
+    data['nadi_number'] = nadiNumber ?? '';
     return data;
   }
 }

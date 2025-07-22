@@ -63,4 +63,10 @@ class StoreRegistrationRepository implements StoreRegistrationRepositoryInterfac
     throw UnimplementedError();
   }
 
+
+  @override
+  Future<Response> nadiVerifyNumber(String? number) async {
+    return await apiClient.postData(AppConstants.nadiVerifyNumberUri, {'nadi_number': number}, handleError: false);
+  }
+
 }

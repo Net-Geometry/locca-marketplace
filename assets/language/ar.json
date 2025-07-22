@@ -1547,5 +1547,10 @@
   "expire_date": "تاريخ الانتهاء",
   "duration": "المدة",
   "tin_number": "رقم TIN",
-  "vat_tax_inc" : "(ضريبة القيمة المضافة/الضريبة شاملة)"
+  "vat_tax_inc" : "(ضريبة القيمة المضافة/الضريبة شاملة)",
+
+  "nadi_verification": "التحقق من نادي",
+  "member_number": "رقم العضو",
+  "enter_nadi_member_number": "أدخل رقم عضو NADI",
+  "verifying_nadi_number": "التحقق من رقم نادي"
 }

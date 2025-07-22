@@ -52,4 +52,9 @@ class StoreRegistrationService implements StoreRegistrationServiceInterface {
     return await storeRegistrationRepoInterface.getPackageList(moduleId: moduleId);
   }
 
+  @override
+  Future<dynamic> nadiVerifyNumber(String? number) async {
+    return await storeRegistrationRepoInterface.nadiVerifyNumber(number);
+  }
+
 }

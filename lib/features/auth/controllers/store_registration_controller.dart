@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/business/controllers/business_controller.dart';
 import 'package:sixam_mart/features/business/domain/models/package_model.dart';
@@ -122,6 +123,9 @@ class StoreRegistrationController extends GetxController implements GetxService 
 
   String? _tinExpireDate;
   String? get tinExpireDate => _tinExpireDate;
+
+  String? _nadiVerifiedNumber;
+  String? get nadiVerifiedNumber => _nadiVerifiedNumber;
 
   void setSelectedPickupZone(String? zone, int? zoneId) {
     if (zone != null && zoneId != null) {
@@ -427,6 +431,20 @@ class StoreRegistrationController extends GetxController implements GetxService 
     _storeMinTime = '--';
     _storeMaxTime = '--';
     _storeTimeUnit = 'minute';
+  }
+
+  Future<ResponseModel> nadiVerifyNumber(String? number) async {
+    Response response = await storeRegistrationServiceInterface.nadiVerifyNumber(number);
+    if(response.statusCode == 200) {
+      return ResponseModel(true, response.body['message']);
+    } else {
+      return ResponseModel(false, response.body['message']);
+    }
+  }
+
+  void setNadiVerifiedNumber(String? number, {bool isUpdate = true}) {
+    _nadiVerifiedNumber = number;
+    if(isUpdate) update();
   }
 
 }

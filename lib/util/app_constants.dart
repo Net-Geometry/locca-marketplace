@@ -208,6 +208,7 @@ class AppConstants {
   static const String getPopularTaxiSuggestionUri = '/api/v1/rental/vehicle/popular-suggestion/';
   static const String getProviderBannerUri = '/api/v1/rental/banners';
   static const String getTripTaxUri = '/api/v1/rental/user/trip/get-tax';
+  static const String nadiVerifyNumberUri = '/nadi-verify-number';
 
   /// Shared Key
   static const String theme = '6ammart_theme';

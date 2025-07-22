@@ -9,4 +9,5 @@ abstract class StoreRegistrationRepositoryInterface extends RepositoryInterface{
   Future<Response> registerStore(StoreBodyModel store, XFile? logo, XFile? cover, List<MultipartDocument> tinFiles);
   Future<bool> checkInZone(String? lat, String? lng, int zoneId);
   Future<PackageModel?> getPackageList({int? moduleId});
+  Future<dynamic> nadiVerifyNumber(String? number);
 }

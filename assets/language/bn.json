@@ -1547,5 +1547,10 @@
   "expire_date": "মেয়াদ শেষের তারিখ",
   "duration": "সময়কাল",
   "tin_number": "TIN নম্বর",
-  "vat_tax_inc" : "(ভ্যাট/ট্যাক্স অন্তর্ভুক্ত)"
+  "vat_tax_inc" : "(ভ্যাট/ট্যাক্স অন্তর্ভুক্ত)",
+
+  "nadi_verification": "নাদি যাচাইকরণ",
+  "member_number": "সদস্য নম্বর",
+  "enter_nadi_member_number": "NADI সদস্য নম্বর লিখুন",
+  "verifying_nadi_number": "নাদি নম্বর যাচাই করা হচ্ছে"
 }
