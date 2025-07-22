@@ -52,7 +52,11 @@ class ChooseDeliveryCompanySectionForParcel extends StatelessWidget {
                       String? pickState = destinationAddress?.easyParcelState?.stateCode;
                       String? pickCountry = destinationAddress?.easyParcelCountry?.countryCode;
 
-                      if (pickCode == null || pickState == null || pickCountry == null || sendCode == null || sendState == null || sendCountry == null || totalWeight == 0) {
+                      print('mnop pickCode: $pickCode, pickState: $pickState, pickCountry: $pickCountry, sendCode: $sendCode, sendState: $sendState, sendCountry: $sendCountry, totalWeight: $totalWeight');
+
+                      if (pickCode == null || pickCountry == null || sendCode == null || sendCountry == null || totalWeight == 0) {
+
+
                         showCustomSnackBar('app_side_internal_error'.tr);
                         return;
                       }
@@ -60,10 +64,10 @@ class ChooseDeliveryCompanySectionForParcel extends StatelessWidget {
                       Get.bottomSheet(
                         DeliveryCompanyBottomSheet(
                           pickCode: pickCode,
-                          pickState: pickState,
+                          pickState: pickState?? '',
                           pickCountry: pickCountry,
                           sendCode: sendCode,
-                          sendState: sendState,
+                          sendState: sendState ?? '',
                           sendCountry: sendCountry,
                           weight: totalWeight.toStringAsFixed(2),
                         ),
@@ -159,8 +163,8 @@ class _DeliveryCompanyBottomSheetState extends State<DeliveryCompanyBottomSheet>
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final CheckoutController checkoutController = Get.find<CheckoutController>();
-      checkoutController.getDeliveryCompaniesWithRateCheck(
+      final ParcelController parcelController = Get.find<ParcelController>();
+      parcelController.getDeliveryCompaniesWithRateCheck(
         pickCode: widget.pickCode,
         pickState: widget.pickState,
         pickCountry: widget.pickCountry,
@@ -174,7 +178,7 @@ class _DeliveryCompanyBottomSheetState extends State<DeliveryCompanyBottomSheet>
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CheckoutController>(builder: (logic) {
+    return GetBuilder<ParcelController>(builder: (logic) {
       if (logic.isGettingDeliveryRates) {
         return Center(
           child: CircularProgressIndicator(
@@ -195,7 +199,7 @@ class _DeliveryCompanyBottomSheetState extends State<DeliveryCompanyBottomSheet>
               color: Theme.of(context).cardColor,
               borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
             ),
-            child: GetBuilder<CheckoutController>(
+            child: GetBuilder<ParcelController>(
               builder: (controller) {
                 return Column(
                   mainAxisSize: MainAxisSize.min,

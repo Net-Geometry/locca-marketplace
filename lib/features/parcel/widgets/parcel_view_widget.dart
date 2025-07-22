@@ -160,6 +160,20 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
 
                               if(parcelController.isSender){
                                 ZoneResponseModel responseModel = await Get.find<LocationController>().getZone(senderAddress[index].latitude.toString(), senderAddress[index].longitude.toString(), false);
+
+                               print('===abc===');
+                               print(
+                                   '${senderAddress[index].city}'
+                                   '\n'
+                                   '${senderAddress[index].easyParcelCountryId}'
+                                   '\n'
+                                   '${senderAddress[index].easyParcelStateId}'
+                                   '\n'
+                                   '${senderAddress[index].easyParcelCountry?.countryCode}'
+                                    '\n'
+                                   '${senderAddress[index].postalCode}'
+                               );
+
                                 AddressModel pickupAddress = AddressModel(
                                   id: senderAddress[index].id, addressType: senderAddress[index].addressType, contactPersonNumber: senderAddress[index].contactPersonNumber, contactPersonName: senderAddress[index].contactPersonName,
                                   address: senderAddress[index].address, latitude: senderAddress[index].latitude, longitude: senderAddress[index].longitude,

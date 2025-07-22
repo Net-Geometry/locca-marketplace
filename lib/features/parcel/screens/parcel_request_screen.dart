@@ -150,8 +150,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                     createNewUser: checkoutController.isCreateAccount ? 1 : 0, password: _guestPasswordController.text,
 
                     collectDate: DateTime.now().toIso8601String(),
-                    serviceId: '',
-                    weight: '',
+                    serviceId: parcelController.selectedCompanyId,
+                    weight: '1',
                     sendName: widget.pickedUpAddress.contactPersonName ?? '',
                     sendContact: widget.pickedUpAddress.contactPersonNumber ?? '',
                     sendAddr1: widget.pickedUpAddress.address,
@@ -160,7 +160,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                     sendCode: widget.pickedUpAddress.postalCode ?? '',
                     sendCountry: widget.pickedUpAddress.easyParcelCountry?.countryCode ?? '',
                     sendEmail: widget.pickedUpAddress.email ?? '',
-                    ezParcelDeliveryCharge: null,
+                    ezParcelDeliveryCharge: parcelController.thirdPartyDeliveryCharge,
 
                   );
 
@@ -689,8 +689,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             guestEmail: widget.pickedUpAddress.email ?? '', extraPackagingAmount: null,
             createNewUser: Get.find<CheckoutController>().isCreateAccount ? 1 : 0, password: _guestPasswordController.text,
             collectDate: DateTime.now().toIso8601String(),
-            serviceId: '',
-            weight: '',
+            // serviceId: parcelController.selectedCompanyId,
+            serviceId: 'EP-CS0T9',
+            weight: '2',
             sendName: widget.pickedUpAddress.contactPersonName ?? '',
             sendContact: widget.pickedUpAddress.contactPersonName ?? '',
             sendAddr1: widget.pickedUpAddress.address ?? '',
@@ -699,7 +700,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             sendCode: widget.pickedUpAddress.postalCode ?? '',
             sendCountry: widget.pickedUpAddress.easyParcelCountry?.countryCode ?? '',
             sendEmail: widget.pickedUpAddress.email ?? '',
-            ezParcelDeliveryCharge: null,
+            ezParcelDeliveryCharge: parcelController.thirdPartyDeliveryCharge,
           );
           if(parcelController.paymentIndex == 3) {
             Get.toNamed(RouteHelper.getOfflinePaymentScreen(placeOrderBody: placeOrderBody, zoneId: widget.pickedUpAddress.zoneId, total: charge, maxCodOrderAmount: 0, fromCart: false, isCodActive: false, forParcel: true));

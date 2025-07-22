@@ -8,6 +8,8 @@ import 'package:sixam_mart/features/address/domain/models/ez_parcel_model.dart';
 import 'package:sixam_mart/features/address/domain/services/address_service_interface.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
+import 'package:sixam_mart/features/checkout/domain/repositories/checkout_repository.dart';
+import 'package:sixam_mart/features/checkout/domain/services/checkout_service.dart';
 import 'package:sixam_mart/features/checkout/domain/services/checkout_service_interface.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
@@ -507,9 +509,8 @@ class ParcelController extends GetxController implements GetxService {
       update();
 
       bool success = false;
-
       try {
-        final checkoutService = Get.find<CheckoutServiceInterface>();
+        final checkoutService = CheckoutService(checkoutRepositoryInterface: CheckoutRepository(apiClient: Get.find(), sharedPreferences: Get.find()));
         Response response = await checkoutService.getDeliveryCompanyData(
           pickCode: pickCode,
           pickState: pickState,
@@ -521,8 +522,7 @@ class ParcelController extends GetxController implements GetxService {
         );
 
         if (response.statusCode == 200 && response.body != null) {
-          EasyParcelRateResponse easyParcelRateResponse =
-          EasyParcelRateResponse.fromJson(response.body);
+          EasyParcelRateResponse easyParcelRateResponse = EasyParcelRateResponse.fromJson(response.body);
 
           if (easyParcelRateResponse.data.result.isNotEmpty) {
             _deliveryCompanyList =

@@ -246,6 +246,9 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                 showCustomSnackBar('invalid_phone_number'.tr);
               }
               else {
+                parcelController.validateDestinationAddress(parcelController.destinationAddress!);
+
+
                 AddressModel destination = AddressModel(
                   address: parcelController.destinationAddress!.address,
                   additionalAddress: parcelController.destinationAddress!.additionalAddress,
@@ -263,6 +266,14 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                   floor: _receiverFloorController.text.trim(),
                   email: _guestReceiverEmailController.text.trim(),
                   zoneData: parcelController.destinationAddress!.zoneData,
+
+                  /// New fields added for easy parcel
+                  city: parcelController.destinationAddress!.city,
+                  easyParcelCountryId: parcelController.destinationAddress!.easyParcelCountryId,
+                  easyParcelStateId: parcelController.destinationAddress!.easyParcelStateId,
+                  easyParcelCountry: parcelController.destinationAddress!.easyParcelCountry,
+                  easyParcelState: parcelController.destinationAddress!.easyParcelState,
+                  postalCode: parcelController.destinationAddress!.postalCode,
                 );
 
                 parcelController.setDestinationAddress(destination);
@@ -286,6 +297,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 
+    var pickUp = parcelController.pickupAddress;
+
     if(parcelController.pickupAddress == null) {
       showCustomSnackBar('select_pickup_address'.tr);
       _tabController!.animateTo(0);
@@ -304,7 +317,11 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     }else if(AuthHelper.isGuestLoggedIn() && !CustomValidator.isEmailValid(_guestSenderEmailController.text.trim())){
       showCustomSnackBar('enter_valid_email_address'.tr);
       _tabController!.animateTo(0);
-    } else{
+    }
+    else{
+
+      parcelController.validatePickAddress(pickUp);
+
       AddressModel pickup = AddressModel(
         address: parcelController.pickupAddress!.address,
         additionalAddress: parcelController.pickupAddress!.additionalAddress,
@@ -322,6 +339,16 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
         floor: _senderFloorController.text.trim(),
         email: _guestSenderEmailController.text.trim(),
         zoneData: parcelController.pickupAddress!.zoneData,
+
+
+        /// New fields added for easy parcel
+
+        city: parcelController.pickupAddress!.city,
+        easyParcelCountryId: parcelController.pickupAddress!.easyParcelCountryId,
+        easyParcelStateId: parcelController.pickupAddress!.easyParcelStateId,
+        easyParcelCountry: parcelController.pickupAddress!.easyParcelCountry,
+        easyParcelState: parcelController.pickupAddress!.easyParcelState,
+        postalCode: parcelController.pickupAddress!.postalCode,
       );
       parcelController.setPickupAddress(pickup, true);
       _tabController!.animateTo(1);
