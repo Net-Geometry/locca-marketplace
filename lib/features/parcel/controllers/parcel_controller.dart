@@ -566,21 +566,24 @@ class ParcelController extends GetxController implements GetxService {
 
 
   /// ------- HELPER METHODS FOR CHECKOUT -------- ///
+  ///
 
+  final TextEditingController parcelWeightController = TextEditingController();
+  double? get parcelWeight => double.tryParse(parcelWeightController.text);
 
   bool validatePickAddress(AddressModel? address) {
     if (address?.easyParcelCountryId == null ||
         address?.easyParcelCountryId.toString() == 'null' ||
         address?.easyParcelCountryId!.isEmpty == true) {
       showCustomSnackBar(
-          'Please select the **country and state** for the **pickup address**.'
+          'Please select the country and state for the pickup address.'
       );
       return false;
     }
 
     if (address?.postalCode == null || address?.postalCode!.isEmpty == true) {
       showCustomSnackBar(
-          'The **pickup address** must include a valid **postal code**.'
+          'The pickup address must include a valid postal code.'
       );
       return false;
     }
@@ -604,14 +607,14 @@ class ParcelController extends GetxController implements GetxService {
         address?.easyParcelCountryId.toString() == 'null' ||
         address?.easyParcelCountryId!.isEmpty == true) {
       showCustomSnackBar(
-          'Please select the **country and state** for the **destination address**.'
+          'Please select the country and state for the destination address.'
       );
       return false;
     }
 
     if (address?.postalCode == null || address?.postalCode!.isEmpty == true) {
       showCustomSnackBar(
-          'The **destination address** must include a valid **postal code**.'
+          'The destination address must include a valid postal code.'
       );
       return false;
     }
@@ -622,7 +625,7 @@ class ParcelController extends GetxController implements GetxService {
             address?.easyParcelStateId == null ||
             address?.easyParcelStateId.toString() == 'null')) {
       showCustomSnackBar(
-          'For Malaysia, please select a **state** for the **destination address**.'
+          'For Malaysia, please select a state for the destination address.'
       );
       return false;
     }
@@ -631,14 +634,18 @@ class ParcelController extends GetxController implements GetxService {
   }
 
 
-  bool validateParcelWeight(double weight) {
+  bool validateParcelWeight(double? weight) {
+    if (weight == null) {
+      showCustomSnackBar('please_enter_valid_weight'.tr);
+      return false;
+    }
     if (weight <= 0) {
-      showCustomSnackBar('app_side_internal_error'.tr);
+      showCustomSnackBar('weight_must_be_atleast_0.1kg'.tr);
       return false;
     }
 
     if (weight < 0.1) {
-      showCustomSnackBar('weight_must_be_atleast_0.1'.tr);
+      showCustomSnackBar('weight_must_be_atleast_0.1kg'.tr);
       return false;
     }
 

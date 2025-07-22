@@ -50,7 +50,7 @@ class ParcelRequestScreen extends StatefulWidget {
 }
 
 class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
-  final TextEditingController _tipController = TextEditingController();
+  // final TextEditingController _tipController = TextEditingController();
   final TextEditingController _guestPasswordController = TextEditingController();
   final TextEditingController _guestConfirmPasswordController = TextEditingController();
   final FocusNode _guestPasswordNode = FocusNode();
@@ -70,6 +70,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   }
 
   void initCall(){
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Get.find<ParcelController>().clearAllDeliveryCompanyData();
+    });
 
     Get.find<CheckoutController>().resetOrderTax();
     Get.find<ParcelController>().getOfflineMethodList();
@@ -151,7 +155,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
                     collectDate: DateTime.now().toIso8601String(),
                     serviceId: parcelController.selectedCompanyId,
-                    weight: '1',
+                    // serviceId: 'EP-CS0T9',
+                    weight: parcelController.parcelWeight.toString(),
                     sendName: widget.pickedUpAddress.contactPersonName ?? '',
                     sendContact: widget.pickedUpAddress.contactPersonNumber ?? '',
                     sendAddr1: widget.pickedUpAddress.address,
@@ -227,107 +232,125 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
                       ///-------------- Third Party Delivery Services
 
-                      ChooseDeliveryCompanySectionForParcel(),
+                      const ChooseDeliveryCompanySectionForParcel(),
 
+
+                      // CardWidget(child: Row(children: [
+                      //   Expanded(child: Row(children: [
+                      //     Image.asset(Images.distance, height: 30, width: 30),
+                      //     const SizedBox(width: Dimensions.paddingSizeSmall),
+                      //     Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      //       Text('distance'.tr, style: robotoRegular),
+                      //       Text(
+                      //         parcelController.distance == -1 ? 'calculating'.tr : '${parcelController.distance!.toStringAsFixed(2)} ${'km'.tr}',
+                      //         style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
+                      //       ),
+                      //     ]),
+                      //   ])),
+                      //   Expanded(child: Row(children: [
+                      //     Image.asset(Images.delivery, height: 30, width: 30),
+                      //     const SizedBox(width: Dimensions.paddingSizeSmall),
+                      //     Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      //       Text('delivery_fee'.tr, style: robotoRegular),
+                      //       Text(
+                      //         parcelController.distance == -1 ? 'calculating'.tr : PriceConverter.convertPrice(charge),
+                      //         style: robotoBold.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
+                      //       ),
+                      //     ]),
+                      //   ]))
+                      // ]
 
                       CardWidget(child: Row(children: [
-                        Expanded(child: Row(children: [
-                          Image.asset(Images.distance, height: 30, width: 30),
-                          const SizedBox(width: Dimensions.paddingSizeSmall),
-                          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Text('distance'.tr, style: robotoRegular),
-                            Text(
-                              parcelController.distance == -1 ? 'calculating'.tr : '${parcelController.distance!.toStringAsFixed(2)} ${'km'.tr}',
-                              style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
-                            ),
-                          ]),
-                        ])),
                         Expanded(child: Row(children: [
                           Image.asset(Images.delivery, height: 30, width: 30),
                           const SizedBox(width: Dimensions.paddingSizeSmall),
                           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text('delivery_fee'.tr, style: robotoRegular),
                             Text(
-                              parcelController.distance == -1 ? 'calculating'.tr : PriceConverter.convertPrice(charge),
+                               PriceConverter.convertPrice(charge),
                               style: robotoBold.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
                             ),
                           ]),
                         ]))
-                      ])),
+                      ]
+
+
+
+                      )),
                       const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                      CardWidget(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                          child: Column(children: [
-                            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                              Text("add_more_delivery_instruction".tr, style: robotoMedium),
-
-                              InkWell(
-                                onTap: () {
-                                  !ResponsiveHelper.isDesktop(context) ? Get.bottomSheet(
-                                    const DeliveryInstructionBottomSheetWidget(),
-                                    backgroundColor: Colors.transparent, isScrollControlled: true,
-                                  ) : showDialog(context: context,
-                                    builder: (context) {
-                                      return const Dialog(
-                                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusDefault))),
-                                        child: DeliveryInstructionBottomSheetWidget(),
-                                      );
-                                    },
-                                  );
-                                },
-                                child: const Padding(
-                                  padding: EdgeInsets.only(left: Dimensions.paddingSizeDefault),
-                                  child: Icon(CupertinoIcons.add, size: 20),
-                                ),
-                              ),
-                            ]),
-                            SizedBox(height: parcelController.selectedIndexNote != -1 || parcelController.customNote!.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
-
-                            (parcelController.selectedIndexNote != -1 || parcelController.customNote!.isNotEmpty) ? Row(children: [
-
-                              Image.asset(Images.parcelInstructionIcon, height: 30, width: 30),
-                              const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                              Flexible(
-                                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
-
-                                  parcelController.selectedIndexNote != -1 ? Row(
-                                    children: [
-                                      Flexible(
-                                        child: Text(
-                                          parcelController.parcelInstructionList![parcelController.selectedIndexNote!].instruction ?? '',
-                                          style: robotoMedium.copyWith(color: Theme.of(context).primaryColor), maxLines: 1, overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                      const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                                      InkWell(
-                                        onTap: () {
-                                          parcelController.setInstructionselectedIndex(-1, notify: false);
-                                          parcelController.setCustomNoteController('');
-                                          Get.find<ParcelController>().setSelectedIndex(-1);
-                                          Get.find<ParcelController>().setCustomNote('');
-                                        },
-                                        child: Icon(Icons.clear, color: Theme.of(context).disabledColor, size: 20),
-                                      ),
-                                    ],
-                                  ) : const SizedBox(),
-
-                                  parcelController.customNote!.isNotEmpty ? Text(
-                                    parcelController.customNote ?? '',
-                                    style: robotoMedium.copyWith(color: Theme.of(context).disabledColor),
-                                  ) : const SizedBox(),
-
-                                ]),
-                              ),
-                            ]) : const SizedBox(),
-
-                          ]),
-                        ),
-                      ),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
+                      //
+                      // CardWidget(
+                      //   child: Padding(
+                      //     padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                      //     child: Column(children: [
+                      //       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      //         Text("add_more_delivery_instruction".tr, style: robotoMedium),
+                      //
+                      //         InkWell(
+                      //           onTap: () {
+                      //             !ResponsiveHelper.isDesktop(context) ? Get.bottomSheet(
+                      //               const DeliveryInstructionBottomSheetWidget(),
+                      //               backgroundColor: Colors.transparent, isScrollControlled: true,
+                      //             ) : showDialog(context: context,
+                      //               builder: (context) {
+                      //                 return const Dialog(
+                      //                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusDefault))),
+                      //                   child: DeliveryInstructionBottomSheetWidget(),
+                      //                 );
+                      //               },
+                      //             );
+                      //           },
+                      //           child: const Padding(
+                      //             padding: EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                      //             child: Icon(CupertinoIcons.add, size: 20),
+                      //           ),
+                      //         ),
+                      //       ]),
+                      //       SizedBox(height: parcelController.selectedIndexNote != -1 || parcelController.customNote!.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
+                      //
+                      //       (parcelController.selectedIndexNote != -1 || parcelController.customNote!.isNotEmpty) ? Row(children: [
+                      //
+                      //         Image.asset(Images.parcelInstructionIcon, height: 30, width: 30),
+                      //         const SizedBox(width: Dimensions.paddingSizeSmall),
+                      //
+                      //         Flexible(
+                      //           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
+                      //
+                      //             parcelController.selectedIndexNote != -1 ? Row(
+                      //               children: [
+                      //                 Flexible(
+                      //                   child: Text(
+                      //                     parcelController.parcelInstructionList![parcelController.selectedIndexNote!].instruction ?? '',
+                      //                     style: robotoMedium.copyWith(color: Theme.of(context).primaryColor), maxLines: 1, overflow: TextOverflow.ellipsis,
+                      //                   ),
+                      //                 ),
+                      //                 const SizedBox(width: Dimensions.paddingSizeSmall),
+                      //
+                      //                 InkWell(
+                      //                   onTap: () {
+                      //                     parcelController.setInstructionselectedIndex(-1, notify: false);
+                      //                     parcelController.setCustomNoteController('');
+                      //                     Get.find<ParcelController>().setSelectedIndex(-1);
+                      //                     Get.find<ParcelController>().setCustomNote('');
+                      //                   },
+                      //                   child: Icon(Icons.clear, color: Theme.of(context).disabledColor, size: 20),
+                      //                 ),
+                      //               ],
+                      //             ) : const SizedBox(),
+                      //
+                      //             parcelController.customNote!.isNotEmpty ? Text(
+                      //               parcelController.customNote ?? '',
+                      //               style: robotoMedium.copyWith(color: Theme.of(context).disabledColor),
+                      //             ) : const SizedBox(),
+                      //
+                      //           ]),
+                      //         ),
+                      //       ]) : const SizedBox(),
+                      //
+                      //     ]),
+                      //   ),
+                      // ),
+                      // const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       isGuestLoggedIn ? GuestCreateAccount(
                         guestPasswordController: _guestPasswordController, guestConfirmPasswordController: _guestConfirmPasswordController,
@@ -337,113 +360,113 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                      (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Container(
-                        color: Theme.of(context).cardColor,
-                        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeSmall),
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                          Text('delivery_man_tips'.tr, style: robotoMedium),
-                          const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                          SizedBox(
-                            height: (parcelController.selectedTips == AppConstants.tips.length-1) && parcelController.canShowTipsField ? 0 : 60,
-                            child: (parcelController.selectedTips == AppConstants.tips.length-1) && parcelController.canShowTipsField ? const SizedBox() : ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              shrinkWrap: true,
-                              physics: const BouncingScrollPhysics(),
-                              itemCount: AppConstants.tips.length,
-                              itemBuilder: (context, index) {
-                                return TipsWidget(
-                                  title: AppConstants.tips[index] == '0' ? 'not_now'.tr : (index != AppConstants.tips.length -1)
-                                      ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true)
-                                      : AppConstants.tips[index].tr,
-                                  isSelected: parcelController.selectedTips == index,
-                                  isSuggested: index != 0 && AppConstants.tips[index] == parcelController.mostDmTipAmount.toString(),
-                                  onTap: () {
-                                    parcelController.updateTips(index);
-                                    if(parcelController.selectedTips != 0 && parcelController.selectedTips != AppConstants.tips.length-1){
-                                      parcelController.addTips(double.parse(AppConstants.tips[index]));
-                                    }
-                                    if(parcelController.selectedTips == AppConstants.tips.length-1){
-                                      parcelController.showTipsField();
-                                    }
-                                    _tipController.text = parcelController.tips.toString();
-                                  },
-                                );
-                              },
-                            ),
-                          ),
-                          SizedBox(height: (parcelController.selectedTips == AppConstants.tips.length-1) && parcelController.canShowTipsField ? Dimensions.paddingSizeExtraSmall : 0),
-
-                          parcelController.selectedTips == AppConstants.tips.length-1 ? const SizedBox() : ListTile(
-                            onTap: () => parcelController.toggleDmTipSave(),
-                            leading: Checkbox(
-                              visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
-                              activeColor: Theme.of(context).primaryColor,
-                              value: parcelController.isDmTipSave,
-                              onChanged: (bool? isChecked) => parcelController.toggleDmTipSave(),
-                            ),
-                            title: Text('save_for_later'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-                            contentPadding: EdgeInsets.zero,
-                            visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
-                            dense: true,
-                            horizontalTitleGap: 0,
-                          ),
-                          SizedBox(height: parcelController.selectedTips == AppConstants.tips.length-1 ? Dimensions.paddingSizeDefault : 0),
-
-                          parcelController.selectedTips == AppConstants.tips.length-1 ? Row(children: [
-                            Expanded(
-                              child: CustomTextField(
-                                titleText: 'enter_amount'.tr,
-                                controller: _tipController,
-                                inputAction: TextInputAction.done,
-                                inputType: TextInputType.number,
-                                onSubmit: (value) {
-                                  if(value.isNotEmpty){
-                                    if(double.parse(value) >= 0) {
-                                      parcelController.addTips(double.parse(value));
-                                    }else {
-                                      showCustomSnackBar('tips_can_not_be_negative'.tr);
-                                    }
-                                  }else{
-                                    parcelController.addTips(0.0);
-                                  }
-                                },
-                                onChanged: (String value) {
-                                  if(value.isNotEmpty) {
-                                    if(double.parse(value) >= 0) {
-                                      parcelController.addTips(double.parse(value));
-                                    }else{
-                                      showCustomSnackBar('tips_can_not_be_negative'.tr);
-                                    }
-                                  }else{
-                                    parcelController.addTips(0.0);
-                                  }
-                                },
-                              ),
-                            ),
-                            const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                            InkWell(
-                              onTap: (){
-                                parcelController.updateTips(0);
-                                parcelController.showTipsField();
-                              },
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Theme.of(context).primaryColor.withValues(alpha: 0.5),
-                                ),
-                                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                child: const Icon(Icons.clear),
-                              ),
-                            ),
-
-                          ]) : const SizedBox(),
-
-                        ]),
-                      ) : const SizedBox.shrink(),
-                      SizedBox(height: (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Dimensions.paddingSizeExtraSmall : 0),
+                      // (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Container(
+                      //   color: Theme.of(context).cardColor,
+                      //   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeSmall),
+                      //   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      //
+                      //     Text('delivery_man_tips'.tr, style: robotoMedium),
+                      //     const SizedBox(height: Dimensions.paddingSizeSmall),
+                      //
+                      //     SizedBox(
+                      //       height: (parcelController.selectedTips == AppConstants.tips.length-1) && parcelController.canShowTipsField ? 0 : 60,
+                      //       child: (parcelController.selectedTips == AppConstants.tips.length-1) && parcelController.canShowTipsField ? const SizedBox() : ListView.builder(
+                      //         scrollDirection: Axis.horizontal,
+                      //         shrinkWrap: true,
+                      //         physics: const BouncingScrollPhysics(),
+                      //         itemCount: AppConstants.tips.length,
+                      //         itemBuilder: (context, index) {
+                      //           return TipsWidget(
+                      //             title: AppConstants.tips[index] == '0' ? 'not_now'.tr : (index != AppConstants.tips.length -1)
+                      //                 ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true)
+                      //                 : AppConstants.tips[index].tr,
+                      //             isSelected: parcelController.selectedTips == index,
+                      //             isSuggested: index != 0 && AppConstants.tips[index] == parcelController.mostDmTipAmount.toString(),
+                      //             onTap: () {
+                      //               parcelController.updateTips(index);
+                      //               if(parcelController.selectedTips != 0 && parcelController.selectedTips != AppConstants.tips.length-1){
+                      //                 parcelController.addTips(double.parse(AppConstants.tips[index]));
+                      //               }
+                      //               if(parcelController.selectedTips == AppConstants.tips.length-1){
+                      //                 parcelController.showTipsField();
+                      //               }
+                      //               _tipController.text = parcelController.tips.toString();
+                      //             },
+                      //           );
+                      //         },
+                      //       ),
+                      //     ),
+                      //     SizedBox(height: (parcelController.selectedTips == AppConstants.tips.length-1) && parcelController.canShowTipsField ? Dimensions.paddingSizeExtraSmall : 0),
+                      //
+                      //     parcelController.selectedTips == AppConstants.tips.length-1 ? const SizedBox() : ListTile(
+                      //       onTap: () => parcelController.toggleDmTipSave(),
+                      //       leading: Checkbox(
+                      //         visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+                      //         activeColor: Theme.of(context).primaryColor,
+                      //         value: parcelController.isDmTipSave,
+                      //         onChanged: (bool? isChecked) => parcelController.toggleDmTipSave(),
+                      //       ),
+                      //       title: Text('save_for_later'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                      //       contentPadding: EdgeInsets.zero,
+                      //       visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+                      //       dense: true,
+                      //       horizontalTitleGap: 0,
+                      //     ),
+                      //     SizedBox(height: parcelController.selectedTips == AppConstants.tips.length-1 ? Dimensions.paddingSizeDefault : 0),
+                      //
+                      //     parcelController.selectedTips == AppConstants.tips.length-1 ? Row(children: [
+                      //       Expanded(
+                      //         child: CustomTextField(
+                      //           titleText: 'enter_amount'.tr,
+                      //           controller: _tipController,
+                      //           inputAction: TextInputAction.done,
+                      //           inputType: TextInputType.number,
+                      //           onSubmit: (value) {
+                      //             if(value.isNotEmpty){
+                      //               if(double.parse(value) >= 0) {
+                      //                 parcelController.addTips(double.parse(value));
+                      //               }else {
+                      //                 showCustomSnackBar('tips_can_not_be_negative'.tr);
+                      //               }
+                      //             }else{
+                      //               parcelController.addTips(0.0);
+                      //             }
+                      //           },
+                      //           onChanged: (String value) {
+                      //             if(value.isNotEmpty) {
+                      //               if(double.parse(value) >= 0) {
+                      //                 parcelController.addTips(double.parse(value));
+                      //               }else{
+                      //                 showCustomSnackBar('tips_can_not_be_negative'.tr);
+                      //               }
+                      //             }else{
+                      //               parcelController.addTips(0.0);
+                      //             }
+                      //           },
+                      //         ),
+                      //       ),
+                      //       const SizedBox(width: Dimensions.paddingSizeSmall),
+                      //
+                      //       InkWell(
+                      //         onTap: (){
+                      //           parcelController.updateTips(0);
+                      //           parcelController.showTipsField();
+                      //         },
+                      //         child: Container(
+                      //           decoration: BoxDecoration(
+                      //             shape: BoxShape.circle,
+                      //             color: Theme.of(context).primaryColor.withValues(alpha: 0.5),
+                      //           ),
+                      //           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                      //           child: const Icon(Icons.clear),
+                      //         ),
+                      //       ),
+                      //
+                      //     ]) : const SizedBox(),
+                      //
+                      //   ]),
+                      // ) : const SizedBox.shrink(),
+                      // SizedBox(height: (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Dimensions.paddingSizeExtraSmall : 0),
 
                       Text('charge_pay_by'.tr, style: robotoMedium),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
@@ -574,7 +597,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                         Text('delivery_fee'.tr, style: robotoRegular),
                         Text(
-                          parcelController.distance == -1 ? 'calculating'.tr : PriceConverter.convertPrice(charge),
+                          // parcelController.distance == -1 ? 'calculating'.tr : PriceConverter.convertPrice(charge),
+                          PriceConverter.convertPrice(charge),
                           style: robotoRegular.copyWith(color: parcelController.distance == -1 ? Colors.red : Theme.of(context).textTheme.bodyMedium!.color),
                         ),
                       ]),
@@ -654,6 +678,12 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
       isLoading: parcelController.isLoading,
       margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
       onPressed: parcelController.acceptTerms ? () {
+
+        if(parcelController.selectedCompanyId == null || parcelController.selectedCompany == null) {
+          showCustomSnackBar('please_select_a_delivery_company'.tr);
+          return;
+        }
+
         if(parcelController.distance == -1) {
           showCustomSnackBar('delivery_fee_not_set_yet'.tr);
         }else if(parcelController.tips < 0) {
@@ -689,9 +719,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             guestEmail: widget.pickedUpAddress.email ?? '', extraPackagingAmount: null,
             createNewUser: Get.find<CheckoutController>().isCreateAccount ? 1 : 0, password: _guestPasswordController.text,
             collectDate: DateTime.now().toIso8601String(),
-            // serviceId: parcelController.selectedCompanyId,
-            serviceId: 'EP-CS0T9',
-            weight: '2',
+            serviceId: parcelController.selectedCompanyId,
+            // serviceId: 'EP-CS0T9',
+            weight: parcelController.parcelWeight.toString(),
             sendName: widget.pickedUpAddress.contactPersonName ?? '',
             sendContact: widget.pickedUpAddress.contactPersonName ?? '',
             sendAddr1: widget.pickedUpAddress.address ?? '',
@@ -715,33 +745,39 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
   double _calculateParcelDeliveryCharge({required ParcelController parcelController, required ParcelCategoryModel parcelCategory, required int zoneId}) {
     double charge = 0;
-    ZoneData? zoneData;
-    for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
-      if(zData.id == zoneId) {
-        zoneData = zData;
-      }
+    if(parcelController.thirdPartyDeliveryCharge == null){
+      charge = 0.00;
+    } else {
+      charge = parcelController.thirdPartyDeliveryCharge ?? 0.00;
     }
 
-    if(parcelController.distance != -1 && parcelController.extraCharge != null) {
-      double parcelPerKmShippingCharge = parcelCategory.parcelPerKmShippingCharge! > 0
-          ? parcelCategory.parcelPerKmShippingCharge!
-          : Get.find<SplashController>().configModel!.parcelPerKmShippingCharge!;
-      double parcelMinimumShippingCharge = parcelCategory.parcelMinimumShippingCharge! > 0
-          ? parcelCategory.parcelMinimumShippingCharge!
-          : Get.find<SplashController>().configModel!.parcelMinimumShippingCharge!;
-      charge = parcelController.distance! * parcelPerKmShippingCharge;
-      if (charge < parcelMinimumShippingCharge) {
-        charge = parcelMinimumShippingCharge;
-      }
-
-      if (parcelController.extraCharge != null) {
-        charge = charge + parcelController.extraCharge!;
-      }
-
-      if (zoneData != null && zoneData.increaseDeliveryFeeStatus == 1) {
-        charge = charge + (charge * (zoneData.increaseDeliveryFee! / 100));
-      }
-    }
+    // ZoneData? zoneData;
+    // for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
+    //   if(zData.id == zoneId) {
+    //     zoneData = zData;
+    //   }
+    // }
+    //
+    // if(parcelController.distance != -1 && parcelController.extraCharge != null) {
+    //   double parcelPerKmShippingCharge = parcelCategory.parcelPerKmShippingCharge! > 0
+    //       ? parcelCategory.parcelPerKmShippingCharge!
+    //       : Get.find<SplashController>().configModel!.parcelPerKmShippingCharge!;
+    //   double parcelMinimumShippingCharge = parcelCategory.parcelMinimumShippingCharge! > 0
+    //       ? parcelCategory.parcelMinimumShippingCharge!
+    //       : Get.find<SplashController>().configModel!.parcelMinimumShippingCharge!;
+    //   charge = parcelController.distance! * parcelPerKmShippingCharge;
+    //   if (charge < parcelMinimumShippingCharge) {
+    //     charge = parcelMinimumShippingCharge;
+    //   }
+    //
+    //   if (parcelController.extraCharge != null) {
+    //     charge = charge + parcelController.extraCharge!;
+    //   }
+    //
+    //   if (zoneData != null && zoneData.increaseDeliveryFeeStatus == 1) {
+    //     charge = charge + (charge * (zoneData.increaseDeliveryFee! / 100));
+    //   }
+    // }
 
     return PriceConverter.toFixed(charge);
   }

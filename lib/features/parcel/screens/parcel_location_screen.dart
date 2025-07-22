@@ -46,17 +46,6 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
    final TextEditingController _guestReceiverEmailController = TextEditingController();
 
 
-
-
-    /// New Controllers for easy parcel request
-   final TextEditingController _senderCity = TextEditingController();
-   final TextEditingController _senderState = TextEditingController();
-   final TextEditingController _senderCountry = TextEditingController();
-
-   final TextEditingController _receiverCity = TextEditingController();
-   final TextEditingController _receiverState = TextEditingController();
-   final TextEditingController _receiverCountry = TextEditingController();
-
   TabController? _tabController;
   String? _countryDialCode;
   bool firstTime = true;
@@ -246,8 +235,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                 showCustomSnackBar('invalid_phone_number'.tr);
               }
               else {
-                parcelController.validateDestinationAddress(parcelController.destinationAddress!);
 
+               if(!parcelController.validateDestinationAddress(parcelController.destinationAddress!)) return;
 
                 AddressModel destination = AddressModel(
                   address: parcelController.destinationAddress!.address,
@@ -311,16 +300,17 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     } else if (!phoneValid.isValid) {
       showCustomSnackBar('invalid_phone_number'.tr);
       _tabController!.animateTo(0);
-    }else if(AuthHelper.isGuestLoggedIn() && _guestSenderEmailController.text.isEmpty){
+    }else if(_guestSenderEmailController.text.isEmpty){
       showCustomSnackBar('please_enter_sender_email'.tr);
       _tabController!.animateTo(0);
-    }else if(AuthHelper.isGuestLoggedIn() && !CustomValidator.isEmailValid(_guestSenderEmailController.text.trim())){
+    }else if(!CustomValidator.isEmailValid(_guestSenderEmailController.text.trim())){
       showCustomSnackBar('enter_valid_email_address'.tr);
       _tabController!.animateTo(0);
     }
     else{
 
-      parcelController.validatePickAddress(pickUp);
+      if(!parcelController.validatePickAddress(pickUp)) return;
+      if(!parcelController.validateParcelWeight(parcelController.parcelWeight)) return;
 
       AddressModel pickup = AddressModel(
         address: parcelController.pickupAddress!.address,

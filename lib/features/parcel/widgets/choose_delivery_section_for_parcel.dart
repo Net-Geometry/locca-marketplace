@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -32,16 +31,15 @@ class ChooseDeliveryCompanySectionForParcel extends StatelessWidget {
                   Text('choose_delivery_agency'.tr, style: robotoMedium),
                   InkWell(
                     onTap: () async {
-                      // final bool isGuestLogIn = AuthHelper.isGuestLoggedIn();
 
                       final pickAddress = parcelController.pickupAddress;
                       final destinationAddress = parcelController.destinationAddress;
+                      double totalWeight = parcelController.parcelWeight ?? 0;
 
                       if (!parcelController.validatePickAddress(pickAddress)) return;
                       if (!parcelController.validateDestinationAddress(destinationAddress)) return;
-                      // if (!checkoutController.validateParcelWeight(totalWeight)) return;
+                      if (!parcelController.validateParcelWeight(totalWeight)) return;
 
-                      double totalWeight = 0.2;
                       /// User || Receiver
                       String? sendCode = pickAddress?.postalCode;
                       String? sendState = pickAddress?.easyParcelState?.stateCode;
@@ -52,11 +50,8 @@ class ChooseDeliveryCompanySectionForParcel extends StatelessWidget {
                       String? pickState = destinationAddress?.easyParcelState?.stateCode;
                       String? pickCountry = destinationAddress?.easyParcelCountry?.countryCode;
 
-                      print('mnop pickCode: $pickCode, pickState: $pickState, pickCountry: $pickCountry, sendCode: $sendCode, sendState: $sendState, sendCountry: $sendCountry, totalWeight: $totalWeight');
 
                       if (pickCode == null || pickCountry == null || sendCode == null || sendCountry == null || totalWeight == 0) {
-
-
                         showCustomSnackBar('app_side_internal_error'.tr);
                         return;
                       }
@@ -201,6 +196,14 @@ class _DeliveryCompanyBottomSheetState extends State<DeliveryCompanyBottomSheet>
             ),
             child: GetBuilder<ParcelController>(
               builder: (controller) {
+                if (controller.deliveryCompanyList == null || controller.deliveryCompanyList!.isEmpty) {
+                  return Center(
+                    child: Text(
+                      'no_delivery_company_found'.tr,
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).disabledColor),
+                    ),
+                  );
+                }
                 return Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,

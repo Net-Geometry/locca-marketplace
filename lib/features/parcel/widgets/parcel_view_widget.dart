@@ -161,19 +161,6 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                               if(parcelController.isSender){
                                 ZoneResponseModel responseModel = await Get.find<LocationController>().getZone(senderAddress[index].latitude.toString(), senderAddress[index].longitude.toString(), false);
 
-                               print('===abc===');
-                               print(
-                                   '${senderAddress[index].city}'
-                                   '\n'
-                                   '${senderAddress[index].easyParcelCountryId}'
-                                   '\n'
-                                   '${senderAddress[index].easyParcelStateId}'
-                                   '\n'
-                                   '${senderAddress[index].easyParcelCountry?.countryCode}'
-                                    '\n'
-                                   '${senderAddress[index].postalCode}'
-                               );
-
                                 AddressModel pickupAddress = AddressModel(
                                   id: senderAddress[index].id, addressType: senderAddress[index].addressType, contactPersonNumber: senderAddress[index].contactPersonNumber, contactPersonName: senderAddress[index].contactPersonName,
                                   address: senderAddress[index].address, latitude: senderAddress[index].latitude, longitude: senderAddress[index].longitude,
@@ -338,9 +325,10 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                           },
                           countryDialCode: countryDialCode ?? _countryCode,
                         ),
-                        SizedBox(height: AuthHelper.isGuestLoggedIn() ? Dimensions.paddingSizeLarge : 0),
 
-                        AuthHelper.isGuestLoggedIn() ? CustomTextField(
+                        const SizedBox(height:  Dimensions.paddingSizeLarge),
+
+                        CustomTextField(
                           titleText: parcelController.isSender ? 'sender_email'.tr : 'receiver_email'.tr,
                           labelText: parcelController.isSender ? 'sender_email'.tr : 'receiver_email'.tr,
                           controller: widget.guestEmailController,
@@ -348,7 +336,20 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                           focusNode: guestEmailNode,
                           prefixImage: Images.mail,
                           inputAction: TextInputAction.done,
-                        ) : const SizedBox(),
+                        ),
+
+                        const SizedBox(height:  Dimensions.paddingSizeLarge),
+
+                        if(parcelController.isSender) CustomTextField(
+                          titleText: 'parcel_weight_in_kg'.tr,
+                          labelText: 'parcel_weight_in_kg'.tr,
+                          isAmount: true,
+                          controller: parcelController.parcelWeightController,
+                          inputType: const TextInputType.numberWithOptions(decimal: true),
+                          prefixImage: Images.parcel,
+                          inputAction: TextInputAction.done,
+                        ),
+
 
                         const SizedBox(height: Dimensions.paddingSizeDefault),
 
