@@ -139,13 +139,12 @@ class AddressController extends GetxController implements GetxService {
 
   bool validateEasyParcelAddress() {
     if (selectedCountry == null) {
-      Get.snackbar('Error', 'Please select a country.');
+      validationMessage = 'Please select a country.';
       return false;
     }
 
     if (selectedCountry?.countryCode?.toUpperCase() == 'MY' && selectedState == null) {
       validationMessage = 'Please select a state for Malaysia.';
-      Get.snackbar('Error', 'Please select a state for Malaysia.');
       return false;
     }
 

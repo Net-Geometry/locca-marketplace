@@ -279,7 +279,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   sendCountry: finalAddress?.easyParcelCountry?.countryCode,
                   collectDate: DateTime.now().toIso8601String(),
                   weight: totalWeight.toStringAsFixed(2),
-                  serviceId: checkoutController.selectedCompany!.serviceId,
+                  serviceId: checkoutController.selectedCompany?.serviceId,
                   ezParcelDeliveryCharge: checkoutController.thirdPartyDeliveryCharge,
 
 

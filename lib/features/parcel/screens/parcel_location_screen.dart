@@ -43,7 +43,19 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
    final TextEditingController _receiverHouseController = TextEditingController();
    final TextEditingController _receiverFloorController = TextEditingController();
    final TextEditingController _guestSenderEmailController = TextEditingController();
-    final TextEditingController _guestReceiverEmailController = TextEditingController();
+   final TextEditingController _guestReceiverEmailController = TextEditingController();
+
+
+
+
+    /// New Controllers for easy parcel request
+   final TextEditingController _senderCity = TextEditingController();
+   final TextEditingController _senderState = TextEditingController();
+   final TextEditingController _senderCountry = TextEditingController();
+
+   final TextEditingController _receiverCity = TextEditingController();
+   final TextEditingController _receiverState = TextEditingController();
+   final TextEditingController _receiverCountry = TextEditingController();
 
   TabController? _tabController;
   String? _countryDialCode;

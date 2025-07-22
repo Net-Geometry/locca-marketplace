@@ -962,12 +962,14 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     } else if (widget.forGuest && _emailController.text.isEmpty) {
       showCustomSnackBar('please_enter_contact_person_email'.tr);
     } else if(_postalCodeController.text.isEmpty){
-      showCustomSnackBar('please_enter_postal_code'.tr);
+      showCustomSnackBar('please_enter_postal_code'.tr, getXSnackBar: false);
     } else if(_cityController.text.isEmpty){
-      showCustomSnackBar('please_enter_city'.tr);
-    } else if (Get.find<AddressController>().validateEasyParcelAddress() == false) {
-      showCustomSnackBar(Get.find<AddressController>().validationMessage ?? 'please_select_valid_country_state'.tr);
+      showCustomSnackBar('please_enter_city'.tr, getXSnackBar: false);
     } else {
+      if (!Get.find<AddressController>().validateEasyParcelAddress()) {
+        showCustomSnackBar(Get.find<AddressController>().validationMessage);
+        return null;
+      }
       AddressModel addressModel = AddressModel(
         id: widget.address?.id,
         addressType: addressType,
@@ -993,11 +995,11 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     return null;
   }
 
-  void _addAddress(AddressModel addressModel) {
+  void _addAddress(AddressModel addressModel)  {
     Get.find<AddressController>().addAddress(addressModel, widget.fromCheckout, widget.zoneId).then((response) {
       if (response.isSuccess && !widget.fromCheckout) {
-        widget.fromNavBar ? Get.back() : Get.offNamed(RouteHelper.getAddressRoute());
-        showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
+        widget.fromNavBar ? Navigator.of(Get.context!).pop() : Get.offNamed(RouteHelper.getAddressRoute());
+        showCustomSnackBar('new_address_added_successfully'.tr, isError: false, getXSnackBar: false);
       } else if (response.isSuccess && widget.fromCheckout) {
         AddressModel? addressModel;
         try {
@@ -1006,7 +1008,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               .addressList![0];
         } catch (_) {}
         Get.back(result: addressModel);
-        showCustomSnackBar(response.message, isError: false);
+        showCustomSnackBar(response.message, isError: false, getXSnackBar: false);
       } else if (widget.fromRide) {
         Get.back();
       } else {
@@ -1019,9 +1021,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     Get.find<AddressController>().updateAddress(addressModel, widget.address!.id).then((response) {
       if (response.isSuccess) {
         Get.back();
-        showCustomSnackBar(response.message, isError: false);
+        showCustomSnackBar(response.message, isError: false, getXSnackBar: false);
       } else {
-        showCustomSnackBar(response.message);
+        showCustomSnackBar(response.message, getXSnackBar: false);
       }
     });
   }

@@ -138,7 +138,8 @@ class _AddressScreenState extends State<AddressScreen> {
                                           description: 'you_want_to_delete_this_location'.tr,
                                           onYesPressed: () {
                                             addressController.deleteUserAddressByID(addressController.addressList![index].id, index).then((response) {
-                                              Get.back();
+                                              // Get.back();
+                                              Navigator.of(Get.context!).pop();
                                               showCustomSnackBar(response.message, isError: !response.isSuccess);
                                             });
                                           }),

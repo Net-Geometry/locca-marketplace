@@ -1576,8 +1576,6 @@
   "country": "Country",
   "state": "State",
   "postal_code": "Postal Code",
-  "please_select_valid_country_state": "Please select a valid country and state."
-
-
-
+  "please_select_valid_country_state": "Please select a valid country and state.",
+  "delivery_agency": "Delivery Agency"
 }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/features/checkout/widgets/guest_create_account.dart';
+import 'package:sixam_mart/features/parcel/widgets/choose_delivery_section_for_parcel.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
@@ -151,14 +152,14 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                     collectDate: DateTime.now().toIso8601String(),
                     serviceId: '',
                     weight: '',
-                    sendName: '',
-                    sendContact: '',
-                    sendAddr1: '',
-                    sendCity: '',
-                    sendState: '',
-                    sendCode: '',
-                    sendCountry: '',
-                    sendEmail: '',
+                    sendName: widget.pickedUpAddress.contactPersonName ?? '',
+                    sendContact: widget.pickedUpAddress.contactPersonNumber ?? '',
+                    sendAddr1: widget.pickedUpAddress.address,
+                    sendCity: widget.pickedUpAddress.city ?? '',
+                    sendState: widget.pickedUpAddress.easyParcelState?.stateCode ?? '',
+                    sendCode: widget.pickedUpAddress.postalCode ?? '',
+                    sendCountry: widget.pickedUpAddress.easyParcelCountry?.countryCode ?? '',
+                    sendEmail: widget.pickedUpAddress.email ?? '',
                     ezParcelDeliveryCharge: null,
 
                   );
@@ -223,6 +224,11 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                         DetailsWidget(title: 'receiver_details'.tr, address: widget.destinationAddress),
                       ])),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                      ///-------------- Third Party Delivery Services
+
+                      ChooseDeliveryCompanySectionForParcel(),
+
 
                       CardWidget(child: Row(children: [
                         Expanded(child: Row(children: [
@@ -682,17 +688,17 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             partialPayment: 0, guestId: AuthHelper.isGuestLoggedIn() ? int.parse(AuthHelper.getGuestId()) : 0, isBuyNow: 0,
             guestEmail: widget.pickedUpAddress.email ?? '', extraPackagingAmount: null,
             createNewUser: Get.find<CheckoutController>().isCreateAccount ? 1 : 0, password: _guestPasswordController.text,
-            collectDate: '',
+            collectDate: DateTime.now().toIso8601String(),
             serviceId: '',
             weight: '',
-            sendName: '',
-            sendContact: '',
-            sendAddr1: '',
-            sendCity: '',
-            sendState: '',
-            sendCode: '',
-            sendCountry: '',
-            sendEmail: '',
+            sendName: widget.pickedUpAddress.contactPersonName ?? '',
+            sendContact: widget.pickedUpAddress.contactPersonName ?? '',
+            sendAddr1: widget.pickedUpAddress.address ?? '',
+            sendCity: widget.pickedUpAddress.city ?? '',
+            sendState: widget.pickedUpAddress.easyParcelState?.stateCode ?? '',
+            sendCode: widget.pickedUpAddress.postalCode ?? '',
+            sendCountry: widget.pickedUpAddress.easyParcelCountry?.countryCode ?? '',
+            sendEmail: widget.pickedUpAddress.email ?? '',
             ezParcelDeliveryCharge: null,
           );
           if(parcelController.paymentIndex == 3) {

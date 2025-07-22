@@ -41,7 +41,7 @@ class _ReceiverViewWidgetState extends State<ReceiverViewWidget> {
   void initState() {
     super.initState();
 
-    Get.find<ParcelController>().setPickupAddress(AddressHelper.getUserAddressFromSharedPref(), false);
+    // Get.find<ParcelController>().setPickupAddress(AddressHelper.getUserAddressFromSharedPref(), false);
     Get.find<ParcelController>().setIsPickedUp(false, false);
     if(AuthHelper.isLoggedIn() && Get.find<AddressController>().addressList == null) {
       Get.find<AddressController>().getAddressList();

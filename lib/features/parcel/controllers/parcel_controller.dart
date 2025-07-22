@@ -2,10 +2,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/api/api_checker.dart';
 import 'package:sixam_mart/common/enums/data_source_enum.dart';
 import 'package:sixam_mart/features/address/domain/models/ez_parcel_model.dart';
 import 'package:sixam_mart/features/address/domain/services/address_service_interface.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
+import 'package:sixam_mart/features/checkout/domain/models/delivery_company_model.dart';
+import 'package:sixam_mart/features/checkout/domain/services/checkout_service_interface.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
@@ -19,6 +22,7 @@ import 'package:sixam_mart/features/parcel/domain/services/parcel_service_interf
 import 'package:sixam_mart/features/payment/domain/models/offline_method_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/module_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
@@ -437,6 +441,208 @@ class ParcelController extends GetxController implements GetxService {
     }else {
       showCustomSnackBar(message);
     }
+  }
+
+
+
+
+
+
+
+
+  /// NEW CUSTOMIZATION FOR EZ PARCEL
+  ///------- GET DELIVERY COMPANY -------- ///
+  ///
+
+
+
+  double? _thirdPartyDeliveryCharge;
+  double? get thirdPartyDeliveryCharge => _thirdPartyDeliveryCharge;
+
+  String? _selectedCompanyId;
+
+  void selectDeliveryCompany(String id) {
+    _selectedCompanyId = id;
+    if (_deliveryCompanyList != null) {
+      Rate? selectedCompany = _deliveryCompanyList!.firstWhereOrNull((c) => c.rateId == id);
+      if (selectedCompany != null) {
+        print('=========== Selected Delivery Price: ${selectedCompany.price} ============');
+        _thirdPartyDeliveryCharge = double.tryParse(selectedCompany.price);
+      } else {
+        _thirdPartyDeliveryCharge = null;
+      }
+    } else {
+      _thirdPartyDeliveryCharge = null;
+    }
+    update();
+  }
+  String? get selectedCompanyId => _selectedCompanyId;
+
+
+  Rate? get selectedCompany {
+    if (_selectedCompanyId == null || _deliveryCompanyList == null) return null;
+    return _deliveryCompanyList!.firstWhereOrNull((c) => c.rateId == _selectedCompanyId);
+  }
+
+
+
+
+  List<Rate>? _deliveryCompanyList;
+  List<Rate>? get deliveryCompanyList => _deliveryCompanyList;
+  bool _isGettingDeliveryRates = false;
+  bool get isGettingDeliveryRates => _isGettingDeliveryRates;
+
+
+  Future<bool> getDeliveryCompaniesWithRateCheck({
+    required String pickCode,
+    required String pickState,
+    required String pickCountry,
+    required String sendCode,
+    required String sendState,
+    required String sendCountry,
+    required String weight,
+  }) async {
+    if (ModuleHelper.getModule() != null || ModuleHelper.getCacheModule() != null) {
+      _isGettingDeliveryRates = true;
+      update();
+
+      bool success = false;
+
+      try {
+        final checkoutService = Get.find<CheckoutServiceInterface>();
+        Response response = await checkoutService.getDeliveryCompanyData(
+          pickCode: pickCode,
+          pickState: pickState,
+          pickCountry: pickCountry,
+          sendCode: sendCode,
+          sendState: sendState,
+          sendCountry: sendCountry,
+          weight: weight,
+        );
+
+        if (response.statusCode == 200 && response.body != null) {
+          EasyParcelRateResponse easyParcelRateResponse =
+          EasyParcelRateResponse.fromJson(response.body);
+
+          if (easyParcelRateResponse.data.result.isNotEmpty) {
+            _deliveryCompanyList =
+                easyParcelRateResponse.data.result.first.rates;
+            success = true;
+          } else {
+            _deliveryCompanyList = [];
+            success = false;
+          }
+        } else {
+          ApiChecker.checkApi(response);
+          _deliveryCompanyList = [];
+          success = false;
+        }
+      } catch (e) {
+        debugPrint("Error fetching delivery companies: $e");
+        _deliveryCompanyList = [];
+        success = false;
+      }
+
+      _isGettingDeliveryRates = false;
+      update();
+
+      return success;
+    }
+
+    return false;
+  }
+
+
+
+  ///------- END GET DELIVERY COMPANY -------- ///
+
+  void clearAllDeliveryCompanyData() {
+    _deliveryCompanyList = null;
+    _thirdPartyDeliveryCharge = null;
+    _selectedCompanyId = null;
+    _isGettingDeliveryRates = false;
+    update();
+  }
+
+
+  /// ------- HELPER METHODS FOR CHECKOUT -------- ///
+
+
+  bool validatePickAddress(AddressModel? address) {
+    if (address?.easyParcelCountryId == null ||
+        address?.easyParcelCountryId.toString() == 'null' ||
+        address?.easyParcelCountryId!.isEmpty == true) {
+      showCustomSnackBar(
+          'Please select the **country and state** for the **pickup address**.'
+      );
+      return false;
+    }
+
+    if (address?.postalCode == null || address?.postalCode!.isEmpty == true) {
+      showCustomSnackBar(
+          'The **pickup address** must include a valid **postal code**.'
+      );
+      return false;
+    }
+
+    if (address?.easyParcelCountry?.countryCode?.toUpperCase() == 'MY' &&
+        (address?.easyParcelState == null ||
+            address?.easyParcelState!.id == null ||
+            address?.easyParcelStateId == null ||
+            address?.easyParcelStateId.toString() == 'null')) {
+      showCustomSnackBar(
+          'For Malaysia, please select a **state** for the **pickup address**.'
+      );
+      return false;
+    }
+
+    return true;
+  }
+
+  bool validateDestinationAddress(AddressModel? address) {
+    if (address?.easyParcelCountryId == null ||
+        address?.easyParcelCountryId.toString() == 'null' ||
+        address?.easyParcelCountryId!.isEmpty == true) {
+      showCustomSnackBar(
+          'Please select the **country and state** for the **destination address**.'
+      );
+      return false;
+    }
+
+    if (address?.postalCode == null || address?.postalCode!.isEmpty == true) {
+      showCustomSnackBar(
+          'The **destination address** must include a valid **postal code**.'
+      );
+      return false;
+    }
+
+    if (address?.easyParcelCountry?.countryCode?.toUpperCase() == 'MY' &&
+        (address?.easyParcelState == null ||
+            address?.easyParcelState!.id == null ||
+            address?.easyParcelStateId == null ||
+            address?.easyParcelStateId.toString() == 'null')) {
+      showCustomSnackBar(
+          'For Malaysia, please select a **state** for the **destination address**.'
+      );
+      return false;
+    }
+
+    return true;
+  }
+
+
+  bool validateParcelWeight(double weight) {
+    if (weight <= 0) {
+      showCustomSnackBar('app_side_internal_error'.tr);
+      return false;
+    }
+
+    if (weight < 0.1) {
+      showCustomSnackBar('weight_must_be_atleast_0.1'.tr);
+      return false;
+    }
+
+    return true;
   }
 
 }
