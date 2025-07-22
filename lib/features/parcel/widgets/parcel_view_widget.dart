@@ -165,6 +165,16 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                   address: senderAddress[index].address, latitude: senderAddress[index].latitude, longitude: senderAddress[index].longitude, zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0,
                                   zoneIds: responseModel.zoneIds, method: senderAddress[index].method, streetNumber: senderAddress[index].streetNumber, house: senderAddress[index].house, floor: senderAddress[index].floor,
                                   zoneData: responseModel.zoneData,
+
+                                  /// New fields added for easy parcel
+                                  city: senderAddress[index].city,
+                                  easyParcelCountryId: senderAddress[index].easyParcelCountryId,
+                                  easyParcelStateId: senderAddress[index].easyParcelStateId,
+                                  easyParcelCountry: senderAddress[index].easyParcelCountry,
+                                  easyParcelState: senderAddress[index].easyParcelState,
+                                  postalCode: senderAddress[index].postalCode,
+
+
                                 );
                                 parcelController.setPickupAddress(pickupAddress, true);
                                 parcelController.setSenderAddressIndex(index);
