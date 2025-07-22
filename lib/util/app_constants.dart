@@ -14,7 +14,7 @@ class AppConstants {
   static const bool useReactWebsite = false;
 
   // static const String baseUrl = 'http://192.168.50.245/6amtech/product/6ammart/Backend-6amMart';
-  static const String baseUrl = 'https://6am.one/mart/net_geometry_easy_parcel/latest';
+  static const String baseUrl = 'https://6am.one/mart/net-geometry';
 
   /// EZ INFO
   static const String ezParcelCountryListUri = '/api/v1/customer/order/easy-parcel/country-list';
@@ -208,6 +208,7 @@ class AppConstants {
   static const String getPopularTaxiSuggestionUri = '/api/v1/rental/vehicle/popular-suggestion/';
   static const String getProviderBannerUri = '/api/v1/rental/banners';
   static const String getTripTaxUri = '/api/v1/rental/user/trip/get-tax';
+  static const String nadiVerifyNumberUri = '/nadi-verify-number';
 
   /// Shared Key
   static const String theme = '6ammart_theme';

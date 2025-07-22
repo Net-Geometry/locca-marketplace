@@ -1576,7 +1576,12 @@
   "country": "Country",
   "state": "State",
   "postal_code": "Postal Code",
-  "please_select_valid_country_state": "Please select a valid country and state."
+  "please_select_valid_country_state": "Please select a valid country and state.",
+
+  "nadi_verification" : "Nadi Verification",
+  "member_number" : "Member Number",
+  "enter_nadi_member_number" : "Enter Nadi Member Number",
+  "verifying_nadi_number" : "Verifying Nadi Number"
 
 
 

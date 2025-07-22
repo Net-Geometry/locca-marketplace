@@ -13,6 +13,7 @@ import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/business/base_card_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/business/web_business_plan_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/module_view_widget.dart';
+import 'package:sixam_mart/features/auth/widgets/nadi_verification_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/web_registration_stepper_widget.dart';
 import 'package:sixam_mart/features/business/widgets/package_card_widget.dart';
 import 'package:sixam_mart/features/dashboard/screens/dashboard_screen.dart';
@@ -56,6 +57,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _nadiController = TextEditingController();
   final List<FocusNode> _nameFocus = [];
   final List<FocusNode> _addressFocus = [];
   final FocusNode _fNameFocus = FocusNode();
@@ -64,6 +66,8 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
   final FocusNode _emailFocus = FocusNode();
   final FocusNode _passwordFocus = FocusNode();
   final FocusNode _confirmPasswordFocus = FocusNode();
+  final FocusNode _nadiFocus = FocusNode();
+
   final List<Language>? _languageList = Get.find<SplashController>().configModel!.language;
   final ScrollController _scrollController = ScrollController();
   final GlobalKey _storeInfoScrollKey = GlobalKey();
@@ -77,6 +81,10 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
 
   GlobalKey<FormState>? _formKeyFirst;
   GlobalKey<FormState>? _formKeySecond;
+  String? _nadiVerifiedNumber;
+  String? _nadiResponse;
+  bool? _isNadiVerified;
+  bool _isNadiLoading = false;
 
   @override
   void initState() {
@@ -92,6 +100,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
       _nameFocus.add(FocusNode());
       _addressFocus.add(FocusNode());
     }
+    Get.find<StoreRegistrationController>().setNadiVerifiedNumber(null, isUpdate: false);
     Get.find<StoreRegistrationController>().resetData();
     Get.find<StoreRegistrationController>().storeStatusChange(0.1, isUpdate: false);
     Get.find<StoreRegistrationController>().getZoneList();
@@ -699,6 +708,12 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                                   ),
                                 ),
                               ),
+
+                              const SizedBox(height: Dimensions.paddingSizeLarge),
+                              NadiVerificationWidget(
+                                nadiController: _nadiController,
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeLarge),
 
                             ]),
                           ),
@@ -1730,7 +1745,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
           margin: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeSmall),
           buttonText: storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context) ? 'next'.tr : 'submit'.tr,
           color: Theme.of(context).primaryColor,
-          onPressed: (storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context) && !storeRegController.inZone)
+          onPressed: storeRegController.nadiVerifiedNumber == null ? null : (storeRegController.storeStatus == 0.1 && !ResponsiveHelper.isDesktop(context) && !storeRegController.inZone)
               || (ResponsiveHelper.isDesktop(context) && !storeRegController.inZone) ? null :() {
             bool defaultDataNull = false;
             for(int index=0; index<_languageList!.length; index++) {
