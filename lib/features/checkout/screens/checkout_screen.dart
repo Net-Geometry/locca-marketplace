@@ -269,6 +269,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               final AddressModel? finalAddress = AddressHelper.getUserAddressFromSharedPref();
 
                 PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
+
+                  easyParcelRateId: checkoutController.selectedCompany?.rateId,
+                  easyParcelServiceId: checkoutController.selectedCompany?.serviceId,
+                  easyParcelCourierId: checkoutController.selectedCompany?.courierId,
+                  easyParcelCourierLogoLink: checkoutController.selectedCompany?.courierLogo,
+                  easyParcelDelivery: checkoutController.selectedCompany?.delivery,
+                  easyParcelServiceName: checkoutController.selectedCompany?.serviceName,
+                  easyParcelCourierName: checkoutController.selectedCompany?.courierName,
+
                   isStoreManagedDelivery: checkoutController.storeManagedDelivery() ? "1" : "0",
                   sendEmail: finalAddress?.email ?? Get.find<ProfileController>().userInfoModel?.email,
                   sendName: finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel?.fName} ''${Get.find<ProfileController>().userInfoModel?.lName}',
@@ -545,6 +554,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           }
 
             if(checkoutController.storeManagedDelivery() == false){
+              print('========> we are here');
               if (checkoutController.thirdPartyDeliveryCharge == null || checkoutController.selectedCompany == null) {
                 showCustomSnackBar('please_select_delivery_company'.tr);
                 return;
@@ -673,6 +683,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
 
               PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
+
+                easyParcelRateId: checkoutController.selectedCompany?.rateId,
+                easyParcelServiceId: checkoutController.selectedCompany?.serviceId,
+                easyParcelCourierId: checkoutController.selectedCompany?.courierId,
+                easyParcelCourierLogoLink: checkoutController.selectedCompany?.courierLogo,
+                easyParcelDelivery: checkoutController.selectedCompany?.delivery,
+                easyParcelServiceName: checkoutController.selectedCompany?.serviceName,
+                easyParcelCourierName: checkoutController.selectedCompany?.courierName,
+
                 isStoreManagedDelivery: checkoutController.storeManagedDelivery() ? "1" : "0",
                 sendEmail: finalAddress?.email ?? Get.find<ProfileController>().userInfoModel!.email,
                 sendName: finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} ''${Get.find<ProfileController>().userInfoModel!.lName}',

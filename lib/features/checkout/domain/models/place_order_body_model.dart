@@ -41,6 +41,7 @@ class PlaceOrderBodyModel {
   String? _password;
   bool? isPrescriptionOrder;
 
+  ///---------------------------///
 
 
   String? _serviceId;
@@ -57,8 +58,19 @@ class PlaceOrderBodyModel {
   double? _ezParcelDeliveryCharge;
   String? _isStoreManagedDelivery;
 
+  String? _easyParcelRateId;
+  String? _easyParcelServiceId;
+  String? _easyParcelCourierId;
+  String? _easyParcelCourierLogoLink;
+  String? _easyParcelDelivery;
+  String? _easyParcelServiceName;
+  String? _easyParcelCourierName;
+
+
 
   PlaceOrderBodyModel({
+    ///---------------------------///
+
     required String? collectDate,
     required String? serviceId,
     required String? weight,
@@ -73,8 +85,16 @@ class PlaceOrderBodyModel {
     required double? ezParcelDeliveryCharge,
     required String? isStoreManagedDelivery,
 
+    required String? easyParcelRateId,
+    required String? easyParcelServiceId,
+    required String? easyParcelCourierId,
+    required String? easyParcelCourierLogoLink,
+    required String? easyParcelDelivery,
+    required String? easyParcelServiceName,
+    required String? easyParcelCourierName,
 
-    ///---------------------------
+
+    ///---------------------------///
 
     required List<OnlineCart> cart,
     required double? couponDiscountAmount,
@@ -128,6 +148,14 @@ class PlaceOrderBodyModel {
     _sendEmail = sendEmail;
     _ezParcelDeliveryCharge = ezParcelDeliveryCharge;
     _isStoreManagedDelivery = isStoreManagedDelivery;
+
+    _easyParcelRateId = easyParcelRateId;
+    _easyParcelServiceId = easyParcelServiceId;
+    _easyParcelCourierId = easyParcelCourierId;
+    _easyParcelCourierLogoLink = easyParcelCourierLogoLink;
+    _easyParcelDelivery = easyParcelDelivery;
+    _easyParcelServiceName = easyParcelServiceName;
+    _easyParcelCourierName = easyParcelCourierName;
 
 
 
@@ -186,6 +214,15 @@ class PlaceOrderBodyModel {
   String? get sendEmail => _sendEmail;
   double? get ezParcelDeliveryCharge => _ezParcelDeliveryCharge;
   String? get isStoreManagedDelivery => _isStoreManagedDelivery;
+
+  String? get easyParcelRateId => _easyParcelRateId;
+  String? get easyParcelServiceId => _easyParcelServiceId;
+  String? get easyParcelCourierId => _easyParcelCourierId;
+  String? get easyParcelCourierLogoLink => _easyParcelCourierLogoLink;
+  String? get easyParcelDelivery => _easyParcelDelivery;
+  String? get easyParcelServiceName => _easyParcelServiceName;
+  String? get easyParcelCourierName => _easyParcelCourierName;
+
   ///---------------------------
   List<OnlineCart>? get cart => _cart;
   double? get couponDiscountAmount => _couponDiscountAmount;
@@ -247,6 +284,14 @@ class PlaceOrderBodyModel {
     _sendEmail = json['send_email'];
     _ezParcelDeliveryCharge = json['delivery_charge'] != null ? double.parse(json['delivery_charge'].toString()) : null;
 
+    _easyParcelRateId = json['easy_parcel_rate_id'];
+    _easyParcelServiceId = json['easy_parcel_service_id'];
+    _easyParcelCourierId = json['easy_parcel_courier_id'];
+    _easyParcelCourierLogoLink = json['easy_parcel_courier_logo_link'];
+    _easyParcelDelivery = json['easy_parcel_delivery'];
+    _easyParcelServiceName = json['easy_parcel_service_name'];
+    _easyParcelCourierName = json['easy_parcel_courier_name'];
+
 
     ///---------------------------
     _couponDiscountAmount = double.parse(json['coupon_discount_amount'] ?? 0.toString());
@@ -290,6 +335,14 @@ class PlaceOrderBodyModel {
 
   Map<String, String> toJson() {
     final Map<String, String> data = <String, String>{};
+
+    if (_easyParcelRateId != null) data['easy_parcel_rate_id'] = _easyParcelRateId!;
+    if (_easyParcelServiceId != null) data['easy_parcel_service_id'] = _easyParcelServiceId!;
+    if (_easyParcelCourierId != null) data['easy_parcel_courier_id'] = _easyParcelCourierId!;
+    if (_easyParcelCourierLogoLink != null) data['easy_parcel_courier_logo_link'] = _easyParcelCourierLogoLink!;
+    if (_easyParcelDelivery != null) data['easy_parcel_delivery'] = _easyParcelDelivery!;
+    if (_easyParcelServiceName != null) data['easy_parcel_service_name'] = _easyParcelServiceName!;
+    if (_easyParcelCourierName != null) data['easy_parcel_courier_name'] = _easyParcelCourierName!;
 
 
     if (_isStoreManagedDelivery != null){

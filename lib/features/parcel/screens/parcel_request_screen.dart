@@ -133,6 +133,13 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 if(checkoutController.isFirstTime){
 
                   PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
+                    easyParcelRateId: parcelController.selectedCompany?.rateId,
+                    easyParcelServiceId: parcelController.selectedCompany?.serviceId,
+                    easyParcelCourierId: parcelController.selectedCompany?.courierId,
+                    easyParcelCourierLogoLink: parcelController.selectedCompany?.courierLogo,
+                    easyParcelDelivery: parcelController.selectedCompany?.delivery,
+                    easyParcelServiceName: parcelController.selectedCompany?.serviceName,
+                    easyParcelCourierName: parcelController.selectedCompany?.courierName,
                     isStoreManagedDelivery: null,
                     cart: [], couponDiscountAmount: null, distance: parcelController.distance, scheduleAt: null,
                     orderAmount: charge, orderNote: '', orderType: 'parcel', receiverDetails: widget.destinationAddress,
@@ -699,6 +706,13 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
         }else {
 
           PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
+            easyParcelRateId: parcelController.selectedCompany?.rateId,
+            easyParcelServiceId: parcelController.selectedCompany?.serviceId,
+            easyParcelCourierId: parcelController.selectedCompany?.courierId,
+            easyParcelCourierLogoLink: parcelController.selectedCompany?.courierLogo,
+            easyParcelDelivery: parcelController.selectedCompany?.delivery,
+            easyParcelServiceName: parcelController.selectedCompany?.serviceName,
+            easyParcelCourierName: parcelController.selectedCompany?.courierName,
             isStoreManagedDelivery: null,
             cart: [], couponDiscountAmount: null, distance: parcelController.distance, scheduleAt: null,
             orderAmount: charge, orderNote: '', orderType: 'parcel', receiverDetails: widget.destinationAddress,
