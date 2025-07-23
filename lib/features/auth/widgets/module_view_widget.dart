@@ -20,7 +20,7 @@ class ModuleViewWidget extends StatelessWidget {
       List<DropdownItem<int>> moduleList = [];
       if(storeRegController.moduleList != null && storeRegController.moduleList!.isNotEmpty) {
         for(int index=0; index < storeRegController.moduleList!.length; index++) {
-          if(storeRegController.moduleList![index].moduleType != 'parcel') {
+          if(storeRegController.moduleList![index].moduleType != 'parcel' || storeRegController.moduleList![index].moduleType != 'rental') {
             moduleIndexList.add(index);
             moduleList.add(DropdownItem<int>(value: index, child: SizedBox(
               child: Padding(

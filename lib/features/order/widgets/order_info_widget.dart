@@ -291,72 +291,6 @@ class OrderInfoWidget extends StatelessWidget {
               DetailsWidget(title: 'receiver_details'.tr, address: order.receiverDetails),
             ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-
-              if (order.isStoreManageDelivery != '1') ...[
-                Theme(
-                  data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-                  child: ExpansionTile(
-                    dense: true,
-                    initiallyExpanded: false,
-                    backgroundColor: Colors.transparent,
-                    collapsedBackgroundColor: Colors.transparent,
-                    childrenPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    title: Text(
-                      'Delivery Details',
-                      style: robotoMedium,
-                    ),
-                    subtitle: Text(
-                      'Managed by ${order.easyParcelCourierName ?? ''}',
-                      style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey[600]),
-                    ),
-                    leading: CircleAvatar(
-                      radius: 20,
-                      backgroundImage: NetworkImage(order.easyParcelCourierLogoLink ?? ''),
-                      backgroundColor: Colors.grey[200],
-                    ),
-                    children: [
-                      Row(
-                        children: [
-                          const Icon(Icons.local_shipping, size: 20, color: Colors.blueGrey),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              order.easyParcelDelivery ?? '-',
-                              style: robotoRegular,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        children: [
-                          const Icon(Icons.link, size: 20, color: Colors.blueGrey),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: InkWell(
-                              onTap: () {
-                                if (order.easyParcelCourierLogoLink != null) {
-                                  openUrl(order.easyParcelCourierLogoLink!);
-                                }
-                              },
-                              child: SelectableText(
-                                order.ezParcelTrackingUrl ?? 'tracking link not provided',
-                                style: robotoRegular.copyWith(
-                                  color: Colors.blue,
-                                  decoration: TextDecoration.underline,
-                                ),
-                              ),
-                            )
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-
-              const SizedBox(height: Dimensions.paddingSizeDefault),
-
               Text('item_info'.tr, style: robotoMedium),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -587,6 +521,74 @@ class OrderInfoWidget extends StatelessWidget {
             ]),
           ) : const SizedBox(),
           SizedBox(height: !parcel ? Dimensions.paddingSizeSmall : 0),
+
+          ///------
+
+        if (order.isStoreManageDelivery != '1' && order.easyParcelCourierName != null) ...[
+          Theme(
+            data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              dense: true,
+              initiallyExpanded: false,
+              backgroundColor: Colors.transparent,
+              collapsedBackgroundColor: Colors.transparent,
+              childrenPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              title: Text(
+                'delivery_agency_details',
+                style: robotoMedium,
+              ),
+              subtitle: Text(
+                'Managed by ${order.easyParcelCourierName ?? ''}',
+                style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey[600]),
+              ),
+              leading: CircleAvatar(
+                radius: 20,
+                backgroundImage: NetworkImage(order.easyParcelCourierLogoLink ?? ''),
+                backgroundColor: Colors.grey[200],
+              ),
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.local_shipping, size: 20, color: Colors.blueGrey),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        order.easyParcelDelivery ?? '-',
+                        style: robotoRegular,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    const Icon(Icons.link, size: 20, color: Colors.blueGrey),
+                    const SizedBox(width: 8),
+                    Expanded(
+                        child: InkWell(
+                          onTap: () {
+                            if (order.easyParcelCourierLogoLink != null) {
+                              openUrl(order.easyParcelCourierLogoLink!);
+                            }
+                          },
+                          child: SelectableText(
+                            order.ezParcelTrackingUrl ?? 'tracking link not provided',
+                            style: robotoRegular.copyWith(
+                              color: Colors.blue,
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        )
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+
+        const SizedBox(height: Dimensions.paddingSizeDefault),
+
 
           isDesktop ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
           isDesktop ? Text(parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModuleConfig(order.moduleType).showRestaurantText! ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoMedium)  : const SizedBox(),

@@ -18,6 +18,7 @@ import 'package:sixam_mart/features/auth/domain/models/store_body_model.dart';
 import 'package:sixam_mart/features/auth/domain/services/store_registration_service_interface.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 
 class StoreRegistrationController extends GetxController implements GetxService {
   final StoreRegistrationServiceInterface storeRegistrationServiceInterface;
@@ -296,6 +297,7 @@ class StoreRegistrationController extends GetxController implements GetxService 
     if (modules != null) {
       _moduleList = [];
       _moduleList!.addAll(modules);
+      _moduleList?.removeWhere((e)=> (e.moduleType == "rental" || e.moduleName == 'rental' || e.moduleType == AppConstants.taxi) );
     }
     update();
   }
