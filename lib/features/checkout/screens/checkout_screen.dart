@@ -269,9 +269,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               final AddressModel? finalAddress = AddressHelper.getUserAddressFromSharedPref();
 
                 PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
-                  sendEmail: finalAddress?.email ?? Get.find<ProfileController>().userInfoModel!.email,
-                  sendName: finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} ''${Get.find<ProfileController>().userInfoModel!.lName}',
-                  sendContact: finalAddress?.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone,
+                  sendEmail: finalAddress?.email ?? Get.find<ProfileController>().userInfoModel?.email,
+                  sendName: finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel?.fName} ''${Get.find<ProfileController>().userInfoModel?.lName}',
+                  sendContact: finalAddress?.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel?.phone,
                   sendAddr1: finalAddress?.address,
                   sendCity: finalAddress?.city,
                   sendCode: finalAddress?.postalCode,
@@ -284,16 +284,23 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
 
 
-                  cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: checkoutController.distance,
-                  orderAmount: widget.storeId == null ? subTotal : 0, orderNote: checkoutController.noteController.text, orderType: checkoutController.orderType,
+                  cart: carts,
+                  couponDiscountAmount: Get.find<CouponController>().discount,
+                  distance: checkoutController.distance,
+                  orderAmount: widget.storeId == null ? subTotal : 0,
+                  orderNote: checkoutController.noteController.text,
+                  orderType: checkoutController.orderType,
                   paymentMethod: checkoutController.paymentMethodIndex == 0 ? 'cash_on_delivery'
                       : checkoutController.paymentMethodIndex == 1 ? 'wallet'
                       : checkoutController.paymentMethodIndex == 2 ? 'digital_payment' : 'offline_payment',
                   couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
                       && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
                   storeId: (widget.storeId == null) ? _cartList![0]!.item!.storeId : widget.storeId,
-                  discountAmount: discount, receiverDetails: null, parcelCategoryId: null,
-                  chargePayer: null, dmTips: (checkoutController.orderType == 'take_away' || checkoutController.tipController.text == 'not_now') ? '' : checkoutController.tipController.text.trim(),
+                  discountAmount: discount,
+                  receiverDetails: null,
+                  parcelCategoryId: null,
+                  chargePayer: null,
+                  dmTips: (checkoutController.orderType == 'take_away' || checkoutController.tipController.text == 'not_now') ? '' : checkoutController.tipController.text.trim(),
                   cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
                   unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
                   deliveryInstruction: checkoutController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[checkoutController.selectedInstruction] : '',
@@ -687,7 +694,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 address: finalAddress!.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude,
                 senderZoneId: null, addressType: finalAddress.addressType,
                 contactPersonName: finalAddress.contactPersonName,
-                contactPersonNumber: finalAddress.contactPersonName,
+                contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone,
                 streetNumber: isGuestLogIn ? finalAddress.streetNumber??'' : checkoutController.streetNumberController.text.trim(),
                 house: isGuestLogIn ? finalAddress.house??'' : checkoutController.houseController.text.trim(),
                 floor: isGuestLogIn ? finalAddress.floor??'' : checkoutController.floorController.text.trim(),
