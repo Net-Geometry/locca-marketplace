@@ -534,7 +534,7 @@ class OrderInfoWidget extends StatelessWidget {
               collapsedBackgroundColor: Colors.transparent,
               childrenPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               title: Text(
-                'delivery_agency_details',
+                'delivery_agency_details'.tr,
                 style: robotoMedium,
               ),
               subtitle: Text(

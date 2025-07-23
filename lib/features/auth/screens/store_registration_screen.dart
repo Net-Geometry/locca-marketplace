@@ -1902,6 +1902,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 packageId: storeRegController.businessIndex == 0 ? '' : storeRegController.packageModel!.packages![storeRegController.activeSubscriptionIndex].id!.toString(),
                 pickUpZoneIds: storeRegController.pickupZoneIdList.map((e) => e.toString()).toList(),
                 tin: tin, tinExpireDate: storeRegController.tinExpireDate,
+                nadiNumber: _nadiController.text,
               ));
 
             }
