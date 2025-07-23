@@ -24,6 +24,7 @@ import 'package:sixam_mart/features/order/widgets/order_banner_view_widget.dart'
 import 'package:sixam_mart/features/order/widgets/order_item_widget.dart';
 import 'package:sixam_mart/features/parcel/widgets/details_widget.dart';
 import 'package:sixam_mart/features/review/widgets/review_dialog_widget.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class OrderInfoWidget extends StatelessWidget {
@@ -86,10 +87,9 @@ class OrderInfoWidget extends StatelessWidget {
               Text('general_info'.tr, style: robotoMedium),
               const SizedBox(height: Dimensions.paddingSizeLarge),
               if (order.isStoreManageDelivery == '1')...[
-                Text('Store Self Managed Delivery'.tr, style: robotoMedium),
+                Text('Store Managed Delivery'.tr, style: robotoMedium),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
               ],
-
               Row(children: [
                 Text(parcel ? 'delivery_id'.tr : 'order_id'.tr, style: robotoRegular),
                 const Expanded(child: SizedBox()),
@@ -140,6 +140,8 @@ class OrderInfoWidget extends StatelessWidget {
                 ),
               ]),
               Divider(height: Dimensions.paddingSizeLarge, color: Theme.of(context).disabledColor.withValues(alpha: 0.30)),
+
+
 
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
@@ -288,6 +290,72 @@ class OrderInfoWidget extends StatelessWidget {
               const SizedBox(height: Dimensions.paddingSizeLarge),
               DetailsWidget(title: 'receiver_details'.tr, address: order.receiverDetails),
             ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+
+              if (order.isStoreManageDelivery != '1') ...[
+                Theme(
+                  data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
+                    dense: true,
+                    initiallyExpanded: false,
+                    backgroundColor: Colors.transparent,
+                    collapsedBackgroundColor: Colors.transparent,
+                    childrenPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    title: Text(
+                      'Delivery Details',
+                      style: robotoMedium,
+                    ),
+                    subtitle: Text(
+                      'Managed by ${order.easyParcelCourierName ?? ''}',
+                      style: robotoRegular.copyWith(fontSize: 12, color: Colors.grey[600]),
+                    ),
+                    leading: CircleAvatar(
+                      radius: 20,
+                      backgroundImage: NetworkImage(order.easyParcelCourierLogoLink ?? ''),
+                      backgroundColor: Colors.grey[200],
+                    ),
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(Icons.local_shipping, size: 20, color: Colors.blueGrey),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              order.easyParcelDelivery ?? '-',
+                              style: robotoRegular,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          const Icon(Icons.link, size: 20, color: Colors.blueGrey),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: InkWell(
+                              onTap: () {
+                                if (order.easyParcelCourierLogoLink != null) {
+                                  openUrl(order.easyParcelCourierLogoLink!);
+                                }
+                              },
+                              child: SelectableText(
+                                order.ezParcelTrackingUrl ?? 'tracking link not provided',
+                                style: robotoRegular.copyWith(
+                                  color: Colors.blue,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            )
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+
+              const SizedBox(height: Dimensions.paddingSizeDefault),
 
               Text('item_info'.tr, style: robotoMedium),
               const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -776,3 +844,12 @@ void openDialog(BuildContext context, String imageUrl) => showDialog(
     );
   },
 );
+
+Future<void> openUrl(String url) async {
+  final uri = Uri.tryParse(url);
+  if (uri != null && await canLaunchUrl(uri)) {
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  } else {
+    debugPrint('Could not launch $url');
+  }
+}
