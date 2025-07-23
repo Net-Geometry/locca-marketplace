@@ -216,6 +216,38 @@ class OrderController extends GetxController implements GetxService {
     return _responseModel;
   }
 
+  bool isGuestTrackLoading = false;
+
+  Future<OrderModel?> trackGuestOrder(
+      String? orderID, {
+        String? contactNumber,
+        bool fromGuestInput = false,
+      }) async {
+    isGuestTrackLoading = true;
+    update();
+
+    try {
+      final response = await orderServiceInterface.trackOrder(
+        orderID,
+        AuthHelper.isLoggedIn() ? null : AuthHelper.getGuestId(),
+        contactNumber: contactNumber,
+      );
+
+      if (response.statusCode == 200 && response.body != null) {
+        final trackedOrder = OrderModel.fromJson(response.body);
+        return trackedOrder;
+      } else {
+        return null;
+      }
+    } catch (e) {
+      return null;
+    } finally {
+      isGuestTrackLoading = false;
+      update();
+    }
+  }
+
+
   Future<ResponseModel?> timerTrackOrder(String orderID, {String? contactNumber}) async {
     _showCancelled = false;
 

@@ -85,6 +85,10 @@ class OrderInfoWidget extends StatelessWidget {
 
               Text('general_info'.tr, style: robotoMedium),
               const SizedBox(height: Dimensions.paddingSizeLarge),
+              if (order.isStoreManageDelivery == '1')...[
+                Text('Store Self Managed Delivery'.tr, style: robotoMedium),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
+              ],
 
               Row(children: [
                 Text(parcel ? 'delivery_id'.tr : 'order_id'.tr, style: robotoRegular),

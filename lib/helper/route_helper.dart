@@ -149,8 +149,9 @@ class RouteHelper {
   static const String subscriptionPayment = '/subscription-payment';
   static const String newUserSetupScreen = '/new-user-setup-screen';
 
-  // static const String orderTracking = '/track-order';
-  // static const String guestTrackOrderScreen = '/guest-track-order-screen';
+
+  static const String orderTracking = '/track-order';
+  static const String guestTrackOrderScreen = '/guest-track-order-screen';
 
 
 
@@ -229,7 +230,7 @@ class RouteHelper {
   static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {required String guestId, String? contactNumber, String? addFundUrl, String? subscriptionUrl, int? storeId, bool? createAccount, int? createUserId}
       ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod&guest-id=$guestId&number=$contactNumber&subscription-url=$subscriptionUrl&store_id=$storeId&create_account=$createAccount&create_user_id=$createUserId';
   static String getCheckoutRoute(String page,{int? storeId}) => '$checkout?page=$page&store-id=$storeId';
-  // static String getOrderTrackingRoute(int? id, String? contactNumber) => '$orderTracking?id=$id&number=$contactNumber';
+  static String getOrderTrackingRoute(int? id, String? contactNumber) => '$orderTracking?id=$id&number=$contactNumber';
   static String getBasicCampaignRoute(BasicCampaignModel basicCampaignModel) {
     String data = base64Encode(utf8.encode(jsonEncode(basicCampaignModel.toJson())));
     return '$basicCampaign?data=$data';
@@ -311,7 +312,7 @@ class RouteHelper {
     return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive&for_parcel=$forParcel';
   }
   static String getFlashSaleDetailsScreen(int id) => '$flashSaleDetailsScreen?id=$id';
-  // static String getGuestTrackOrderScreen(String orderId, String number) => '$guestTrackOrderScreen?order_id=$orderId&number=$number';
+  static String getGuestTrackOrderScreen(String orderId, String number) => '$guestTrackOrderScreen?order_id=$orderId&number=$number';
   static String getFavouriteScreen() => favourite;
   static String getBrandsScreen() => brands;
   static String getBrandsItemScreen(int brandId, String brandName) => '$brandsItemScreen?brandId=$brandId&brandName=$brandName';
@@ -454,7 +455,7 @@ class RouteHelper {
         cartList: null, fromCart: Get.parameters['page'] == 'cart', storeId: Get.parameters['store-id'] != 'null' ? int.parse(Get.parameters['store-id']!) : null,
       )));
     }),
-    // GetPage(name: orderTracking, page: () => getRoute(OrderTrackingScreen(orderID: Get.parameters['id'], contactNumber: Get.parameters['number'],))),
+    GetPage(name: orderTracking, page: () => getRoute(OrderTrackingScreen(orderID: Get.parameters['id'], contactNumber: Get.parameters['number'],))),
     GetPage(name: basicCampaign, page: () {
       BasicCampaignModel data = BasicCampaignModel.fromJson(jsonDecode(utf8.decode(base64Decode(Get.parameters['data']!.replaceAll(' ', '+')))));
       return getRoute(CampaignScreen(campaign: data));
@@ -557,9 +558,9 @@ class RouteHelper {
     },
     ),
     GetPage(name: flashSaleDetailsScreen, page: () => FlashSaleDetailsScreen(id: int.parse(Get.parameters['id']!))),
-    // GetPage(name: guestTrackOrderScreen, page: () => GuestTrackOrderScreen(
-    //   orderId: Get.parameters['order_id']!, number: Get.parameters['number']!,
-    // )),
+    GetPage(name: guestTrackOrderScreen, page: () => GuestTrackOrderScreen(
+      orderId: Get.parameters['order_id']!, number: Get.parameters['number']!,
+    )),
     GetPage(name: favourite, page: () => const FavouriteScreen()),
     GetPage(name: brands, page: () => const BrandsScreen()),
     GetPage(name: brandsItemScreen, page: () => BrandsItemScreen(

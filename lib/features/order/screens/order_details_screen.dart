@@ -279,13 +279,15 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 buttonText: parcel ? 'track_delivery'.tr : 'track_order'.tr,
                 margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 onPressed: () async{
-                  
-                  Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: order.id.toString()));
-                  
-                  // _timer?.cancel();
-                  // await Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id, widget.contactNumber))?.whenComplete(() {
-                  //   _startApiCall();
-                  // });
+
+                  if(order.isStoreManageDelivery == '1') {
+                    _timer?.cancel();
+                    await Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id, widget.contactNumber))?.whenComplete(() {
+                      _startApiCall();
+                    });
+                  } else {
+                    Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: order.id.toString()));
+                  }
                 },
               ),
             ) : const SizedBox(),

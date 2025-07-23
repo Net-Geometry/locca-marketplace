@@ -21,6 +21,21 @@ class OrderDetailsModel {
   String? imageFullUrl;
   int? isGuest;
 
+  // New fields
+  String? awbNo;
+  String? easyParcelOrderNo;
+  String? awbIdLink;
+  String? trackingUrl;
+  String? easyParcelOrderAmount;
+  String? easyParcelRateId;
+  String? easyParcelServiceId;
+  String? easyParcelCourierId;
+  String? easyParcelCourierLogoLink;
+  String? easyParcelDelivery;
+  String? easyParcelServiceName;
+  String? easyParcelCourierName;
+  String? isStoreManageDelivery;
+
   OrderDetailsModel({
     this.id,
     this.itemId,
@@ -41,6 +56,18 @@ class OrderDetailsModel {
     this.totalAddOnPrice,
     this.imageFullUrl,
     this.isGuest,
+    this.awbNo,
+    this.awbIdLink,
+    this.trackingUrl,
+    this.easyParcelOrderAmount,
+    this.easyParcelRateId,
+    this.easyParcelServiceId,
+    this.easyParcelCourierId,
+    this.easyParcelCourierLogoLink,
+    this.easyParcelDelivery,
+    this.easyParcelServiceName,
+    this.easyParcelCourierName,
+    this.isStoreManageDelivery,
   });
 
   OrderDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -79,6 +106,24 @@ class OrderDetailsModel {
     totalAddOnPrice = json['total_add_on_price']?.toDouble();
     imageFullUrl = json['image_full_url'];
     isGuest = json['is_guest'];
+
+    /// NEW
+    isStoreManageDelivery = json['is_store_manage_delivery'].toString();
+    final easyParcel = json['third_party_delivery_info'];
+    if (easyParcel != null) {
+      easyParcelOrderNo = easyParcel['easy_parcel_order_no'];
+      awbIdLink = easyParcel['awb_id_link'];
+      trackingUrl = easyParcel['tracking_url'];
+      easyParcelOrderAmount = easyParcel['easy_parcel_order_amount'];
+      easyParcelRateId = easyParcel['easy_parcel_rate_id'];
+      easyParcelServiceId = easyParcel['easy_parcel_service_id'];
+      easyParcelCourierId = easyParcel['easy_parcel_courier_id'];
+      easyParcelCourierLogoLink = easyParcel['easy_parcel_courier_logo_link'];
+      easyParcelDelivery = easyParcel['easy_parcel_delivery'];
+      easyParcelServiceName = easyParcel['easy_parcel_service_name'];
+      easyParcelCourierName = easyParcel['easy_parcel_courier_name'];
+    }
+
   }
 
   Map<String, dynamic> toJson() {

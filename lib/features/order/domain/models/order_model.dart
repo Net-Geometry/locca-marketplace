@@ -100,6 +100,21 @@ class OrderModel {
   double? flashStoreDiscountAmount;
   double? extraPackagingAmount;
   double? referrerBonusAmount;
+  String? awbNo;
+  String? easyParcelOrderNo;
+  String? trackingUrl;
+  String? easyParcelOrderAmount;
+  String? easyParcelRateId;
+  String? easyParcelServiceId;
+  String? easyParcelCourierId;
+  String? easyParcelCourierLogoLink;
+  String? easyParcelDelivery;
+  String? easyParcelServiceName;
+  String? easyParcelCourierName;
+  String? isStoreManageDelivery;
+
+
+
 
   OrderModel(
       {this.id,
@@ -165,7 +180,18 @@ class OrderModel {
         this.awbNumber,
         this.ezParcelOrderNumber,
         this.ezParcelTrackingUrl,
-        this.awbIdLink
+        this.awbIdLink,
+        this.awbNo,
+        this.trackingUrl,
+        this.easyParcelOrderAmount,
+        this.easyParcelRateId,
+        this.easyParcelServiceId,
+        this.easyParcelCourierId,
+        this.easyParcelCourierLogoLink,
+        this.easyParcelDelivery,
+        this.easyParcelServiceName,
+        this.easyParcelCourierName,
+        this.isStoreManageDelivery,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -252,6 +278,18 @@ class OrderModel {
     ezParcelOrderNumber = json['easy_parcel_order_no'];
     ezParcelTrackingUrl = json['tracking_url'];
     awbIdLink = json['awb_id_link'];
+    easyParcelOrderNo = json['easy_parcel_order_no'];
+    awbIdLink = json['awb_id_link'];
+    trackingUrl = json['tracking_url'];
+    easyParcelOrderAmount = json['easy_parcel_order_amount'];
+    easyParcelRateId = json['easy_parcel_rate_id'];
+    easyParcelServiceId = json['easy_parcel_service_id'];
+    easyParcelCourierId = json['easy_parcel_courier_id'];
+    easyParcelCourierLogoLink = json['easy_parcel_courier_logo_link'];
+    easyParcelDelivery = json['easy_parcel_delivery'];
+    easyParcelServiceName = json['easy_parcel_service_name'];
+    easyParcelCourierName = json['easy_parcel_courier_name'];
+    isStoreManageDelivery = json['is_store_manage_delivery'].toString();
   }
 
   Map<String, dynamic> toJson() {

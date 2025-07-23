@@ -12,7 +12,6 @@ class AppConstants {
   static const int balanceInputLen = 10;
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
-  // static const String baseUrl = 'http://192.168.1.243/6amtech/product/6ammart/Backend-6amMart';
   static const String baseUrl = 'https://6am.one/mart/net_geometry_easy_parcel/latest';
 
   /// EZ INFO
@@ -20,7 +19,6 @@ class AppConstants {
   static const String ezParcelStateListUri = '/api/v1/customer/order/easy-parcel/state-list';
   static const String ezParcelPriceCheckUri = '/api/v1/customer/order/easy-parcel/rate-check';
   static const String ezParcelTrackOrderUri = '/api/v1/customer/order/easy-parcel/track-parcel';
-
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';

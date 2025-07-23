@@ -187,8 +187,18 @@ class OrderViewWidget extends StatelessWidget {
                                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
                                   if (isRunning) InkWell(
+                                    onTap: (){
+                                      final OrderModel order = paginatedOrderModel!.orders![index];
+
+                                      if(order.isStoreManageDelivery == "1"){
+                                        Get.toNamed(RouteHelper.getOrderTrackingRoute(paginatedOrderModel!.orders![index].id, null));
+                                      }else {
+                                        Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: paginatedOrderModel!.orders![index].id.toString()));
+                                      }
+
+                                    },
                                     // onTap: () => Get.toNamed(RouteHelper.getOrderTrackingRoute(paginatedOrderModel!.orders![index].id, null)),
-                                    onTap: () => Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: paginatedOrderModel!.orders![index].id.toString())),
+                                    // onTap: () => Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: paginatedOrderModel!.orders![index].id.toString())),
                                     child: Container(
                                       padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.paddingSizeExtraSmall),
                                       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(

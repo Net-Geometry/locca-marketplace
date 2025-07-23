@@ -1,6 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
@@ -99,7 +100,7 @@ class _GuestTrackOrderInputViewWidgetState extends State<GuestTrackOrderInputVie
                     builder: (orderController) {
                       return CustomButton(
                         buttonText: 'track_order'.tr,
-                        isLoading: orderController.isLoading,
+                        isLoading: orderController.isLoading || orderController.isGuestTrackLoading,
                         width: ResponsiveHelper.isDesktop(context) ? 300 : double.infinity,
                         onPressed: () async {
                           String phone = _phoneNumberController.text.trim();
@@ -115,13 +116,14 @@ class _GuestTrackOrderInputViewWidgetState extends State<GuestTrackOrderInputVie
                           }else if (!phoneValid.isValid) {
                             showCustomSnackBar('invalid_phone_number'.tr);
                           } else {
-                            orderController.trackOrder(orderId, null, false, contactNumber: numberWithCountryCode, fromGuestInput: true).then((response) {
-                              if(response!.isSuccess) {
-                                Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: orderId));
+                            orderController.trackGuestOrder(orderId, contactNumber: numberWithCountryCode, fromGuestInput: true).then((response) {
 
-                                // Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
-                              }
-                            });
+
+                            if(response?.isStoreManageDelivery == '1') {
+                              Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
+                            } else {
+                              Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: orderId));
+                            }});
                           }
                         },
                       );
@@ -175,7 +177,7 @@ class _GuestTrackOrderInputViewWidgetState extends State<GuestTrackOrderInputVie
               builder: (taxiOrderController) {
                 return CustomButton(
                   buttonText: isOrder ? 'track_order'.tr : 'track_trip'.tr,
-                  isLoading: orderController.isLoading || taxiOrderController.isLoading,
+                  isLoading: orderController.isLoading || orderController.isGuestTrackLoading,
                   width: ResponsiveHelper.isDesktop(context) ? 300 : double.infinity,
                   onPressed: () async {
                     String phone = _phoneNumberController.text.trim();
@@ -192,19 +194,36 @@ class _GuestTrackOrderInputViewWidgetState extends State<GuestTrackOrderInputVie
                       showCustomSnackBar('invalid_phone_number'.tr);
                     } else {
                       if(isOrder) {
-                        orderController.trackOrder(orderId, null, false, contactNumber: numberWithCountryCode, fromGuestInput: true).then((response) {
-                          if (response!.isSuccess) {
-                            Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: orderId));
+                        final order = await orderController.trackGuestOrder(orderId, contactNumber: numberWithCountryCode, fromGuestInput: true);
 
-                            // Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
-                          }
-                        });
+                        if (order == null) return;
+
+
+                        if(order.isStoreManageDelivery == '1') {
+                          Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
+                        } else {
+                          Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: orderId));
+                        }
+
+                        // orderController.trackGuestOrder(orderId, contactNumber: numberWithCountryCode, fromGuestInput: true).then((response) {
+                        //   print('weeeeeeeeeee are hereeeeee');
+                        //
+                        //
+                        // }
+                        // );
+                        // orderController.trackOrder(orderId, null, false, contactNumber: numberWithCountryCode, fromGuestInput: true).then((response) {
+                        //   if (response!.isSuccess) {
+                        //     Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: orderId));
+                        //
+                        //     // Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
+                        //   }
+                        // });
                       } else {
-                        taxiOrderController.getTripDetails(int.parse(orderId), phone: numberWithCountryCode).then((success) {
-                          if(success) {
-                            Get.to(()=> TaxiOrderDetailsScreen(tripId: int.parse(orderId), phone: numberWithCountryCode));
-                          }
-                        });
+                        // taxiOrderController.getTripDetails(int.parse(orderId), phone: numberWithCountryCode).then((success) {
+                        //   if(success) {
+                        //     Get.to(()=> TaxiOrderDetailsScreen(tripId: int.parse(orderId), phone: numberWithCountryCode));
+                        //   }
+                        // });
                       }
                     }
                   },
