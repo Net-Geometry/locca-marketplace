@@ -269,6 +269,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               final AddressModel? finalAddress = AddressHelper.getUserAddressFromSharedPref();
 
                 PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
+                  isStoreManagedDelivery: checkoutController.storeManagedDelivery() ? "1" : "0",
                   sendEmail: finalAddress?.email ?? Get.find<ProfileController>().userInfoModel?.email,
                   sendName: finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel?.fName} ''${Get.find<ProfileController>().userInfoModel?.lName}',
                   sendContact: finalAddress?.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel?.phone,
@@ -321,23 +322,25 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             store: checkoutController.store, address: AddressHelper.getUserAddressFromSharedPref()!,
             distance: checkoutController.distance, extraCharge: checkoutController.extraCharge,
           );
-          // double deliveryCharge = _calculateDeliveryCharge(
-          //   store: checkoutController.store, address: AddressHelper.getUserAddressFromSharedPref()!, distance: checkoutController.distance,
-          //   extraCharge: checkoutController.extraCharge, orderType: checkoutController.orderType!, orderAmount: orderAmount,
-          // );
-
           double deliveryCharge;
-          if (checkoutController.thirdPartyDeliveryCharge == null){
-            deliveryCharge = 0.0;
+
+          if(checkoutController.storeManagedDelivery() == true){
+            deliveryCharge = _calculateDeliveryCharge(
+              store: checkoutController.store, address: AddressHelper.getUserAddressFromSharedPref()!, distance: checkoutController.distance,
+              extraCharge: checkoutController.extraCharge, orderType: checkoutController.orderType!, orderAmount: orderAmount,
+            );
           } else {
-            deliveryCharge = checkoutController.thirdPartyDeliveryCharge ?? 0.0;
+            if (checkoutController.thirdPartyDeliveryCharge == null){
+              deliveryCharge = -1;
+            } else {
+              deliveryCharge = checkoutController.thirdPartyDeliveryCharge ?? 0.0;
+            }
           }
 
-          _deliveryChargeForView = (checkoutController.thirdPartyDeliveryCharge == null) ? " Select A Delivery Agency" : '${checkoutController.thirdPartyDeliveryCharge}';
-          // if(checkoutController.orderType != 'take_away' && checkoutController.store != null) {
-          //   _deliveryChargeForView = (checkoutController.orderType == 'delivery' ? checkoutController.store!.freeDelivery! : true) ? 'free'.tr
-          //       : deliveryCharge != -1 ? PriceConverter.convertPrice(deliveryCharge) : 'calculating'.tr;
-          // }
+          if(checkoutController.orderType != 'take_away' && checkoutController.store != null) {
+            _deliveryChargeForView = (checkoutController.orderType == 'delivery' ? checkoutController.store!.freeDelivery! : true) ? 'free'.tr
+                : deliveryCharge != -1 ? PriceConverter.convertPrice(deliveryCharge) : 'calculating'.tr;
+          }
 
           double extraPackagingCharge = widget.storeId != null ? 0 : _calculateExtraPackagingCharge(checkoutController);
 
@@ -432,7 +435,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     ///
 
 
-                       ChooseDeliveryCompanySection(address: address, cartList: _cartList),
+                     if(checkoutController.storeManagedDelivery() == false) ChooseDeliveryCompanySection(address: address, cartList: _cartList),
 
 
                     ///
@@ -540,11 +543,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               }
             }
           }
-          if (checkoutController.thirdPartyDeliveryCharge == null || checkoutController.selectedCompany == null) {
-            showCustomSnackBar('please_select_delivery_company'.tr);
-            return;
-          }
 
+            if(checkoutController.storeManagedDelivery() == false){
+              if (checkoutController.thirdPartyDeliveryCharge == null || checkoutController.selectedCompany == null) {
+                showCustomSnackBar('please_select_delivery_company'.tr);
+                return;
+              }
+            }
 
           final finalAddress = isGuestLogIn ? checkoutController.guestAddress : address[checkoutController.addressIndex!];
              if ((finalAddress?.easyParcelCountryId == null || finalAddress?.easyParcelCountryId!.isEmpty == true)
@@ -668,6 +673,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
 
               PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
+                isStoreManagedDelivery: checkoutController.storeManagedDelivery() ? "1" : "0",
                 sendEmail: finalAddress?.email ?? Get.find<ProfileController>().userInfoModel!.email,
                 sendName: finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} ''${Get.find<ProfileController>().userInfoModel!.lName}',
                 sendContact: finalAddress?.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone,
@@ -678,7 +684,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 sendCountry: finalAddress?.easyParcelCountry?.countryCode,
                 collectDate: DateTime.now().toIso8601String(),
                 weight: totalWeight.toStringAsFixed(2),
-                serviceId: checkoutController.selectedCompany!.serviceId,
+                serviceId: checkoutController.selectedCompany?.serviceId,
                 ezParcelDeliveryCharge: checkoutController.thirdPartyDeliveryCharge,
 
                 cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: checkoutController.distance,

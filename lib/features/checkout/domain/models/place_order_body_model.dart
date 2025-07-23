@@ -55,6 +55,7 @@ class PlaceOrderBodyModel {
   String? _sendCountry;
   String? _sendEmail;
   double? _ezParcelDeliveryCharge;
+  String? _isStoreManagedDelivery;
 
 
   PlaceOrderBodyModel({
@@ -70,6 +71,7 @@ class PlaceOrderBodyModel {
     required String? sendCountry,
     required String? sendEmail,
     required double? ezParcelDeliveryCharge,
+    required String? isStoreManagedDelivery,
 
 
     ///---------------------------
@@ -125,6 +127,7 @@ class PlaceOrderBodyModel {
     _sendCountry = sendCountry;
     _sendEmail = sendEmail;
     _ezParcelDeliveryCharge = ezParcelDeliveryCharge;
+    _isStoreManagedDelivery = isStoreManagedDelivery;
 
 
 
@@ -182,6 +185,7 @@ class PlaceOrderBodyModel {
   String? get sendCountry => _sendCountry;
   String? get sendEmail => _sendEmail;
   double? get ezParcelDeliveryCharge => _ezParcelDeliveryCharge;
+  String? get isStoreManagedDelivery => _isStoreManagedDelivery;
   ///---------------------------
   List<OnlineCart>? get cart => _cart;
   double? get couponDiscountAmount => _couponDiscountAmount;
@@ -229,6 +233,7 @@ class PlaceOrderBodyModel {
     }
     ///---------------------------
 
+    _isStoreManagedDelivery= json['is_store_manage_delivery'];
     _serviceId = json['service_id'];
     _collectDate = json['collect_date'];
     _weight = json['weight'];
@@ -287,7 +292,11 @@ class PlaceOrderBodyModel {
     final Map<String, String> data = <String, String>{};
 
 
-    if(ezParcelDeliveryCharge != null) {
+    if (_isStoreManagedDelivery != null){
+      data['is_store_manage_delivery'] = _isStoreManagedDelivery!.toString();
+    }
+
+    if(_ezParcelDeliveryCharge != null) {
       data['delivery_charge'] = _ezParcelDeliveryCharge!.toString();
     }
 

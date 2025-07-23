@@ -78,6 +78,13 @@ class CheckoutController extends GetxController implements GetxService {
   Store? _store;
   Store? get store => _store;
 
+  bool storeManagedDelivery(){
+    print('=== Store Delivery: \n');
+    print('=== Store ${store?.selfDeliverySystem} \n');
+    print('=== Store ${_store?.selfDeliverySystem.toString() == "1" || _store?.selfDeliverySystem.toString() == 'true'} \n');
+   return (_store?.selfDeliverySystem.toString() == "1" || _store?.selfDeliverySystem.toString() == 'true');
+  }
+
   int? _addressIndex = 0;
   int? get addressIndex => _addressIndex;
 
@@ -762,12 +769,12 @@ class CheckoutController extends GetxController implements GetxService {
   // todo: change this texts
   bool validateParcelWeight(double weight) {
     if (weight <= 0) {
-      showCustomSnackBar('app_side_internal_error'.tr);
+      showCustomSnackBar('weight_must_be_atleast_0.1kg'.tr);
       return false;
     }
 
     if (weight < 0.1) {
-      showCustomSnackBar('weight_must_be_atleast_0.1'.tr);
+      showCustomSnackBar('weight_must_be_atleast_0.1kg'.tr);
       return false;
     }
 

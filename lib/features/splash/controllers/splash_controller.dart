@@ -257,6 +257,7 @@ class SplashController extends GetxController implements GetxService {
         }
       }
     }
+    _moduleList?.removeWhere((m) => (m.moduleType == AppConstants.taxi || m.moduleType == "rental" || m.moduleType == 'taxi'));
     update();
   }
 

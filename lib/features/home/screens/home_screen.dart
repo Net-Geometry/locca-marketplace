@@ -207,8 +207,9 @@ class _HomeScreenState extends State<HomeScreen> {
       bool isFood = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.food;
       bool isShop = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.ecommerce;
       bool isGrocery = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.grocery;
-      bool isTaxi = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi;
+      // bool isTaxi = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.taxi;
 
+      bool isTaxi = false;
       return GetBuilder<HomeController>(builder: (homeController) {
         return Scaffold(
           appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,

@@ -1600,7 +1600,8 @@
   "weight_must_be_atleast_0": "Weight must be at least 0.",
   "please_select_country_and_state_from_delivery_address": "Please select the country and state from the delivery address.",
   "please_select_a_delivery_company": "Please select a delivery company.",
-  "parcel_weight_in_kg": "Parcel weight (in kg)"
+  "parcel_weight_in_kg": "Parcel weight (in kg)",
+  "please_select_delivery_company": "Please Select A Delivery Company"
 
 
 

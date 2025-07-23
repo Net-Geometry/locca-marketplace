@@ -133,7 +133,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 if(checkoutController.isFirstTime){
 
                   PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
-
+                    isStoreManagedDelivery: null,
                     cart: [], couponDiscountAmount: null, distance: parcelController.distance, scheduleAt: null,
                     orderAmount: charge, orderNote: '', orderType: 'parcel', receiverDetails: widget.destinationAddress,
                     paymentMethod: parcelController.paymentIndex == 0 ? 'cash_on_delivery'
@@ -699,6 +699,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
         }else {
 
           PlaceOrderBodyModel placeOrderBody = PlaceOrderBodyModel(
+            isStoreManagedDelivery: null,
             cart: [], couponDiscountAmount: null, distance: parcelController.distance, scheduleAt: null,
             orderAmount: charge, orderNote: '', orderType: 'parcel', receiverDetails: widget.destinationAddress,
             paymentMethod: parcelController.paymentIndex == 0 ? 'cash_on_delivery'
@@ -720,7 +721,6 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             createNewUser: Get.find<CheckoutController>().isCreateAccount ? 1 : 0, password: _guestPasswordController.text,
             collectDate: DateTime.now().toIso8601String(),
             serviceId: parcelController.selectedCompanyId,
-            // serviceId: 'EP-CS0T9',
             weight: parcelController.parcelWeight.toString(),
             sendName: widget.pickedUpAddress.contactPersonName ?? '',
             sendContact: widget.pickedUpAddress.contactPersonName ?? '',
