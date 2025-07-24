@@ -110,13 +110,13 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
         Get.toNamed(RouteHelper.getReferAndEarnRoute());
       }));
     }
-    if(Get.find<SplashController>().configModel!.toggleDmRegistration!) {
-      _menuList.add(Menu(
-        icon: Images.deliveryManJoin, title: 'join_as_a_delivery_man'.tr,onTap: (){
-        Get.back();
-        Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
-      }));
-    }
+    // if(Get.find<SplashController>().configModel!.toggleDmRegistration!) {
+    //   _menuList.add(Menu(
+    //     icon: Images.deliveryManJoin, title: 'join_as_a_delivery_man'.tr,onTap: (){
+    //     Get.back();
+    //     Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
+    //   }));
+    // }
     if(Get.find<SplashController>().configModel!.toggleStoreRegistration!) {
       _menuList.add(Menu(
         icon: Images.restaurantJoin, title: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
