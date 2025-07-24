@@ -162,7 +162,6 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
                     collectDate: DateTime.now().toIso8601String(),
                     serviceId: parcelController.selectedCompanyId,
-                    // serviceId: 'EP-CS0T9',
                     weight: parcelController.parcelWeight.toString(),
                     sendName: widget.pickedUpAddress.contactPersonName ?? '',
                     sendContact: widget.pickedUpAddress.contactPersonNumber ?? '',
@@ -737,7 +736,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             serviceId: parcelController.selectedCompanyId,
             weight: parcelController.parcelWeight.toString(),
             sendName: widget.pickedUpAddress.contactPersonName ?? '',
-            sendContact: widget.pickedUpAddress.contactPersonName ?? '',
+            sendContact: widget.pickedUpAddress.contactPersonNumber ?? '',
             sendAddr1: widget.pickedUpAddress.address ?? '',
             sendCity: widget.pickedUpAddress.city ?? '',
             sendState: widget.pickedUpAddress.easyParcelState?.stateCode ?? '',

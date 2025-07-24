@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -264,5 +265,152 @@ class _DeliveryCompanyBottomSheetState extends State<DeliveryCompanyBottomSheet>
         },
       );
     });
+  }
+}
+
+
+class ChooseDeliveryCompanyDesktopSection extends StatelessWidget {
+  final List<AddressModel> addressList;
+  final List<CartModel?>? cartList;
+
+  const ChooseDeliveryCompanyDesktopSection({
+    super.key,
+    required this.addressList,
+    required this.cartList,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<CheckoutController>(
+      builder: (checkoutController) {
+        final selectedCompany = checkoutController.selectedCompany;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('choose_delivery_agency'.tr, style: robotoMedium),
+                ElevatedButton.icon(
+                  onPressed: checkoutController.isGettingDeliveryRates ? null : () async {
+                    final bool isGuestLogIn = AuthHelper.isGuestLoggedIn();
+                    final address = isGuestLogIn
+                        ? checkoutController.guestAddress
+                        : addressList[checkoutController.addressIndex!];
+                    final double weight = checkoutController.calculateTotalWeight(cartList: cartList);
+
+                    if (!checkoutController.validateReceiverAddress(address)) return;
+                    if (!checkoutController.validateParcelWeight(weight)) return;
+
+                    final store = checkoutController.store;
+                    if (store == null ||
+                        address == null ||
+                        weight == 0 ||
+                        store.easyParcelCountry == null ||
+                        address.easyParcelCountry == null) {
+                      showCustomSnackBar('app_side_internal_error'.tr);
+                      return;
+                    }
+
+                    await checkoutController.getDeliveryCompaniesWithRateCheck(
+                      pickCode: store.postalCode!,
+                      pickState: store.easyParcelState!.stateCode!,
+                      pickCountry: store.easyParcelCountry!.countryCode!,
+                      sendCode: address.postalCode!,
+                      sendState: address.easyParcelState!.stateCode!,
+                      sendCountry: address.easyParcelCountry!.countryCode!,
+                      weight: weight.toStringAsFixed(2),
+                    );
+
+                    showDialog(
+                      context: context,
+                      builder: (_) => const DeliveryCompanySelectionDialog(),
+                    );
+                  },
+                  icon: checkoutController.isGettingDeliveryRates ?  const CupertinoActivityIndicator() : const Icon(Icons.local_shipping),
+                  // icon: const Icon(Icons.local_shipping),
+                  label: Text('select'.tr),
+                ),
+              ],
+            ),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+            if (selectedCompany != null)
+              Row(
+                children: [
+                  CustomImage(image: selectedCompany.courierLogo, height: 30, width: 30),
+                  const SizedBox(width: 10),
+                  Text(
+                    selectedCompany.courierName,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                  ),
+                  const Spacer(),
+                  PriceConverter.convertAnimationPrice(
+                    checkoutController.viewTotalPrice,
+                    textStyle: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
+                  ),
+                ],
+              )
+            else
+              Text(
+                'no_delivery_company_selected'.tr,
+                style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class DeliveryCompanySelectionDialog extends StatelessWidget {
+  const DeliveryCompanySelectionDialog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text('choose_delivery_agency'.tr),
+      content: GetBuilder<CheckoutController>(
+        builder: (controller) {
+          if (controller.isGettingDeliveryRates) {
+            return Center(child: CircularProgressIndicator(color: Theme.of(context).primaryColor));
+          }
+
+          final companies = controller.deliveryCompanyList ?? [];
+          if (companies.isEmpty) {
+            return Text('no_delivery_company_found'.tr);
+          }
+
+          return SizedBox(
+            width: 600,
+            height: 400,
+            child: ListView.separated(
+              itemCount: companies.length,
+              separatorBuilder: (_, __) => const Divider(),
+              itemBuilder: (context, index) {
+                final company = companies[index];
+                final isSelected = controller.selectedCompanyId == company.rateId;
+
+                return ListTile(
+                  onTap: () {
+                    controller.selectDeliveryCompany(company.rateId);
+                    Navigator.of(context).pop(); // close dialog
+                  },
+                  leading: CustomImage(image: company.courierLogo, width: 40, height: 40),
+                  title: Text(company.courierName),
+                  subtitle: Text('${company.delivery} | ${PriceConverter.convertPrice(double.parse(company.price))}'),
+                  trailing: isSelected ? const Icon(Icons.check_circle, color: Colors.green) : null,
+                );
+              },
+            ),
+          );
+        },
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text('close'.tr),
+        ),
+      ],
+    );
   }
 }

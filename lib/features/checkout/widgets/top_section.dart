@@ -3,6 +3,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:sixam_mart/features/checkout/widgets/choose_delivery_company_rate_section.dart';
 import 'package:sixam_mart/features/checkout/widgets/guest_create_account.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
@@ -294,6 +295,19 @@ class TopSection extends StatelessWidget {
           ),
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
           child: Column(children: [
+
+            /// --------- DESKTOP VERSION --------- ///
+            ///
+            ///
+
+
+            if(checkoutController.storeManagedDelivery() == false && ResponsiveHelper.isDesktop(context)) ChooseDeliveryCompanyDesktopSection(addressList: address, cartList: cartList),
+
+
+            ///
+            ///
+            /// --------- End Of Delivery Company Section UI --------- ///
+            const SizedBox(height: Dimensions.paddingSizeDefault,),
 
             PaymentSection(
               storeId: storeId, isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,

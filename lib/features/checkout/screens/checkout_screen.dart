@@ -408,6 +408,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       )),
                       const SizedBox(width: Dimensions.paddingSizeLarge),
 
+
+
                       Expanded(flex: 4, child: BottomSection(
                         checkoutController: checkoutController, total: total, module: module!, subTotal: subTotal,
                         discount: discount, couponController: couponController, taxIncluded: (checkoutController.taxIncluded == 1), tax: checkoutController.orderTax!,

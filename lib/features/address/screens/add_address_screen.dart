@@ -412,6 +412,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                     ),
                                   ) : const SizedBox(),
 
+
                                   const SizedBox(height: Dimensions.paddingSizeLarge),
                                   SizedBox(height: 90, width: 680,
                                     child: CustomTextField(
@@ -477,6 +478,25 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                             .countryCode,
                                       ),
                                       const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                                      /// New Customization --------
+                                      ///
+                                      const EasyParcelAddressSection(),
+                                      CustomTextField(
+                                        labelText: 'postal_code'.tr,
+                                        titleText: '9400'.tr,
+                                        inputType: TextInputType.number,
+                                        controller: _postalCodeController,
+                                      ),
+
+                                      const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
+                                      CustomTextField(
+                                        labelText: 'city'.tr,
+                                        titleText: 'city'.tr,
+                                        inputType: TextInputType.text,
+                                        controller: _cityController,
+                                      ),
+                                      const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
                                       widget.forGuest ? CustomTextField(
                                         showTitle: true,
@@ -726,28 +746,15 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                               decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault), color: locationController.addressTypeIndex == index
-                                  ? Theme
-                                  .of(context)
-                                  .primaryColor
-                                  .withValues(alpha: 0.1) : Theme
-                                  .of(context)
-                                  .cardColor,
+                                  ? Theme.of(context).primaryColor.withValues(alpha: 0.1) : Theme.of(context).cardColor,
                                   boxShadow: locationController.addressTypeIndex == index ? null : const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
-                                  border: Border.all(color: locationController.addressTypeIndex == index ? Theme
-                                      .of(context)
-                                      .primaryColor : Theme
-                                      .of(context)
-                                      .disabledColor)
+                                  border: Border.all(color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)
                               ),
                               child: SizedBox(
                                 height: 24, width: 24,
                                 child: Image.asset(
                                   index == 0 ? Images.homeIcon : index == 1 ? Images.workIcon : Images.otherIcon,
-                                  color: locationController.addressTypeIndex == index ? Theme
-                                      .of(context)
-                                      .primaryColor : Theme
-                                      .of(context)
-                                      .disabledColor,
+                                  color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
                                 ),
                               ),
                             ),

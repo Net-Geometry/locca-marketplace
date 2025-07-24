@@ -204,7 +204,8 @@ class ConfigModel {
       });
     }
     toggleVegNonVeg = json['toggle_veg_non_veg'];
-    toggleDmRegistration = json['toggle_dm_registration'];
+    // toggleDmRegistration = json['toggle_dm_registration'];
+    toggleDmRegistration = false;
     toggleStoreRegistration = json['toggle_store_registration'];
     scheduleOrderSlotDuration = json['schedule_order_slot_duration'] == 0 ? 30 : json['schedule_order_slot_duration'];
     digitAfterDecimalPoint = json['digit_after_decimal_point'];
