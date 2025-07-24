@@ -11,7 +11,7 @@ import FBSDKCoreKit
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
     FirebaseApp.configure()
-    GMSServices.provideAPIKey("AIzaSyBJDy3PanuCe60EC7GjOARw04OGKS373VU")
+    GMSServices.provideAPIKey("AIzaSyAA8vFa545o2-XO6wkd0SfrKw5YvVZ1jd8")
     if #available(iOS 10.0, *) {
       UNUserNotificationCenter.current().delegate = self as? UNUserNotificationCenterDelegate
     }
