@@ -140,7 +140,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                     easyParcelDelivery: parcelController.selectedCompany?.delivery,
                     easyParcelServiceName: parcelController.selectedCompany?.serviceName,
                     easyParcelCourierName: parcelController.selectedCompany?.courierName,
-                    isStoreManagedDelivery: null,
+                    isStoreManagedDelivery: '0',
                     cart: [], couponDiscountAmount: null, distance: parcelController.distance, scheduleAt: null,
                     orderAmount: charge, orderNote: '', orderType: 'parcel', receiverDetails: widget.destinationAddress,
                     paymentMethod: parcelController.paymentIndex == 0 ? 'cash_on_delivery'
@@ -712,7 +712,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             easyParcelDelivery: parcelController.selectedCompany?.delivery,
             easyParcelServiceName: parcelController.selectedCompany?.serviceName,
             easyParcelCourierName: parcelController.selectedCompany?.courierName,
-            isStoreManagedDelivery: null,
+            isStoreManagedDelivery: '0',
             cart: [], couponDiscountAmount: null, distance: parcelController.distance, scheduleAt: null,
             orderAmount: charge, orderNote: '', orderType: 'parcel', receiverDetails: widget.destinationAddress,
             paymentMethod: parcelController.paymentIndex == 0 ? 'cash_on_delivery'

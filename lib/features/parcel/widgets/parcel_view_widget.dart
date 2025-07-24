@@ -89,6 +89,13 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                           TextButton.icon(
                             onPressed: () async {
                               if(ResponsiveHelper.isDesktop(Get.context)){
+
+                                if(AuthHelper.isLoggedIn() == false || AuthHelper.isGuestLoggedIn()) {
+                                  Get.snackbar('login_required'.tr, 'please_login_to_continue'.tr, snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.red.withOpacity(0.7), colorText: Colors.white);
+                                } else {
+                                  Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0, isNavbar: true));
+                                }
+
                                 // showGeneralDialog(context: context, pageBuilder: (_,__,___) {
                                 //   return SizedBox(
                                 //     height: 300, width: 300,
