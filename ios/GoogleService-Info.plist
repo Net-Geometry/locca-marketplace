@@ -3,23 +3,23 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>491987943015-vsn302se0tfpdge410kb455t12001s2o.apps.googleusercontent.com</string>
+	<string>856352485406-kf49r6a9q4fj8la7d3n7qid2b85hsgdl.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.491987943015-vsn302se0tfpdge410kb455t12001s2o</string>
+	<string>com.googleusercontent.apps.856352485406-kf49r6a9q4fj8la7d3n7qid2b85hsgdl</string>
 	<key>ANDROID_CLIENT_ID</key>
-	<string>491987943015-6736d85ac62kj6o7040p8p6atatlhegh.apps.googleusercontent.com</string>
+	<string>856352485406-qfolg5hlr2h64au8ikeenje924evcq05.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
-	<string>AIzaSyBzHWIQp_RVmD4zN5lSCnBy1SPkvfHrIMQ</string>
+	<string>AIzaSyDajWOcOW8uNQE41mK6SQuDcn5PVr71Oyc</string>
 	<key>GCM_SENDER_ID</key>
-	<string>491987943015</string>
+	<string>856352485406</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.sixamtech.LOCCA</string>
+	<string>com.netgeometry.userapp</string>
 	<key>PROJECT_ID</key>
-	<string>stackmart-500c7</string>
+	<string>marketplace-e0d2a</string>
 	<key>STORAGE_BUCKET</key>
-	<string>stackmart-500c7.appspot.com</string>
+	<string>marketplace-e0d2a.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -31,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:491987943015:ios:4758bd1017291d268f1ec2</string>
+	<string>1:856352485406:ios:7336f407abe12a0f5f3e0f</string>
 </dict>
 </plist>
