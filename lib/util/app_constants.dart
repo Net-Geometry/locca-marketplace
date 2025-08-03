@@ -12,8 +12,13 @@ class AppConstants {
   static const int balanceInputLen = 10;
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
   static const bool useReactWebsite = false;
+
+
+  static const String baseUrl = 'https://6am.one/mart/net_geometry_easy_parcel/latest';
   // static const String baseUrl = 'https://6am.one/mart/net_geometry_easy_parcel/latest';
-  static const String baseUrl = 'http://43.216.94.87';
+  // static const String baseUrl = 'http://43.216.94.87';
+  // static const String baseUrl = 'http://192.168.50.116/6amtech/product/6ammart/Backend-6amMart';
+  // static const String baseUrl = 'http://192.168.50.240/6amtech/product/6ammart/Backend-6amMart';
 
   /// EZ INFO
   static const String ezParcelCountryListUri = '/api/v1/customer/order/easy-parcel/country-list';

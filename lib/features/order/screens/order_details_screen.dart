@@ -280,7 +280,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 onPressed: () async{
 
-                  if(order.isStoreManageDelivery == '1') {
+                  if(order.isEzParcelManagedDelivery == false) {
                     _timer?.cancel();
                     await Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id, widget.contactNumber))?.whenComplete(() {
                       _startApiCall();

@@ -111,7 +111,8 @@ class OrderModel {
   String? easyParcelDelivery;
   String? easyParcelServiceName;
   String? easyParcelCourierName;
-  String? isStoreManageDelivery;
+  // String? isStoreManageDelivery;
+  bool? isEzParcelManagedDelivery;
 
 
 
@@ -191,7 +192,8 @@ class OrderModel {
         this.easyParcelDelivery,
         this.easyParcelServiceName,
         this.easyParcelCourierName,
-        this.isStoreManageDelivery,
+        // this.isStoreManageDelivery,
+        this.isEzParcelManagedDelivery,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -289,7 +291,8 @@ class OrderModel {
     easyParcelDelivery = json['easy_parcel_delivery'];
     easyParcelServiceName = json['easy_parcel_service_name'];
     easyParcelCourierName = json['easy_parcel_courier_name'];
-    isStoreManageDelivery = json['is_store_manage_delivery'].toString();
+    // isStoreManageDelivery = json['is_store_manage_delivery'].toString();
+    isEzParcelManagedDelivery = json['is_easy_parcel_delivery'].toString() == '1' ? true : false;
   }
 
   Map<String, dynamic> toJson() {

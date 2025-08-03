@@ -301,7 +301,7 @@ class TopSection extends StatelessWidget {
             ///
 
 
-            if(checkoutController.storeManagedDelivery() == false && ResponsiveHelper.isDesktop(context)) ChooseDeliveryCompanyDesktopSection(addressList: address, cartList: cartList),
+            if(checkoutController.isEzParcelManagedDelivery() == true && ResponsiveHelper.isDesktop(context)) ChooseDeliveryCompanyDesktopSection(addressList: address, cartList: cartList),
 
 
             ///

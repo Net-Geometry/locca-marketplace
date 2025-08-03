@@ -89,6 +89,7 @@ class Store {
   String? easyParcelCountryId;
   String? easyParcelStateId;
   String? postalCode;
+  int? easyParcelDeliverySystem;
 
 
   EasyParcelCountryModel? easyParcelCountry;
@@ -149,6 +150,7 @@ class Store {
     this.storeOpeningTime,
 
 
+    this.easyParcelDeliverySystem,
     this.postalCode,
     this.easyParcelCountryId,
     this.easyParcelStateId,
@@ -227,6 +229,9 @@ class Store {
 
 
     /// New Customization
+    ///
+    easyParcelDeliverySystem = json['is_easy_parcel_delivery'] ?? 0;
+
     easyParcelCountryId = json['easy_parcel_country_id'].toString();
     easyParcelStateId = json['easy_parcel_state_id'].toString();
 
@@ -314,6 +319,7 @@ class Store {
     if (easyParcelState != null) {
       data['easy_parcel_state'] = easyParcelState!.toJson();
     }
+    data['is_easy_parcel_delivery'] = easyParcelDeliverySystem;
     return data;
   }
 }

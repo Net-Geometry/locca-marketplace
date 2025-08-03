@@ -1,13 +1,11 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/rental_module/rental_order/controllers/taxi_order_controller.dart';
-import 'package:sixam_mart/features/rental_module/rental_order/screens/taxi_order_details_screen.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -119,7 +117,7 @@ class _GuestTrackOrderInputViewWidgetState extends State<GuestTrackOrderInputVie
                             orderController.trackGuestOrder(orderId, contactNumber: numberWithCountryCode, fromGuestInput: true).then((response) {
 
 
-                            if(response?.isStoreManageDelivery == '1') {
+                            if(response?.isEzParcelManagedDelivery == false) {
                               Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
                             } else {
                               Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: orderId));
@@ -199,7 +197,7 @@ class _GuestTrackOrderInputViewWidgetState extends State<GuestTrackOrderInputVie
                         if (order == null) return;
 
 
-                        if(order.isStoreManageDelivery == '1') {
+                        if(order.isEzParcelManagedDelivery == false) {
                           Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
                         } else {
                           Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: orderId));

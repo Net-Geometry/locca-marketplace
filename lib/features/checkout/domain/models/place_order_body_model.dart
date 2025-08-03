@@ -58,6 +58,8 @@ class PlaceOrderBodyModel {
   double? _ezParcelDeliveryCharge;
   String? _isStoreManagedDelivery;
 
+  String? _isEzParcelDelivery;
+
   String? _easyParcelRateId;
   String? _easyParcelServiceId;
   String? _easyParcelCourierId;
@@ -84,6 +86,8 @@ class PlaceOrderBodyModel {
     required String? sendEmail,
     required double? ezParcelDeliveryCharge,
     required String? isStoreManagedDelivery,
+
+    required String? isEzParcelDelivery,
 
     required String? easyParcelRateId,
     required String? easyParcelServiceId,
@@ -148,6 +152,8 @@ class PlaceOrderBodyModel {
     _sendEmail = sendEmail;
     _ezParcelDeliveryCharge = ezParcelDeliveryCharge;
     _isStoreManagedDelivery = isStoreManagedDelivery;
+
+    _isEzParcelDelivery = isEzParcelDelivery;
 
     _easyParcelRateId = easyParcelRateId;
     _easyParcelServiceId = easyParcelServiceId;
@@ -215,6 +221,8 @@ class PlaceOrderBodyModel {
   double? get ezParcelDeliveryCharge => _ezParcelDeliveryCharge;
   String? get isStoreManagedDelivery => _isStoreManagedDelivery;
 
+  String? get isEzParcelDelivery => _isEzParcelDelivery;
+
   String? get easyParcelRateId => _easyParcelRateId;
   String? get easyParcelServiceId => _easyParcelServiceId;
   String? get easyParcelCourierId => _easyParcelCourierId;
@@ -269,6 +277,8 @@ class PlaceOrderBodyModel {
       });
     }
     ///---------------------------
+
+    _isEzParcelDelivery = json['is_easy_parcel_delivery'];
 
     _isStoreManagedDelivery= json['is_store_manage_delivery'];
     _serviceId = json['service_id'];
@@ -347,6 +357,10 @@ class PlaceOrderBodyModel {
 
     if (_isStoreManagedDelivery != null){
       data['is_store_manage_delivery'] = _isStoreManagedDelivery!.toString();
+    }
+
+    if (_isEzParcelDelivery != null) {
+      data['is_easy_parcel_delivery'] = _isEzParcelDelivery!.toString();
     }
 
     if(_ezParcelDeliveryCharge != null) {

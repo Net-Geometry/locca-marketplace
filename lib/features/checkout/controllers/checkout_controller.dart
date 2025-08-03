@@ -85,6 +85,13 @@ class CheckoutController extends GetxController implements GetxService {
    return (_store?.selfDeliverySystem.toString() == "1" || _store?.selfDeliverySystem.toString() == 'true');
   }
 
+  bool isEzParcelManagedDelivery(){
+    print('=== EZ Parcel Delivery: \n');
+    print('=== Store ${store?.easyParcelDeliverySystem} \n');
+    print('=== Store ${_store?.easyParcelDeliverySystem.toString() == "1" || _store?.easyParcelDeliverySystem.toString() == 'true'} \n');
+    return (_store?.easyParcelDeliverySystem.toString() == "1" || _store?.easyParcelDeliverySystem.toString() == 'true');
+  }
+
   int? _addressIndex = 0;
   int? get addressIndex => _addressIndex;
 

@@ -279,6 +279,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   easyParcelCourierName: checkoutController.selectedCompany?.courierName,
 
                   isStoreManagedDelivery: checkoutController.storeManagedDelivery() ? "1" : "0",
+                  isEzParcelDelivery: checkoutController.isEzParcelManagedDelivery() ? "1" : "0",
                   sendEmail: finalAddress?.email ?? Get.find<ProfileController>().userInfoModel?.email,
                   sendName: finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel?.fName} ''${Get.find<ProfileController>().userInfoModel?.lName}',
                   sendContact: finalAddress?.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel?.phone,
@@ -327,22 +328,46 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
           double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus!
               ? Get.find<SplashController>().configModel!.additionCharge! : 0;
-          double originalCharge = _calculateOriginalDeliveryCharge(
-            store: checkoutController.store, address: AddressHelper.getUserAddressFromSharedPref()!,
-            distance: checkoutController.distance, extraCharge: checkoutController.extraCharge,
-          );
+
+          // double originalCharge = _calculateOriginalDeliveryCharge(
+          //   store: checkoutController.store, address: AddressHelper.getUserAddressFromSharedPref()!,
+          //   distance: checkoutController.distance, extraCharge: checkoutController.extraCharge,
+          // );
+          double originalCharge;
+
+          if(checkoutController.isEzParcelManagedDelivery() == false){
+            originalCharge = _calculateOriginalDeliveryCharge(
+              store: checkoutController.store, address: AddressHelper.getUserAddressFromSharedPref()!,
+              distance: checkoutController.distance, extraCharge: checkoutController.extraCharge,
+            );
+          } else {
+            if (checkoutController.thirdPartyDeliveryCharge == null){
+              originalCharge = -1;
+            } else {
+              originalCharge = checkoutController.thirdPartyDeliveryCharge ?? 0.0;
+            }
+          }
+
           double deliveryCharge;
 
-          if(checkoutController.storeManagedDelivery() == true){
+          if(checkoutController.isEzParcelManagedDelivery() == false){
             deliveryCharge = _calculateDeliveryCharge(
               store: checkoutController.store, address: AddressHelper.getUserAddressFromSharedPref()!, distance: checkoutController.distance,
               extraCharge: checkoutController.extraCharge, orderType: checkoutController.orderType!, orderAmount: orderAmount,
             );
           } else {
             if (checkoutController.thirdPartyDeliveryCharge == null){
-              deliveryCharge = -1;
+              deliveryCharge = 0.00;
             } else {
               deliveryCharge = checkoutController.thirdPartyDeliveryCharge ?? 0.0;
+              ConfigModel? configModel = Get.find<SplashController>().configModel;
+              if (checkoutController.orderType! == 'take_away' || (checkoutController.store != null && checkoutController.store!.freeDelivery!)
+                  || (configModel?.adminFreeDelivery?.status == true && (configModel?.adminFreeDelivery?.type != null && configModel?.adminFreeDelivery?.type == 'free_delivery_to_all_store'))
+                  || (configModel?.adminFreeDelivery?.status == true && (configModel?.adminFreeDelivery?.type != null && configModel?.adminFreeDelivery?.type == 'free_delivery_by_order_amount') &&
+                      (configModel!.adminFreeDelivery?.freeDeliveryOver != null && orderAmount >= configModel.adminFreeDelivery!.freeDeliveryOver!))
+                  || Get.find<CouponController>().freeDelivery || (AuthHelper.isGuestLoggedIn() && (Get.find<CheckoutController>().guestAddress == null && Get.find<CheckoutController>().orderType != 'take_away'))) {
+                deliveryCharge = 0;
+              }
             }
           }
 
@@ -446,7 +471,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     ///
 
 
-                     if(checkoutController.storeManagedDelivery() == false) ChooseDeliveryCompanySection(address: address, cartList: _cartList),
+                     if(checkoutController.isEzParcelManagedDelivery() == true) ChooseDeliveryCompanySection(address: address, cartList: _cartList),
 
 
                     ///
@@ -555,7 +580,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             }
           }
 
-            if(checkoutController.storeManagedDelivery() == false){
+            if(checkoutController.isEzParcelManagedDelivery() == true){
               print('========> we are here');
               if (checkoutController.thirdPartyDeliveryCharge == null || checkoutController.selectedCompany == null) {
                 showCustomSnackBar('please_select_delivery_company'.tr);
@@ -695,6 +720,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 easyParcelCourierName: checkoutController.selectedCompany?.courierName,
 
                 isStoreManagedDelivery: checkoutController.storeManagedDelivery() ? "1" : "0",
+                isEzParcelDelivery: checkoutController.isEzParcelManagedDelivery() ? "1" : "0",
+
+
                 sendEmail: finalAddress?.email ?? Get.find<ProfileController>().userInfoModel!.email,
                 sendName: finalAddress?.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} ''${Get.find<ProfileController>().userInfoModel!.lName}',
                 sendContact: finalAddress?.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone,
@@ -1132,21 +1160,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       {required Store? store, required AddressModel address, required double? distance, required double? extraCharge, required double orderAmount, required String orderType}) {
     double deliveryCharge = _calculateOriginalDeliveryCharge(store: store, address: address, distance: distance, extraCharge: extraCharge);
 
-    ConfigModel? configModel = Get
-        .find<SplashController>()
-        .configModel;
+    ConfigModel? configModel = Get.find<SplashController>().configModel;
 
     if (orderType == 'take_away' || (store != null && store.freeDelivery!)
         || (configModel?.adminFreeDelivery?.status == true && (configModel?.adminFreeDelivery?.type != null && configModel?.adminFreeDelivery?.type == 'free_delivery_to_all_store'))
         || (configModel?.adminFreeDelivery?.status == true && (configModel?.adminFreeDelivery?.type != null && configModel?.adminFreeDelivery?.type == 'free_delivery_by_order_amount') &&
             (configModel!.adminFreeDelivery?.freeDeliveryOver != null && orderAmount >= configModel.adminFreeDelivery!.freeDeliveryOver!))
-        || Get
-            .find<CouponController>()
-            .freeDelivery || (AuthHelper.isGuestLoggedIn() && (Get
-        .find<CheckoutController>()
-        .guestAddress == null && Get
-        .find<CheckoutController>()
-        .orderType != 'take_away'))) {
+        || Get.find<CouponController>().freeDelivery || (AuthHelper.isGuestLoggedIn() && (Get.find<CheckoutController>().guestAddress == null && Get.find<CheckoutController>().orderType != 'take_away'))) {
       deliveryCharge = 0;
     }
 

@@ -190,7 +190,7 @@ class OrderViewWidget extends StatelessWidget {
                                     onTap: (){
                                       final OrderModel order = paginatedOrderModel!.orders![index];
 
-                                      if(order.isStoreManageDelivery == "1"){
+                                      if(order.isEzParcelManagedDelivery == false){
                                         Get.toNamed(RouteHelper.getOrderTrackingRoute(paginatedOrderModel!.orders![index].id, null));
                                       }else {
                                         Get.toNamed(RouteHelper.getEzParcelTrackingScreen(awbNumber: paginatedOrderModel!.orders![index].id.toString()));
