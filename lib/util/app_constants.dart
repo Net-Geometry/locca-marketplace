@@ -15,7 +15,7 @@ class AppConstants {
 
 
   // static const String baseUrl = 'https://6am.one/mart/net_geometry_easy_parcel/latest';
-  static const String baseUrl = 'https://locca.com.my';
+  static const String baseUrl = 'https://admin.locca.com.my';
   // static const String baseUrl = 'https://6am.one/mart/net_geometry_easy_parcel/latest';
   // static const String baseUrl = 'http://43.216.94.87';
   // static const String baseUrl = 'http://192.168.50.116/6amtech/product/6ammart/Backend-6amMart';
